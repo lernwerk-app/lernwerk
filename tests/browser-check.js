@@ -160,6 +160,12 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   console.log('Fach-Minuten:', await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.lernapp).log[today()].s)));
   await shot('7-fokus');
 
+  // Fokusmodus: nur Timer sichtbar, Esc beendet
+  await p.click('#zenBtn');
+  console.log('Fokusmodus: Seitenleiste sichtbar', await p.locator('.side').isVisible(), '| Uhr sichtbar', await p.locator('#clock').isVisible());
+  await p.keyboard.press('Escape');
+  console.log('Nach Esc: Seitenleiste sichtbar', await p.locator('.side').isVisible());
+
   // Name und Sprache
   await p.click('summary'); await p.fill('#nameInput', 'Mila'); await p.press('#nameInput', 'Tab');
   await p.click('#tab-today'); console.log('Überschrift:', await p.locator('h1').innerText());

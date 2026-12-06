@@ -448,6 +448,21 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   .del { width: 44px; }
 }
 
+/* Fokusmodus: nur Karte bzw. Timer, keine Seitenleiste, keine Fußzeile */
+.layout.zen { grid-template-columns: 1fr; }
+.layout.zen .side, .layout.zen footer { display: none; }
+.layout.zen .content { display: grid; align-items: center; padding: 64px 24px 32px; }
+.layout.zen .inner { width: 100%; max-width: 720px; margin: 0 auto; }
+.zen-bar { position: fixed; top: 12px; right: 12px; display: flex; align-items: center; gap: 12px; z-index: 5; }
+.zen .timer-wrap { width: min(70vw, 340px); height: min(70vw, 340px); }
+.zen .timer { font-size: 4rem; }
+@media (pointer: coarse), (max-width: 600px) { .zen-bar .small { display: none; } } /* Esc-Hinweis nur mit Tastatur sinnvoll */
+.zen .timer.long { font-size: 3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .layout.zen main { animation: zenIn .3s ease; } /* sanftes Einblenden, nur wenn Bewegung erlaubt ist */
+}
+@keyframes zenIn { from { opacity: 0; } to { opacity: 1; } }
+
 /* Weniger Bewegung, wenn im System eingestellt (Barrierefreiheit) */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -548,6 +563,7 @@ const T = {
     explScore: 'Du hast {s} von {n} Kernpunkten erwähnt ({p} %).', explAgain: 'Die Karte kommt zurück in Fach 0 – nochmal üben!',
     explGood: 'Stark! Die Karte rückt ein Fach weiter.', explMid: 'Gut! Die Karte bleibt in ihrem Fach.',
     lastExpl: 'Zuletzt erklärt: {p} %',
+    zen: 'Fokusmodus', zenExit: 'Fokusmodus verlassen', zenHint: 'Esc beendet den Fokusmodus.',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -622,6 +638,7 @@ const T = {
     explScore: 'You mentioned {s} of {n} key points ({p} %).', explAgain: 'The card goes back to box 0 – practise again!',
     explGood: 'Great! The card moves up one box.', explMid: 'Good! The card stays in its box.',
     lastExpl: 'Last explanation: {p} %',
+    zen: 'Focus mode', zenExit: 'Leave focus mode', zenHint: 'Press Esc to leave focus mode.',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -696,6 +713,7 @@ const T = {
     explScore: 'Tu as mentionné {s} points clés sur {n} ({p} %).', explAgain: 'La carte retourne dans la boîte 0 – entraîne-toi encore !',
     explGood: 'Bravo ! La carte monte d’une boîte.', explMid: 'Bien ! La carte reste dans sa boîte.',
     lastExpl: 'Dernière explication : {p} %',
+    zen: 'Mode concentration', zenExit: 'Quitter le mode', zenHint: 'Échap quitte le mode concentration.',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -718,7 +736,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '9'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '10'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -745,6 +763,8 @@ let tab = 'today';
 let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
 let quiz = null;  // Quiz: { qs, i, score, picked }
 let editId = null; // ID der Karte, die gerade bearbeitet wird
+// Fokusmodus (ablenkungsfrei): nur im Fokus-Tab oder während einer Lernsitzung möglich
+let zen = false;
 // Erklär-Modus: { kind: 'card' | 'note', id, text, revealed, ticked: [true/false …], result }
 let explain = null;
 let sampleIdx = 0; // welcher Beispiel-Stapel im Auswahlfeld gewählt ist
@@ -779,6 +799,8 @@ const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
   left: '<path d="M15 6l-6 6 6 6"/>',
@@ -1129,10 +1151,7 @@ const VIEWS = {
     const chipText = isStudy
       ? `${t('studyMode')} · ${fmtMin(S.focusMin)}${S.focusSubject ? ' · ' + esc(S.focusSubject) : ''}`
       : `${t('breakMode')} · ${fmtMin(breakFor(S.focusMin))}`;
-    return `${pageHead(t('tab_focus'), t('sub_focus'))}
-      <section class="card" style="text-align:center;padding:32px 20px">
-        <span class="chip ${isStudy ? 't-red' : 't-green'}">${chipText}</span>
-        <div class="timer-wrap">
+    const ring = `<div class="timer-wrap">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <circle class="ring-bg" cx="100" cy="100" r="90" fill="none" stroke-width="10"/>
             <circle class="ring ${isStudy ? '' : 'break'}" id="ring" cx="100" cy="100" r="90" fill="none" stroke-width="10"
@@ -1143,7 +1162,15 @@ const VIEWS = {
         <div class="row" style="justify-content:center">
           <button data-a="timerToggle" id="timerBtn" style="min-width:140px">${timer.running ? t('hold') : t('start')}</button>
           <button class="ghost" data-a="timerReset">${t('reset')}</button>
-        </div>
+          ${zen ? '' : `<button class="ghost" data-a="zenOn" id="zenBtn">${icon('expand')} ${t('zen')}</button>`}
+        </div>`;
+    // Fokusmodus: nur Art, Timer und Knöpfe
+    if (zen) return `<section style="text-align:center">
+        <span class="chip ${isStudy ? 't-red' : 't-green'}">${chipText}</span>${ring}</section>`;
+    return `${pageHead(t('tab_focus'), t('sub_focus'))}
+      <section class="card" style="text-align:center;padding:32px 20px">
+        <span class="chip ${isStudy ? 't-red' : 't-green'}">${chipText}</span>
+        ${ring}
         <div class="focus-opts">
           <label>${t('focusLen')}
             <select data-c="focusMin" id="focusMin" ${busy ? 'disabled' : ''}>
@@ -1468,11 +1495,12 @@ function studyView() {
   const doneCount = Math.max(0, study.total - study.queue.length);
   // Wann käme die Karte wieder? Wird unter den Bewertungs-Buttons angezeigt.
   const later = n => t('dayShort', { n: INTERVALS[Math.min(5, card.box + n)] });
-  return `${pageHead(t('tab_cards'), '')}
+  return `${zen ? '' : pageHead(t('tab_cards'), '')}
     <div class="study-top">
       <span class="chip">${esc(card.deck)}</span>
       <span class="small muted">${t('leftN', { n: study.queue.length })}</span>
-      <button class="ghost" data-a="stopStudy" style="margin-left:auto">${t('stop')}</button>
+      ${zen ? '' : `<button class="ghost" data-a="zenOn" id="zenBtn" style="margin-left:auto">${icon('expand')} ${t('zen')}</button>`}
+      <button class="ghost" data-a="stopStudy" ${zen ? 'style="margin-left:auto"' : ''}>${t('stop')}</button>
     </div>
     ${bar(Math.round(doneCount / study.total * 100), t('study'), 'red')}
     <section class="card flash" style="margin-top:16px">
@@ -1499,6 +1527,7 @@ function render() {
   const details = document.querySelector('.settings');
   const settingsOpen = details ? details.open : false;
 
+  if (zen && !(tab === 'focus' || (tab === 'cards' && study && study.queue.length))) zenOff(); // z. B. Lernsitzung fertig
   document.documentElement.lang = S.lang;
   document.documentElement.classList.toggle('big', S.big);
   if (S.theme === 'auto') document.documentElement.removeAttribute('data-theme');
@@ -1509,7 +1538,9 @@ function render() {
       aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${icon(k)}<span>${t('tab_' + k)}</span></button>`).join('');
 
   document.getElementById('app').innerHTML = `
-    <div class="layout">
+    <div class="layout ${zen ? 'zen' : ''}">
+      ${zen ? `<div class="zen-bar"><span class="small muted">${t('zenHint')}</span>
+        <button class="ghost" data-a="zenOff" id="zenExit">${icon('x')} ${t('zenExit')}</button></div>` : ''}
       <aside class="side">
         <div class="brand">
           <div class="logo" aria-hidden="true">L</div>
@@ -1673,6 +1704,8 @@ const A = {
   delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
   delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
   delEpoch(el) { S.epochen = S.epochen.filter(ep => ep.id !== el.dataset.id); },
+  zenOn() { zenStart(); focusAfter('zenExit'); },
+  zenOff() { zenOff(); focusAfter('zenBtn'); },
   timerToggle() { timer.running ? timerStop() : timerStart(); },
   timerReset() {
     timerStop();
@@ -1806,6 +1839,26 @@ document.addEventListener('input', e => {
   if (field) note[field] = el.value;
   save();
 });
+
+/* Fokusmodus ein/aus. Vollbild nur, wenn der Browser es kann (sonst geht es auch ohne). */
+function zenStart() {
+  zen = true;
+  const root = document.documentElement;
+  if (root.requestFullscreen) root.requestFullscreen().catch(() => {}); // abgelehnt? Dann eben ohne Vollbild
+}
+function zenOff() {
+  zen = false;
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+// Esc beendet den Fokusmodus. (Im Vollbild fängt der Browser Esc selbst ab → siehe fullscreenchange.)
+document.addEventListener('keydown', e => {
+  if (zen && e.key === 'Escape') { e.preventDefault(); zenOff(); render(); focusOn('zenBtn'); }
+});
+// Vollbild wurde vom Browser beendet (Esc, F11, Wischgeste) → Fokusmodus auch beenden
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && zen) { zen = false; render(); focusOn('zenBtn'); }
+});
+function focusOn(id) { const el = document.getElementById(id); if (el) el.focus(); }
 
 // Tastatur in der Tab-Leiste: Pfeiltasten (alle vier), Pos1 und Ende wechseln den Tab
 document.addEventListener('keydown', e => {
