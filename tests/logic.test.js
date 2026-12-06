@@ -183,3 +183,21 @@ test('Plan für heute: alles erledigt, wenn Ziel erreicht und nichts offen ist',
   // Ohne Karten-Aktivität gibt es keinen Karten-Punkt, nur das Tagesziel
   assert.deepEqual(plan.items.map(i => i.kind), ['cards', 'goal']);
 });
+
+test('Fokus: Minuten pro Fach nur in einem Zeitraum (heute / diese Woche)', () => {
+  const log = {
+    '2026-11-29': { c: 0, m: 30, s: { Mathe: 30 } },   // Sonntag der Vorwoche
+    '2026-11-30': { c: 0, m: 45, s: { Englisch: 45 } }, // Montag
+    '2026-12-06': { c: 0, m: 25, s: { Mathe: 25 } }     // Sonntag
+  };
+  assert.deepEqual(L.subjectMinutes(log, '2026-12-06', '2026-12-06'), [{ subject: 'Mathe', m: 25 }]);
+  assert.deepEqual(L.subjectMinutes(log, L.weekStart('2026-12-06'), '2026-12-06'),
+    [{ subject: 'Englisch', m: 45 }, { subject: 'Mathe', m: 25 }]);
+  assert.equal(L.subjectMinutes(log).length, 2); // ohne Zeitraum: alles
+});
+
+test('Woche beginnt am Montag', () => {
+  assert.equal(L.weekStart('2026-12-06'), '2026-11-30'); // Sonntag → Montag davor
+  assert.equal(L.weekStart('2026-11-30'), '2026-11-30'); // Montag bleibt
+  assert.equal(L.weekStart('2026-12-02'), '2026-11-30'); // Mittwoch
+});

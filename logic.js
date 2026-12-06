@@ -269,17 +269,25 @@ function breakFor(min) {
   return 15;
 }
 
-// Lernminuten pro Fach über alle Tage zusammenzählen.
+// Lernminuten pro Fach zusammenzählen.
 // Im Log steht pro Tag z. B. s: { Mathe: 25, Englisch: 45 }
-function subjectMinutes(log) {
+// from/to (optional, "JJJJ-MM-TT"): nur Tage in diesem Zeitraum zählen. Ohne Angabe: alle Tage.
+function subjectMinutes(log, from = '0000-00-00', to = '9999-99-99') {
   const sum = {};
-  Object.values(log).forEach(day => {
-    const subjects = day.s || {};
+  Object.keys(log).forEach(iso => {
+    if (iso < from || iso > to) return; // Tag liegt außerhalb des Zeitraums
+    const subjects = log[iso].s || {};
     for (const name in subjects) sum[name] = (sum[name] || 0) + subjects[name];
   });
   return Object.keys(sum)
     .map(name => ({ subject: name, m: sum[name] }))
     .sort((a, b) => b.m - a.m); // meiste Minuten zuerst
+}
+
+// Montag der Woche, in der iso liegt (Woche beginnt am Montag, wie in Deutschland üblich)
+function weekStart(iso) {
+  const shift = (parseIso(iso).getDay() + 6) % 7; // Montag = 0 … Sonntag = 6
+  return addDays(iso, -shift);
 }
 
 /* ---------- Kalender ---------- */
@@ -343,6 +351,6 @@ if (typeof module !== 'undefined') {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
-    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart
   };
 }

@@ -510,6 +510,7 @@ const T = {
     planCards: '{n} fällige Karten wiederholen', planCards1: '1 fällige Karte wiederholen',
     planCardsDone: 'Fällige Karten erledigt', planGoal: 'Tagesziel: {r} von {g} Karten',
     planExam: '{t}: {n} Karten üben', planExam1: '{t}: 1 Karte üben',
+    subjToday: 'Heute pro Fach', subjWeek: 'Diese Woche pro Fach',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -564,6 +565,7 @@ const T = {
     planCards: 'Review {n} due cards', planCards1: 'Review 1 due card',
     planCardsDone: 'Due cards done', planGoal: 'Daily goal: {r} of {g} cards',
     planExam: '{t}: practise {n} cards', planExam1: '{t}: practise 1 card',
+    subjToday: 'Today by subject', subjWeek: 'This week by subject',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -618,6 +620,7 @@ const T = {
     planCards: 'Revoir {n} cartes', planCards1: 'Revoir 1 carte',
     planCardsDone: 'Cartes du jour révisées', planGoal: 'Objectif : {r} sur {g} cartes',
     planExam: '{t} : réviser {n} cartes', planExam1: '{t} : réviser 1 carte',
+    subjToday: 'Aujourd’hui par matière', subjWeek: 'Cette semaine par matière',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -1045,7 +1048,11 @@ const VIEWS = {
         </div>
         ${busy ? `<p class="small muted">${t('focusLocked')}</p>` : ''}
         <p class="small muted" style="margin-top:16px">${t('minutes')}: ${(S.log[today()] || {}).m || 0}</p>
-      </section>`;
+      </section>
+      <div class="grid cols-2">
+        <section class="card"><h2>${t('subjToday')}</h2>${subjectsHtml(subjectMinutes(S.log, today(), today()))}</section>
+        <section class="card"><h2>${t('subjWeek')}</h2>${subjectsHtml(subjectMinutes(S.log, weekStart(today()), today()))}</section>
+      </div>`;
   }
 };
 
@@ -1204,9 +1211,9 @@ function calendarView() {
       ${items ? `<ul class="list">${items}</ul>` : `<p class="muted">${t('calNothing')}</p>`}</section>`;
 }
 
-// Lernzeit pro Fach als Balken (längste Zeit = voller Balken)
-function subjectsHtml() {
-  const list = subjectMinutes(S.log);
+// Lernzeit pro Fach als Balken (längste Zeit = voller Balken).
+// list: Ergebnis von subjectMinutes(); ohne Angabe → alle Tage
+function subjectsHtml(list = subjectMinutes(S.log)) {
   if (!list.length) return `<p class="muted">${t('noSubjects')}</p>`;
   const max = list[0].m;
   return `<ul class="list">${list.map(x => `<li><div class="grow">

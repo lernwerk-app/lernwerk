@@ -2,7 +2,7 @@
    Speichert alle Dateien der App im Browser-Cache, damit sie offline läuft.
    WICHTIG: Bei jeder neuen Version die Nummer in CACHE erhöhen,
    sonst sehen Nutzer weiter die alte Version. */
-const CACHE = 'lernwerk-v3';
+const CACHE = 'lernwerk-v4';
 const FILES = [
   './',
   'index.html',
