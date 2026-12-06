@@ -302,6 +302,25 @@ function monthGrid(year, month) {
   return Array.from({ length: 42 }, (_, i) => addDays(start, i));
 }
 
+// Was passiert an einem Kalendertag? Gibt ein einfaches Objekt zurück.
+// Fällige Karten: heute zählen auch alle überfälligen mit (die sind ja heute dran),
+// an späteren Tagen nur die Karten mit genau diesem Fälligkeitsdatum, an vergangenen Tagen 0.
+function calendarDay(state, iso, todayIso) {
+  let cards = 0;
+  if (iso === todayIso) cards = dueCards(state.cards, todayIso).length;
+  if (iso > todayIso) cards = state.cards.filter(c => c.due === iso).length;
+  const log = state.log[iso] || { c: 0, m: 0 };
+  return {
+    exams: state.exams.filter(e => e.d === iso),
+    tasks: state.tasks.filter(x => x.d === iso),
+    openTasks: state.tasks.filter(x => x.d === iso && !x.done).length,
+    cards,
+    learned: isActive(state.log, iso),
+    reviewed: log.c || 0,
+    minutes: log.m || 0
+  };
+}
+
 /* ---------- Beispiel-Stapel ---------- */
 
 // Nur die Karten zurückgeben, die es noch nicht gibt (gleiche Frage im gleichen Stapel)
@@ -351,6 +370,6 @@ if (typeof module !== 'undefined') {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
-    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay
   };
 }

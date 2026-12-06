@@ -387,6 +387,7 @@ label.check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; colo
 .m-exam { background: var(--red); }
 .m-task { background: var(--blue); }
 .m-learn { background: var(--green); }
+.m-cards { background: var(--peach-ink); }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: .8rem; color: var(--muted); }
 .legend span { gap: 6px; }
 
@@ -410,8 +411,8 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   .brand { padding: 0; }
   .tools { padding: 0; }
   /* Tabs als 4 × 2 Raster mit Icon über dem Text */
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .tab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: .72rem; text-align: center; justify-content: center; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .tab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: .68rem; text-align: center; justify-content: center; }
   .content { padding: 20px 14px 40px; }
   h1 { font-size: 1.55rem; }
   .cols-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -511,6 +512,8 @@ const T = {
     planCardsDone: 'Fällige Karten erledigt', planGoal: 'Tagesziel: {r} von {g} Karten',
     planExam: '{t}: {n} Karten üben', planExam1: '{t}: 1 Karte üben',
     subjToday: 'Heute pro Fach', subjWeek: 'Diese Woche pro Fach',
+    tab_cal: 'Kalender', sub_cal: 'Prüfungen, Aufgaben, fällige Karten und Lerntage im Überblick',
+    legendCards: 'Karten fällig', calLearned: 'Gelernt: {c} Karten, {m} min', calTask: 'Aufgabe für diesen Tag',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -566,6 +569,8 @@ const T = {
     planCardsDone: 'Due cards done', planGoal: 'Daily goal: {r} of {g} cards',
     planExam: '{t}: practise {n} cards', planExam1: '{t}: practise 1 card',
     subjToday: 'Today by subject', subjWeek: 'This week by subject',
+    tab_cal: 'Calendar', sub_cal: 'Exams, tasks, due cards and study days at a glance',
+    legendCards: 'Cards due', calLearned: 'Studied: {c} cards, {m} min', calTask: 'Task for this day',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -621,6 +626,8 @@ const T = {
     planCardsDone: 'Cartes du jour révisées', planGoal: 'Objectif : {r} sur {g} cartes',
     planExam: '{t} : réviser {n} cartes', planExam1: '{t} : réviser 1 carte',
     subjToday: 'Aujourd’hui par matière', subjWeek: 'Cette semaine par matière',
+    tab_cal: 'Calendrier', sub_cal: 'Examens, tâches, cartes à revoir et jours de révision',
+    legendCards: 'Cartes à revoir', calLearned: 'Révisé : {c} cartes, {m} min', calTask: 'Tâche pour ce jour',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -671,7 +678,6 @@ let quiz = null;  // Quiz: { qs, i, score, picked }
 let editId = null; // ID der Karte, die gerade bearbeitet wird
 let sampleIdx = 0; // welcher Beispiel-Stapel im Auswahlfeld gewählt ist
 let cardFilter = { text: '', deck: '' }; // Suche und Stapel-Filter in der Kartenliste
-let planView = 'list'; // Planer: 'list' (Liste) oder 'cal' (Kalender)
 // Kalender: angezeigter Monat (m: 0–11) und ausgewählter Tag
 let cal = { y: new Date().getFullYear(), m: new Date().getMonth(), sel: today() };
 
@@ -686,7 +692,8 @@ const ICONS = {
   cards: '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>',
   quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5"/>',
   notes: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/>',
-  exam: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  exam: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   plan: '<path d="M4 6l2 2 3-3M4 14l2 2 3-3M12 7h8M12 15h8"/>',
   prog: '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',
   focus: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
@@ -713,7 +720,7 @@ function icon(name) {
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
 // Reihenfolge der Tabs in der Navigation
-const TABS = ['today', 'cards', 'quiz', 'notes', 'exam', 'plan', 'prog', 'focus'];
+const TABS = ['today', 'cards', 'quiz', 'notes', 'exam', 'plan', 'cal', 'prog', 'focus'];
 
 /* ---------- 3. Ansichten ----------
    Kleine Bausteine, die immer wieder vorkommen: */
@@ -952,23 +959,20 @@ const VIEWS = {
           <div class="item-sub">${niceDate(x.d, { weekday: 'short', day: 'numeric', month: 'short' })}</div></div>
         ${dueChip(x, d)}
         ${delBtn('delTask', x.id, x.t)}</li>`).join('');
-    // Umschalter Liste / Kalender (rechts im Seitenkopf)
-    const seg = `<div class="seg" role="group" aria-label="${t('viewLabel')}">
-      <button class="${planView === 'list' ? 'on' : ''}" data-a="planView" data-v="list" aria-pressed="${planView === 'list'}">${icon('list')} ${t('listView')}</button>
-      <button class="${planView === 'cal' ? 'on' : ''}" data-a="planView" data-v="cal" aria-pressed="${planView === 'cal'}">${icon('exam')} ${t('calView')}</button>
-    </div>`;
-    return `${pageHead(t('tab_plan'), t('sub_plan'), seg)}
+    return `${pageHead(t('tab_plan'), t('sub_plan'))}
       <form class="card" data-f="addTask">
         <h2>${t('newTask')}</h2>
         <div class="row">
           <label style="flex-grow:3">${t('task')}<input name="t" required></label>
-          <label>${t('date')}<input name="d" type="date" required value="${planView === 'cal' ? cal.sel : d}"></label>
+          <label>${t('date')}<input name="d" type="date" required value="${d}"></label>
           <button>${icon('plus')} ${t('add')}</button>
         </div>
       </form>
-      ${planView === 'cal'
-        ? calendarView()
-        : `<section class="card">${list ? `<ul class="list">${list}</ul>` : empty('check', t('noTasks'))}</section>`}`;
+      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('check', t('noTasks'))}</section>`;
+  },
+
+  cal() {
+    return `${pageHead(t('tab_cal'), t('sub_cal'))}${calendarView()}`;
   },
 
   prog() {
@@ -1171,27 +1175,33 @@ function calendarView() {
   const names = days.slice(0, 7).map(x => `<div class="wd" aria-hidden="true">${niceDate(x, { weekday: 'short' })}</div>`).join('');
 
   const cells = days.map(iso => {
-    const exams = S.exams.filter(e => e.d === iso);
-    const open = S.tasks.filter(x => x.d === iso && !x.done);
-    const learned = isActive(S.log, iso);
-    // Vorlesetext für Screenreader, z. B. "Montag, 7. Dezember, Bio-Test, 1 offene Aufgabe"
+    const info = calendarDay(S, iso, d); // alle Daten für diesen Tag (logic.js)
+    // Vorlesetext für Screenreader, z. B. "Montag, 7. Dezember, Bio-Test, 1 offene Aufgabe, 3 Karten fällig"
     const label = [niceDate(iso, { weekday: 'long', day: 'numeric', month: 'long' })]
-      .concat(exams.map(e => e.t))
-      .concat(open.length ? [t('openN', { n: open.length })] : [])
-      .concat(learned ? [t('legendLearn')] : []).join(', ');
+      .concat(info.exams.map(e => e.t))
+      .concat(info.openTasks ? [t('openN', { n: info.openTasks })] : [])
+      .concat(info.cards ? [t('dueN', { n: info.cards })] : [])
+      .concat(info.learned ? [t('legendLearn')] : []).join(', ');
     const cls = (iso.slice(0, 7) !== monthKey ? ' other' : '') + (iso === d ? ' today' : '') + (iso === cal.sel ? ' sel' : '');
     return `<button class="day${cls}" id="day-${iso}" data-a="calDay" data-d="${iso}" aria-label="${esc(label)}" aria-pressed="${iso === cal.sel}">
       <span class="num">${parseIso(iso).getDate()}</span>
-      <span class="marks">${exams.length ? '<i class="m-exam"></i>' : ''}${open.length ? '<i class="m-task"></i>' : ''}${learned ? '<i class="m-learn"></i>' : ''}</span>
+      <span class="marks">${info.exams.length ? '<i class="m-exam"></i>' : ''}${info.openTasks ? '<i class="m-task"></i>' : ''}${info.cards ? '<i class="m-cards"></i>' : ''}${info.learned ? '<i class="m-learn"></i>' : ''}</span>
     </button>`;
   }).join('');
 
   // Was ist am ausgewählten Tag?
-  const items = S.exams.filter(e => e.d === cal.sel).map(e => `<li>${dateChip(e.d)}<div class="grow">
+  const sel = calendarDay(S, cal.sel, d);
+  const items = sel.exams.map(e => `<li>${dateChip(e.d)}<div class="grow">
       <div class="item-title">${esc(e.t)}</div><div class="item-sub">${t('legendExam')}</div></div></li>`)
-    .concat(S.tasks.filter(x => x.d === cal.sel).map(x => `<li class="${x.done ? 'done' : ''}">
+    .concat(sel.tasks.map(x => `<li class="${x.done ? 'done' : ''}">
       <input type="checkbox" data-c="toggleTask" data-id="${x.id}" ${x.done ? 'checked' : ''} aria-label="${esc(t('done') + ': ' + x.t)}">
-      <div class="grow"><div class="item-title">${esc(x.t)}</div></div>${dueChip(x, d)}</li>`)).join('');
+      <div class="grow"><div class="item-title">${esc(x.t)}</div></div>${dueChip(x, d)}</li>`))
+    .concat(sel.cards ? [`<li><div class="stat-icon t-peach">${icon('cards')}</div>
+      <div class="grow"><div class="item-title">${t('dueN', { n: sel.cards })}</div></div>
+      ${cal.sel === d ? `<button data-a="startStudy">${t('study')}</button>` : ''}</li>`] : [])
+    .concat(sel.learned ? [`<li><div class="stat-icon t-green">${icon('check')}</div>
+      <div class="grow"><div class="item-title">${t('calLearned', { c: sel.reviewed, m: sel.minutes })}</div></div></li>`] : [])
+    .join('');
 
   return `<section class="card">
       <div class="cal-head">
@@ -1204,11 +1214,17 @@ function calendarView() {
       <div class="legend">
         <span><i class="m-exam"></i>${t('legendExam')}</span>
         <span><i class="m-task"></i>${t('legendTask')}</span>
+        <span><i class="m-cards"></i>${t('legendCards')}</span>
         <span><i class="m-learn"></i>${t('legendLearn')}</span>
       </div>
     </section>
     <section class="card"><h2>${niceDate(cal.sel, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-      ${items ? `<ul class="list">${items}</ul>` : `<p class="muted">${t('calNothing')}</p>`}</section>`;
+      ${items ? `<ul class="list">${items}</ul>` : `<p class="muted">${t('calNothing')}</p>`}
+      <form class="row" data-f="addTask" style="margin-top:16px">
+        <label style="flex-grow:3">${t('calTask')}<input name="t" id="calTaskInput" required></label>
+        <input type="hidden" name="d" value="${cal.sel}">
+        <button>${icon('plus')} ${t('add')}</button>
+      </form></section>`;
 }
 
 // Lernzeit pro Fach als Balken (längste Zeit = voller Balken).
@@ -1358,7 +1374,6 @@ const A = {
     fresh.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '' }));
     alert(t('imported', { n: fresh.length }));
   },
-  planView(el) { planView = el.dataset.v; },
   calMove(el) {
     cal.m += Number(el.dataset.step);
     if (cal.m < 0) { cal.m = 11; cal.y--; }   // vor Januar → Dezember des Vorjahres

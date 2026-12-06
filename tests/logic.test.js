@@ -201,3 +201,24 @@ test('Woche beginnt am Montag', () => {
   assert.equal(L.weekStart('2026-11-30'), '2026-11-30'); // Montag bleibt
   assert.equal(L.weekStart('2026-12-02'), '2026-11-30'); // Mittwoch
 });
+
+test('Kalendertag: Prüfungen, Aufgaben, fällige Karten und Lerntage', () => {
+  const day = '2026-12-06';
+  const state = {
+    cards: [{ due: '2026-12-01' }, { due: day }, { due: '2026-12-09' }, { due: '2026-12-09' }],
+    tasks: [{ id: 'a', t: 'HA', d: '2026-12-09', done: false }, { id: 'b', t: 'fertig', d: '2026-12-09', done: true }],
+    exams: [{ id: 'e', t: 'Bio', d: '2026-12-09' }],
+    log: { '2026-12-01': { c: 5, m: 25 } }
+  };
+  const today = L.calendarDay(state, day, day);
+  assert.equal(today.cards, 2);             // heute: überfällige + heutige
+  const future = L.calendarDay(state, '2026-12-09', day);
+  assert.equal(future.cards, 2);
+  assert.equal(future.exams.length, 1);
+  assert.equal(future.tasks.length, 2);
+  assert.equal(future.openTasks, 1);
+  const past = L.calendarDay(state, '2026-12-01', day);
+  assert.equal(past.cards, 0);              // Vergangenheit: keine fälligen Karten anzeigen
+  assert.equal(past.learned, true);
+  assert.deepEqual([past.reviewed, past.minutes], [5, 25]);
+});

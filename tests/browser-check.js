@@ -87,11 +87,14 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   await p.selectOption('#deckFilter', '');
 
   // Kalender
-  await p.click('#tab-plan'); await p.click('[data-a=planView][data-v=cal]');
+  await p.click('#tab-cal');
   console.log('Kalender-Tage:', await p.locator('.day').count(), '| Monat:', await p.locator('.cal-head h2').innerText());
   await p.click('[data-a=calMove][data-step="1"]');
   console.log('Nächster Monat:', await p.locator('.cal-head h2').innerText());
   await p.click('[data-a=calToday]');
+  await p.fill('#calTaskInput', 'Kalender-Aufgabe'); await p.keyboard.press('Enter');
+  console.log('Aufgabe im Kalender angelegt:', await p.evaluate(() => JSON.parse(localStorage.lernapp).tasks.some(x => x.t === 'Kalender-Aufgabe' && x.d === today())));
+  console.log('Punkte heute:', await p.locator('.day.today .marks i').count());
   await shot('6-kalender');
 
   // Fokus: 90 Minuten, Fach, Abbrechen zählt
