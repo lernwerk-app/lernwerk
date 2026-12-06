@@ -428,7 +428,7 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   .brand { padding: 0; }
   .tools { padding: 0; }
   /* Tabs als 4 × 2 Raster mit Icon über dem Text */
-  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
   .tab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: .68rem; text-align: center; justify-content: center; }
   .content { padding: 20px 14px 40px; }
   h1 { font-size: 1.55rem; }
@@ -448,6 +448,45 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
 @media (pointer: coarse) {
   button, .btn, input, select, .tab { min-height: 44px; }
   .del { width: 44px; }
+}
+
+/* Hefte */
+.heft-grid { list-style: none; padding: 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.heft { width: 100%; min-height: 130px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  gap: 8px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--line); border-left: 10px solid var(--red);
+  background: var(--card); color: var(--text); text-align: left; box-shadow: var(--shadow); font-weight: 600; }
+.heft:hover { background: var(--soft); }
+.heft .heft-name { font: 700 1.15rem/1.2 var(--display); word-break: break-word; }
+.heft.c-peach { border-left-color: var(--peach); } .heft.c-green { border-left-color: var(--green); }
+.heft.c-blue { border-left-color: var(--blue); } .heft.c-yellow { border-left-color: var(--yellow); }
+.ink-bar { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.ink-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.ink-row:first-child { margin-top: 0; }
+.ink-row .sep { width: 1px; height: 28px; background: var(--line); margin: 0 4px; }
+.tool { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; padding: 6px 6px; font-size: .72rem; }
+.tool[aria-pressed="true"] { background: var(--red-soft); border-color: var(--red); color: var(--red-text); }
+.dot { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center;
+  background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+.dot:hover { background: var(--soft); }
+.dot i { display: block; border-radius: 50%; background: currentColor; }
+.dot[aria-pressed="true"] { outline: 3px solid var(--text); outline-offset: 1px; }
+.emoji-btn { width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.emoji-btn[aria-pressed="true"] { outline: 3px solid var(--red); }
+.ink-wrap { scroll-margin-top: calc(var(--ink-bar-h, 200px) + 12px); position: relative; margin: 0 auto 18px; max-width: 820px; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.08); border-radius: 4px; overflow: hidden; }
+.ink-page { display: block; width: 100%; aspect-ratio: 1000 / 1414; touch-action: none; background: #fff; cursor: crosshair; }
+.ink-page:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.ink-num { position: absolute; right: 10px; bottom: 6px; font-size: .75rem; color: #8A8784; pointer-events: none; }
+.ink-text { position: absolute; margin: 0; padding: 0; border: 2px dashed var(--red); border-radius: 2px; background: rgba(255,255,255,.9);
+  resize: none; overflow: hidden; line-height: 1.25; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 500;
+  min-height: 0; box-shadow: none; }
+@media (pointer: coarse) { .dot { width: 44px; height: 44px; } }
+/* Handy: Werkzeugleiste kompakt – Zeilen seitlich scrollen, Werkzeuge nur als Symbol */
+@media (max-width: 600px) {
+  .ink-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ink-row > * { flex: none; }
+  .ink-row #inkTitle { flex: 1 1 120px; min-width: 120px; }
+  .tool { min-width: 46px; }
+  .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* nur für Screenreader */
 }
 
 /* Mindmap */
@@ -481,6 +520,14 @@ svg.map.linking .node { cursor: crosshair; }
 }
 @keyframes zenIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* Drucken (z. B. Konspekt als PDF speichern): nur die Seiten */
+@media print {
+  .side, footer, .ink-bar, .ink-foot, .page-head, .zen-bar, .no-print { display: none !important; }
+  body, .content { background: #fff; padding: 0 !important; }
+  .ink-wrap { box-shadow: none; border-radius: 0; margin: 0; max-width: none; break-after: page; }
+  .ink-num { display: none; }
+}
+
 /* Weniger Bewegung, wenn im System eingestellt (Barrierefreiheit) */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -495,6 +542,7 @@ svg.map.linking .node { cursor: crosshair; }
 
 <script src="logic.js"></script>
 <script src="samples.js"></script>
+<script src="hefte.js"></script>
 <script>
 /* =====================================================================
    LernWerk – Oberfläche
@@ -593,6 +641,23 @@ const T = {
     moveU: 'Nach oben', moveD: 'Nach unten', saveSvg: 'Als SVG speichern', savePng: 'Als PNG speichern',
     c_red: 'Rot', c_peach: 'Pfirsich', c_green: 'Grün', c_blue: 'Blau', c_yellow: 'Gelb',
     privacyLink: 'Datenschutzerklärung', impressumLink: 'Impressum',
+    tab_hefte: 'Hefte', sub_hefte: 'Für jedes Fach ein Heft – schreiben und zeichnen wie auf Papier',
+    heftNew: 'Neues Heft', heftName: 'Fach', heftPh: 'z. B. Mathe', heftEmpty: 'Noch kein Heft. Leg für jedes Fach ein eigenes Heft an.',
+    heftEdit: 'Heft bearbeiten', heftDel: 'Heft löschen', heftDelAsk: 'Heft „{n}“ mit allen Konspekten wirklich löschen?',
+    allHefte: 'Alle Hefte', konN: '{n} Konspekte', konN1: '{n} Konspekt', konNew: 'Neuer Konspekt', konList: 'Konspekte',
+    konPaper: 'Papier', paper_grid: 'Kariert', paper_lines: 'Liniert', paper_blank: 'Blanko',
+    konEmpty: 'Noch keine Konspekte in diesem Heft.', konDelAsk: 'Konspekt „{n}“ wirklich löschen?',
+    pagesN: '{n} Seiten', pagesN1: '{n} Seite', pageN: 'Seite {n}', loading: 'Lädt …',
+    tool_pen: 'Stift', tool_hl: 'Marker', tool_eraser: 'Radierer', tool_text: 'Text', tool_emoji: 'Emoji', tool_select: 'Auswählen',
+    tools: 'Werkzeuge', photo: 'Foto', undo: 'Rückgängig', redo: 'Wiederholen', print: 'Drucken / PDF',
+    finger: 'Mit Finger zeichnen', size: 'Stärke', size0: 'Dünn', size1: 'Mittel', size2: 'Dick',
+    bigger: 'Größer', smaller: 'Kleiner', delSel: 'Auswahl löschen', addPage: 'Seite hinzufügen',
+    delPage: 'Letzte Seite löschen', delPageAsk: 'Letzte Seite mit allem, was darauf ist, löschen?', textPh: 'Text schreiben …',
+    inkHelp: 'Text: auf die Seite tippen und schreiben, zum Beenden daneben tippen. Emoji: auswählen, dann auf die Seite tippen. Auswählen: antippen und ziehen; Pfeiltasten verschieben, Entf löscht. Der Radierer entfernt ganze Striche, Fotos löscht man über „Auswählen“.',
+    penFound: 'Stift erkannt: Mit dem Finger wird jetzt gescrollt, gezeichnet wird mit dem Stift.',
+    noIdb: 'Dein Browser erlaubt hier keinen Speicher für Hefte (IndexedDB). Probier einen anderen Browser oder verlasse den privaten Modus.',
+    col_black: 'Schwarz', col_blue: 'Blau', col_red: 'Rot', col_green: 'Grün', col_orange: 'Orange', col_purple: 'Lila',
+    col_yellow: 'Gelb', col_pink: 'Pink',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -679,6 +744,23 @@ const T = {
     moveU: 'Move up', moveD: 'Move down', saveSvg: 'Save as SVG', savePng: 'Save as PNG',
     c_red: 'Red', c_peach: 'Peach', c_green: 'Green', c_blue: 'Blue', c_yellow: 'Yellow',
     privacyLink: 'Privacy policy (German)', impressumLink: 'Legal notice (German)',
+    tab_hefte: 'Notebooks', sub_hefte: 'One notebook per subject – write and draw like on paper',
+    heftNew: 'New notebook', heftName: 'Subject', heftPh: 'e.g. Maths', heftEmpty: 'No notebook yet. Create one notebook for each subject.',
+    heftEdit: 'Edit notebook', heftDel: 'Delete notebook', heftDelAsk: 'Really delete notebook “{n}” with all its notes?',
+    allHefte: 'All notebooks', konN: '{n} notes', konN1: '{n} note', konNew: 'New note', konList: 'Notes',
+    konPaper: 'Paper', paper_grid: 'Squared', paper_lines: 'Lined', paper_blank: 'Blank',
+    konEmpty: 'No notes in this notebook yet.', konDelAsk: 'Really delete note “{n}”?',
+    pagesN: '{n} pages', pagesN1: '{n} page', pageN: 'Page {n}', loading: 'Loading …',
+    tool_pen: 'Pen', tool_hl: 'Highlighter', tool_eraser: 'Eraser', tool_text: 'Text', tool_emoji: 'Emoji', tool_select: 'Select',
+    tools: 'Tools', photo: 'Photo', undo: 'Undo', redo: 'Redo', print: 'Print / PDF',
+    finger: 'Draw with finger', size: 'Size', size0: 'Thin', size1: 'Medium', size2: 'Thick',
+    bigger: 'Bigger', smaller: 'Smaller', delSel: 'Delete selection', addPage: 'Add page',
+    delPage: 'Delete last page', delPageAsk: 'Delete the last page with everything on it?', textPh: 'Write text …',
+    inkHelp: 'Text: tap the page and type, tap next to it to finish. Emoji: choose one, then tap the page. Select: tap and drag; arrow keys move, Delete removes. The eraser removes whole strokes; delete photos with “Select”.',
+    penFound: 'Pen detected: your finger now scrolls, the pen draws.',
+    noIdb: 'Your browser does not allow storage for notebooks here (IndexedDB). Try another browser or leave private mode.',
+    col_black: 'Black', col_blue: 'Blue', col_red: 'Red', col_green: 'Green', col_orange: 'Orange', col_purple: 'Purple',
+    col_yellow: 'Yellow', col_pink: 'Pink',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -765,6 +847,23 @@ const T = {
     moveU: 'Vers le haut', moveD: 'Vers le bas', saveSvg: 'Enregistrer en SVG', savePng: 'Enregistrer en PNG',
     c_red: 'Rouge', c_peach: 'Pêche', c_green: 'Vert', c_blue: 'Bleu', c_yellow: 'Jaune',
     privacyLink: 'Politique de confidentialité (en allemand)', impressumLink: 'Mentions légales (en allemand)',
+    tab_hefte: 'Cahiers', sub_hefte: 'Un cahier par matière – écrire et dessiner comme sur papier',
+    heftNew: 'Nouveau cahier', heftName: 'Matière', heftPh: 'p. ex. Maths', heftEmpty: 'Pas encore de cahier. Crée un cahier pour chaque matière.',
+    heftEdit: 'Modifier le cahier', heftDel: 'Supprimer le cahier', heftDelAsk: 'Vraiment supprimer le cahier « {n} » avec tous ses résumés ?',
+    allHefte: 'Tous les cahiers', konN: '{n} résumés', konN1: '{n} résumé', konNew: 'Nouveau résumé', konList: 'Résumés',
+    konPaper: 'Papier', paper_grid: 'Quadrillé', paper_lines: 'Ligné', paper_blank: 'Blanc',
+    konEmpty: 'Pas encore de résumé dans ce cahier.', konDelAsk: 'Vraiment supprimer le résumé « {n} » ?',
+    pagesN: '{n} pages', pagesN1: '{n} page', pageN: 'Page {n}', loading: 'Chargement …',
+    tool_pen: 'Stylo', tool_hl: 'Surligneur', tool_eraser: 'Gomme', tool_text: 'Texte', tool_emoji: 'Emoji', tool_select: 'Sélection',
+    tools: 'Outils', photo: 'Photo', undo: 'Annuler', redo: 'Rétablir', print: 'Imprimer / PDF',
+    finger: 'Dessiner au doigt', size: 'Épaisseur', size0: 'Fin', size1: 'Moyen', size2: 'Épais',
+    bigger: 'Plus grand', smaller: 'Plus petit', delSel: 'Supprimer la sélection', addPage: 'Ajouter une page',
+    delPage: 'Supprimer la dernière page', delPageAsk: 'Supprimer la dernière page avec tout son contenu ?', textPh: 'Écrire un texte …',
+    inkHelp: 'Texte : touche la page et écris, touche à côté pour terminer. Emoji : choisis-en un, puis touche la page. Sélection : touche et fais glisser ; les flèches déplacent, Suppr efface. La gomme efface des traits entiers ; les photos se suppriment avec « Sélection ».',
+    penFound: 'Stylet détecté : le doigt fait défiler, le stylet dessine.',
+    noIdb: 'Ton navigateur ne permet pas de stocker les cahiers ici (IndexedDB). Essaie un autre navigateur ou quitte le mode privé.',
+    col_black: 'Noir', col_blue: 'Bleu', col_red: 'Rouge', col_green: 'Vert', col_orange: 'Orange', col_purple: 'Violet',
+    col_yellow: 'Jaune', col_pink: 'Rose',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -787,7 +886,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '13'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '14'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -814,6 +913,20 @@ let tab = 'today';
 let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
 let quiz = null;  // Quiz: { qs, i, score, picked }
 let editId = null; // ID der Karte, die gerade bearbeitet wird
+// Hefte: welches Heft ist offen, welcher Konspekt wird bearbeitet (Inhalt kommt aus IndexedDB)
+let heftId = null;
+let pendingScrollPage = null; // nach „Seite hinzufügen“ zur neuen Seite scrollen
+let ink = null;          // { id, items, sel, undo, redo, loading, error, lastPg }
+let inkDraw = null;      // laufende Bewegung (Strich, Radieren, Verschieben, Scrollen)
+let inkSaveTimer = null; // verzögertes Speichern
+let inkSaveFn = null;
+// Werkzeug-Einstellungen (bleiben beim Wechsel zwischen Konspekten erhalten)
+const inkTool = { tool: 'pen', color: '#1C1B1A', hl: '#FFEC00', size: 1, emoji: '⭐' };
+const INK_COLORS = [['black', '#1C1B1A'], ['blue', '#1F4FB5'], ['red', '#E2001A'], ['green', '#2F7D46'], ['orange', '#D9731A'], ['purple', '#7B3FB0']];
+const HL_COLORS = [['yellow', '#FFEC00'], ['green', '#7BE08F'], ['pink', '#FF8FB8'], ['blue', '#8FC8FF'], ['orange', '#FFB870']];
+const INK_SIZES = { pen: [2.5, 4.5, 8], hl: [18, 28, 42], eraser: [10, 22, 44], text: [22, 30, 44], emoji: [44, 70, 110] };
+const EMOJIS = ['⭐', '✅', '❌', '❗', '❓', '💡', '📌', '➡️', '⬅️', '⬆️', '⬇️', '❤️', '👍', '👎', '👏', '💪', '😀', '😊', '😎', '🤔',
+  '😮', '😴', '🔥', '⚡', '🌱', '🌍', '☀️', '🌙', '📚', '📝', '✏️', '📐', '🧮', '🔬', '🧪', '🎨', '🎵', '⚽', '⏰', '🎯'];
 // Mindmap: welche Karte ist offen, welcher Knoten gewählt, wird gerade verbunden?
 let mapId = null;
 let selNode = null;
@@ -857,6 +970,19 @@ const ICONS = {
   check: '<path d="M5 12l5 5 9-10"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  hefte: '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5zM5 21.5A2.5 2.5 0 0 0 7.5 22H20M9 7h7"/>',
+  book: '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5zM5 21.5A2.5 2.5 0 0 0 7.5 22H20M9 7h7"/>',
+  pen: '<path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4zM14 7l3 3"/>',
+  hl: '<path d="M9 14l-4 4v2h6l2-2M9 14l7-10 4 3-7 11zM9 14l4 4"/>',
+  eraser: '<path d="M8 20h12M4.6 14.6l9-9a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L12 18.8a4 4 0 0 1-2.8 1.2H8.8L4.6 17.4a2 2 0 0 1 0-2.8zM9 10l5 5"/>',
+  text: '<path d="M5 7V4h14v3M12 4v16M9 20h6"/>',
+  emoji: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  select: '<path d="M5 3l14 7-6 2-2 6z"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  undo: '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  redo: '<path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/>',
+  printer: '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>',
+  hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5v-6a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3 15.5a1.6 1.6 0 0 1 2.4-2l2.6 2.5"/>',
   map: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="12" cy="21" r="1.6"/><path d="M6 6.5l3.8 3.6M18 6.5l-3.8 3.6M12 15v4.4"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
@@ -873,7 +999,7 @@ function icon(name) {
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
 // Reihenfolge der Tabs in der Navigation
-const TABS = ['today', 'cards', 'quiz', 'notes', 'map', 'exam', 'plan', 'cal', 'prog', 'focus'];
+const TABS = ['today', 'cards', 'quiz', 'notes', 'hefte', 'map', 'exam', 'plan', 'cal', 'prog', 'focus'];
 
 /* ---------- 3. Ansichten ----------
    Kleine Bausteine, die immer wieder vorkommen: */
@@ -1060,6 +1186,12 @@ const VIEWS = {
         <p class="quiz-q">${esc(q.q)}</p>
         <div class="options">${opts}</div>${feedback}
       </section>`;
+  },
+
+  hefte() {
+    if (ink) return inkView();
+    const heft = S.hefte.find(h => h.id === heftId);
+    return heft ? heftView(heft) : hefteList();
   },
 
   map() {
@@ -1555,6 +1687,281 @@ function subjectsHtml(list = subjectMinutes(S.log)) {
       ${bar(Math.round(x.m / max * 100), x.subject)}</div></li>`).join('')}</ul>`;
 }
 
+/* ----- Hefte: Übersicht, ein Heft, Editor ----- */
+function hefteList() {
+  const subjects = [...new Set([...decks(), ...subjectMinutes(S.log).map(x => x.subject)])];
+  const cards = S.hefte.map(h => {
+    const n = S.konspekte.filter(k => k.heft === h.id).length;
+    return `<li><button class="heft c-${h.color}" data-a="heftOpen" data-id="${h.id}">
+        <span class="heft-name">${esc(h.name || t('untitled'))}</span>
+        <span class="small muted">${icon('book')} ${t('konN', { n })}</span></button></li>`;
+  }).join('');
+  return `${pageHead(t('tab_hefte'), t('sub_hefte'))}
+    <form class="card" data-f="addHeft">
+      <h2>${t('heftNew')}</h2>
+      <div class="row">
+        <label class="grow">${t('heftName')}<input name="name" id="heftName" required maxlength="40" placeholder="${t('heftPh')}" list="heftSubjects"></label>
+        <label>${t('color')}<select name="color">${MAP_COLORS.map(c => `<option value="${c}">${t('c_' + c)}</option>`).join('')}</select></label>
+        <button>${icon('plus')} ${t('add')}</button>
+      </div>
+      <datalist id="heftSubjects">${subjects.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    </form>
+    ${S.hefte.length ? `<ul class="heft-grid">${cards}</ul>` : `<section class="card">${empty('book', t('heftEmpty'))}</section>`}`;
+}
+
+function heftView(heft) {
+  const list = S.konspekte.filter(k => k.heft === heft.id).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
+  const rows = list.map(k => `<li>
+      <button class="ghost grow" style="justify-content:flex-start;text-align:left" data-a="konOpen" data-id="${k.id}" id="kon-${k.id}">
+        ${icon('pen')} <span class="item-title">${esc(k.title || t('untitled'))}</span></button>
+      <span class="chip">${t('pagesN', { n: k.pages })}${k.updated ? ' · ' + niceDate(k.updated, { day: 'numeric', month: 'short' }) : ''}</span>
+      ${delBtn('delKon', k.id, k.title || t('untitled'))}</li>`).join('');
+  return `<div class="row" style="margin-bottom:10px">
+      <button class="ghost" data-a="heftClose" id="heftBack">${icon('left')} ${t('allHefte')}</button></div>
+    ${pageHead(heft.name || t('untitled'), t('konN', { n: list.length }))}
+    <form class="card" data-f="addKon">
+      <h2>${t('konNew')}</h2>
+      <div class="row">
+        <label class="grow">${t('title')}<input name="title" id="konTitle" maxlength="60" placeholder="${t('untitled')}"></label>
+        <label>${t('konPaper')}<select name="paper">${['grid', 'lines', 'blank'].map(p => `<option value="${p}">${t('paper_' + p)}</option>`).join('')}</select></label>
+        <button>${icon('plus')} ${t('add')}</button>
+      </div>
+    </form>
+    <section class="card"><h2>${t('konList')}</h2>
+      ${list.length ? `<ul class="list">${rows}</ul>` : empty('pen', t('konEmpty'))}</section>
+    <details class="card"><summary>${icon('gear')} ${t('heftEdit')}</summary>
+      <div class="row" style="margin-top:12px">
+        <label class="grow">${t('heftName')}<input data-c="heftRename" value="${esc(heft.name)}" maxlength="40"></label>
+        <label>${t('color')}<select data-c="heftColor">${MAP_COLORS.map(c => `<option value="${c}" ${c === heft.color ? 'selected' : ''}>${t('c_' + c)}</option>`).join('')}</select></label>
+      </div>
+      <button class="ghost" data-a="delHeft" style="margin-top:12px">${icon('trash')} ${t('heftDel')}</button>
+    </details>`;
+}
+
+// Editor eines Konspekts: Werkzeugleiste + Seiten (je Seite ein <canvas>)
+function inkView() {
+  const k = S.konspekte.find(x => x.id === ink.id);
+  if (!k) { ink = null; return VIEWS.hefte(); }
+  const heft = S.hefte.find(x => x.id === k.heft) || {};
+  const back = `<button class="ghost" data-a="inkClose" id="inkBack">${icon('left')} ${esc(heft.name || t('allHefte'))}</button>`;
+  if (ink.error) return `${back}<p class="feedback bad" style="margin-top:14px">${t('noIdb')}</p>`;
+  if (ink.loading) return `${back}<p class="muted" style="margin-top:14px">${t('loading')}</p>`;
+  const tl = inkTool.tool;
+  const toolBtn = (v, ic) => `<button class="ghost tool" data-a="inkSetTool" data-v="${v}" id="tool-${v}" aria-pressed="${tl === v}">${icon(ic)}<span>${t('tool_' + v)}</span></button>`;
+  // Farben: Stift/Text → Stiftfarben, Marker → Leuchtfarben
+  const colors = tl === 'hl' ? HL_COLORS : INK_COLORS;
+  const current = tl === 'hl' ? inkTool.hl : inkTool.color;
+  const colorRow = ['pen', 'hl', 'text'].includes(tl) ? colors.map(([name, hex]) =>
+    `<button class="dot" data-a="inkColor" data-v="${hex}" id="col-${name}" style="color:${hex}" aria-pressed="${hex === current}"
+       aria-label="${t('color')}: ${t('col_' + name)}" title="${t('col_' + name)}"><i style="width:22px;height:22px"></i></button>`).join('') : '';
+  const sizeRow = INK_SIZES[tl] ? [0, 1, 2].map(i =>
+    `<button class="dot ghost" data-a="inkSize" data-v="${i}" id="size-${i}" aria-pressed="${inkTool.size === i}"
+       aria-label="${t('size')}: ${t('size' + i)}" title="${t('size' + i)}"><i style="width:${6 + i * 6}px;height:${6 + i * 6}px"></i></button>`).join('') : '';
+  const emojiRow = tl === 'emoji' ? `<div class="ink-row">${EMOJIS.map((e, i) =>
+    `<button class="ghost emoji-btn" data-a="inkEmoji" data-v="${e}" id="emo-${i}" aria-pressed="${inkTool.emoji === e}" aria-label="Emoji ${e}">${e}</button>`).join('')}</div>` : '';
+  const selRow = tl === 'select' ? `
+      <button class="ghost" data-a="inkScale" data-v="0.8" id="inkSmaller">${t('smaller')}</button>
+      <button class="ghost" data-a="inkScale" data-v="1.25" id="inkBigger">${t('bigger')}</button>
+      <button class="ghost" data-a="inkDelSel" id="inkDelSel">${icon('trash')} ${t('delSel')}</button>` : '';
+  const pages = Array.from({ length: k.pages }, (_, i) => `<div class="ink-wrap" data-pg="${i}">
+      <canvas class="ink-page" data-pg="${i}" tabindex="0" role="img" aria-label="${t('pageN', { n: i + 1 })}"></canvas>
+      <span class="ink-num">${i + 1}</span></div>`).join('');
+  return `<div class="ink-bar">
+      <div class="ink-row">
+        ${back}
+        <input class="grow" style="min-width:160px" data-c="inkTitle" id="inkTitle" value="${esc(k.title)}" maxlength="60"
+          placeholder="${t('untitled')}" aria-label="${t('title')}">
+        <button class="ghost icon-btn" data-a="inkUndo" id="inkUndo" aria-label="${t('undo')}" title="${t('undo')}" ${ink.undo.length ? '' : 'disabled'}>${icon('undo')}</button>
+        <button class="ghost icon-btn" data-a="inkRedo" id="inkRedo" aria-label="${t('redo')}" title="${t('redo')}" ${ink.redo.length ? '' : 'disabled'}>${icon('redo')}</button>
+        <button class="ghost icon-btn" data-a="inkPrint" aria-label="${t('print')}" title="${t('print')}">${icon('printer')}</button>
+      </div>
+      <div class="ink-row" role="group" aria-label="${t('tools')}">
+        ${toolBtn('pen', 'pen')}${toolBtn('hl', 'hl')}${toolBtn('eraser', 'eraser')}${toolBtn('text', 'text')}${toolBtn('emoji', 'emoji')}${toolBtn('select', 'select')}
+        <label class="btn ghost tool file-label">${icon('image')}<span>${t('photo')}</span>
+          <input type="file" accept="image/*" data-c="inkPhoto" id="inkPhotoInput"></label>
+        <button class="ghost tool" data-a="inkFinger" id="inkFingerBtn" aria-pressed="${S.inkFinger}">${icon('hand')}<span>${t('finger')}</span></button>
+      </div>
+      ${colorRow || sizeRow || selRow ? `<div class="ink-row">${colorRow}${colorRow && sizeRow ? '<span class="sep"></span>' : ''}${sizeRow}${selRow}</div>` : ''}
+      ${emojiRow}
+    </div>
+    ${pages}
+    <div class="row ink-foot" style="justify-content:center">
+      <button class="ghost" data-a="inkAddPage" id="inkAddPage">${icon('plus')} ${t('addPage')}</button>
+      ${k.pages > 1 ? `<button class="ghost" data-a="inkDelPage">${icon('trash')} ${t('delPage')}</button>` : ''}
+    </div>
+    <p class="small muted ink-foot" style="text-align:center;max-width:640px;margin:12px auto 0">${t('inkHelp')}</p>`;
+}
+
+/* ----- Hefte: Zeichnen, Speichern, Rückgängig ----- */
+// Seiten und Fotos eines Konspekts aus IndexedDB löschen
+function inkDeleteData(id) {
+  inkDB.del('ink', id).catch(() => {});
+  inkDB.delBlobsOf(id).catch(() => {});
+}
+function inkKon() { return ink && S.konspekte.find(k => k.id === ink.id); }
+
+// Konspekt öffnen: Inhalt aus IndexedDB laden
+function inkOpen(id) {
+  ink = { id, items: [], sel: -1, undo: [], redo: [], loading: true, lastPg: 0 };
+  inkDB.get('ink', id)
+    .then(doc => {
+      if (!ink || ink.id !== id) return;
+      ink.items = doc && Array.isArray(doc.items) ? doc.items : [];
+      ink.loading = false;
+      render();
+      focusOn('inkBack');
+    })
+    .catch(() => { if (ink) { ink.loading = false; ink.error = true; render(); } });
+}
+
+// Nach dem Neuzeichnen der Seite: Canvas-Größe setzen (scharf auch auf Retina) und Inhalt zeichnen
+function inkMount() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  document.querySelectorAll('canvas.ink-page').forEach(c => {
+    c.width = Math.round(c.clientWidth * dpr);
+    c.height = Math.round(c.clientWidth * dpr * PAGE_H / PAGE_W);
+  });
+  // Seiten beim Scrollen nicht unter der (klebenden) Werkzeugleiste verstecken
+  const bar = document.querySelector('.ink-bar');
+  if (bar) document.documentElement.style.setProperty('--ink-bar-h', bar.offsetHeight + 'px');
+  inkRedrawAll();
+}
+function inkRedraw(pg) {
+  const c = document.querySelector(`canvas.ink-page[data-pg="${pg}"]`);
+  const k = inkKon();
+  if (c && k) drawPage(c, ink.items, pg, k.paper, ink.items[ink.sel], inkRedrawAll);
+}
+function inkRedrawAll() {
+  if (!ink || ink.loading) return;
+  document.querySelectorAll('canvas.ink-page').forEach(c => inkRedraw(Number(c.dataset.pg)));
+}
+
+// Speichern: Übersicht sofort (localStorage), Seiteninhalt kurz verzögert (IndexedDB)
+function inkPersist() {
+  const k = inkKon();
+  if (!k) return;
+  k.updated = today();
+  save();
+  const doc = ink; // beim Speichern den DANN aktuellen Stand nehmen (nicht den von jetzt)
+  clearTimeout(inkSaveTimer);
+  inkSaveFn = () => { inkSaveFn = null; inkDB.put('ink', doc.id, { items: doc.items }).catch(() => alert(t('noIdb'))); };
+  inkSaveTimer = setTimeout(inkSaveFn, 300);
+}
+function inkFlush() { clearTimeout(inkSaveTimer); if (inkSaveFn) inkSaveFn(); }
+// Beim Schließen oder Wegwechseln der App sofort speichern
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') inkFlush(); });
+window.addEventListener('pagehide', inkFlush);
+
+// Rückgängig: vorherigen Stand merken (als Text, max. 40 Schritte)
+function inkRemember(snapshot) {
+  ink.undo.push(snapshot);
+  if (ink.undo.length > 40) ink.undo.shift();
+  ink.redo = [];
+  inkButtons();
+}
+// Knöpfe aktualisieren, ohne alles neu zu zeichnen (Canvas bleibt, wie es ist)
+function inkButtons() {
+  const set = (id, off) => { const el = document.getElementById(id); if (el) el.disabled = off; };
+  set('inkUndo', !ink.undo.length);
+  set('inkRedo', !ink.redo.length);
+  ['inkSmaller', 'inkBigger', 'inkDelSel'].forEach(id => set(id, ink.sel < 0));
+}
+
+// Bildschirm-Koordinaten → Seiten-Koordinaten (0–1000 × 0–1414)
+function inkPoint(e, canvas) {
+  const r = canvas.getBoundingClientRect();
+  const p = e.pointerType === 'pen' ? Math.max(0.1, Math.min(1, e.pressure || 0.5)) : 0.5;
+  return { x: Math.round((e.clientX - r.left) / r.width * PAGE_W * 10) / 10,
+           y: Math.round((e.clientY - r.top) / r.height * PAGE_H * 10) / 10, p };
+}
+
+// Text schreiben: Eingabefeld direkt über der Seite (editIndex ≥ 0 → vorhandenen Text ändern)
+function inkTextBox(pg, x, y, editIndex) {
+  const wrap = document.querySelector(`.ink-wrap[data-pg="${pg}"]`);
+  const snap = JSON.stringify(ink.items);
+  const old = editIndex >= 0 ? ink.items[editIndex] : null;
+  if (old) { ink.items.splice(editIndex, 1); ink.sel = -1; inkRedraw(pg); } // während des Schreibens ausblenden
+  const size = old ? old.size : INK_SIZES.text[inkTool.size];
+  const color = old ? old.color : inkTool.color;
+  const px = old ? old.x : x;
+  const py = old ? old.y : Math.max(0, y - size * 0.6);
+  const scale = wrap.clientWidth / PAGE_W;
+  const ta = document.createElement('textarea');
+  ta.className = 'ink-text';
+  ta.id = 'inkTextBox';
+  ta.value = old ? old.text : '';
+  ta.placeholder = t('textPh');
+  ta.setAttribute('aria-label', t('tool_text'));
+  Object.assign(ta.style, { left: px * scale + 'px', top: py * scale + 'px', width: (PAGE_W - px - 10) * scale + 'px',
+    fontSize: size * scale + 'px', color });
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+  ta.addEventListener('input', grow);
+  let done = false;
+  const finish = keep => {
+    if (done) return;
+    done = true;
+    ta.remove();
+    const text = ta.value.replace(/\s+$/, '');
+    if (!keep) ink.items = JSON.parse(snap);                 // Esc: alles wie vorher
+    else if (text) ink.items.push({ t: 'text', pg, x: px, y: py, text, color, size, ...measureText(text, size) });
+    if (keep && JSON.stringify(ink.items) !== snap) { inkRemember(snap); inkPersist(); }
+    inkRedraw(pg);
+  };
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); }
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); finish(true); }
+  });
+  ta.addEventListener('blur', () => finish(true));
+  wrap.appendChild(ta);
+  grow();
+  ta.focus();
+}
+
+// Foto verkleinern (längste Seite max. 1400 px) und als JPEG-Blob zurückgeben
+function imageToBlob(file, max) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(img.src);
+      canvas.toBlob(blob => (blob ? resolve({ blob, w: canvas.width, h: canvas.height }) : reject()), 'image/jpeg', 0.85);
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+// Sicherung: Hefte-Inhalte (Seiten + Fotos) aus IndexedDB einsammeln bzw. zurückschreiben
+function blobToDataUrl(blob) {
+  return new Promise(resolve => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(blob); });
+}
+function dataUrlToBlob(url) {
+  const [head, data] = url.split(',');
+  const bytes = Uint8Array.from(atob(data), ch => ch.charCodeAt(0));
+  return new Blob([bytes], { type: (head.match(/data:([^;]+)/) || [])[1] || 'image/jpeg' });
+}
+async function inkExportAll() {
+  inkFlush();
+  const docs = {};
+  for (const k of S.konspekte) docs[k.id] = ((await inkDB.get('ink', k.id)) || { items: [] }).items;
+  const blobs = {};
+  for (const key of await inkDB.keys('blobs')) blobs[key] = await blobToDataUrl(await inkDB.get('blobs', key));
+  return { docs, blobs };
+}
+async function inkImportAll(data) {
+  for (const [id, items] of Object.entries(data.docs || {})) if (Array.isArray(items)) await inkDB.put('ink', id, { items });
+  for (const [key, url] of Object.entries(data.blobs || {})) {
+    if (typeof url === 'string' && url.startsWith('data:image/')) await inkDB.put('blobs', key, dataUrlToBlob(url));
+  }
+}
+
 /* ----- Mindmap: Zeichnen und Export ----- */
 function curMap() { return S.maps.find(m => m.id === mapId) || S.maps[0] || null; }
 
@@ -1759,6 +2166,12 @@ function render() {
     </div>`;
 
   if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
+  if (tab === 'hefte' && ink && !ink.loading) inkMount(); // Seiten der Hefte zeichnen
+  if (pendingScrollPage !== null) {
+    const page = document.querySelector(`.ink-wrap[data-pg="${pendingScrollPage}"]`);
+    if (page) page.scrollIntoView({ block: 'start' });
+    pendingScrollPage = null;
+  }
 }
 
 /* ---------- 4. Aktionen ----------
@@ -1885,6 +2298,89 @@ const A = {
   delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
   delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
   delEpoch(el) { S.epochen = S.epochen.filter(ep => ep.id !== el.dataset.id); },
+  // ----- Hefte -----
+  heftOpen(el) { heftId = el.dataset.id; focusAfter('heftBack'); },
+  heftClose() { const id = heftId; heftId = null; focusAfter('heftName'); return id; },
+  delHeft() {
+    const heft = S.hefte.find(h => h.id === heftId);
+    if (!confirm(t('heftDelAsk', { n: heft.name }))) return;
+    S.konspekte.filter(k => k.heft === heft.id).forEach(k => inkDeleteData(k.id));
+    S.konspekte = S.konspekte.filter(k => k.heft !== heft.id);
+    S.hefte = S.hefte.filter(h => h.id !== heft.id);
+    heftId = null;
+  },
+  konOpen(el) { inkOpen(el.dataset.id); },
+  delKon(el) {
+    const k = S.konspekte.find(x => x.id === el.dataset.id);
+    if (!confirm(t('konDelAsk', { n: k.title || t('untitled') }))) return;
+    S.konspekte = S.konspekte.filter(x => x.id !== k.id);
+    inkDeleteData(k.id);
+    focusAfter('konTitle');
+  },
+  inkClose() {
+    inkFlush();
+    const { id, items } = ink;
+    inkDB.delBlobsOf(id, usedBlobs(items)).catch(() => {}); // nicht mehr benutzte Fotos aufräumen
+    ink = null;
+    focusAfter('kon-' + id);
+  },
+  inkSetTool(el) { inkTool.tool = el.dataset.v; if (el.dataset.v !== 'select') ink.sel = -1; focusAfter(el.id); },
+  inkColor(el) {
+    if (inkTool.tool === 'hl') inkTool.hl = el.dataset.v; else inkTool.color = el.dataset.v;
+    focusAfter(el.id);
+  },
+  inkSize(el) { inkTool.size = Number(el.dataset.v); focusAfter(el.id); },
+  inkEmoji(el) { inkTool.emoji = el.dataset.v; focusAfter(el.id); },
+  inkFinger() { S.inkFinger = !S.inkFinger; focusAfter('inkFingerBtn'); },
+  inkUndo() {
+    if (!ink.undo.length) return;
+    ink.redo.push(JSON.stringify(ink.items));
+    ink.items = JSON.parse(ink.undo.pop());
+    ink.sel = -1;
+    inkPersist();
+    focusAfter('inkUndo');
+  },
+  inkRedo() {
+    if (!ink.redo.length) return;
+    ink.undo.push(JSON.stringify(ink.items));
+    ink.items = JSON.parse(ink.redo.pop());
+    ink.sel = -1;
+    inkPersist();
+    focusAfter('inkRedo');
+  },
+  inkScale(el) {
+    if (ink.sel < 0) return;
+    inkRemember(JSON.stringify(ink.items));
+    ink.items[ink.sel] = scaleItem(ink.items[ink.sel], Number(el.dataset.v));
+    inkPersist();
+    focusAfter(el.id);
+  },
+  inkDelSel() {
+    if (ink.sel < 0) return;
+    inkRemember(JSON.stringify(ink.items));
+    ink.items.splice(ink.sel, 1);
+    ink.sel = -1;
+    inkPersist();
+    focusAfter('tool-select');
+  },
+  inkAddPage() {
+    const k = inkKon();
+    k.pages = Math.min(50, k.pages + 1);
+    inkPersist();
+    focusAfter('inkAddPage');
+    pendingScrollPage = k.pages - 1;
+  },
+  inkDelPage() {
+    const k = inkKon();
+    if (k.pages < 2 || !confirm(t('delPageAsk'))) return;
+    inkRemember(JSON.stringify(ink.items));
+    ink.items = dropPage(ink.items, k.pages - 1);
+    k.pages--;
+    ink.sel = -1;
+    inkPersist();
+  },
+  inkPrint() { inkFlush(); window.print(); },
+
   // ----- Mindmap -----
   mapNew() {
     const map = { id: uid(), title: t('mapDefault'), links: [],
@@ -1947,7 +2443,11 @@ const A = {
     timer.left = phaseSec();
     document.title = 'LernWerk';
   },
-  exportJSON() { download('lernwerk-backup-' + today() + '.json', JSON.stringify(S, null, 2), 'application/json'); },
+  async exportJSON() {
+    const data = { ...S };
+    try { if (S.konspekte.length) data.ink = await inkExportAll(); } catch (e) { /* ohne IndexedDB: nur die normalen Daten */ }
+    download('lernwerk-backup-' + today() + '.json', JSON.stringify(data, null, 2), 'application/json');
+  },
   exportCSV() { download('lernwerk-karten.csv', cardsToCSV(S.cards), 'text/csv'); }
 };
 
@@ -1957,6 +2457,17 @@ function focusAfter(id) { pendingFocus = id; }
 
 // Formulare (Enter-Taste funktioniert automatisch)
 const FORMS = {
+  addHeft(f) {
+    S.hefte.push({ id: uid(), name: f.get('name').trim(), color: f.get('color') });
+    // Browser bitten, die Daten dauerhaft zu behalten (wird sonst bei Speichermangel evtl. gelöscht)
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    focusAfter('heftName');
+  },
+  addKon(f) {
+    const k = { id: uid(), heft: heftId, title: f.get('title').trim(), paper: f.get('paper'), pages: 1, updated: today() };
+    S.konspekte.push(k);
+    inkOpen(k.id);
+  },
   // async: das Verkleinern des Bildes dauert einen Moment
   async addCard(f) {
     const img = await imageFrom(f);
@@ -1992,6 +2503,27 @@ const CHANGES = {
   name(el) { S.name = el.value.trim(); },
   goal(el) { S.goal = Math.max(1, Number(el.value) || 20); },
   deckFilter(el) { cardFilter.deck = el.value; },
+  heftRename(el) { const h = S.hefte.find(x => x.id === heftId); h.name = el.value.trim(); },
+  heftColor(el) { const h = S.hefte.find(x => x.id === heftId); h.color = el.value; },
+  inkTitle(el) { inkKon().title = el.value.trim(); },
+  async inkPhoto(el) {
+    const file = el.files[0];
+    if (!file || !ink) return;
+    try {
+      const { blob, w, h } = await imageToBlob(file, 1400);
+      const key = ink.id + ':' + uid();
+      await inkDB.put('blobs', key, blob);
+      // Foto auf die zuletzt benutzte Seite: höchstens 700 breit / 900 hoch, kleine Bilder mind. 300 breit
+      const f = Math.min(700 / w, 900 / h, Math.max(1, 300 / w));
+      inkRemember(JSON.stringify(ink.items));
+      ink.items.push({ t: 'img', pg: ink.lastPg, x: Math.round((PAGE_W - w * f) / 2), y: 120, w: Math.round(w * f), h: Math.round(h * f), blob: key });
+      ink.sel = ink.items.length - 1;
+      inkTool.tool = 'select'; // gleich verschieben/vergrößern können
+      inkPersist();
+      pendingScrollPage = ink.lastPg;
+      after();
+    } catch (e) { alert(t('imgErr')); }
+  },
   mapSel(el) { mapId = el.value; selNode = null; linking = false; },
   mapTitle(el) { updateMap(m => ({ ...m, title: el.value.trim() })); },
   sampleSel(el) { sampleIdx = Number(el.value); },
@@ -2007,6 +2539,8 @@ const CHANGES = {
       const data = JSON.parse(text); // Fehler hier → readFile zeigt Meldung
       if (!confirm(t('confirmImport'))) return;
       S = migrate(data, today());
+      // Hefte-Inhalte (Seiten + Fotos) zurück in IndexedDB schreiben
+      if (data.ink) inkImportAll(data.ink).then(render).catch(() => alert(t('noIdb')));
     });
   },
   importCSV(el) {
@@ -2097,6 +2631,117 @@ document.addEventListener('fullscreenchange', () => {
   if (!document.fullscreenElement && zen) { zen = false; render(); focusOn('zenBtn'); }
 });
 function focusOn(id) { const el = document.getElementById(id); if (el) el.focus(); }
+
+/* ----- Hefte: Stift, Finger, Maus (Pointer-Events) ----- */
+document.addEventListener('pointerdown', e => {
+  const c = e.target.closest && e.target.closest('canvas.ink-page');
+  if (!c || !ink || ink.loading) return;
+  // Ein offenes Textfeld wird mit dem ersten Tippen daneben abgeschlossen
+  const box = document.getElementById('inkTextBox');
+  if (box) { e.preventDefault(); box.blur(); return; }
+  // Stift erkannt → Finger scrollt nur noch (Handballen malt nicht mehr aus Versehen)
+  if (e.pointerType === 'pen' && S.inkFinger) {
+    S.inkFinger = false; save();
+    const b = document.getElementById('inkFingerBtn'); if (b) b.setAttribute('aria-pressed', 'false');
+    announce(t('penFound'));
+  }
+  if (e.pointerType === 'touch' && !S.inkFinger) { inkDraw = { kind: 'scroll', y: e.clientY }; return; }
+  e.preventDefault();
+  const pg = Number(c.dataset.pg);
+  const pt = inkPoint(e, c);
+  const tool = inkTool.tool;
+  ink.lastPg = pg;
+  const snap = JSON.stringify(ink.items);
+  if (tool === 'pen' || tool === 'hl') {
+    const item = { t: 'stroke', pg, color: tool === 'hl' ? inkTool.hl : inkTool.color, w: INK_SIZES[tool][inkTool.size], hl: tool === 'hl', pts: [[pt.x, pt.y, pt.p]] };
+    inkDraw = { kind: 'stroke', c, pg, item, snap };
+  } else if (tool === 'eraser') {
+    inkDraw = { kind: 'erase', c, pg, snap };
+    ink.items = eraseAt(ink.items, pg, pt.x, pt.y, INK_SIZES.eraser[inkTool.size]);
+    inkRedraw(pg);
+  } else if (tool === 'text') {
+    // Auf vorhandenen Text getippt → bearbeiten, sonst neuer Text
+    let hit = -1;
+    for (let i = ink.items.length - 1; i >= 0; i--) {
+      const it = ink.items[i];
+      if (it.pg === pg && it.t === 'text' && hitItem(it, pt.x, pt.y, 6)) { hit = i; break; }
+    }
+    setTimeout(() => inkTextBox(pg, pt.x, pt.y, hit), 0); // nach dem Tippen, sonst verliert das Feld den Fokus
+    return;
+  } else if (tool === 'emoji') {
+    const size = INK_SIZES.emoji[inkTool.size];
+    ink.items.push({ t: 'emoji', pg, x: pt.x - size * 0.6, y: pt.y - size * 0.6, ch: inkTool.emoji, size });
+    inkRemember(snap);
+    inkPersist();
+    inkRedraw(pg);
+    return;
+  } else if (tool === 'select') {
+    const before = ink.sel;
+    ink.sel = topItemAt(ink.items, pg, pt.x, pt.y);
+    if (before !== ink.sel) inkRedrawAll();
+    inkButtons();
+    if (ink.sel >= 0) inkDraw = { kind: 'move', c, pg, x: pt.x, y: pt.y, snap, moved: false };
+  }
+  if (inkDraw) c.setPointerCapture(e.pointerId);
+});
+
+document.addEventListener('pointermove', e => {
+  if (!inkDraw || !ink) return;
+  if (inkDraw.kind === 'scroll') { window.scrollBy(0, inkDraw.y - e.clientY); inkDraw.y = e.clientY; return; }
+  const d = inkDraw;
+  // Zwischenpunkte, die der Browser gesammelt hat → glattere Linien
+  const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+  if (d.kind === 'stroke') {
+    const ctx = d.c.getContext('2d');
+    for (const ev of evs) {
+      const pt = inkPoint(ev, d.c);
+      const last = d.item.pts[d.item.pts.length - 1];
+      if (Math.hypot(pt.x - last[0], pt.y - last[1]) < 1.5) continue; // winzige Bewegungen überspringen
+      d.item.pts.push([pt.x, pt.y, pt.p]);
+      if (!d.item.hl) drawStroke(ctx, { ...d.item, pts: [last, d.item.pts[d.item.pts.length - 1]] }); // Stift: nur das neue Stück
+    }
+    if (d.item.hl && !d.frame) { // Marker: ganze Seite neu (sonst Flecken an den Übergängen), max. 1× pro Bild
+      d.frame = requestAnimationFrame(() => { d.frame = null; inkRedraw(d.pg); drawStroke(d.c.getContext('2d'), d.item); });
+    }
+  } else if (d.kind === 'erase') {
+    const n = ink.items.length;
+    for (const ev of evs) { const pt = inkPoint(ev, d.c); ink.items = eraseAt(ink.items, d.pg, pt.x, pt.y, INK_SIZES.eraser[inkTool.size]); }
+    if (ink.items.length !== n) inkRedraw(d.pg);
+  } else if (d.kind === 'move') {
+    const pt = inkPoint(e, d.c);
+    ink.items[ink.sel] = moveItem(ink.items[ink.sel], pt.x - d.x, pt.y - d.y);
+    d.x = pt.x; d.y = pt.y; d.moved = true;
+    if (!d.frame) d.frame = requestAnimationFrame(() => { d.frame = null; inkRedraw(d.pg); });
+  }
+});
+
+function inkPointerEnd() {
+  const d = inkDraw;
+  inkDraw = null;
+  if (!d || !ink || d.kind === 'scroll') return;
+  if (d.frame) cancelAnimationFrame(d.frame);
+  if (d.kind === 'stroke') ink.items.push(d.item);
+  const changed = d.kind === 'stroke' || (d.kind === 'move' && d.moved) || (d.kind === 'erase' && JSON.stringify(ink.items) !== d.snap);
+  if (changed) { inkRemember(d.snap); inkPersist(); }
+  inkRedraw(d.pg);
+}
+document.addEventListener('pointerup', inkPointerEnd);
+document.addEventListener('pointercancel', inkPointerEnd);
+
+// Tastatur auf einer Seite: Auswahl mit Pfeiltasten verschieben, Entf löscht
+document.addEventListener('keydown', e => {
+  if (!e.target.matches || !e.target.matches('canvas.ink-page') || !ink || ink.sel < 0) return;
+  const step = e.shiftKey ? 50 : 10;
+  const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (moves[e.key]) {
+    e.preventDefault();
+    inkRemember(JSON.stringify(ink.items));
+    ink.items[ink.sel] = moveItem(ink.items[ink.sel], ...moves[e.key]);
+    inkPersist();
+    inkRedraw(ink.items[ink.sel].pg);
+  }
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); A.inkDelSel(); after(); }
+});
 
 /* ----- Mindmap: Ziehen mit Maus, Finger oder Stift (Pointer-Events) ----- */
 // Bildschirm-Koordinaten → Koordinaten im SVG-Zeichenfeld

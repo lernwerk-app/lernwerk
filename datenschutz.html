@@ -113,11 +113,13 @@ li { margin: 2px 0; }
   </section>
 
   <section>
-    <h2>5. Lokale Speicherung im Browser (localStorage und Offline-Speicher)</h2>
+    <h2>5. Lokale Speicherung im Browser (localStorage, IndexedDB und Offline-Speicher)</h2>
     <p>LernWerk speichert Ihre Lerninhalte (z. B. Karteikarten einschließlich hochgeladener Bilder, Notizen, Mindmaps,
       Aufgaben, Prüfungstermine, Lernfortschritt und Einstellungen wie Sprache, Darstellung und den optional
-      eingegebenen Vornamen) ausschließlich lokal im Browser Ihres Geräts (localStorage). Diese Daten werden nicht an uns
-      oder an Dritte übermittelt; wir haben keinen Zugriff darauf.</p>
+      eingegebenen Vornamen) ausschließlich lokal im Browser Ihres Geräts (localStorage). Die Inhalte der Hefte
+      (Handschrift, Texte, Emojis und eingefügte Fotos) werden wegen ihrer Größe in der browsereigenen Datenbank
+      IndexedDB gespeichert, ebenfalls nur auf Ihrem Gerät. Diese Daten werden nicht an uns oder an Dritte übermittelt;
+      wir haben keinen Zugriff darauf.</p>
     <p>Damit die App auch ohne Internetverbindung funktioniert, legt ein sogenannter Service Worker die Programmdateien
       der App (HTML, JavaScript, Schrift, Icons) im Offline-Speicher Ihres Browsers ab. Dabei werden keine
       personenbezogenen Daten gespeichert oder übertragen.</p>

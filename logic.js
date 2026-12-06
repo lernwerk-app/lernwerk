@@ -482,11 +482,30 @@ function cleanMap(m) {
   return { id: m.id || uid(), title: String(m.title || ''), nodes, links };
 }
 
+// Hefte und Konspekte aufräumen; Konspekte ohne gültiges Heft fallen weg
+function cleanHefte(d) {
+  const hefte = (Array.isArray(d.hefte) ? d.hefte : []).filter(h => h && typeof h === 'object').map(h => ({
+    id: h.id || uid(),
+    name: String(h.name || ''),
+    color: MAP_COLORS.includes(h.color) ? h.color : 'blue'
+  }));
+  const ids = new Set(hefte.map(h => h.id));
+  const konspekte = (Array.isArray(d.konspekte) ? d.konspekte : []).filter(k => k && k.id && ids.has(k.heft)).map(k => ({
+    id: String(k.id),
+    heft: k.heft,
+    title: String(k.title || ''),
+    paper: ['grid', 'lines', 'blank'].includes(k.paper) ? k.paper : 'grid',
+    pages: Math.max(1, Math.min(50, Number(k.pages) || 1)),
+    updated: typeof k.updated === 'string' ? k.updated : ''
+  }));
+  return { hefte, konspekte };
+}
+
 function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 6, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps)
+    v: 7, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -534,6 +553,10 @@ function migrate(raw, todayIso) {
     })),
     // Neu in Version 6: Mindmaps
     maps: list(d.maps).filter(m => m && typeof m === 'object').map(cleanMap),
+    // Neu in Version 7: handschriftliche Hefte (je Fach) und ihre Konspekte.
+    // Hier steht nur die Übersicht – der Inhalt der Seiten und Fotos liegt in IndexedDB (hefte.js).
+    ...cleanHefte(d),
+    inkFinger: d.inkFinger !== false, // mit dem Finger zeichnen? (aus, wenn ein Stift benutzt wird)
     log: d.log && typeof d.log === 'object' ? d.log : {}
   };
 }
@@ -545,6 +568,6 @@ if (typeof module !== 'undefined') {
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
     FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards, parsePoints, feynmanScore, feynmanRating, applyFeynman,
-    MAP_W, MAP_H, MAP_COLORS, clamp, wrapText, nodeSize, moveNode, removeNode, toggleLink, cleanMap
+    MAP_W, MAP_H, MAP_COLORS, cleanHefte, clamp, wrapText, nodeSize, moveNode, removeNode, toggleLink, cleanMap
   };
 }

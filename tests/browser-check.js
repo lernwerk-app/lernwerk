@@ -176,8 +176,23 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   console.log('Mindmap:', mp.nodes.length, 'Ideen,', mp.links.length, 'Verbindung | verschoben:', mp.nodes[0].x !== 500, '| eingeschleuste <i>:', await p.locator('#mapSvg i').count());
   await shot('11-mindmap');
 
+  // Hefte: Heft + Konspekt anlegen, Strich zeichnen, Text schreiben, nach dem Schließen in IndexedDB
+  await p.click('#tab-hefte');
+  await p.fill('#heftName', 'Biologie'); await p.keyboard.press('Enter');
+  await p.click('.heft >> nth=0');
+  await p.fill('#konTitle', 'Zelle'); await p.click('form[data-f=addKon] button');
+  await p.waitForSelector('canvas.ink-page');
+  const pg = await p.locator('canvas.ink-page >> nth=0').boundingBox();
+  await p.mouse.move(pg.x + 80, pg.y + 120); await p.mouse.down(); await p.mouse.move(pg.x + 300, pg.y + 160, { steps: 10 }); await p.mouse.up();
+  await p.click('#tool-text'); await p.mouse.click(pg.x + 80, pg.y + 250); await p.waitForSelector('#inkTextBox');
+  await p.keyboard.type('<b>Zellkern</b>'); await p.mouse.click(pg.x + 300, pg.y + 400);
+  await shot('12-heft');
+  await p.click('#tool-pen'); await p.click('#inkBack'); await p.waitForTimeout(400);
+  const doc = await p.evaluate(async () => (await inkDB.get('ink', S.konspekte[0].id)).items.map(i => i.t + (i.text ? ':' + i.text : '')));
+  console.log('Heft gespeichert:', doc.join(', '), '| eingeschleuste <b>:', await p.locator('main b').count());
+
   // Name und Sprache
-  await p.click('summary'); await p.fill('#nameInput', 'Mila'); await p.press('#nameInput', 'Tab');
+  await p.click('details.settings summary'); await p.fill('#nameInput', 'Mila'); await p.press('#nameInput', 'Tab');
   await p.click('#tab-today'); console.log('Überschrift:', await p.locator('h1').innerText());
   await p.selectOption('#langSel', 'fr');
   console.log('Französisch:', await p.locator('h1').innerText(), '|', await p.locator('#tab-today').innerText());

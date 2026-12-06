@@ -1,8 +1,8 @@
 # LernWerk – Lern-App (Halbjahresarbeit)
 
 Lernkarten mit Wiederholungssystem, Quiz, Notizen, Prüfungsplan, Aufgabenplaner,
-Fortschritt, Fokus-Timer, Kalender, Epochen, Cornell-Notizen, Erklär-Modus und Mindmaps. Ohne Server, ohne Konto, ohne externe Dienste:
-alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`).
+Fortschritt, Fokus-Timer, Kalender, Epochen, Cornell-Notizen, Erklär-Modus, Mindmaps und handschriftliche Hefte. Ohne Server, ohne Konto, ohne externe Dienste:
+alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der Hefte und Fotos in IndexedDB, Datenbank `lernwerk`).
 
 ## Dateien
 
@@ -12,6 +12,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`).
 | `logic.js` | Reine Logik ohne HTML: Lernkartei, Quiz, CSV, Serie, Prüfungsplan, Mindmap, Daten-Migration |
 | `datenschutz.html` | Datenschutzerklärung (eigene Seite ohne JavaScript, im Fuß der App verlinkt) |
 | `impressum.html` | Impressum (eigene Seite, im Fuß der App verlinkt) |
+| `hefte.js` | Hefte: Zeichnen (Stift, Marker, Radierer, Text, Emoji, Foto), Speicher in IndexedDB |
 | `samples.js` | Fertige Beispiel-Stapel (Englisch, Französisch, Hauptstädte, Chemie, Mathe) |
 | `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
 | `manifest.webmanifest` | Macht die App installierbar (Name, Farben, Icons) |
