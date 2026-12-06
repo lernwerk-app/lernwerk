@@ -249,7 +249,7 @@ test('Migration: Epochen fehlen in alten Daten → leere Liste; vertauschte Date
   const s = L.migrate({ epochen: [{ name: 'X', from: '2026-12-20', to: '2026-12-01' }, { name: 'ohne Datum' }] }, '2026-12-06');
   assert.equal(s.epochen.length, 1);
   assert.deepEqual([s.epochen[0].from, s.epochen[0].to], ['2026-12-01', '2026-12-20']);
-  assert.equal(s.v, 5);
+  assert.equal(s.v, 6);
 });
 
 test('Cornell: jede Zeile der Stichwörter wird eine Karte ohne Antwort', () => {
@@ -275,7 +275,7 @@ test('Migration: alte Notizen werden "free", Cornell-Felder bleiben erhalten', (
   const s = L.migrate({ notes: [{ id: 'a', t: 'Alt', x: 'Text' }, { id: 'b', type: 'cornell', t: 'C', cue: 'F?', body: 'B', sum: 'S' }] }, '2026-12-06');
   assert.deepEqual(s.notes[0], { id: 'a', type: 'free', t: 'Alt', x: 'Text', cue: '', body: '', sum: '', points: [], expl: null });
   assert.deepEqual([s.notes[1].type, s.notes[1].cue, s.notes[1].body, s.notes[1].sum], ['cornell', 'F?', 'B', 'S']);
-  assert.equal(s.v, 5);
+  assert.equal(s.v, 6);
 });
 
 test('Erklär-Modus: Kernpunkte aus Text, Ergebnis berechnen', () => {
@@ -300,4 +300,37 @@ test('Migration: Karten bekommen points und expl', () => {
   const s = L.migrate({ cards: [{ q: 'a', a: 'b' }, { q: 'c', a: 'd', points: ['x', 'y'], expl: 0.5 }] }, '2026-12-06');
   assert.deepEqual([s.cards[0].points, s.cards[0].expl], [[], null]);
   assert.deepEqual([s.cards[1].points, s.cards[1].expl], [['x', 'y'], 0.5]);
+});
+
+test('Mindmap: Text umbrechen und Knotengröße', () => {
+  assert.deepStrictEqual(L.wrapText('Photosynthese in Pflanzen'), ['Photosynthese in', 'Pflanzen']);
+  assert.deepStrictEqual(L.wrapText(''), ['']);
+  assert.strictEqual(L.wrapText('a b c d e f g h i j k l m n o p q r s t u v w x y z a b c d e f g h i j k l m n o p q r s t u v w x y z').length, 4);
+  assert.deepStrictEqual(L.wrapText('Donaudampfschifffahrt'), ['Donaudampfschiff', 'fahrt']);
+  assert.ok(L.nodeSize(['ab']).w >= 90);
+});
+
+test('Mindmap: verschieben, verbinden, löschen', () => {
+  let m = { id: 'm', title: 'T', nodes: [{ id: 'a', x: 500, y: 300, text: 'A', color: 'red' }, { id: 'b', x: 100, y: 100, text: 'B', color: 'blue' }], links: [] };
+  m = L.moveNode(m, 'a', 5000, -10);
+  assert.strictEqual(m.nodes[0].x, L.MAP_W - 40);
+  assert.strictEqual(m.nodes[0].y, 30);
+  m = L.toggleLink(m, 'a', 'b');
+  assert.strictEqual(m.links.length, 1);
+  assert.strictEqual(L.toggleLink(m, 'a', 'a').links.length, 1); // nicht mit sich selbst
+  assert.strictEqual(L.toggleLink(m, 'b', 'a').links.length, 0); // Richtung egal → wieder aus
+  m = L.removeNode(m, 'b');
+  assert.deepStrictEqual(m.links, []);
+  assert.strictEqual(m.nodes.length, 1);
+});
+
+test('Migration: Mindmaps (v6) aufräumen, alte Daten ohne maps', () => {
+  assert.deepStrictEqual(L.migrate({}, '2026-01-01').maps, []);
+  const s = L.migrate({ maps: [{ id: 'm', nodes: [{ id: 'a', x: 'x', color: 'lila' }, { id: 'b', x: 200, y: 200, text: 'B' }, null],
+    links: [{ from: 'a', to: 'b' }, { from: 'a', to: 'weg' }, { from: 'b', to: 'b' }] }, 'kaputt'] }, '2026-01-01');
+  assert.strictEqual(s.maps.length, 1);
+  assert.strictEqual(s.maps[0].nodes.length, 2);
+  assert.strictEqual(s.maps[0].nodes[0].color, 'blue');
+  assert.strictEqual(s.maps[0].nodes[0].x, L.MAP_W / 2);
+  assert.deepStrictEqual(s.maps[0].links, [{ from: 'a', to: 'b' }]);
 });

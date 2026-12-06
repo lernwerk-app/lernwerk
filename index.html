@@ -448,6 +448,22 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   .del { width: 44px; }
 }
 
+/* Mindmap */
+.map-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--soft); }
+svg.map { display: block; width: 100%; min-width: 640px; height: auto; touch-action: pan-x pan-y; user-select: none; }
+svg.map .link { stroke: var(--muted); stroke-width: 2.5; }
+svg.map .node { cursor: grab; outline: none; touch-action: none; }
+svg.map .node.dragging { cursor: grabbing; }
+svg.map .node text { font: 600 17px var(--sans); fill: var(--text); pointer-events: none; }
+svg.map .node .bg { fill: var(--card); }
+svg.map .node.sel .fg { stroke-width: 4; stroke-dasharray: 6 4; }
+svg.map .node:focus-visible .bg { stroke: var(--focus); stroke-width: 8; }
+svg.map.linking .node { cursor: crosshair; }
+.map-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.swatch { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; border: 2px solid var(--line); }
+.swatch[aria-pressed="true"] { outline: 3px solid var(--text); outline-offset: 2px; }
+@media (pointer: coarse) { .swatch { width: 44px; height: 44px; } }
+
 /* Fokusmodus: nur Karte bzw. Timer, keine Seitenleiste, keine Fußzeile */
 .layout.zen { grid-template-columns: 1fr; }
 .layout.zen .side, .layout.zen footer { display: none; }
@@ -564,6 +580,16 @@ const T = {
     explGood: 'Stark! Die Karte rückt ein Fach weiter.', explMid: 'Gut! Die Karte bleibt in ihrem Fach.',
     lastExpl: 'Zuletzt erklärt: {p} %',
     zen: 'Fokusmodus', zenExit: 'Fokusmodus verlassen', zenHint: 'Esc beendet den Fokusmodus.',
+    tab_map: 'Mindmap', sub_map: 'Ideen sammeln und verbinden',
+    mapNew: 'Neue Mindmap', mapDefault: 'Meine Mindmap', mapCenter: 'Thema', mapPick: 'Mindmap wählen',
+    mapTitle: 'Titel', mapDel: 'Mindmap löschen', mapDelAsk: 'Diese Mindmap wirklich löschen?',
+    mapEmpty: 'Noch keine Mindmap. Leg eine an und sammle deine Ideen rund um ein Thema.',
+    mapHelp: 'Knoten ziehen zum Verschieben. Anklicken (oder Tab + Enter) wählt ihn aus. Pfeiltasten verschieben den gewählten Knoten.',
+    nodeAdd: 'Idee hinzufügen', nodeNew: 'Neue Idee', nodeText: 'Text der Idee', nodeDel: 'Idee löschen',
+    connect: 'Verbinden', connectHint: 'Jetzt die Idee anklicken, die verbunden (oder getrennt) werden soll.',
+    noSel: 'Wähle eine Idee aus, um sie zu bearbeiten.', color: 'Farbe', moveL: 'Nach links', moveR: 'Nach rechts',
+    moveU: 'Nach oben', moveD: 'Nach unten', saveSvg: 'Als SVG speichern', savePng: 'Als PNG speichern',
+    c_red: 'Rot', c_peach: 'Pfirsich', c_green: 'Grün', c_blue: 'Blau', c_yellow: 'Gelb',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -639,6 +665,16 @@ const T = {
     explGood: 'Great! The card moves up one box.', explMid: 'Good! The card stays in its box.',
     lastExpl: 'Last explanation: {p} %',
     zen: 'Focus mode', zenExit: 'Leave focus mode', zenHint: 'Press Esc to leave focus mode.',
+    tab_map: 'Mind map', sub_map: 'Collect and connect ideas',
+    mapNew: 'New mind map', mapDefault: 'My mind map', mapCenter: 'Topic', mapPick: 'Choose mind map',
+    mapTitle: 'Title', mapDel: 'Delete mind map', mapDelAsk: 'Really delete this mind map?',
+    mapEmpty: 'No mind map yet. Create one and collect your ideas around a topic.',
+    mapHelp: 'Drag ideas to move them. Click (or Tab + Enter) to select one. Arrow keys move the selected idea.',
+    nodeAdd: 'Add idea', nodeNew: 'New idea', nodeText: 'Text of the idea', nodeDel: 'Delete idea',
+    connect: 'Connect', connectHint: 'Now click the idea to connect (or disconnect).',
+    noSel: 'Select an idea to edit it.', color: 'Colour', moveL: 'Move left', moveR: 'Move right',
+    moveU: 'Move up', moveD: 'Move down', saveSvg: 'Save as SVG', savePng: 'Save as PNG',
+    c_red: 'Red', c_peach: 'Peach', c_green: 'Green', c_blue: 'Blue', c_yellow: 'Yellow',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -714,6 +750,16 @@ const T = {
     explGood: 'Bravo ! La carte monte d’une boîte.', explMid: 'Bien ! La carte reste dans sa boîte.',
     lastExpl: 'Dernière explication : {p} %',
     zen: 'Mode concentration', zenExit: 'Quitter le mode', zenHint: 'Échap quitte le mode concentration.',
+    tab_map: 'Carte mentale', sub_map: 'Rassembler et relier des idées',
+    mapNew: 'Nouvelle carte', mapDefault: 'Ma carte mentale', mapCenter: 'Thème', mapPick: 'Choisir une carte',
+    mapTitle: 'Titre', mapDel: 'Supprimer la carte', mapDelAsk: 'Vraiment supprimer cette carte mentale ?',
+    mapEmpty: 'Pas encore de carte mentale. Crées-en une et rassemble tes idées autour d’un thème.',
+    mapHelp: 'Fais glisser une idée pour la déplacer. Clique (ou Tab + Entrée) pour la choisir. Les flèches déplacent l’idée choisie.',
+    nodeAdd: 'Ajouter une idée', nodeNew: 'Nouvelle idée', nodeText: 'Texte de l’idée', nodeDel: 'Supprimer l’idée',
+    connect: 'Relier', connectHint: 'Clique maintenant sur l’idée à relier (ou à détacher).',
+    noSel: 'Choisis une idée pour la modifier.', color: 'Couleur', moveL: 'Vers la gauche', moveR: 'Vers la droite',
+    moveU: 'Vers le haut', moveD: 'Vers le bas', saveSvg: 'Enregistrer en SVG', savePng: 'Enregistrer en PNG',
+    c_red: 'Rouge', c_peach: 'Pêche', c_green: 'Vert', c_blue: 'Bleu', c_yellow: 'Jaune',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -736,7 +782,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '10'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '11'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -763,6 +809,11 @@ let tab = 'today';
 let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
 let quiz = null;  // Quiz: { qs, i, score, picked }
 let editId = null; // ID der Karte, die gerade bearbeitet wird
+// Mindmap: welche Karte ist offen, welcher Knoten gewählt, wird gerade verbunden?
+let mapId = null;
+let selNode = null;
+let linking = false;
+let drag = null; // { id, g, startX, startY, moved } während des Ziehens
 // Fokusmodus (ablenkungsfrei): nur im Fokus-Tab oder während einer Lernsitzung möglich
 let zen = false;
 // Erklär-Modus: { kind: 'card' | 'note', id, text, revealed, ticked: [true/false …], result }
@@ -801,6 +852,9 @@ const ICONS = {
   check: '<path d="M5 12l5 5 9-10"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  map: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="12" cy="21" r="1.6"/><path d="M6 6.5l3.8 3.6M18 6.5l-3.8 3.6M12 15v4.4"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
   left: '<path d="M15 6l-6 6 6 6"/>',
@@ -814,7 +868,7 @@ function icon(name) {
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
 // Reihenfolge der Tabs in der Navigation
-const TABS = ['today', 'cards', 'quiz', 'notes', 'exam', 'plan', 'cal', 'prog', 'focus'];
+const TABS = ['today', 'cards', 'quiz', 'notes', 'map', 'exam', 'plan', 'cal', 'prog', 'focus'];
 
 /* ---------- 3. Ansichten ----------
    Kleine Bausteine, die immer wieder vorkommen: */
@@ -1000,6 +1054,60 @@ const VIEWS = {
         ${cardImg(q.id)}
         <p class="quiz-q">${esc(q.q)}</p>
         <div class="options">${opts}</div>${feedback}
+      </section>`;
+  },
+
+  map() {
+    const map = curMap();
+    if (!map) return `${pageHead(t('tab_map'), t('sub_map'))}
+      <section class="card">${empty('map', t('mapEmpty'))}
+        <div class="row" style="justify-content:center;margin-top:12px">
+          <button data-a="mapNew" id="mapNewBtn">${icon('plus')} ${t('mapNew')}</button></div></section>`;
+    const node = map.nodes.find(n => n.id === selNode);
+    // Werkzeuge für die gewählte Idee (Text, Farbe, Verschieben, Verbinden, Löschen)
+    const tools = node ? `
+      <div class="map-tools">
+        <label class="grow">${t('nodeText')}<input id="nodeText" value="${esc(node.text)}" maxlength="60"></label>
+      </div>
+      <div class="map-tools" style="margin-top:10px">
+        <span class="small muted">${t('color')}:</span>
+        ${MAP_COLORS.map(c => `<button class="swatch" data-a="nodeColor" data-v="${c}" id="sw-${c}" style="background:var(--${c})"
+            aria-label="${t('color')}: ${t('c_' + c)}" aria-pressed="${node.color === c}"></button>`).join('')}
+        <span style="width:8px"></span>
+        ${[['left', -1, 0, 'moveL'], ['up', 0, -1, 'moveU'], ['down', 0, 1, 'moveD'], ['right', 1, 0, 'moveR']].map(([ic, dx, dy, lbl]) =>
+          `<button class="ghost icon-btn" data-a="nodeMove" data-dx="${dx}" data-dy="${dy}" id="move-${ic}"
+             aria-label="${t(lbl)}" title="${t(lbl)}">${icon(ic)}</button>`).join('')}
+      </div>
+      <div class="map-tools" style="margin-top:10px">
+        <button data-a="nodeAdd" id="nodeAddBtn">${icon('plus')} ${t('nodeAdd')}</button>
+        <button class="ghost" data-a="linkToggle" id="linkBtn" aria-pressed="${linking}">${icon('map')} ${t('connect')}</button>
+        <button class="ghost" data-a="nodeDel" id="nodeDelBtn">${icon('trash')} ${t('nodeDel')}</button>
+      </div>
+      ${linking ? `<p class="feedback ok" style="margin-top:10px" role="status">${t('connectHint')}</p>` : ''}`
+      : `<div class="map-tools"><button data-a="nodeAdd" id="nodeAddBtn">${icon('plus')} ${t('nodeAdd')}</button>
+         <span class="small muted">${t('noSel')}</span></div>`;
+    return `${pageHead(t('tab_map'), t('sub_map'))}
+      <section class="card">
+        <div class="row">
+          <label>${t('mapPick')}<select data-c="mapSel" id="mapSel">
+            ${S.maps.map(m => `<option value="${m.id}" ${m.id === map.id ? 'selected' : ''}>${esc(m.title || t('untitled'))}</option>`).join('')}
+          </select></label>
+          <label class="grow">${t('mapTitle')}<input data-c="mapTitle" id="mapTitle" value="${esc(map.title)}" maxlength="60"></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="ghost" data-a="mapNew" id="mapNewBtn">${icon('plus')} ${t('mapNew')}</button>
+          <button class="ghost" data-a="mapExport" data-v="png">${t('savePng')}</button>
+          <button class="ghost" data-a="mapExport" data-v="svg">${t('saveSvg')}</button>
+          <button class="ghost" data-a="mapDel">${icon('trash')} ${t('mapDel')}</button>
+        </div>
+      </section>
+      <section class="card">
+        ${tools}
+        <div class="map-wrap" style="margin-top:14px">
+          <svg class="map ${linking ? 'linking' : ''}" id="mapSvg" viewBox="0 0 ${MAP_W} ${MAP_H}"
+               role="group" aria-label="${esc(map.title || t('tab_map'))}">${mapInner(map, false)}</svg>
+        </div>
+        <p class="small muted" style="margin-top:10px">${t('mapHelp')}</p>
       </section>`;
   },
 
@@ -1442,6 +1550,74 @@ function subjectsHtml(list = subjectMinutes(S.log)) {
       ${bar(Math.round(x.m / max * 100), x.subject)}</div></li>`).join('')}</ul>`;
 }
 
+/* ----- Mindmap: Zeichnen und Export ----- */
+function curMap() { return S.maps.find(m => m.id === mapId) || S.maps[0] || null; }
+
+// Feste Farben für den Export (eine SVG-/PNG-Datei kennt die CSS-Variablen der App nicht)
+const MAP_HEX = {
+  red: ['#FDE6E8', '#E2001A'], peach: ['#FDEBE1', '#B5562A'], green: ['#E4F1E7', '#3B7A4C'],
+  blue: ['#E6EFF9', '#33689E'], yellow: ['#FFF8B3', '#7A6C00']
+};
+// Inhalt des SVG: erst die Linien, dann die Knoten (damit Linien hinter den Knoten liegen).
+// forExport = true → feste Farben statt CSS-Variablen, keine Bedien-Attribute.
+function mapInner(map, forExport) {
+  const pos = Object.fromEntries(map.nodes.map(n => [n.id, n]));
+  const lines = map.links.map(l => `<line class="link" data-from="${l.from}" data-to="${l.to}"
+      x1="${pos[l.from].x}" y1="${pos[l.from].y}" x2="${pos[l.to].x}" y2="${pos[l.to].y}"
+      ${forExport ? 'stroke="#6B6966" stroke-width="2.5"' : ''}/>`).join('');
+  const nodes = map.nodes.map(n => {
+    const rows = wrapText(n.text || '…');
+    const { w, h } = nodeSize(rows);
+    const fill = forExport ? MAP_HEX[n.color][0] : `var(--${n.color}-soft)`;
+    const stroke = forExport ? MAP_HEX[n.color][1] : (n.color === 'red' ? 'var(--red)' : `var(--${n.color}-ink)`);
+    const text = rows.map((r, i) => `<tspan x="0" y="${(i - (rows.length - 1) / 2) * 22 + 6}">${esc(r)}</tspan>`).join('');
+    const attrs = forExport ? '' : `class="node ${n.id === selNode ? 'sel' : ''}" id="node-${n.id}" data-node="${n.id}"
+       tabindex="0" role="button" aria-pressed="${n.id === selNode}" aria-label="${esc(n.text || t('nodeNew'))}"`;
+    return `<g ${attrs} transform="translate(${n.x} ${n.y})">
+      <rect class="bg" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="14" ${forExport ? 'fill="#FFFFFF"' : ''}/>
+      <rect class="fg" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+      <text text-anchor="middle" ${forExport ? 'font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#1C1B1A"' : ''}>${text}</text></g>`;
+  }).join('');
+  return lines + nodes;
+}
+
+// Mindmap als eigenständige SVG-Datei (Text)
+function mapSvgFile(map) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${MAP_W}" height="${MAP_H}" viewBox="0 0 ${MAP_W} ${MAP_H}">
+<rect width="100%" height="100%" fill="#F5F4F2"/>${mapInner(map, true)}</svg>`;
+}
+// Dateiname aus dem Titel (nur einfache Zeichen)
+function mapFileName(map, ext) {
+  return (map.title || 'mindmap').replace(/[^\wÄÖÜäöüß-]+/g, '-').slice(0, 40) + '.' + ext;
+}
+// PNG: SVG als Bild laden, auf ein Canvas (doppelte Größe = schärfer) zeichnen, herunterladen
+function mapToPng(map) {
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = MAP_W * 2;
+    canvas.height = MAP_H * 2;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.drawImage(img, 0, 0);
+    canvas.toBlob(blob => downloadBlob(mapFileName(map, 'png'), blob), 'image/png');
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mapSvgFile(map));
+}
+// Gewählten Knoten ändern (die Karte ist ein Objekt in S.maps → wird ersetzt)
+function updateMap(fn) {
+  const map = curMap();
+  S.maps = S.maps.map(m => (m.id === map.id ? fn(m) : m));
+}
+// Klick (oder Enter) auf einen Knoten: auswählen – oder im Verbinden-Modus verbinden
+function nodeClick(id) {
+  if (linking && selNode && selNode !== id) updateMap(m => toggleLink(m, selNode, id));
+  linking = false;
+  selNode = id;
+  focusAfter('node-' + id);
+  after();
+}
+
 // Erklär-Modus (Feynman): Frage → eigene Erklärung schreiben → Kernpunkte abhaken → Ergebnis
 function explainView() {
   const isCard = explain.kind === 'card';
@@ -1704,6 +1880,55 @@ const A = {
   delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
   delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
   delEpoch(el) { S.epochen = S.epochen.filter(ep => ep.id !== el.dataset.id); },
+  // ----- Mindmap -----
+  mapNew() {
+    const map = { id: uid(), title: t('mapDefault'), links: [],
+      nodes: [{ id: uid(), x: MAP_W / 2, y: MAP_H / 2, text: t('mapCenter'), color: 'red' }] };
+    S.maps.push(map);
+    mapId = map.id;
+    selNode = map.nodes[0].id;
+    linking = false;
+    focusAfter('nodeText');
+  },
+  mapDel() {
+    if (!confirm(t('mapDelAsk'))) return;
+    const map = curMap();
+    S.maps = S.maps.filter(m => m.id !== map.id);
+    mapId = null; selNode = null; linking = false;
+  },
+  mapExport(el) {
+    const map = curMap();
+    if (el.dataset.v === 'svg') download(mapFileName(map, 'svg'), mapSvgFile(map), 'image/svg+xml');
+    else mapToPng(map);
+  },
+  nodeAdd() {
+    // Neue Idee neben der gewählten (und mit ihr verbunden) – sonst in der Mitte
+    const map = curMap();
+    const from = map.nodes.find(n => n.id === selNode);
+    const angle = Math.random() * Math.PI * 2;
+    const x = from ? from.x + Math.cos(angle) * 190 : MAP_W / 2 + (Math.random() - 0.5) * 200;
+    const y = from ? from.y + Math.sin(angle) * 130 : MAP_H / 2 + (Math.random() - 0.5) * 160;
+    const node = { id: uid(), x: 0, y: 0, text: t('nodeNew'), color: from ? from.color : 'blue' };
+    updateMap(m => {
+      let next = moveNode({ ...m, nodes: [...m.nodes, node] }, node.id, x, y);
+      if (from) next = toggleLink(next, from.id, node.id);
+      return next;
+    });
+    selNode = node.id;
+    linking = false;
+    focusAfter('nodeText');
+  },
+  nodeDel() { updateMap(m => removeNode(m, selNode)); selNode = null; linking = false; focusAfter('nodeAddBtn'); },
+  nodeColor(el) {
+    updateMap(m => ({ ...m, nodes: m.nodes.map(n => (n.id === selNode ? { ...n, color: el.dataset.v } : n)) }));
+    focusAfter(el.id);
+  },
+  nodeMove(el) {
+    const n = curMap().nodes.find(x => x.id === selNode);
+    updateMap(m => moveNode(m, selNode, n.x + Number(el.dataset.dx) * 20, n.y + Number(el.dataset.dy) * 20));
+    focusAfter(el.id);
+  },
+  linkToggle() { linking = !linking; focusAfter('linkBtn'); },
   zenOn() { zenStart(); focusAfter('zenExit'); },
   zenOff() { zenOff(); focusAfter('zenBtn'); },
   timerToggle() { timer.running ? timerStop() : timerStart(); },
@@ -1762,6 +1987,8 @@ const CHANGES = {
   name(el) { S.name = el.value.trim(); },
   goal(el) { S.goal = Math.max(1, Number(el.value) || 20); },
   deckFilter(el) { cardFilter.deck = el.value; },
+  mapSel(el) { mapId = el.value; selNode = null; linking = false; },
+  mapTitle(el) { updateMap(m => ({ ...m, title: el.value.trim() })); },
   sampleSel(el) { sampleIdx = Number(el.value); },
   tickPoint(el) { explain.ticked[Number(el.dataset.n)] = el.checked; },
   focusMin(el) {
@@ -1822,6 +2049,12 @@ document.addEventListener('change', e => {
 // (sonst würde der Cursor beim Tippen springen).
 document.addEventListener('input', e => {
   const el = e.target;
+  if (el.id === 'nodeText') {
+    updateMap(m => ({ ...m, nodes: m.nodes.map(n => (n.id === selNode ? { ...n, text: el.value } : n)) }));
+    save();
+    document.getElementById('mapSvg').innerHTML = mapInner(curMap(), false);
+    return;
+  }
   // Erklär-Modus: Text nur merken (nicht neu zeichnen, sonst springt der Cursor)
   if (el.id === 'explText') { explain.text = el.value; return; }
   // Kartensuche: nur die Liste neu zeichnen, damit das Suchfeld den Fokus behält
@@ -1860,6 +2093,61 @@ document.addEventListener('fullscreenchange', () => {
 });
 function focusOn(id) { const el = document.getElementById(id); if (el) el.focus(); }
 
+/* ----- Mindmap: Ziehen mit Maus, Finger oder Stift (Pointer-Events) ----- */
+// Bildschirm-Koordinaten → Koordinaten im SVG-Zeichenfeld
+function svgPoint(e) {
+  const svg = document.getElementById('mapSvg');
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return { x: p.x, y: p.y };
+}
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest('g[data-node]');
+  if (!g || e.button > 0) return;
+  e.preventDefault();
+  const node = curMap().nodes.find(n => n.id === g.dataset.node);
+  const p = svgPoint(e);
+  drag = { id: node.id, g, dx: node.x - p.x, dy: node.y - p.y, startX: e.clientX, startY: e.clientY, moved: false };
+  g.setPointerCapture(e.pointerId); // weitere Bewegungen gehen an diesen Knoten
+});
+document.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 5) return; // kleiner Wackler = Klick
+  drag.moved = true;
+  drag.g.classList.add('dragging');
+  const p = svgPoint(e);
+  updateMap(m => moveNode(m, drag.id, p.x + drag.dx, p.y + drag.dy));
+  const n = curMap().nodes.find(x => x.id === drag.id);
+  // Nur den Knoten und seine Linien bewegen (nicht alles neu zeichnen → flüssig)
+  drag.g.setAttribute('transform', `translate(${n.x} ${n.y})`);
+  document.querySelectorAll(`line[data-from="${n.id}"]`).forEach(l => { l.setAttribute('x1', n.x); l.setAttribute('y1', n.y); });
+  document.querySelectorAll(`line[data-to="${n.id}"]`).forEach(l => { l.setAttribute('x2', n.x); l.setAttribute('y2', n.y); });
+});
+document.addEventListener('pointerup', () => {
+  if (!drag) return;
+  const { id, moved } = drag;
+  drag = null;
+  if (moved) { selNode = id; focusAfter('node-' + id); after(); } // gespeichert wird in after()
+  else nodeClick(id);
+});
+document.addEventListener('pointercancel', () => { if (drag) { drag = null; after(); } });
+
+// Tastatur auf einem Knoten: Enter/Leertaste wählt aus, Pfeile verschieben, Entf löscht
+document.addEventListener('keydown', e => {
+  const g = e.target.closest && e.target.closest('g[data-node]');
+  if (!g) return;
+  const id = g.dataset.node;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nodeClick(id); return; }
+  const step = e.shiftKey ? 60 : 20;
+  const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (moves[e.key]) {
+    e.preventDefault();
+    const n = curMap().nodes.find(x => x.id === id);
+    updateMap(m => moveNode(m, id, n.x + moves[e.key][0], n.y + moves[e.key][1]));
+    selNode = id; focusAfter('node-' + id); after();
+  }
+  if (e.key === 'Delete') { e.preventDefault(); selNode = id; A.nodeDel(); after(); }
+});
+
 // Tastatur in der Tab-Leiste: Pfeiltasten (alle vier), Pos1 und Ende wechseln den Tab
 document.addEventListener('keydown', e => {
   if (!e.target.matches('[role="tab"]')) return;
@@ -1874,11 +2162,14 @@ document.addEventListener('keydown', e => {
 
 // Datei herunterladen (ohne Server): Text → Blob → temporärer Link
 function download(name, text, type) {
+  downloadBlob(name, new Blob([text], { type }));
+}
+function downloadBlob(name, blob) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.href = URL.createObjectURL(blob);
   a.download = name;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 // Bild verkleinern (längste Seite max. 480 px) und als Text ("data:image/jpeg;base64,…")

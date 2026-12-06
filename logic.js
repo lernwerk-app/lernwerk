@@ -410,11 +410,83 @@ function onlyNew(existing, incoming) {
    neu sind: migrate() sorgt dafür, dass alle Felder vorhanden sind.
    So gehen alte Daten beim Update nicht kaputt. */
 
+/* ---------------------------------------------------------------------
+   Mindmaps: { id, title, nodes: [{ id, x, y, text, color }], links: [{ from, to }] }
+   Koordinaten im Zeichenfeld MAP_W × MAP_H (wird im Browser passend skaliert).
+   --------------------------------------------------------------------- */
+const MAP_W = 1000;
+const MAP_H = 640;
+const MAP_COLORS = ['red', 'peach', 'green', 'blue', 'yellow']; // Farben der Schule
+
+// Zahl auf einen Bereich begrenzen
+function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+
+// Knotentext in Zeilen umbrechen (max. Zeichen pro Zeile, höchstens 4 Zeilen)
+function wrapText(text, max = 16) {
+  const lines = [];
+  let line = '';
+  for (let word of String(text).split(/\s+/).filter(Boolean)) {
+    while (word.length > max) { // sehr lange Wörter teilen
+      if (line) { lines.push(line); line = ''; }
+      lines.push(word.slice(0, max));
+      word = word.slice(max);
+    }
+    if (!line) line = word;
+    else if ((line + ' ' + word).length <= max) line += ' ' + word;
+    else { lines.push(line); line = word; }
+  }
+  if (line) lines.push(line);
+  if (lines.length > 4) { lines.length = 4; lines[3] = lines[3].slice(0, max - 1) + '…'; }
+  return lines.length ? lines : [''];
+}
+
+// Größe eines Knotens (Rechteck) aus seinen Zeilen
+function nodeSize(lines) {
+  const longest = Math.max(...lines.map(l => l.length));
+  return { w: Math.max(90, longest * 10 + 32), h: lines.length * 22 + 22 };
+}
+
+// Knoten verschieben, aber im Zeichenfeld lassen
+function moveNode(map, id, x, y) {
+  return { ...map, nodes: map.nodes.map(n => (n.id === id
+    ? { ...n, x: Math.round(clamp(x, 40, MAP_W - 40)), y: Math.round(clamp(y, 30, MAP_H - 30)) } : n)) };
+}
+
+// Knoten löschen – und alle Verbindungen, die zu ihm führen
+function removeNode(map, id) {
+  return { ...map, nodes: map.nodes.filter(n => n.id !== id), links: map.links.filter(l => l.from !== id && l.to !== id) };
+}
+
+// Verbindung an/aus (Richtung egal). Ein Knoten kann nicht mit sich selbst verbunden werden.
+function toggleLink(map, a, b) {
+  if (a === b) return map;
+  const same = l => (l.from === a && l.to === b) || (l.from === b && l.to === a);
+  return map.links.some(same)
+    ? { ...map, links: map.links.filter(l => !same(l)) }
+    : { ...map, links: [...map.links, { from: a, to: b }] };
+}
+
+// Mindmap aus gespeicherten Daten aufräumen (falsche Werte, Verbindungen ins Leere)
+function cleanMap(m) {
+  const nodes = (Array.isArray(m.nodes) ? m.nodes : []).filter(n => n && n.id).map(n => ({
+    id: String(n.id),
+    x: Math.round(clamp(Number(n.x) || MAP_W / 2, 40, MAP_W - 40)),
+    y: Math.round(clamp(Number(n.y) || MAP_H / 2, 30, MAP_H - 30)),
+    text: String(n.text || ''),
+    color: MAP_COLORS.includes(n.color) ? n.color : 'blue'
+  }));
+  const ids = new Set(nodes.map(n => n.id));
+  const links = (Array.isArray(m.links) ? m.links : [])
+    .filter(l => l && ids.has(l.from) && ids.has(l.to) && l.from !== l.to)
+    .map(l => ({ from: l.from, to: l.to }));
+  return { id: m.id || uid(), title: String(m.title || ''), nodes, links };
+}
+
 function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 5, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte)
+    v: 6, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -460,6 +532,8 @@ function migrate(raw, todayIso) {
       to: ep.from <= ep.to ? ep.to : ep.from,
       deck: ep.deck || ''
     })),
+    // Neu in Version 6: Mindmaps
+    maps: list(d.maps).filter(m => m && typeof m === 'object').map(cleanMap),
     log: d.log && typeof d.log === 'object' ? d.log : {}
   };
 }
@@ -470,6 +544,7 @@ if (typeof module !== 'undefined') {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
-    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards, parsePoints, feynmanScore, feynmanRating, applyFeynman
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards, parsePoints, feynmanScore, feynmanRating, applyFeynman,
+    MAP_W, MAP_H, MAP_COLORS, clamp, wrapText, nodeSize, moveNode, removeNode, toggleLink, cleanMap
   };
 }

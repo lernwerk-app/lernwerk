@@ -166,6 +166,16 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   await p.keyboard.press('Escape');
   console.log('Nach Esc: Seitenleiste sichtbar', await p.locator('.side').isVisible());
 
+  // Mindmap: anlegen, Idee hinzufügen (automatisch verbunden), ziehen, Text wird escaped
+  await p.click('#tab-map'); await p.click('#mapNewBtn');
+  await p.fill('#nodeText', 'Zelle <i>x</i>');
+  await p.click('#nodeAddBtn'); await p.fill('#nodeText', 'Zellkern');
+  const node = await p.locator('g[data-node] >> nth=0').boundingBox();
+  await p.mouse.move(node.x + 20, node.y + 10); await p.mouse.down(); await p.mouse.move(node.x - 100, node.y + 60, { steps: 5 }); await p.mouse.up();
+  const mp = await p.evaluate(() => JSON.parse(localStorage.lernapp).maps[0]);
+  console.log('Mindmap:', mp.nodes.length, 'Ideen,', mp.links.length, 'Verbindung | verschoben:', mp.nodes[0].x !== 500, '| eingeschleuste <i>:', await p.locator('#mapSvg i').count());
+  await shot('11-mindmap');
+
   // Name und Sprache
   await p.click('summary'); await p.fill('#nameInput', 'Mila'); await p.press('#nameInput', 'Tab');
   await p.click('#tab-today'); console.log('Überschrift:', await p.locator('h1').innerText());
