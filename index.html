@@ -540,6 +540,7 @@ const T = {
     toCards: 'Fragen in Karten umwandeln', toCardsDone: '{n} Karten erstellt. Ergänze die Antworten im Tab „Karten“.',
     toCardsNone: 'Schreib zuerst Fragen in das linke Feld (eine pro Zeile).', noAnswer: 'Antwort fehlt',
     noAnswerN: '{n} Karten ohne Antwort – bitte ergänzen (Stift-Symbol).', noAnswerN1: '1 Karte ohne Antwort – bitte ergänzen (Stift-Symbol).',
+    version: 'Version',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -606,6 +607,7 @@ const T = {
     toCards: 'Turn questions into cards', toCardsDone: '{n} cards created. Add the answers in the “Cards” tab.',
     toCardsNone: 'First write questions in the left field (one per line).', noAnswer: 'Answer missing',
     noAnswerN: '{n} cards without an answer – please add them (pencil icon).', noAnswerN1: '1 card without an answer – please add it (pencil icon).',
+    version: 'Version',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -672,6 +674,7 @@ const T = {
     toCards: 'Transformer les questions en cartes', toCardsDone: '{n} cartes créées. Complète les réponses dans l’onglet « Cartes ».',
     toCardsNone: 'Écris d’abord des questions dans le champ de gauche (une par ligne).', noAnswer: 'Réponse manquante',
     noAnswerN: '{n} cartes sans réponse – complète-les (icône crayon).', noAnswerN1: '1 carte sans réponse – complète-la (icône crayon).',
+    version: 'Version',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -694,6 +697,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
+const APP_VERSION = '8'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1456,7 +1460,7 @@ function render() {
                 <label class="btn ghost file-label">${t('importC')}<input type="file" accept=".csv,text/csv,text/plain" data-c="importCSV"></label>
               </div>
             </details>
-            <p class="privacy">${icon('lock')} ${t('privacy')}</p>
+            <p class="privacy">${icon('lock')} ${t('privacy')} · ${t('version')} ${APP_VERSION}</p>
           </footer>
         </div>
       </div>
@@ -1844,6 +1848,13 @@ render();
 // Service Worker registrieren → App funktioniert offline und ist installierbar.
 // (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  // Gab es schon einen Service Worker? Dann ist ein Wechsel = Update → einmal neu laden,
+  // damit sofort die neue Version zu sehen ist. (Beim allerersten Besuch nicht neu laden.)
+  const hadWorker = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadWorker && !reloaded) { reloaded = true; location.reload(); }
+  });
   navigator.serviceWorker.register('sw.js');
 }
 </script>

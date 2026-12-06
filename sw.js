@@ -1,8 +1,13 @@
 /* LernWerk – Service Worker
-   Speichert alle Dateien der App im Browser-Cache, damit sie offline läuft.
-   WICHTIG: Bei jeder neuen Version die Nummer in CACHE erhöhen,
-   sonst sehen Nutzer weiter die alte Version. */
-const CACHE = 'lernwerk-v7';
+   Sorgt dafür, dass die App auch OHNE Internet funktioniert.
+
+   Strategie "zuerst Netz, dann Cache":
+   - Mit Internet wird immer die neueste Datei geladen (und im Cache gespeichert).
+   - Ohne Internet kommt die zuletzt gespeicherte Datei aus dem Cache.
+   So sehen alle sofort die neue Version, sobald sie online sind.
+
+   Bei jeder neuen Version die Nummer in CACHE erhöhen (dann werden alte Caches gelöscht). */
+const CACHE = 'lernwerk-v8';
 const FILES = [
   './',
   'index.html',
@@ -15,9 +20,13 @@ const FILES = [
   'icons/icon-512.png'
 ];
 
-// 1. Installieren: alle Dateien in den Cache laden
+// 1. Installieren: alle Dateien in den Cache laden.
+//    cache: 'reload' = am Browser-Cache vorbei direkt vom Server holen,
+//    sonst könnte eine alte Kopie im neuen Cache landen.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))
+  );
   self.skipWaiting(); // neue Version sofort aktivieren
 });
 
@@ -26,11 +35,21 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
   );
-  self.clients.claim();
+  self.clients.claim(); // offene Seiten sofort übernehmen
 });
 
-// 3. Anfragen: zuerst im Cache schauen, sonst aus dem Netz laden
+// 3. Anfragen: zuerst aus dem Netz (frisch), bei Fehler (offline) aus dem Cache
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
+  e.respondWith(
+    fetch(e.request, { cache: 'no-cache' }) // no-cache: beim Server nachfragen, ob es Neues gibt
+      .then(response => {
+        if (response.ok) {
+          const copy = response.clone(); // Kopie für den Cache (eine Antwort kann nur einmal gelesen werden)
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true })) // offline → gespeicherte Version
+  );
 });
