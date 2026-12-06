@@ -97,6 +97,21 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   console.log('Punkte heute:', await p.locator('.day.today .marks i').count());
   await shot('6-kalender');
 
+  // Epoche anlegen (Stapel "Englisch"), dann: Heute-Karte, Kalender-Band, Lernreihenfolge
+  await p.click('#tab-plan');
+  await p.fill('form[data-f=addEpoch] input[name=name]', 'Englisch: Vokabeln');
+  await p.selectOption('form[data-f=addEpoch] select[name=deck]', 'Englisch');
+  await p.click('form[data-f=addEpoch] button');
+  await p.click('#tab-today');
+  console.log('Epoche auf Heute:', (await p.locator('.epoch-now').innerText()).replace(/\n/g, ' | '));
+  await p.click('#tab-cal');
+  console.log('Epochen-Tage im Kalender:', await p.locator('.day.ep').count());
+  await p.evaluate(() => { S.cards.forEach(c => { c.due = today(); }); save(); }); // alle Karten fällig machen
+  await p.click('#tab-cards'); await p.click('[data-a=startStudy]');
+  console.log('Erste Lernkarte aus Stapel:', await p.locator('.study-top .chip').innerText());
+  await p.click('[data-a=stopStudy]');
+  await shot('8-epoche');
+
   // Fokus: 90 Minuten, Fach, Abbrechen zählt
   await p.click('#tab-focus');
   await p.selectOption('#focusMin', '90');

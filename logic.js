@@ -321,6 +321,37 @@ function calendarDay(state, iso, todayIso) {
   };
 }
 
+/* ---------- Epochen (Waldorf-Epochenunterricht) ----------
+   Eine Epoche ist ein Zeitraum, in dem ein Fach im Mittelpunkt steht,
+   z. B. { name: 'Biologie: Zelle', from: '2026-12-01', to: '2026-12-21', deck: 'Biologie' } */
+
+// Status einer Epoche an einem Tag: geplant, aktuell oder abgeschlossen
+function epochStatus(ep, todayIso) {
+  if (todayIso < ep.from) return { state: 'upcoming', startsIn: daysBetween(todayIso, ep.from) };
+  if (todayIso > ep.to) return { state: 'done' };
+  const total = daysBetween(ep.from, ep.to) + 1;    // Anzahl Tage inkl. erstem und letztem
+  const passed = daysBetween(ep.from, todayIso) + 1; // wie viele davon schon begonnen haben
+  return { state: 'current', daysLeft: daysBetween(todayIso, ep.to), progress: Math.round(passed / total * 100) };
+}
+
+// Die aktuelle Epoche (falls mehrere: die, die am frühesten begonnen hat) oder null
+function currentEpoch(epochen, todayIso) {
+  return epochen
+    .filter(ep => epochStatus(ep, todayIso).state === 'current')
+    .sort((a, b) => a.from.localeCompare(b.from))[0] || null;
+}
+
+// Alle Epochen, die einen bestimmten Tag enthalten (für das Band im Kalender)
+function epochsOn(epochen, iso) {
+  return epochen.filter(ep => ep.from <= iso && iso <= ep.to);
+}
+
+// Karten des Epochen-Stapels nach vorne holen, Reihenfolge sonst unverändert
+function prioritize(cards, deck) {
+  if (!deck) return cards;
+  return cards.filter(c => c.deck === deck).concat(cards.filter(c => c.deck !== deck));
+}
+
 /* ---------- Beispiel-Stapel ---------- */
 
 // Nur die Karten zurückgeben, die es noch nicht gibt (gleiche Frage im gleichen Stapel)
@@ -339,7 +370,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 2, // Versionsnummer des Datenformats
+    v: 3, // Versionsnummer des Datenformats (3: Epochen dazu)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -360,6 +391,15 @@ function migrate(raw, todayIso) {
     tasks: list(d.tasks).map(t => ({ id: t.id || uid(), t: String(t.t || ''), d: t.d || todayIso, done: !!t.done })),
     notes: list(d.notes).map(n => ({ id: n.id || uid(), t: String(n.t || ''), x: String(n.x || '') })),
     exams: list(d.exams).map(e => ({ id: e.id || uid(), t: String(e.t || ''), d: e.d || todayIso, deck: e.deck || '' })),
+    // Neu in Version 3: Epochen. Fehlt das Feld (alte Daten), gibt es eine leere Liste.
+    // Ist "bis" vor "von", werden die Daten getauscht.
+    epochen: list(d.epochen).filter(ep => ep && ep.from && ep.to).map(ep => ({
+      id: ep.id || uid(),
+      name: String(ep.name || ''),
+      from: ep.from <= ep.to ? ep.from : ep.to,
+      to: ep.from <= ep.to ? ep.to : ep.from,
+      deck: ep.deck || ''
+    })),
     log: d.log && typeof d.log === 'object' ? d.log : {}
   };
 }
@@ -370,6 +410,6 @@ if (typeof module !== 'undefined') {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
-    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize
   };
 }

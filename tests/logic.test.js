@@ -222,3 +222,32 @@ test('Kalendertag: Prüfungen, Aufgaben, fällige Karten und Lerntage', () => {
   assert.equal(past.learned, true);
   assert.deepEqual([past.reviewed, past.minutes], [5, 25]);
 });
+
+test('Epoche: geplant, aktuell (mit Resttagen und Fortschritt), abgeschlossen', () => {
+  const ep = { name: 'Biologie: Zelle', from: '2026-12-01', to: '2026-12-10' }; // 10 Tage
+  assert.deepEqual(L.epochStatus(ep, '2026-11-28'), { state: 'upcoming', startsIn: 3 });
+  assert.deepEqual(L.epochStatus(ep, '2026-12-01'), { state: 'current', daysLeft: 9, progress: 10 });
+  assert.deepEqual(L.epochStatus(ep, '2026-12-10'), { state: 'current', daysLeft: 0, progress: 100 });
+  assert.deepEqual(L.epochStatus(ep, '2026-12-11'), { state: 'done' });
+});
+
+test('Epoche: aktuelle finden, Tage im Kalender, Stapel zuerst lernen', () => {
+  const eps = [
+    { id: 'a', from: '2026-12-01', to: '2026-12-20', deck: 'Bio' },
+    { id: 'b', from: '2027-01-05', to: '2027-01-30', deck: 'Mathe' }
+  ];
+  assert.equal(L.currentEpoch(eps, '2026-12-06').id, 'a');
+  assert.equal(L.currentEpoch(eps, '2026-12-25'), null);
+  assert.deepEqual(L.epochsOn(eps, '2027-01-05').map(e => e.id), ['b']);
+  const cards = [{ id: 1, deck: 'Mathe' }, { id: 2, deck: 'Bio' }, { id: 3, deck: 'Mathe' }, { id: 4, deck: 'Bio' }];
+  assert.deepEqual(L.prioritize(cards, 'Bio').map(c => c.id), [2, 4, 1, 3]);
+  assert.deepEqual(L.prioritize(cards, '').map(c => c.id), [1, 2, 3, 4]); // ohne Stapel: unverändert
+});
+
+test('Migration: Epochen fehlen in alten Daten → leere Liste; vertauschte Daten werden korrigiert', () => {
+  assert.deepEqual(L.migrate({ cards: [] }, '2026-12-06').epochen, []);
+  const s = L.migrate({ epochen: [{ name: 'X', from: '2026-12-20', to: '2026-12-01' }, { name: 'ohne Datum' }] }, '2026-12-06');
+  assert.equal(s.epochen.length, 1);
+  assert.deepEqual([s.epochen[0].from, s.epochen[0].to], ['2026-12-01', '2026-12-20']);
+  assert.equal(s.v, 3);
+});

@@ -239,6 +239,8 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .chip.t-red    { background: var(--red-soft);    color: var(--red-text);   border-color: transparent; }
 .chip.t-green  { background: var(--green-soft);  color: var(--green-ink);  border-color: transparent; }
 .chip.t-yellow { background: var(--yellow-soft); color: var(--yellow-ink); border-color: transparent; }
+.chip.t-peach  { background: var(--peach-soft);  color: var(--peach-ink);  border-color: transparent; }
+.chip.t-blue   { background: var(--blue-soft);   color: var(--blue-ink);   border-color: transparent; }
 
 /* Fach-Anzeige: 5 Punkte, gefüllte = erreichtes Fach */
 .dots { display: flex; gap: 3px; }
@@ -388,6 +390,10 @@ label.check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; colo
 .m-task { background: var(--blue); }
 .m-learn { background: var(--green); }
 .m-cards { background: var(--peach-ink); }
+/* Epochen-Band: farbiger Streifen unten in jedem Tag der Epoche */
+.day.ep { box-shadow: inset 0 -5px 0 var(--peach); }
+.day.ep.sel { box-shadow: inset 0 -5px 0 var(--peach), 0 0 0 2px var(--red-soft); }
+.legend i.m-band { width: 18px; height: 5px; border-radius: 2px; background: var(--peach); }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: .8rem; color: var(--muted); }
 .legend span { gap: 6px; }
 
@@ -514,6 +520,10 @@ const T = {
     subjToday: 'Heute pro Fach', subjWeek: 'Diese Woche pro Fach',
     tab_cal: 'Kalender', sub_cal: 'Prüfungen, Aufgaben, fällige Karten und Lerntage im Überblick',
     legendCards: 'Karten fällig', calLearned: 'Gelernt: {c} Karten, {m} min', calTask: 'Aufgabe für diesen Tag',
+    epochs: 'Epochen', newEpoch: 'Neue Epoche', epochName: 'Name', epochPh: 'z. B. Biologie: Zelle',
+    from: 'Von', to: 'Bis', noDeck: 'Kein Stapel', noEpochs: 'Noch keine Epochen.',
+    epCurrent: 'Aktuell', epUpcoming: 'Geplant', epDone: 'Abgeschlossen', epNow: 'Aktuelle Epoche',
+    epLastDay: 'letzter Tag', epDeckFirst: 'Karten aus „{d}“ kommen beim Lernen zuerst.', legendEpoch: 'Epoche',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -571,6 +581,10 @@ const T = {
     subjToday: 'Today by subject', subjWeek: 'This week by subject',
     tab_cal: 'Calendar', sub_cal: 'Exams, tasks, due cards and study days at a glance',
     legendCards: 'Cards due', calLearned: 'Studied: {c} cards, {m} min', calTask: 'Task for this day',
+    epochs: 'Main lesson blocks', newEpoch: 'New block', epochName: 'Name', epochPh: 'e.g. Biology: the cell',
+    from: 'From', to: 'To', noDeck: 'No deck', noEpochs: 'No blocks yet.',
+    epCurrent: 'Current', epUpcoming: 'Planned', epDone: 'Finished', epNow: 'Current block',
+    epLastDay: 'last day', epDeckFirst: 'Cards from “{d}” come first when you study.', legendEpoch: 'Block',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -628,6 +642,10 @@ const T = {
     subjToday: 'Aujourd’hui par matière', subjWeek: 'Cette semaine par matière',
     tab_cal: 'Calendrier', sub_cal: 'Examens, tâches, cartes à revoir et jours de révision',
     legendCards: 'Cartes à revoir', calLearned: 'Révisé : {c} cartes, {m} min', calTask: 'Tâche pour ce jour',
+    epochs: 'Périodes', newEpoch: 'Nouvelle période', epochName: 'Nom', epochPh: 'ex. Biologie : la cellule',
+    from: 'Du', to: 'Au', noDeck: 'Aucun paquet', noEpochs: 'Pas encore de périodes.',
+    epCurrent: 'En cours', epUpcoming: 'Prévue', epDone: 'Terminée', epNow: 'Période en cours',
+    epLastDay: 'dernier jour', epDeckFirst: 'Les cartes de « {d} » passent en premier.', legendEpoch: 'Période',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -784,6 +802,7 @@ const VIEWS = {
         </div>
         <button class="white" data-a="startStudy">${t('learnNow')} ${icon('arrow')}</button>
       </section>
+      ${epochNowHtml(d)}
       <div class="grid cols-4">
         ${stat('cards', 'peach', due, t('dueCards'))}
         ${stat('plan', 'blue', urgent, t('openTasks'))}
@@ -968,7 +987,8 @@ const VIEWS = {
           <button>${icon('plus')} ${t('add')}</button>
         </div>
       </form>
-      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('check', t('noTasks'))}</section>`;
+      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('check', t('noTasks'))}</section>
+      ${epochsHtml(d)}`;
   },
 
   cal() {
@@ -1071,6 +1091,62 @@ function dueChip(x, d) {
   if (n < 0) return `<span class="chip t-red">${t('overdue', { n: -n })}</span>`;
   if (n === 0) return `<span class="chip t-yellow">${t('dueToday')}</span>`;
   return `<span class="chip">${t('inDays', { n })}</span>`;
+}
+
+// Text für den Zustand einer Epoche, z. B. "noch 5 Tage" oder "in 3 Tagen"
+function epochWhen(ep, d) {
+  const st = epochStatus(ep, d);
+  if (st.state === 'upcoming') return t('inDays', { n: st.startsIn });
+  if (st.state === 'done') return t('epDone');
+  return st.daysLeft === 0 ? t('epLastDay') : t('daysLeft', { n: st.daysLeft });
+}
+
+// Aktuelle Epoche auf "Heute" (nichts anzeigen, wenn gerade keine läuft)
+function epochNowHtml(d) {
+  const ep = currentEpoch(S.epochen, d);
+  if (!ep) return '';
+  const st = epochStatus(ep, d);
+  return `<section class="card epoch-now">
+      <div class="card-head">
+        <div><div class="small muted">${t('epNow')}</div><h2 style="margin:2px 0 0">${esc(ep.name)}</h2></div>
+        <span class="chip t-peach">${epochWhen(ep, d)}</span>
+      </div>
+      ${bar(st.progress, ep.name)}
+      ${ep.deck ? `<p class="small muted">${t('epDeckFirst', { d: esc(ep.deck) })}</p>` : ''}
+    </section>`;
+}
+
+// Epochen im Planer: Formular + Liste (aktuell, geplant, abgeschlossen)
+function epochsHtml(d) {
+  const order = { current: 0, upcoming: 1, done: 2 };
+  const label = { current: t('epCurrent'), upcoming: t('epUpcoming'), done: t('epDone') };
+  const tone = { current: 't-peach', upcoming: 't-blue', done: 't-green' };
+  const list = S.epochen
+    .map(ep => ({ ep, st: epochStatus(ep, d).state }))
+    .sort((a, b) => order[a.st] - order[b.st] || a.ep.from.localeCompare(b.ep.from))
+    .map(({ ep, st }) => `<li class="${st === 'done' ? 'done' : ''}">
+        <div class="grow">
+          <div class="item-title">${esc(ep.name)} ${ep.deck ? `<span class="chip">${esc(ep.deck)}</span>` : ''}</div>
+          <div class="item-sub">${niceDate(ep.from, { day: 'numeric', month: 'short' })} – ${niceDate(ep.to, { day: 'numeric', month: 'short', year: 'numeric' })} · ${epochWhen(ep, d)}</div>
+        </div>
+        <span class="chip ${tone[st]}">${label[st]}</span>
+        ${delBtn('delEpoch', ep.id, ep.name)}</li>`).join('');
+  return `<section class="card">
+      <h2>${t('epochs')}</h2>
+      <form data-f="addEpoch">
+        <div class="row">
+          <label style="flex-grow:3">${t('epochName')}<input name="name" required placeholder="${t('epochPh')}"></label>
+          <label>${t('from')}<input name="from" type="date" required value="${d}"></label>
+          <label>${t('to')}<input name="to" type="date" required value="${addDays(d, 20)}"></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <label>${t('deck')}<select name="deck"><option value="">${t('noDeck')}</option>
+            ${decks().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
+          <button>${icon('plus')} ${t('add')}</button>
+        </div>
+      </form>
+      <div style="margin-top:20px">${list ? `<ul class="list">${list}</ul>` : `<p class="muted">${t('noEpochs')}</p>`}</div>
+    </section>`;
 }
 
 // "Plan für heute" auf der Startseite. Die Daten kommen aus dailyPlan() (logic.js),
@@ -1176,13 +1252,16 @@ function calendarView() {
 
   const cells = days.map(iso => {
     const info = calendarDay(S, iso, d); // alle Daten für diesen Tag (logic.js)
+    const eps = epochsOn(S.epochen, iso);  // Epochen, die diesen Tag enthalten
     // Vorlesetext für Screenreader, z. B. "Montag, 7. Dezember, Bio-Test, 1 offene Aufgabe, 3 Karten fällig"
     const label = [niceDate(iso, { weekday: 'long', day: 'numeric', month: 'long' })]
       .concat(info.exams.map(e => e.t))
       .concat(info.openTasks ? [t('openN', { n: info.openTasks })] : [])
       .concat(info.cards ? [t('dueN', { n: info.cards })] : [])
-      .concat(info.learned ? [t('legendLearn')] : []).join(', ');
-    const cls = (iso.slice(0, 7) !== monthKey ? ' other' : '') + (iso === d ? ' today' : '') + (iso === cal.sel ? ' sel' : '');
+      .concat(info.learned ? [t('legendLearn')] : [])
+      .concat(eps.map(ep => t('legendEpoch') + ': ' + ep.name)).join(', ');
+    const cls = (iso.slice(0, 7) !== monthKey ? ' other' : '') + (iso === d ? ' today' : '') + (iso === cal.sel ? ' sel' : '')
+      + (eps.length ? ' ep' : ''); // Epochen-Tage bekommen ein farbiges Band
     return `<button class="day${cls}" id="day-${iso}" data-a="calDay" data-d="${iso}" aria-label="${esc(label)}" aria-pressed="${iso === cal.sel}">
       <span class="num">${parseIso(iso).getDate()}</span>
       <span class="marks">${info.exams.length ? '<i class="m-exam"></i>' : ''}${info.openTasks ? '<i class="m-task"></i>' : ''}${info.cards ? '<i class="m-cards"></i>' : ''}${info.learned ? '<i class="m-learn"></i>' : ''}</span>
@@ -1191,8 +1270,10 @@ function calendarView() {
 
   // Was ist am ausgewählten Tag?
   const sel = calendarDay(S, cal.sel, d);
-  const items = sel.exams.map(e => `<li>${dateChip(e.d)}<div class="grow">
-      <div class="item-title">${esc(e.t)}</div><div class="item-sub">${t('legendExam')}</div></div></li>`)
+  const items = epochsOn(S.epochen, cal.sel).map(ep => `<li><span class="chip t-peach">${t('legendEpoch')}</span>
+      <div class="grow"><div class="item-title">${esc(ep.name)}</div><div class="item-sub">${epochWhen(ep, d)}</div></div></li>`)
+    .concat(sel.exams.map(e => `<li>${dateChip(e.d)}<div class="grow">
+      <div class="item-title">${esc(e.t)}</div><div class="item-sub">${t('legendExam')}</div></div></li>`))
     .concat(sel.tasks.map(x => `<li class="${x.done ? 'done' : ''}">
       <input type="checkbox" data-c="toggleTask" data-id="${x.id}" ${x.done ? 'checked' : ''} aria-label="${esc(t('done') + ': ' + x.t)}">
       <div class="grow"><div class="item-title">${esc(x.t)}</div></div>${dueChip(x, d)}</li>`))
@@ -1216,6 +1297,7 @@ function calendarView() {
         <span><i class="m-task"></i>${t('legendTask')}</span>
         <span><i class="m-cards"></i>${t('legendCards')}</span>
         <span><i class="m-learn"></i>${t('legendLearn')}</span>
+        <span><i class="m-band"></i>${t('legendEpoch')}</span>
       </div>
     </section>
     <section class="card"><h2>${niceDate(cal.sel, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
@@ -1351,7 +1433,10 @@ const A = {
   startStudy() {
     const due = dueCards(S.cards, today());
     tab = 'cards';
-    study = due.length ? { queue: shuffle(due).map(c => c.id), shown: false, total: due.length } : null;
+    // Gemischt, aber Karten aus dem Stapel der aktuellen Epoche kommen zuerst
+    const ep = currentEpoch(S.epochen, today());
+    const queue = prioritize(shuffle(due), ep ? ep.deck : '');
+    study = due.length ? { queue: queue.map(c => c.id), shown: false, total: due.length } : null;
   },
   stopStudy() { study = null; },
   showAnswer() { study.shown = true; focusAfter('rateFirst'); },
@@ -1408,6 +1493,7 @@ const A = {
   delNote(el) { S.notes = S.notes.filter(n => n.id !== el.dataset.id); },
   delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
   delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
+  delEpoch(el) { S.epochen = S.epochen.filter(ep => ep.id !== el.dataset.id); },
   timerToggle() { timer.running ? timerStop() : timerStart(); },
   timerReset() {
     timerStop();
@@ -1448,6 +1534,11 @@ const FORMS = {
     editId = null;
   },
   addExam(f) { S.exams.push({ id: uid(), t: f.get('t').trim(), d: f.get('d'), deck: f.get('deck') }); },
+  addEpoch(f) {
+    let from = f.get('from'), to = f.get('to');
+    if (to < from) [from, to] = [to, from]; // falsch herum eingegeben → tauschen
+    S.epochen.push({ id: uid(), name: f.get('name').trim(), from, to, deck: f.get('deck') });
+  },
   addTask(f) { S.tasks.push({ id: uid(), t: f.get('t').trim(), d: f.get('d'), done: false }); }
 };
 
