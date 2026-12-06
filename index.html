@@ -345,6 +345,22 @@ label.check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; colo
 .mini { background: transparent; border-color: transparent; color: var(--muted); width: 38px; min-height: 38px; padding: 0; }
 .mini:hover { background: var(--soft); border-color: transparent; color: var(--text); }
 
+/* Plan für heute: ganze Zeile ist anklickbar */
+.plan li { padding: 4px 0; }
+.plan-row {
+  width: 100%; justify-content: flex-start; gap: 12px; text-align: left;
+  background: transparent; color: var(--text); border-color: transparent; padding: 8px 6px; font-weight: 500;
+}
+.plan-row:hover { background: var(--soft); border-color: transparent; }
+.plan-row .item-title, .plan-row .item-sub { display: block; }
+.plan-row > svg { color: var(--muted); }
+.plan-check {
+  width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid var(--line); display: grid; place-items: center;
+}
+.plan-check svg { width: 14px; height: 14px; stroke-width: 3; }
+.done .plan-check { background: var(--green); border-color: var(--green); color: #fff; }
+
 /* Umschalter Liste / Kalender */
 .seg { display: inline-flex; gap: 3px; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 .seg button { background: transparent; border: 0; color: var(--muted); min-height: 36px; padding: 6px 12px; }
@@ -490,6 +506,10 @@ const T = {
     openN: '{n} offene Aufgaben', openN1: '1 offene Aufgabe',
     perSubject: 'Lernzeit pro Fach', noSubjects: 'Noch keine Fokus-Einheiten.',
     focusLen: 'Lernzeit', subject: 'Fach', subjectPh: 'z. B. Mathe', focusLocked: 'Zum Ändern erst zurücksetzen.',
+    planToday: 'Plan für heute', planTime: '≈ {n} min', planAllDone: 'Alles erledigt – stark!',
+    planCards: '{n} fällige Karten wiederholen', planCards1: '1 fällige Karte wiederholen',
+    planCardsDone: 'Fällige Karten erledigt', planGoal: 'Tagesziel: {r} von {g} Karten',
+    planExam: '{t}: {n} Karten üben', planExam1: '{t}: 1 Karte üben',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -540,6 +560,10 @@ const T = {
     openN: '{n} open tasks', openN1: '1 open task',
     perSubject: 'Study time per subject', noSubjects: 'No focus sessions yet.',
     focusLen: 'Study time', subject: 'Subject', subjectPh: 'e.g. Maths', focusLocked: 'Reset first to change.',
+    planToday: 'Today’s plan', planTime: '≈ {n} min', planAllDone: 'All done – great job!',
+    planCards: 'Review {n} due cards', planCards1: 'Review 1 due card',
+    planCardsDone: 'Due cards done', planGoal: 'Daily goal: {r} of {g} cards',
+    planExam: '{t}: practise {n} cards', planExam1: '{t}: practise 1 card',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -590,6 +614,10 @@ const T = {
     openN: '{n} tâches ouvertes', openN1: '1 tâche ouverte',
     perSubject: 'Temps par matière', noSubjects: 'Pas encore de séance focus.',
     focusLen: 'Durée', subject: 'Matière', subjectPh: 'ex. maths', focusLocked: 'Remets à zéro pour modifier.',
+    planToday: 'Programme du jour', planTime: '≈ {n} min', planAllDone: 'Tout est fait – bravo !',
+    planCards: 'Revoir {n} cartes', planCards1: 'Revoir 1 carte',
+    planCardsDone: 'Cartes du jour révisées', planGoal: 'Objectif : {r} sur {g} cartes',
+    planExam: '{t} : réviser {n} cartes', planExam1: '{t} : réviser 1 carte',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -599,7 +627,8 @@ function t(key, vars = {}) {
   // Einzahl: bei n = 1 gibt es manchmal einen eigenen Text (z. B. "1 Tag" statt "1 Tage")
   if (vars.n === 1 && T[S.lang][key + '1']) key = key + '1';
   let s = T[S.lang][key] || T.de[key] || key; // Fallback: Deutsch
-  for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  // () => … statt nur vars[k]: so werden Zeichen wie "$&" im Nutzertext nicht als Sonderzeichen gelesen
+  for (const k in vars) s = s.replace('{' + k + '}', () => vars[k]);
   return s;
 }
 
@@ -751,6 +780,7 @@ const VIEWS = {
         ${stat('flame', 'yellow', streak(S.log, d), t('streak'))}
         ${stat('clock', 'green', log.m, t('minutes'))}
       </div>
+      ${planHtml(d)}
       <div class="grid cols-2">
         <section class="card">
           <div class="card-head"><h2>${t('goal')}</h2><span class="chip ${pct >= 100 ? 't-green' : ''}">${log.c} / ${S.goal}</span></div>
@@ -1030,6 +1060,43 @@ function dueChip(x, d) {
   if (n < 0) return `<span class="chip t-red">${t('overdue', { n: -n })}</span>`;
   if (n === 0) return `<span class="chip t-yellow">${t('dueToday')}</span>`;
   return `<span class="chip">${t('inDays', { n })}</span>`;
+}
+
+// "Plan für heute" auf der Startseite. Die Daten kommen aus dailyPlan() (logic.js),
+// hier wird nur das HTML gebaut. Jede Zeile ist ein Button, der zum passenden Tab führt.
+function planHtml(d) {
+  const plan = dailyPlan(S, d);
+  const row = (item, tabName, title, sub) => `
+    <li class="${item.done ? 'done' : ''}">
+      <button class="plan-row" data-t="${tabName}">
+        <span class="plan-check" aria-hidden="true">${item.done ? icon('check') : ''}</span>
+        <span class="grow"><span class="item-title">${title}</span>${sub ? `<span class="item-sub">${sub}</span>` : ''}</span>
+        <span class="sr">${item.done ? t('done') : ''}</span>
+        ${icon('right')}
+      </button>
+    </li>`;
+  const rows = plan.items.map(item => {
+    if (item.kind === 'cards') {
+      return row(item, 'cards', item.done ? t('planCardsDone') : t('planCards', { n: item.due }), '');
+    }
+    if (item.kind === 'goal') {
+      return row(item, 'prog', t('planGoal', { r: item.reviewed, g: item.goal }), '');
+    }
+    if (item.kind === 'task') {
+      const sub = item.done ? t('done') : item.late > 0 ? t('overdue', { n: item.late }) : t('dueToday');
+      return row(item, 'plan', esc(item.t), sub);
+    }
+    // Prüfung: Titel ist Nutzertext → esc()
+    const sub = item.daysLeft === 0 ? t('examToday') : t('daysLeft', { n: item.daysLeft });
+    return row(item, 'exam', t('planExam', { t: esc(item.t), n: item.perDay }), sub);
+  }).join('');
+  const chip = plan.allDone
+    ? `<span class="chip t-green">${t('planAllDone')}</span>`
+    : `<span class="chip t-blue">${t('planTime', { n: plan.minutes })}</span>`;
+  return `<section class="card">
+      <div class="card-head"><h2>${t('planToday')}</h2>${chip}</div>
+      <ul class="list plan">${rows}</ul>
+    </section>`;
 }
 
 // Minuten lesbar anzeigen: 45 → "45 min", 90 → "1 h 30 min"

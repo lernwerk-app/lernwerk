@@ -194,6 +194,51 @@ function examPlan(cards, exam, todayIso) {
   return { daysLeft, weak, perDay };
 }
 
+/* ---------- Plan für heute ----------
+   Stellt automatisch zusammen, was heute ansteht. Gibt ein einfaches Objekt zurück:
+   { items: [...], minutes, allDone }. Jedes item hat kind und done (erledigt ja/nein). */
+
+const MIN_PER_CARD = 0.5; // Schätzung: ca. 30 Sekunden pro Karte (10 Karten ≈ 5 Minuten)
+
+function dailyPlan(state, todayIso) {
+  const reviewed = (state.log[todayIso] || {}).c || 0; // heute schon wiederholte Karten
+  const due = dueCards(state.cards, todayIso).length;   // noch fällige Karten
+  const items = [];
+
+  // 1. Fällige Karten (nur zeigen, wenn es heute überhaupt etwas zu wiederholen gab)
+  if (due > 0 || reviewed > 0) items.push({ kind: 'cards', due, reviewed, done: due === 0 });
+
+  // 2. Tagesziel
+  items.push({ kind: 'goal', reviewed, goal: state.goal, done: reviewed >= state.goal });
+
+  // 3. Aufgaben: überfällige (noch offen) und alle von heute (auch erledigte, damit man den Haken sieht)
+  state.tasks
+    .filter(x => (x.d < todayIso ? !x.done : x.d === todayIso))
+    .sort((a, b) => a.d.localeCompare(b.d))
+    .forEach(x => items.push({
+      kind: 'task', id: x.id, t: x.t, late: daysBetween(x.d, todayIso), done: x.done
+    }));
+
+  // 4. Prüfungen in den nächsten 14 Tagen mit Karten-Empfehlung (gleiche Rechnung wie im Prüfungs-Tab)
+  let examCards = 0;
+  state.exams
+    .map(e => ({ e, p: examPlan(state.cards, e, todayIso) }))
+    .filter(x => x.p.daysLeft >= 0 && x.p.daysLeft <= 14)
+    .sort((a, b) => a.p.daysLeft - b.p.daysLeft)
+    .forEach(({ e, p }) => {
+      examCards += p.perDay;
+      items.push({ kind: 'exam', id: e.id, t: e.t, daysLeft: p.daysLeft, perDay: p.perDay, done: reviewed >= p.perDay });
+    });
+
+  // Geschätzte Zeit für das, was noch fehlt: die größte offene Kartenzahl zählt
+  const cardsLeft = Math.max(due, examCards - reviewed, state.goal - reviewed, 0);
+  return {
+    items,
+    minutes: Math.ceil(cardsLeft * MIN_PER_CARD),
+    allDone: items.every(i => i.done)
+  };
+}
+
 // Statistik pro Stapel: Anzahl Karten und wie viele schon sicher (Fach 3+)
 function deckStats(cards) {
   const stats = {};
@@ -298,6 +343,6 @@ if (typeof module !== 'undefined') {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
-    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD
   };
 }

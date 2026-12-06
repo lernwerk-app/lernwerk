@@ -142,3 +142,44 @@ test('Migration: Bilder nur als data:image, Timer-Einstellungen werden geprüft'
   assert.equal(s.focusMin, 25);
   assert.equal(L.migrate({ focusMin: 90 }, '2026-12-06').focusMin, 90);
 });
+
+test('Plan für heute: Karten, Ziel, Aufgaben, Prüfungen und Zeit', () => {
+  const day = '2026-12-06';
+  const state = {
+    goal: 10,
+    log: { [day]: { c: 4, m: 0 } },
+    cards: [
+      { box: 0, due: day, deck: 'Bio' }, { box: 1, due: '2026-12-01', deck: 'Bio' }, // 2 fällig
+      { box: 2, due: '2026-12-09', deck: 'Bio' }, { box: 4, due: '2026-12-20', deck: 'Bio' }
+    ],
+    tasks: [
+      { id: 'a', t: 'alt, offen', d: '2026-12-04', done: false },   // überfällig → dabei
+      { id: 'b', t: 'alt, erledigt', d: '2026-12-03', done: true }, // erledigt + alt → nicht dabei
+      { id: 'c', t: 'heute, erledigt', d: day, done: true },        // heute → dabei, mit Haken
+      { id: 'd', t: 'morgen', d: '2026-12-07', done: false }        // Zukunft → nicht dabei
+    ],
+    exams: [
+      { id: 'e1', t: 'Bio-Test', d: '2026-12-08', deck: 'Bio' },     // in 2 Tagen, 3 unsichere Karten → 2 pro Tag
+      { id: 'e2', t: 'weit weg', d: '2027-02-01', deck: '' },       // > 14 Tage → nicht dabei
+      { id: 'e3', t: 'vorbei', d: '2026-12-01', deck: '' }          // vorbei → nicht dabei
+    ]
+  };
+  const plan = L.dailyPlan(state, day);
+  assert.deepEqual(plan.items.map(i => i.kind + ':' + i.done), [
+    'cards:false', 'goal:false', 'task:false', 'task:true', 'exam:true'
+  ]);
+  assert.equal(plan.items[2].late, 2);
+  assert.equal(plan.items[4].perDay, 2);
+  // Noch fehlen: Tagesziel 10 − 4 = 6 Karten (mehr als 2 fällige) → 6 × 0,5 = 3 Minuten
+  assert.equal(plan.minutes, 3);
+  assert.equal(plan.allDone, false);
+});
+
+test('Plan für heute: alles erledigt, wenn Ziel erreicht und nichts offen ist', () => {
+  const day = '2026-12-06';
+  const plan = L.dailyPlan({ goal: 5, log: { [day]: { c: 5, m: 0 } }, cards: [], tasks: [], exams: [] }, day);
+  assert.equal(plan.allDone, true);
+  assert.equal(plan.minutes, 0);
+  // Ohne Karten-Aktivität gibt es keinen Karten-Punkt, nur das Tagesziel
+  assert.deepEqual(plan.items.map(i => i.kind), ['cards', 'goal']);
+});
