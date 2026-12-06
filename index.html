@@ -541,6 +541,13 @@ const T = {
     toCardsNone: 'Schreib zuerst Fragen in das linke Feld (eine pro Zeile).', noAnswer: 'Antwort fehlt',
     noAnswerN: '{n} Karten ohne Antwort – bitte ergänzen (Stift-Symbol).', noAnswerN1: '1 Karte ohne Antwort – bitte ergänzen (Stift-Symbol).',
     version: 'Version',
+    points: 'Kernpunkte (optional, einer pro Zeile)', explain: 'Erklären', explainTitle: 'Erkläre in eigenen Worten',
+    explainHint: 'Stell dir vor, du erklärst es jemand Jüngerem. Danach vergleichst du mit deinen Kernpunkten.',
+    yourWords: 'Deine Erklärung', showPoints: 'Kernpunkte zeigen', pointsTitle: 'Welche Kernpunkte hast du erwähnt?',
+    mentioned: 'hab ich erwähnt', finish: 'Fertig', back: 'Zurück', refAnswer: 'Antwort auf der Karte',
+    explScore: 'Du hast {s} von {n} Kernpunkten erwähnt ({p} %).', explAgain: 'Die Karte kommt zurück in Fach 0 – nochmal üben!',
+    explGood: 'Stark! Die Karte rückt ein Fach weiter.', explMid: 'Gut! Die Karte bleibt in ihrem Fach.',
+    lastExpl: 'Zuletzt erklärt: {p} %',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -608,6 +615,13 @@ const T = {
     toCardsNone: 'First write questions in the left field (one per line).', noAnswer: 'Answer missing',
     noAnswerN: '{n} cards without an answer – please add them (pencil icon).', noAnswerN1: '1 card without an answer – please add it (pencil icon).',
     version: 'Version',
+    points: 'Key points (optional, one per line)', explain: 'Explain', explainTitle: 'Explain in your own words',
+    explainHint: 'Imagine explaining it to someone younger. Then compare with your key points.',
+    yourWords: 'Your explanation', showPoints: 'Show key points', pointsTitle: 'Which key points did you mention?',
+    mentioned: 'I mentioned it', finish: 'Done', back: 'Back', refAnswer: 'Answer on the card',
+    explScore: 'You mentioned {s} of {n} key points ({p} %).', explAgain: 'The card goes back to box 0 – practise again!',
+    explGood: 'Great! The card moves up one box.', explMid: 'Good! The card stays in its box.',
+    lastExpl: 'Last explanation: {p} %',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -675,6 +689,13 @@ const T = {
     toCardsNone: 'Écris d’abord des questions dans le champ de gauche (une par ligne).', noAnswer: 'Réponse manquante',
     noAnswerN: '{n} cartes sans réponse – complète-les (icône crayon).', noAnswerN1: '1 carte sans réponse – complète-la (icône crayon).',
     version: 'Version',
+    points: 'Points clés (facultatif, un par ligne)', explain: 'Expliquer', explainTitle: 'Explique avec tes mots',
+    explainHint: 'Imagine que tu l’expliques à quelqu’un de plus jeune. Ensuite, compare avec tes points clés.',
+    yourWords: 'Ton explication', showPoints: 'Voir les points clés', pointsTitle: 'Quels points clés as-tu mentionnés ?',
+    mentioned: 'je l’ai mentionné', finish: 'Terminé', back: 'Retour', refAnswer: 'Réponse de la carte',
+    explScore: 'Tu as mentionné {s} points clés sur {n} ({p} %).', explAgain: 'La carte retourne dans la boîte 0 – entraîne-toi encore !',
+    explGood: 'Bravo ! La carte monte d’une boîte.', explMid: 'Bien ! La carte reste dans sa boîte.',
+    lastExpl: 'Dernière explication : {p} %',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -697,7 +718,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '8'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '9'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -724,6 +745,8 @@ let tab = 'today';
 let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
 let quiz = null;  // Quiz: { qs, i, score, picked }
 let editId = null; // ID der Karte, die gerade bearbeitet wird
+// Erklär-Modus: { kind: 'card' | 'note', id, text, revealed, ticked: [true/false …], result }
+let explain = null;
 let sampleIdx = 0; // welcher Beispiel-Stapel im Auswahlfeld gewählt ist
 let cardFilter = { text: '', deck: '' }; // Suche und Stapel-Filter in der Kartenliste
 // Kalender: angezeigter Monat (m: 0–11) und ausgewählter Tag
@@ -756,6 +779,7 @@ const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
   left: '<path d="M15 6l-6 6 6 6"/>',
   right: '<path d="M9 6l6 6-6 6"/>',
@@ -857,6 +881,7 @@ const VIEWS = {
 
   cards() {
     if (study) return studyView(); // Während einer Lernsitzung nur die Karte zeigen
+    if (explain && explain.kind === 'card') return explainView();
     const due = dueCards(S.cards, today()).length;
     const samples = `
       <h2>${t('samples')}</h2>
@@ -890,6 +915,7 @@ const VIEWS = {
             <label>${t('deck')}<input name="deck" list="decklist" placeholder="${t('defDeck')}"></label>
             <label>${t('image')}<input name="img" type="file" accept="image/*"></label>
           </div>
+          <label style="margin-top:12px">${t('points')}<textarea name="points" rows="2" style="min-height:64px"></textarea></label>
           <button style="margin-top:12px">${icon('plus')} ${t('add')}</button>
           <datalist id="decklist">${decks().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
         </form>
@@ -956,6 +982,7 @@ const VIEWS = {
   },
 
   notes() {
+    if (explain && explain.kind === 'note') return explainView();
     const list = S.notes.map((n, i) => {
       const cornell = n.type === 'cornell';
       // Umschalter Frei / Cornell für jede Notiz
@@ -971,6 +998,11 @@ const VIEWS = {
           </div>
           <div><button class="ghost" data-a="cueToCards" data-id="${n.id}">${icon('cards')} ${t('toCards')}</button></div>`
         : `<textarea data-i="noteX" data-id="${n.id}" aria-label="${t('text')}" placeholder="${t('text')} …">${esc(n.x)}</textarea>`;
+      // Kernpunkte für den Erklär-Modus (bei beiden Notiz-Arten)
+      const points = `<label class="small">${t('points')}
+          <textarea data-i="notePoints" data-id="${n.id}" rows="2" style="min-height:64px">${esc(n.points.join('\n'))}</textarea></label>
+        ${n.points.length ? `<div class="row"><button class="ghost" data-a="explStart" data-kind="note" data-id="${n.id}">${icon('bulb')} ${t('explain')}</button>
+          ${n.expl !== null ? `<span class="small muted">${t('lastExpl', { p: Math.round(n.expl * 100) })}</span>` : ''}</div>` : ''}`;
       return `
       <section class="card note ${cornell ? 'wide-note' : ''}">
         <div class="note-top">
@@ -980,6 +1012,7 @@ const VIEWS = {
           ${delBtn('delNote', n.id, n.t || t('untitled'))}
         </div>
         ${fields}
+        ${points}
       </section>`;
     }).join('');
     const buttons = `<div class="row">
@@ -1269,7 +1302,10 @@ function cardListHtml() {
 function cardRow(c) {
   return `<li>
     ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">` : ''}
-    <div class="grow"><div class="item-title">${esc(c.q)}</div><div class="item-sub">${esc(c.a)}</div></div>
+    <div class="grow"><div class="item-title">${esc(c.q)}</div><div class="item-sub">${esc(c.a)}</div>
+      ${c.expl !== null ? `<div class="item-sub small">${t('lastExpl', { p: Math.round(c.expl * 100) })}</div>` : ''}</div>
+    ${c.points.length ? `<button class="ghost" data-a="explStart" data-kind="card" data-id="${c.id}"
+       aria-label="${esc(t('explain') + ': ' + c.q)}">${icon('bulb')} ${t('explain')}</button>` : ''}
     ${c.a ? '' : `<span class="chip t-red">${t('noAnswer')}</span>`}
     <span class="chip">${esc(c.deck)}</span>
     <span class="dots" role="img" aria-label="${t('box')} ${c.box}" title="${t('box')} ${c.box}">
@@ -1292,6 +1328,7 @@ function editRow(c) {
       ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">
         <label class="check"><input type="checkbox" name="noimg"> ${t('removeImg')}</label>` : ''}
     </div>
+    <label style="margin-bottom:10px">${t('points')}<textarea name="points" rows="3" style="min-height:72px">${esc(c.points.join('\n'))}</textarea></label>
     <div class="row">
       <button>${icon('check')} ${t('save')}</button>
       <button type="button" class="ghost" data-a="cancelEdit">${t('cancel')}</button>
@@ -1376,6 +1413,49 @@ function subjectsHtml(list = subjectMinutes(S.log)) {
       <div class="card-head" style="margin-bottom:8px"><span class="item-title">${esc(x.subject)}</span>
         <span class="small muted">${fmtMin(x.m)}</span></div>
       ${bar(Math.round(x.m / max * 100), x.subject)}</div></li>`).join('')}</ul>`;
+}
+
+// Erklär-Modus (Feynman): Frage → eigene Erklärung schreiben → Kernpunkte abhaken → Ergebnis
+function explainView() {
+  const isCard = explain.kind === 'card';
+  const item = (isCard ? S.cards : S.notes).find(x => x.id === explain.id);
+  if (!item) { explain = null; return VIEWS[tab](); } // wurde inzwischen gelöscht
+  const question = isCard ? item.q : (item.t || t('untitled'));
+  let bottom = '';
+  if (explain.result) {
+    // Ergebnis anzeigen
+    const r = explain.result;
+    const rating = feynmanRating(r.score);
+    const msg = !isCard ? '' : rating === 'again' ? t('explAgain') : rating === 'good' ? t('explGood') : t('explMid');
+    bottom = `<div class="feedback ${r.score >= 0.5 ? 'ok' : 'bad'}">
+        <span><b>${t('explScore', { s: r.ticked, n: r.total, p: Math.round(r.score * 100) })}</b> ${msg}</span>
+        <button data-a="explCancel" id="explBack">${t('back')}</button></div>`;
+  } else if (explain.revealed) {
+    // Kernpunkte zum Abhaken
+    const points = item.points.map((p, i) => `<li><label class="check">
+        <input type="checkbox" id="point-${i}" data-c="tickPoint" data-n="${i}" ${explain.ticked[i] ? 'checked' : ''}
+               aria-label="${esc(p + ' – ' + t('mentioned'))}">
+        <span>${esc(p)}</span></label></li>`).join('');
+    bottom = `<h2 style="margin-top:20px">${t('pointsTitle')}</h2>
+      <ul class="list">${points}</ul>
+      ${isCard && item.a ? `<p class="small muted" style="margin-top:14px">${t('refAnswer')}: ${esc(item.a)}</p>` : ''}
+      <button data-a="explFinish" style="margin-top:14px">${icon('check')} ${t('finish')}</button>`;
+  } else {
+    bottom = `<div class="row" style="margin-top:14px">
+        <button data-a="explReveal">${t('showPoints')}</button>
+        <button class="ghost" data-a="explCancel">${t('cancel')}</button></div>`;
+  }
+  return `${pageHead(t('explainTitle'), t('explainHint'))}
+    <section class="card flash">
+      ${isCard ? cardImg(item.id) : ''}
+      <p class="label">${isCard ? t('question') : t('title')}</p>
+      <p class="q">${esc(question)}</p>
+    </section>
+    <section class="card">
+      <label>${t('yourWords')}
+        <textarea id="explText" ${explain.revealed ? 'readonly' : ''}>${esc(explain.text)}</textarea></label>
+      ${bottom}
+    </section>`;
 }
 
 // Lernsitzung (Karteikarten-Modus)
@@ -1476,6 +1556,7 @@ function render() {
 
 function setTab(k) {
   tab = k;
+  explain = null; // Erklär-Modus beim Wechsel des Tabs beenden
   render();
   document.getElementById('tab-' + k).focus();
 }
@@ -1514,7 +1595,7 @@ const A = {
     const deck = SAMPLE_DECKS[sampleIdx];
     const incoming = deck.cards.map(([q, a]) => ({ q, a, deck: deck.name }));
     const fresh = onlyNew(S.cards, incoming); // keine doppelten Karten
-    fresh.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '' }));
+    fresh.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '', points: [], expl: null }));
     alert(t('imported', { n: fresh.length }));
   },
   calMove(el) {
@@ -1549,9 +1630,34 @@ const A = {
   nextQ() { quiz.i++; quiz.picked = null; },
   addNote(el) {
     // data-v="cornell" → Cornell-Notiz, sonst freie Notiz
-    S.notes.unshift({ id: uid(), type: el.dataset.v === 'cornell' ? 'cornell' : 'free', t: '', x: '', cue: '', body: '', sum: '' });
+    S.notes.unshift({ id: uid(), type: el.dataset.v === 'cornell' ? 'cornell' : 'free', t: '', x: '', cue: '', body: '', sum: '',
+      points: [], expl: null });
     focusAfter('firstNote');
   },
+  // ----- Erklär-Modus -----
+  explStart(el) {
+    const kind = el.dataset.kind;
+    const item = (kind === 'card' ? S.cards : S.notes).find(x => x.id === el.dataset.id);
+    explain = { kind, id: item.id, text: '', revealed: false, ticked: item.points.map(() => false), result: null };
+    focusAfter('explText');
+  },
+  explReveal() { explain.revealed = true; focusAfter('point-0'); },
+  explFinish() {
+    const list = explain.kind === 'card' ? S.cards : S.notes;
+    const item = list.find(x => x.id === explain.id);
+    const ticked = explain.ticked.filter(Boolean).length;
+    const score = feynmanScore(ticked, item.points.length);
+    if (explain.kind === 'card') {
+      S.cards = S.cards.map(c => (c.id === item.id ? applyFeynman(c, score, today()) : c));
+      todayLog().c++; // zählt wie eine Wiederholung
+    } else {
+      item.expl = score; // Notizen haben kein Fach, nur das Ergebnis wird gespeichert
+    }
+    explain.result = { ticked, total: item.points.length, score };
+    announce(t('explScore', { s: ticked, n: item.points.length, p: Math.round(score * 100) }));
+    focusAfter('explBack');
+  },
+  explCancel() { explain = null; },
   noteType(el) {
     const note = S.notes.find(n => n.id === el.dataset.id);
     note.type = el.dataset.v; // die Texte beider Arten bleiben gespeichert
@@ -1560,7 +1666,7 @@ const A = {
     const note = S.notes.find(n => n.id === el.dataset.id);
     if (!note.cue.trim()) { alert(t('toCardsNone')); return; } // noch keine Fragen geschrieben
     const fresh = onlyNew(S.cards, cueToCards(note, t('untitled'))); // keine doppelten Karten
-    fresh.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '' }));
+    fresh.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '', points: [], expl: null }));
     alert(t('toCardsDone', { n: fresh.length }));
   },
   delNote(el) { S.notes = S.notes.filter(n => n.id !== el.dataset.id); },
@@ -1592,7 +1698,8 @@ const FORMS = {
   async addCard(f) {
     const img = await imageFrom(f);
     S.cards.push({ id: uid(), q: f.get('q').trim(), a: f.get('a').trim(),
-      deck: f.get('deck').trim() || t('defDeck'), box: 0, due: today(), img });
+      deck: f.get('deck').trim() || t('defDeck'), box: 0, due: today(), img,
+      points: parsePoints(f.get('points')), expl: null });
     focusAfter('cardQ'); // gleich die nächste Karte eintippen
   },
   async saveCard(f, form) {
@@ -1602,7 +1709,8 @@ const FORMS = {
     const newImg = await imageFrom(f);
     if (newImg) img = newImg;
     S.cards = S.cards.map(c => (c.id === id
-      ? { ...c, q: f.get('q').trim(), a: f.get('a').trim(), deck: f.get('deck').trim() || t('defDeck'), img }
+      ? { ...c, q: f.get('q').trim(), a: f.get('a').trim(), deck: f.get('deck').trim() || t('defDeck'), img,
+          points: parsePoints(f.get('points')) }
       : c));
     editId = null;
   },
@@ -1622,6 +1730,7 @@ const CHANGES = {
   goal(el) { S.goal = Math.max(1, Number(el.value) || 20); },
   deckFilter(el) { cardFilter.deck = el.value; },
   sampleSel(el) { sampleIdx = Number(el.value); },
+  tickPoint(el) { explain.ticked[Number(el.dataset.n)] = el.checked; },
   focusMin(el) {
     S.focusMin = Number(el.value);
     if (!timer.running) { timer.mode = 'study'; timer.left = phaseSec(); }
@@ -1638,7 +1747,7 @@ const CHANGES = {
   importCSV(el) {
     readFile(el, text => {
       const list = cardsFromCSV(text, t('defDeck'));
-      list.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today() }));
+      list.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '', points: [], expl: null }));
       alert(t('imported', { n: list.length }));
     });
   }
@@ -1680,6 +1789,8 @@ document.addEventListener('change', e => {
 // (sonst würde der Cursor beim Tippen springen).
 document.addEventListener('input', e => {
   const el = e.target;
+  // Erklär-Modus: Text nur merken (nicht neu zeichnen, sonst springt der Cursor)
+  if (el.id === 'explText') { explain.text = el.value; return; }
   // Kartensuche: nur die Liste neu zeichnen, damit das Suchfeld den Fokus behält
   if (el.id === 'cardSearch') {
     cardFilter.text = el.value;
@@ -1688,6 +1799,7 @@ document.addEventListener('input', e => {
   }
   const note = S.notes.find(n => n.id === el.dataset.id);
   if (!note) return;
+  if (el.dataset.i === 'notePoints') { note.points = parsePoints(el.value); save(); return; }
   // data-i sagt, welches Feld der Notiz geändert wurde
   const FIELDS = { noteT: 't', noteX: 'x', noteCue: 'cue', noteBody: 'body', noteSum: 'sum' };
   const field = FIELDS[el.dataset.i];

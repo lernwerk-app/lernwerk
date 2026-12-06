@@ -249,7 +249,7 @@ test('Migration: Epochen fehlen in alten Daten → leere Liste; vertauschte Date
   const s = L.migrate({ epochen: [{ name: 'X', from: '2026-12-20', to: '2026-12-01' }, { name: 'ohne Datum' }] }, '2026-12-06');
   assert.equal(s.epochen.length, 1);
   assert.deepEqual([s.epochen[0].from, s.epochen[0].to], ['2026-12-01', '2026-12-20']);
-  assert.equal(s.v, 4);
+  assert.equal(s.v, 5);
 });
 
 test('Cornell: jede Zeile der Stichwörter wird eine Karte ohne Antwort', () => {
@@ -273,7 +273,31 @@ test('Karten ohne Antwort: bleiben gespeichert, werden aber nicht gelernt und ni
 
 test('Migration: alte Notizen werden "free", Cornell-Felder bleiben erhalten', () => {
   const s = L.migrate({ notes: [{ id: 'a', t: 'Alt', x: 'Text' }, { id: 'b', type: 'cornell', t: 'C', cue: 'F?', body: 'B', sum: 'S' }] }, '2026-12-06');
-  assert.deepEqual(s.notes[0], { id: 'a', type: 'free', t: 'Alt', x: 'Text', cue: '', body: '', sum: '' });
+  assert.deepEqual(s.notes[0], { id: 'a', type: 'free', t: 'Alt', x: 'Text', cue: '', body: '', sum: '', points: [], expl: null });
   assert.deepEqual([s.notes[1].type, s.notes[1].cue, s.notes[1].body, s.notes[1].sum], ['cornell', 'F?', 'B', 'S']);
-  assert.equal(s.v, 4);
+  assert.equal(s.v, 5);
+});
+
+test('Erklär-Modus: Kernpunkte aus Text, Ergebnis berechnen', () => {
+  assert.deepEqual(L.parsePoints('  DNA im Zellkern \n\nHülle mit Poren\n'), ['DNA im Zellkern', 'Hülle mit Poren']);
+  assert.deepEqual(L.parsePoints(''), []);
+  assert.equal(L.feynmanScore(2, 3), 0.67);
+  assert.equal(L.feynmanScore(0, 4), 0);
+  assert.equal(L.feynmanScore(0, 0), null); // ohne Kernpunkte kein Ergebnis
+});
+
+test('Erklär-Modus: wenig → Fach 0, viel → Fach +1, Mitte → Fach bleibt', () => {
+  const day = '2026-12-06';
+  const card = { id: 'k', q: 'Zellkern?', a: 'DNA', box: 2, due: '2026-12-01' };
+  assert.deepEqual(L.applyFeynman(card, 0.25, day), { ...card, box: 0, due: day, expl: 0.25 });
+  assert.deepEqual(L.applyFeynman(card, 1, day), { ...card, box: 3, due: '2026-12-13', expl: 1 });
+  assert.deepEqual(L.applyFeynman(card, 0.67, day), { ...card, expl: 0.67 });
+  assert.equal(L.feynmanRating(0.5), null);
+  assert.equal(L.feynmanRating(0.8), 'good');
+});
+
+test('Migration: Karten bekommen points und expl', () => {
+  const s = L.migrate({ cards: [{ q: 'a', a: 'b' }, { q: 'c', a: 'd', points: ['x', 'y'], expl: 0.5 }] }, '2026-12-06');
+  assert.deepEqual([s.cards[0].points, s.cards[0].expl], [[], null]);
+  assert.deepEqual([s.cards[1].points, s.cards[1].expl], [['x', 'y'], 0.5]);
 });

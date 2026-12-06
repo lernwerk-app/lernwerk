@@ -366,6 +366,36 @@ function cueToCards(note, defaultDeck) {
   return [...new Set(lines)].map(q => ({ q, a: '', deck })); // Set: gleiche Zeile nur einmal
 }
 
+/* ---------- Erklär-Modus (Feynman-Methode, ohne KI) ----------
+   Man erklärt eine Karte in eigenen Worten und hakt danach ab, welche
+   selbst notierten Kernpunkte man erwähnt hat. */
+
+// Text → Liste von Kernpunkten (eine Zeile = ein Punkt, leere Zeilen weg)
+function parsePoints(text) {
+  return String(text || '').split('\n').map(line => line.trim()).filter(line => line !== '');
+}
+
+// Anteil der abgehakten Punkte (0 bis 1, auf 2 Stellen gerundet); ohne Punkte → null
+function feynmanScore(ticked, total) {
+  if (!total) return null;
+  return Math.round(ticked / total * 100) / 100;
+}
+
+// Wie wirkt das Ergebnis auf die Karte? Wenig erwähnt → wie "Nochmal",
+// fast alles → wie "Gut", dazwischen bleibt das Fach gleich.
+function feynmanRating(score) {
+  if (score < 0.5) return 'again';
+  if (score >= 0.8) return 'good';
+  return null;
+}
+
+// Neue Karte mit gespeichertem Ergebnis (expl) und ggf. neuem Fach
+function applyFeynman(card, score, todayIso) {
+  const rating = feynmanRating(score);
+  const rated = rating ? rateCard(card, rating, todayIso) : card;
+  return { ...rated, expl: score };
+}
+
 /* ---------- Beispiel-Stapel ---------- */
 
 // Nur die Karten zurückgeben, die es noch nicht gibt (gleiche Frage im gleichen Stapel)
@@ -384,7 +414,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 4, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort)
+    v: 5, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -401,7 +431,10 @@ function migrate(raw, todayIso) {
       box: Math.min(5, Math.max(0, Number(c.box) || 0)),
       due: typeof c.due === 'string' ? c.due : todayIso,
       // Bild nur übernehmen, wenn es wirklich ein eingebettetes Bild ist (Sicherheit)
-      img: typeof c.img === 'string' && c.img.startsWith('data:image/') ? c.img : ''
+      img: typeof c.img === 'string' && c.img.startsWith('data:image/') ? c.img : '',
+      // Version 5: Kernpunkte für den Erklär-Modus und das letzte Ergebnis (0–1 oder null)
+      points: list(c.points).map(String),
+      expl: typeof c.expl === 'number' ? c.expl : null
     })),
     tasks: list(d.tasks).map(t => ({ id: t.id || uid(), t: String(t.t || ''), d: t.d || todayIso, done: !!t.done })),
     // Notizen: type 'free' (nur Text x) oder 'cornell' (cue = Stichwörter/Fragen, body = Notizen,
@@ -413,7 +446,9 @@ function migrate(raw, todayIso) {
       x: String(n.x || ''),
       cue: String(n.cue || ''),
       body: String(n.body || ''),
-      sum: String(n.sum || '')
+      sum: String(n.sum || ''),
+      points: list(n.points).map(String),
+      expl: typeof n.expl === 'number' ? n.expl : null
     })),
     exams: list(d.exams).map(e => ({ id: e.id || uid(), t: String(e.t || ''), d: e.d || todayIso, deck: e.deck || '' })),
     // Neu in Version 3: Epochen. Fehlt das Feld (alte Daten), gibt es eine leere Liste.
@@ -435,6 +470,6 @@ if (typeof module !== 'undefined') {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
-    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards, parsePoints, feynmanScore, feynmanRating, applyFeynman
   };
 }

@@ -131,6 +131,25 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   await p.click('[data-a=stopStudy]');
   await shot('8-epoche');
 
+  // Erklär-Modus (Feynman): Kernpunkte an einer Karte, 1 von 3 abgehakt → Fach 0
+  await p.click('#tab-cards');
+  await p.fill('#cardQ', 'Was ist Photosynthese?'); await p.fill('input[name=a]', 'Licht → Zucker');
+  await p.fill('input[name=deck]', 'Bio');
+  await p.fill('form[data-f=addCard] textarea[name=points]', 'Licht\nCO2 und Wasser\nZucker und Sauerstoff');
+  await p.click('form[data-f=addCard] button');
+  await p.click('[data-a=explStart]');
+  console.log('Fokus im Erklärfeld:', await p.evaluate(() => document.activeElement.id));
+  await p.fill('#explText', 'Pflanzen machen aus Licht Energie');
+  await p.click('[data-a=explReveal]');
+  console.log('Kernpunkte zum Abhaken:', await p.locator('[data-c=tickPoint]').count(), '| Text bleibt:', await p.inputValue('#explText'));
+  await p.check('#point-0');
+  await p.click('[data-a=explFinish]');
+  console.log('Ergebnis:', await p.locator('main .feedback').innerText());
+  await shot('10-erklaeren');
+  await p.click('#explBack');
+  const ex = await p.evaluate(() => JSON.parse(localStorage.lernapp).cards.find(c => c.q === 'Was ist Photosynthese?'));
+  console.log('Karte gespeichert: expl', ex.expl, '| box', ex.box, '| Punkte', ex.points.length, '| Anzeige:', await p.locator('#cardList').innerText().then(x => x.includes('Zuletzt erklärt: 33 %')));
+
   // Fokus: 90 Minuten, Fach, Abbrechen zählt
   await p.click('#tab-focus');
   await p.selectOption('#focusMin', '90');
