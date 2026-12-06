@@ -305,6 +305,15 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .note input { font: 700 1.1rem var(--display); }
 .note input:hover, .note textarea:hover { background: var(--soft); }
 
+/* Cornell: links Stichwörter, rechts Notizen, unten Zusammenfassung */
+.wide-note { grid-column: 1 / -1; } /* Cornell-Notiz nimmt die ganze Breite */
+.note-top .seg { flex-shrink: 0; }
+.cornell { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.cornell .c-sum { grid-column: 1 / -1; }
+.cornell textarea { border-color: var(--line); background: var(--card); margin-top: 6px; }
+.cornell .c-cue textarea { background: var(--soft); }
+.cornell .c-sum textarea { min-height: 90px; }
+
 /* ===== Diagramm ===== */
 .chart { display: flex; gap: 10px; align-items: flex-end; height: 180px; list-style: none; margin: 0; padding: 0; }
 .chart li { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; font-size: .78rem; color: var(--muted); }
@@ -427,6 +436,8 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   .flash { padding: 28px 16px; min-height: 200px; }
   .flash .q { font-size: 1.3rem; }
   .day { min-height: 48px; padding: 4px; }
+  .cornell { grid-template-columns: 1fr; } /* schmal: Felder untereinander */
+  .note-top { flex-wrap: wrap; }
   .day .num { width: 22px; height: 22px; font-size: .85rem; }
   .cal-head .ghost:not(.icon-btn) { display: none; } /* "Heute"-Button auf dem Handy ausblenden, Platz sparen */
 }
@@ -524,6 +535,11 @@ const T = {
     from: 'Von', to: 'Bis', noDeck: 'Kein Stapel', noEpochs: 'Noch keine Epochen.',
     epCurrent: 'Aktuell', epUpcoming: 'Geplant', epDone: 'Abgeschlossen', epNow: 'Aktuelle Epoche',
     epLastDay: 'letzter Tag', epDeckFirst: 'Karten aus „{d}“ kommen beim Lernen zuerst.', legendEpoch: 'Epoche',
+    noteFree: 'Frei', noteCornell: 'Cornell', noteType: 'Notiz-Art', newCornell: 'Neue Cornell-Notiz',
+    cue: 'Stichwörter / Fragen', cuePh: 'Eine Frage pro Zeile', body: 'Notizen', sum: 'Zusammenfassung',
+    toCards: 'Fragen in Karten umwandeln', toCardsDone: '{n} Karten erstellt. Ergänze die Antworten im Tab „Karten“.',
+    toCardsNone: 'Schreib zuerst Fragen in das linke Feld (eine pro Zeile).', noAnswer: 'Antwort fehlt',
+    noAnswerN: '{n} Karten ohne Antwort – bitte ergänzen (Stift-Symbol).', noAnswerN1: '1 Karte ohne Antwort – bitte ergänzen (Stift-Symbol).',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -585,6 +601,11 @@ const T = {
     from: 'From', to: 'To', noDeck: 'No deck', noEpochs: 'No blocks yet.',
     epCurrent: 'Current', epUpcoming: 'Planned', epDone: 'Finished', epNow: 'Current block',
     epLastDay: 'last day', epDeckFirst: 'Cards from “{d}” come first when you study.', legendEpoch: 'Block',
+    noteFree: 'Free', noteCornell: 'Cornell', noteType: 'Note type', newCornell: 'New Cornell note',
+    cue: 'Cues / questions', cuePh: 'One question per line', body: 'Notes', sum: 'Summary',
+    toCards: 'Turn questions into cards', toCardsDone: '{n} cards created. Add the answers in the “Cards” tab.',
+    toCardsNone: 'First write questions in the left field (one per line).', noAnswer: 'Answer missing',
+    noAnswerN: '{n} cards without an answer – please add them (pencil icon).', noAnswerN1: '1 card without an answer – please add it (pencil icon).',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -646,6 +667,11 @@ const T = {
     from: 'Du', to: 'Au', noDeck: 'Aucun paquet', noEpochs: 'Pas encore de périodes.',
     epCurrent: 'En cours', epUpcoming: 'Prévue', epDone: 'Terminée', epNow: 'Période en cours',
     epLastDay: 'dernier jour', epDeckFirst: 'Les cartes de « {d} » passent en premier.', legendEpoch: 'Période',
+    noteFree: 'Libre', noteCornell: 'Cornell', noteType: 'Type de note', newCornell: 'Nouvelle note Cornell',
+    cue: 'Mots-clés / questions', cuePh: 'Une question par ligne', body: 'Notes', sum: 'Résumé',
+    toCards: 'Transformer les questions en cartes', toCardsDone: '{n} cartes créées. Complète les réponses dans l’onglet « Cartes ».',
+    toCardsNone: 'Écris d’abord des questions dans le champ de gauche (une par ligne).', noAnswer: 'Réponse manquante',
+    noAnswerN: '{n} cartes sans réponse – complète-les (icône crayon).', noAnswerN1: '1 carte sans réponse – complète-la (icône crayon).',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -866,6 +892,7 @@ const VIEWS = {
       </div>
       <section class="card">
         <div class="card-head"><h2>${t('allCards')}</h2><span class="chip">${S.cards.length}</span></div>
+        ${noAnswerHint()}
         ${S.cards.length ? `
           <div class="filters">
             <input type="search" id="cardSearch" value="${esc(cardFilter.text)}" placeholder="${t('search')}" aria-label="${t('search')}">
@@ -925,16 +952,36 @@ const VIEWS = {
   },
 
   notes() {
-    const list = S.notes.map((n, i) => `
-      <section class="card note">
+    const list = S.notes.map((n, i) => {
+      const cornell = n.type === 'cornell';
+      // Umschalter Frei / Cornell für jede Notiz
+      const seg = `<div class="seg" role="group" aria-label="${t('noteType')}">
+        <button class="${cornell ? '' : 'on'}" data-a="noteType" data-id="${n.id}" data-v="free" aria-pressed="${!cornell}">${t('noteFree')}</button>
+        <button class="${cornell ? 'on' : ''}" data-a="noteType" data-id="${n.id}" data-v="cornell" aria-pressed="${cornell}">${t('noteCornell')}</button>
+      </div>`;
+      const fields = cornell
+        ? `<div class="cornell">
+            <label class="c-cue">${t('cue')}<textarea data-i="noteCue" data-id="${n.id}" placeholder="${t('cuePh')}">${esc(n.cue)}</textarea></label>
+            <label class="c-body">${t('body')}<textarea data-i="noteBody" data-id="${n.id}">${esc(n.body)}</textarea></label>
+            <label class="c-sum">${t('sum')}<textarea data-i="noteSum" data-id="${n.id}">${esc(n.sum)}</textarea></label>
+          </div>
+          <div><button class="ghost" data-a="cueToCards" data-id="${n.id}">${icon('cards')} ${t('toCards')}</button></div>`
+        : `<textarea data-i="noteX" data-id="${n.id}" aria-label="${t('text')}" placeholder="${t('text')} …">${esc(n.x)}</textarea>`;
+      return `
+      <section class="card note ${cornell ? 'wide-note' : ''}">
         <div class="note-top">
           <input data-i="noteT" data-id="${n.id}" value="${esc(n.t)}" placeholder="${t('untitled')}"
                  aria-label="${t('title')}" ${i === 0 ? 'id="firstNote"' : ''}>
+          ${seg}
           ${delBtn('delNote', n.id, n.t || t('untitled'))}
         </div>
-        <textarea data-i="noteX" data-id="${n.id}" aria-label="${t('text')}" placeholder="${t('text')} …">${esc(n.x)}</textarea>
-      </section>`).join('');
-    return `${pageHead(t('tab_notes'), t('sub_notes'), `<button data-a="addNote">${icon('plus')} ${t('newNote')}</button>`)}
+        ${fields}
+      </section>`;
+    }).join('');
+    const buttons = `<div class="row">
+      <button class="ghost" data-a="addNote" data-v="cornell">${icon('plus')} ${t('newCornell')}</button>
+      <button data-a="addNote">${icon('plus')} ${t('newNote')}</button></div>`;
+    return `${pageHead(t('tab_notes'), t('sub_notes'), buttons)}
       ${list ? `<div class="grid cols-2">${list}</div>` : `<section class="card">${empty('notes', t('noNotes'))}</section>`}`;
   },
 
@@ -1198,6 +1245,12 @@ function cardImg(id) {
   return card && card.img ? `<img class="card-img" src="${esc(card.img)}" alt="${t('imgAlt')}">` : '';
 }
 
+// Hinweis, wenn Karten ohne Antwort existieren (z. B. aus Cornell-Notizen)
+function noAnswerHint() {
+  const n = S.cards.filter(c => !c.a.trim()).length;
+  return n ? `<p class="feedback bad" style="margin:0 0 14px">${t('noAnswerN', { n })}</p>` : '';
+}
+
 // Kartenliste mit Suche und Stapel-Filter.
 // Eigene Funktion, damit die Suche beim Tippen NUR die Liste neu zeichnet.
 function cardListHtml() {
@@ -1213,6 +1266,7 @@ function cardRow(c) {
   return `<li>
     ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">` : ''}
     <div class="grow"><div class="item-title">${esc(c.q)}</div><div class="item-sub">${esc(c.a)}</div></div>
+    ${c.a ? '' : `<span class="chip t-red">${t('noAnswer')}</span>`}
     <span class="chip">${esc(c.deck)}</span>
     <span class="dots" role="img" aria-label="${t('box')} ${c.box}" title="${t('box')} ${c.box}">
       ${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.box ? 'on' : ''}"></i>`).join('')}</span>
@@ -1489,7 +1543,22 @@ const A = {
     focusAfter('nextQ');
   },
   nextQ() { quiz.i++; quiz.picked = null; },
-  addNote() { S.notes.unshift({ id: uid(), t: '', x: '' }); focusAfter('firstNote'); },
+  addNote(el) {
+    // data-v="cornell" → Cornell-Notiz, sonst freie Notiz
+    S.notes.unshift({ id: uid(), type: el.dataset.v === 'cornell' ? 'cornell' : 'free', t: '', x: '', cue: '', body: '', sum: '' });
+    focusAfter('firstNote');
+  },
+  noteType(el) {
+    const note = S.notes.find(n => n.id === el.dataset.id);
+    note.type = el.dataset.v; // die Texte beider Arten bleiben gespeichert
+  },
+  cueToCards(el) {
+    const note = S.notes.find(n => n.id === el.dataset.id);
+    if (!note.cue.trim()) { alert(t('toCardsNone')); return; } // noch keine Fragen geschrieben
+    const fresh = onlyNew(S.cards, cueToCards(note, t('untitled'))); // keine doppelten Karten
+    fresh.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '' }));
+    alert(t('toCardsDone', { n: fresh.length }));
+  },
   delNote(el) { S.notes = S.notes.filter(n => n.id !== el.dataset.id); },
   delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
   delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
@@ -1615,8 +1684,10 @@ document.addEventListener('input', e => {
   }
   const note = S.notes.find(n => n.id === el.dataset.id);
   if (!note) return;
-  if (el.dataset.i === 'noteT') note.t = el.value;
-  if (el.dataset.i === 'noteX') note.x = el.value;
+  // data-i sagt, welches Feld der Notiz geändert wurde
+  const FIELDS = { noteT: 't', noteX: 'x', noteCue: 'cue', noteBody: 'body', noteSum: 'sum' };
+  const field = FIELDS[el.dataset.i];
+  if (field) note[field] = el.value;
   save();
 });
 

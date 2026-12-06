@@ -48,7 +48,7 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   console.log('Quiz:', await p.locator('main .q').innerText());
 
   // Notiz, Prüfung, Aufgabe
-  await p.click('#tab-notes'); await p.click('[data-a=addNote]');
+  await p.click('#tab-notes'); await p.click('[data-a=addNote]:not([data-v])');
   await p.fill('[data-i=noteT]', 'Bio'); await p.fill('[data-i=noteX]', 'Zelle');
   await p.click('#tab-exam');
   await p.fill('input[name=t]', 'Englisch-Arbeit'); await p.fill('input[name=d]', '2026-12-16');
@@ -97,6 +97,25 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   console.log('Punkte heute:', await p.locator('.day.today .marks i').count());
   await shot('6-kalender');
 
+  // Cornell-Notiz: Fragen → Karten ohne Antwort, die nicht gelernt werden
+  await p.click('#tab-notes');
+  await p.click('[data-a=addNote][data-v=cornell]');
+  await p.fill('#firstNote', 'Bio Zelle');
+  await p.fill('[data-i=noteCue] >> nth=0', 'Was ist ein Zellkern?\nWas machen Ribosomen?');
+  await p.fill('[data-i=noteBody] >> nth=0', 'Zellkern enthält DNA');
+  await p.fill('[data-i=noteSum] >> nth=0', 'Zelle = kleinste Einheit');
+  await p.click('[data-a=cueToCards] >> nth=0');
+  await p.click('[data-a=cueToCards] >> nth=0'); // zweimal → keine Doppelten
+  await shot('9-cornell');
+  const st = await p.evaluate(() => ({
+    neu: S.cards.filter(c => c.deck === 'Bio Zelle').length,
+    ohneAntwortFaellig: dueCards(S.cards, today()).some(c => c.a === ''),
+    notiz: JSON.parse(localStorage.lernapp).notes[0]
+  }));
+  console.log('Cornell-Karten:', st.neu, '| ohne Antwort im Lernstapel:', st.ohneAntwortFaellig, '| Notiz gespeichert:', st.notiz.type, st.notiz.sum);
+  await p.click('#tab-cards');
+  console.log('Hinweis Karten:', await p.locator('main .feedback.bad').innerText());
+
   // Epoche anlegen (Stapel "Englisch"), dann: Heute-Karte, Kalender-Band, Lernreihenfolge
   await p.click('#tab-plan');
   await p.fill('form[data-f=addEpoch] input[name=name]', 'Englisch: Vokabeln');
@@ -132,7 +151,7 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
 
   // Daten bleiben nach Neuladen erhalten
   await p.reload();
-  console.log('Notiz nach Neuladen:', await p.evaluate(() => JSON.parse(localStorage.lernapp).notes[0].x));
+  console.log('Notiz nach Neuladen:', await p.evaluate(() => JSON.parse(localStorage.lernapp).notes.find(n => n.t === 'Bio').x));
 
   // Offline: Service Worker muss die App ausliefern (nur über http möglich)
   if (URL.startsWith('http')) {

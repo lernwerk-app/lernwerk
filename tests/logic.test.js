@@ -29,7 +29,7 @@ test('Lernkartei: Gut = ein Fach weiter, Leicht = zwei, Nochmal = Fach 0', () =>
 });
 
 test('Lernkartei: nur fällige Karten werden gelernt', () => {
-  const cards = [{ due: '2026-12-01' }, { due: '2026-12-06' }, { due: '2026-12-07' }];
+  const cards = [{ a: 'x', due: '2026-12-01' }, { a: 'x', due: '2026-12-06' }, { a: 'x', due: '2026-12-07' }];
   assert.equal(L.dueCards(cards, '2026-12-06').length, 2);
 });
 
@@ -149,8 +149,8 @@ test('Plan für heute: Karten, Ziel, Aufgaben, Prüfungen und Zeit', () => {
     goal: 10,
     log: { [day]: { c: 4, m: 0 } },
     cards: [
-      { box: 0, due: day, deck: 'Bio' }, { box: 1, due: '2026-12-01', deck: 'Bio' }, // 2 fällig
-      { box: 2, due: '2026-12-09', deck: 'Bio' }, { box: 4, due: '2026-12-20', deck: 'Bio' }
+      { a: 'x', box: 0, due: day, deck: 'Bio' }, { a: 'x', box: 1, due: '2026-12-01', deck: 'Bio' }, // 2 fällig
+      { a: 'x', box: 2, due: '2026-12-09', deck: 'Bio' }, { a: 'x', box: 4, due: '2026-12-20', deck: 'Bio' }
     ],
     tasks: [
       { id: 'a', t: 'alt, offen', d: '2026-12-04', done: false },   // überfällig → dabei
@@ -205,7 +205,7 @@ test('Woche beginnt am Montag', () => {
 test('Kalendertag: Prüfungen, Aufgaben, fällige Karten und Lerntage', () => {
   const day = '2026-12-06';
   const state = {
-    cards: [{ due: '2026-12-01' }, { due: day }, { due: '2026-12-09' }, { due: '2026-12-09' }],
+    cards: [{ a: 'x', due: '2026-12-01' }, { a: 'x', due: day }, { a: 'x', due: '2026-12-09' }, { a: 'x', due: '2026-12-09' }],
     tasks: [{ id: 'a', t: 'HA', d: '2026-12-09', done: false }, { id: 'b', t: 'fertig', d: '2026-12-09', done: true }],
     exams: [{ id: 'e', t: 'Bio', d: '2026-12-09' }],
     log: { '2026-12-01': { c: 5, m: 25 } }
@@ -249,5 +249,31 @@ test('Migration: Epochen fehlen in alten Daten → leere Liste; vertauschte Date
   const s = L.migrate({ epochen: [{ name: 'X', from: '2026-12-20', to: '2026-12-01' }, { name: 'ohne Datum' }] }, '2026-12-06');
   assert.equal(s.epochen.length, 1);
   assert.deepEqual([s.epochen[0].from, s.epochen[0].to], ['2026-12-01', '2026-12-20']);
-  assert.equal(s.v, 3);
+  assert.equal(s.v, 4);
+});
+
+test('Cornell: jede Zeile der Stichwörter wird eine Karte ohne Antwort', () => {
+  const note = { t: 'Bio: Zelle', cue: 'Was ist ein Zellkern?\n\n  Was machen Mitochondrien?  \nWas ist ein Zellkern?\n' };
+  assert.deepEqual(L.cueToCards(note, 'Notiz'), [
+    { q: 'Was ist ein Zellkern?', a: '', deck: 'Bio: Zelle' },
+    { q: 'Was machen Mitochondrien?', a: '', deck: 'Bio: Zelle' }
+  ]);
+  assert.equal(L.cueToCards({ t: '  ', cue: 'Frage' }, 'Notiz')[0].deck, 'Notiz'); // ohne Titel
+  assert.deepEqual(L.cueToCards({ t: 'X', cue: '' }, 'Notiz'), []);
+});
+
+test('Karten ohne Antwort: bleiben gespeichert, werden aber nicht gelernt und nicht abgefragt', () => {
+  const s = L.migrate({ cards: [{ q: 'offen', a: '', due: '2026-12-01' }, { q: '', a: 'x' }] }, '2026-12-06');
+  assert.equal(s.cards.length, 1);          // ohne Frage → weg, ohne Antwort → bleibt
+  assert.equal(L.dueCards(s.cards, '2026-12-06').length, 0);
+  const cards = ['a', 'b', 'c', 'd'].map((a, i) => ({ id: String(i), q: 'F' + i, a })).concat([{ id: 'x', q: 'leer', a: '' }]);
+  const qs = L.makeQuiz(cards, () => 0.3);
+  assert.ok(qs.every(q => q.id !== 'x' && !q.options.includes('')));
+});
+
+test('Migration: alte Notizen werden "free", Cornell-Felder bleiben erhalten', () => {
+  const s = L.migrate({ notes: [{ id: 'a', t: 'Alt', x: 'Text' }, { id: 'b', type: 'cornell', t: 'C', cue: 'F?', body: 'B', sum: 'S' }] }, '2026-12-06');
+  assert.deepEqual(s.notes[0], { id: 'a', type: 'free', t: 'Alt', x: 'Text', cue: '', body: '', sum: '' });
+  assert.deepEqual([s.notes[1].type, s.notes[1].cue, s.notes[1].body, s.notes[1].sum], ['cornell', 'F?', 'B', 'S']);
+  assert.equal(s.v, 4);
 });

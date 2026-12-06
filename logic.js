@@ -65,8 +65,10 @@ function rateCard(card, rating, todayIso) {
 }
 
 // Alle Karten, die heute (oder früher) fällig sind
+// Karten ohne Antwort (z. B. frisch aus einer Cornell-Notiz) sind noch "unfertig"
+// und werden erst gelernt, wenn die Antwort ergänzt ist.
 function dueCards(cards, todayIso) {
-  return cards.filter(c => c.due <= todayIso);
+  return cards.filter(c => c.due <= todayIso && c.a.trim() !== '');
 }
 
 /* ---------- Quiz ---------- */
@@ -85,7 +87,8 @@ function shuffle(list, rnd = Math.random) {
 // Baut bis zu 10 Multiple-Choice-Fragen aus den eigenen Karten.
 // Falsche Antworten (Distraktoren) kommen von anderen Karten.
 // Gibt null zurück, wenn es weniger als 4 verschiedene Antworten gibt.
-function makeQuiz(cards, rnd = Math.random) {
+function makeQuiz(allCards, rnd = Math.random) {
+  const cards = allCards.filter(c => c.a.trim() !== ''); // nur Karten mit Antwort
   const answers = [...new Set(cards.map(c => c.a.trim()))]; // Set = ohne Doppelte
   if (answers.length < 4) return null;
   return shuffle(cards, rnd).slice(0, 10).map(card => {
@@ -308,7 +311,7 @@ function monthGrid(year, month) {
 function calendarDay(state, iso, todayIso) {
   let cards = 0;
   if (iso === todayIso) cards = dueCards(state.cards, todayIso).length;
-  if (iso > todayIso) cards = state.cards.filter(c => c.due === iso).length;
+  if (iso > todayIso) cards = state.cards.filter(c => c.due === iso && c.a.trim() !== '').length;
   const log = state.log[iso] || { c: 0, m: 0 };
   return {
     exams: state.exams.filter(e => e.d === iso),
@@ -352,6 +355,17 @@ function prioritize(cards, deck) {
   return cards.filter(c => c.deck === deck).concat(cards.filter(c => c.deck !== deck));
 }
 
+/* ---------- Cornell-Notizen ---------- */
+
+// Jede nicht leere Zeile im Feld "Stichwörter/Fragen" wird eine Karte.
+// Die Antwort bleibt leer: die Schülerin / der Schüler soll sie selbst formulieren.
+// Stapel = Titel der Notiz (oder defaultDeck, wenn die Notiz keinen Titel hat).
+function cueToCards(note, defaultDeck) {
+  const deck = note.t.trim() || defaultDeck;
+  const lines = note.cue.split('\n').map(line => line.trim()).filter(line => line !== '');
+  return [...new Set(lines)].map(q => ({ q, a: '', deck })); // Set: gleiche Zeile nur einmal
+}
+
 /* ---------- Beispiel-Stapel ---------- */
 
 // Nur die Karten zurückgeben, die es noch nicht gibt (gleiche Frage im gleichen Stapel)
@@ -370,7 +384,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 3, // Versionsnummer des Datenformats (3: Epochen dazu)
+    v: 4, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -378,18 +392,29 @@ function migrate(raw, todayIso) {
     big: !!d.big,
     focusMin: FOCUS_OPTIONS.includes(Number(d.focusMin)) ? Number(d.focusMin) : 25,
     focusSubject: typeof d.focusSubject === 'string' ? d.focusSubject : '',
-    cards: list(d.cards).filter(c => c && c.q && c.a).map(c => ({
+    // Seit Version 4 sind Karten ohne Antwort erlaubt (aus Cornell-Notizen) – die Frage muss aber da sein
+    cards: list(d.cards).filter(c => c && c.q).map(c => ({
       id: c.id || uid(),
       deck: c.deck || 'Allgemein',
       q: String(c.q),
-      a: String(c.a),
+      a: String(c.a || ''),
       box: Math.min(5, Math.max(0, Number(c.box) || 0)),
       due: typeof c.due === 'string' ? c.due : todayIso,
       // Bild nur übernehmen, wenn es wirklich ein eingebettetes Bild ist (Sicherheit)
       img: typeof c.img === 'string' && c.img.startsWith('data:image/') ? c.img : ''
     })),
     tasks: list(d.tasks).map(t => ({ id: t.id || uid(), t: String(t.t || ''), d: t.d || todayIso, done: !!t.done })),
-    notes: list(d.notes).map(n => ({ id: n.id || uid(), t: String(n.t || ''), x: String(n.x || '') })),
+    // Notizen: type 'free' (nur Text x) oder 'cornell' (cue = Stichwörter/Fragen, body = Notizen,
+    // sum = Zusammenfassung). Alle Felder sind immer da, damit beim Umschalten nichts verloren geht.
+    notes: list(d.notes).map(n => ({
+      id: n.id || uid(),
+      type: n.type === 'cornell' ? 'cornell' : 'free',
+      t: String(n.t || ''),
+      x: String(n.x || ''),
+      cue: String(n.cue || ''),
+      body: String(n.body || ''),
+      sum: String(n.sum || '')
+    })),
     exams: list(d.exams).map(e => ({ id: e.id || uid(), t: String(e.t || ''), d: e.d || todayIso, deck: e.deck || '' })),
     // Neu in Version 3: Epochen. Fehlt das Feld (alte Daten), gibt es eine leere Liste.
     // Ist "bis" vor "von", werden die Daten getauscht.
@@ -410,6 +435,6 @@ if (typeof module !== 'undefined') {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
-    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards
   };
 }
