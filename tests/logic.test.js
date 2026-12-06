@@ -1,0 +1,101 @@
+/* Automatische Tests für logic.js
+   Starten mit:  npm test
+   Jeder test() prüft eine Sache. assert.equal(a, b) bricht ab, wenn a ≠ b. */
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const L = require('../logic.js');
+
+// Ein "Zufall", der immer gleich ist → Tests liefern immer dasselbe Ergebnis
+function fakeRandom() {
+  let x = 0.123;
+  return () => (x = (x * 9301 + 0.49297) % 1);
+}
+
+test('Datum: Tage addieren, auch über Monats- und Jahresgrenzen', () => {
+  assert.equal(L.addDays('2026-12-30', 3), '2027-01-02');
+  assert.equal(L.addDays('2026-03-01', -1), '2026-02-28');
+  assert.equal(L.daysBetween('2026-12-06', '2026-12-20'), 14);
+  assert.equal(L.daysBetween('2026-03-28', '2026-03-30'), 2); // Zeitumstellung
+});
+
+test('Lernkartei: Gut = ein Fach weiter, Leicht = zwei, Nochmal = Fach 0', () => {
+  const card = { id: 'x', q: 'Hund', a: 'dog', deck: 'Englisch', box: 1, due: '2026-12-06' };
+  const day = '2026-12-06';
+  assert.deepEqual([L.rateCard(card, 'good', day).box, L.rateCard(card, 'good', day).due], [2, '2026-12-09']);
+  assert.deepEqual([L.rateCard(card, 'easy', day).box, L.rateCard(card, 'easy', day).due], [3, '2026-12-13']);
+  assert.deepEqual([L.rateCard(card, 'again', day).box, L.rateCard(card, 'again', day).due], [0, day]);
+  assert.equal(L.rateCard({ ...card, box: 5 }, 'easy', day).box, 5); // nicht über Fach 5
+  assert.equal(card.box, 1); // Original bleibt unverändert
+});
+
+test('Lernkartei: nur fällige Karten werden gelernt', () => {
+  const cards = [{ due: '2026-12-01' }, { due: '2026-12-06' }, { due: '2026-12-07' }];
+  assert.equal(L.dueCards(cards, '2026-12-06').length, 2);
+});
+
+test('Quiz: braucht mindestens 4 verschiedene Antworten', () => {
+  const three = ['a', 'b', 'b', 'c'].map((a, i) => ({ id: String(i), q: 'F' + i, a }));
+  assert.equal(L.makeQuiz(three), null);
+});
+
+test('Quiz: max. 10 Fragen, 4 Optionen, richtige Antwort ist dabei, keine Doppelten', () => {
+  const cards = Array.from({ length: 15 }, (_, i) => ({ id: String(i), q: 'F' + i, a: 'A' + i }));
+  const qs = L.makeQuiz(cards, fakeRandom());
+  assert.equal(qs.length, 10);
+  for (const q of qs) {
+    assert.equal(q.options.length, 4);
+    assert.ok(q.options.includes(q.a));
+    assert.equal(new Set(q.options).size, 4);
+  }
+});
+
+test('CSV: Semikolon, Kopfzeile, Anführungszeichen und Zeilenumbruch im Feld', () => {
+  const csv = 'Frage;Antwort;Stapel\r\n"Was ist ""H2O""?";Wasser;Chemie\n"Zwei\nZeilen";ok;\n\n';
+  const cards = L.cardsFromCSV(csv, 'Allgemein');
+  assert.equal(cards.length, 2);
+  assert.deepEqual(cards[0], { q: 'Was ist "H2O"?', a: 'Wasser', deck: 'Chemie' });
+  assert.deepEqual(cards[1], { q: 'Zwei\nZeilen', a: 'ok', deck: 'Allgemein' });
+});
+
+test('CSV: Komma als Trennzeichen, Zeilen ohne Antwort werden übersprungen', () => {
+  const cards = L.cardsFromCSV('Hund,dog,Englisch\nnur Frage\n"a, b",c', 'X');
+  assert.deepEqual(cards, [{ q: 'Hund', a: 'dog', deck: 'Englisch' }, { q: 'a, b', a: 'c', deck: 'X' }]);
+});
+
+test('CSV: Export und Import ergeben wieder dieselben Karten', () => {
+  const cards = [{ q: 'a;b', a: 'sagt "hi"', deck: 'D' }, { q: 'x', a: 'y', deck: 'E' }];
+  assert.deepEqual(L.cardsFromCSV(L.cardsToCSV(cards), 'Z'), cards);
+});
+
+test('Serie: zählt Tage in Folge, heute darf noch leer sein', () => {
+  const log = { '2026-12-03': { c: 1, m: 0 }, '2026-12-04': { c: 0, m: 25 }, '2026-12-05': { c: 4, m: 0 } };
+  assert.equal(L.streak(log, '2026-12-06'), 3); // heute noch nichts → ab gestern
+  assert.equal(L.streak({ ...log, '2026-12-06': { c: 2, m: 0 } }, '2026-12-06'), 4);
+  assert.equal(L.streak(log, '2026-12-08'), 0); // Lücke → Serie vorbei
+});
+
+test('Prüfungsplan: unsichere Karten auf die Tage verteilen', () => {
+  const cards = [0, 1, 2, 3, 4].map(box => ({ box, deck: 'Bio' })).concat([{ box: 0, deck: 'Mathe' }]);
+  assert.deepEqual(L.examPlan(cards, { d: '2026-12-08', deck: '' }, '2026-12-06'), { daysLeft: 2, weak: 4, perDay: 2 });
+  assert.equal(L.examPlan(cards, { d: '2026-12-08', deck: 'Bio' }, '2026-12-06').weak, 3);
+  assert.equal(L.examPlan(cards, { d: '2026-12-06', deck: '' }, '2026-12-06').perDay, 4); // Prüfung heute
+});
+
+test('Migration: alte oder kaputte Daten werden ergänzt, nichts geht verloren', () => {
+  const old = { lang: 'en', cards: [{ id: 'k', deck: 'D', q: 'Q', a: 'A', box: 9, due: '2026-01-01' }],
+    tasks: [{ id: 't', t: 'HA', d: '2026-12-07', done: true }], log: { '2026-12-05': { c: 1, m: 0 } }, goal: 30 };
+  const s = L.migrate(old, '2026-12-06');
+  assert.equal(s.lang, 'en');
+  assert.equal(s.cards[0].box, 5); // auf gültigen Bereich begrenzt
+  assert.equal(s.tasks[0].done, true);
+  assert.equal(s.goal, 30);
+  assert.equal(s.name, '');
+  assert.deepEqual(s.exams, []);
+  assert.equal(L.migrate(null, '2026-12-06').lang, 'de');
+});
+
+test('Begrüßung je nach Uhrzeit', () => {
+  assert.equal(L.greetingKey(8), 'morning');
+  assert.equal(L.greetingKey(14), 'day');
+  assert.equal(L.greetingKey(21), 'evening');
+});

@@ -1,0 +1,95 @@
+/* Browser-Test (optional, braucht Playwright):
+   1. Server starten:   python3 -m http.server 8765
+   2. Test starten:     node tests/browser-check.js
+   Ohne Server:         BASE=file:///pfad/zu/lernwerk/index.html node tests/browser-check.js
+                        (dann wird der Offline-Test übersprungen)
+   Klickt sich einmal durch alle Bereiche und meldet Fehler. */
+const { chromium } = require('playwright');
+const URL = process.env.BASE || 'http://localhost:8765/';
+const OUT = process.argv[2] || '.'; // Ordner für Screenshots
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 900, height: 900 } });
+  const p = await ctx.newPage();
+  const errors = [];
+  const external = []; // Anfragen an fremde Server (sollte leer bleiben: Datenschutz)
+  p.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  p.on('pageerror', e => errors.push(e.message));
+  p.on('request', r => { if (!r.url().startsWith(URL)) external.push(r.url()); });
+  p.on('dialog', d => d.accept());
+  const shot = name => p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
+
+  await p.goto(URL);
+  await shot('1-heute');
+
+  // Karten anlegen, eine davon mit HTML-Code (darf nicht ausgeführt werden)
+  await p.click('#tab-cards');
+  const words = [['Hund', 'dog'], ['Katze', 'cat'], ['Haus', 'house'], ['<img src=x onerror=alert(1)>', 'xss'], ['Baum', 'tree']];
+  for (const [q, a] of words) {
+    await p.fill('#cardQ', q);
+    await p.fill('input[name=a]', a);
+    await p.fill('input[name=deck]', 'Englisch');
+    await p.keyboard.press('Enter');
+  }
+  console.log('Karten:', await p.locator('ul.list li').count(), '| eingeschleuste <img>:', await p.locator('main img').count());
+  console.log('Fokus nach Hinzufügen:', await p.evaluate(() => document.activeElement.id));
+
+  // Lernen
+  await p.click('[data-a=startStudy]');
+  await p.click('#showBtn'); await p.click('[data-r=again]');
+  await p.click('#showBtn'); await p.click('[data-r=good]');
+  await shot('2-lernen');
+  await p.click('[data-a=stopStudy]');
+
+  // Quiz
+  await p.click('#tab-quiz'); await p.click('[data-a=startQuiz]');
+  for (let i = 0; i < 5; i++) { await p.click('.options button >> nth=0'); await p.click('#nextQ'); }
+  console.log('Quiz:', await p.locator('main .q').innerText());
+
+  // Notiz, Prüfung, Aufgabe
+  await p.click('#tab-notes'); await p.click('[data-a=addNote]');
+  await p.fill('[data-i=noteT]', 'Bio'); await p.fill('[data-i=noteX]', 'Zelle');
+  await p.click('#tab-exam');
+  await p.fill('input[name=t]', 'Englisch-Arbeit'); await p.fill('input[name=d]', '2026-12-16');
+  await p.selectOption('select[name=deck]', 'Englisch'); await p.click('form button');
+  console.log('Prüfung:', (await p.locator('main ul.list').innerText()).replace(/\n/g, ' | '));
+  await p.click('#tab-plan');
+  await p.fill('input[name=t]', 'Mathe HA'); await p.fill('input[name=d]', '2026-12-01'); await p.click('form button');
+  console.log('Aufgabe:', (await p.locator('main ul.list').innerText()).replace(/\n/g, ' | '));
+  await p.click('[data-c=toggleTask]');
+
+  // Tastatur in der Tab-Leiste
+  await p.focus('#tab-plan'); await p.keyboard.press('ArrowRight');
+  console.log('Nach Pfeil rechts:', await p.evaluate(() => document.activeElement.id));
+  await shot('3-fortschritt');
+
+  // Name und Sprache
+  await p.click('summary'); await p.fill('#nameInput', 'Mila'); await p.press('#nameInput', 'Tab');
+  await p.click('#tab-today'); console.log('Überschrift:', await p.locator('h1').innerText());
+  await p.selectOption('#langSel', 'fr');
+  console.log('Französisch:', await p.locator('h1').innerText(), '|', await p.locator('#tab-today').innerText());
+  await p.selectOption('#langSel', 'de');
+  await p.click('#themeBtn'); await shot('4-dunkel');
+
+  // Daten bleiben nach Neuladen erhalten
+  await p.reload();
+  console.log('Notiz nach Neuladen:', await p.evaluate(() => JSON.parse(localStorage.lernapp).notes[0].x));
+
+  // Offline: Service Worker muss die App ausliefern (nur über http möglich)
+  if (URL.startsWith('http')) {
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload(); await ctx.setOffline(true); await p.reload();
+  console.log('Offline:', await p.locator('h1').innerText(), '| Schrift geladen:', await p.evaluate(() => document.fonts.check('700 16px Syne')));
+  await ctx.setOffline(false);
+  }
+
+  // Handy-Ansicht
+  const m = await browser.newPage({ viewport: { width: 390, height: 800 } });
+  await m.goto(URL);
+  await m.screenshot({ path: `${OUT}/5-handy.png` });
+
+  console.log('Fehler:', errors.length ? errors : 'keine');
+  console.log('Externe Anfragen:', external.length ? external : 'keine');
+  await browser.close();
+})();

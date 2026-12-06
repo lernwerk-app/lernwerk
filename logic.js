@@ -1,0 +1,252 @@
+/* =====================================================================
+   LernWerk – logic.js
+   Hier steht nur die "reine" Logik: Funktionen, die Daten bekommen und
+   Daten zurückgeben. Kein HTML, kein localStorage.
+   Vorteil: Man kann sie mit automatischen Tests prüfen (siehe tests/).
+   Im Browser werden die Funktionen einfach global verfügbar,
+   in Node (für die Tests) über module.exports am Ende der Datei.
+   ===================================================================== */
+
+/* ---------- Datum ----------
+   Wir speichern Daten als Text "JJJJ-MM-TT" (z. B. "2026-12-06").
+   So kann man sie direkt vergleichen: "2026-12-01" < "2026-12-06". */
+
+function pad(n) {
+  return String(n).padStart(2, '0');
+}
+
+// Ein Date-Objekt in "JJJJ-MM-TT" umwandeln (lokale Zeit, nicht UTC!)
+function isoDate(date) {
+  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+}
+
+// "JJJJ-MM-TT" wieder in ein Date-Objekt umwandeln (Mitternacht, lokale Zeit)
+function parseIso(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function today() {
+  return isoDate(new Date());
+}
+
+// n Tage zu einem Datum addieren (n darf auch negativ sein)
+function addDays(iso, n) {
+  const d = parseIso(iso);
+  d.setDate(d.getDate() + n);
+  return isoDate(d);
+}
+
+// Wie viele Tage liegen zwischen a und b? (b später → positive Zahl)
+// Math.round gleicht die Zeitumstellung (23 oder 25 Stunden) aus.
+function daysBetween(a, b) {
+  return Math.round((parseIso(b) - parseIso(a)) / 86400000);
+}
+
+// Eindeutige ID: Zeitstempel + Zufall, beides als kurzer Text
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+/* ---------- Spaced Repetition (Lernkartei) ----------
+   Jede Karte liegt in einem Fach (box) von 0 bis 5.
+   Je höher das Fach, desto länger dauert es bis zur nächsten Wiederholung. */
+
+const INTERVALS = [0, 1, 3, 7, 14, 30]; // Tage bis zur nächsten Wiederholung
+
+// Gibt eine NEUE Karte zurück (die alte wird nicht verändert).
+// rating: 'again' (Nochmal), 'good' (Gut) oder 'easy' (Leicht)
+function rateCard(card, rating, todayIso) {
+  let box;
+  if (rating === 'again') box = 0;
+  else if (rating === 'good') box = Math.min(5, card.box + 1);
+  else box = Math.min(5, card.box + 2); // 'easy'
+  return { ...card, box: box, due: addDays(todayIso, INTERVALS[box]) };
+}
+
+// Alle Karten, die heute (oder früher) fällig sind
+function dueCards(cards, todayIso) {
+  return cards.filter(c => c.due <= todayIso);
+}
+
+/* ---------- Quiz ---------- */
+
+// Fisher-Yates-Mischen. rnd ist austauschbar, damit Tests immer
+// dasselbe Ergebnis bekommen können.
+function shuffle(list, rnd = Math.random) {
+  const a = list.slice(); // Kopie, Original bleibt unverändert
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Baut bis zu 10 Multiple-Choice-Fragen aus den eigenen Karten.
+// Falsche Antworten (Distraktoren) kommen von anderen Karten.
+// Gibt null zurück, wenn es weniger als 4 verschiedene Antworten gibt.
+function makeQuiz(cards, rnd = Math.random) {
+  const answers = [...new Set(cards.map(c => c.a.trim()))]; // Set = ohne Doppelte
+  if (answers.length < 4) return null;
+  return shuffle(cards, rnd).slice(0, 10).map(card => {
+    const right = card.a.trim();
+    const wrong = shuffle(answers.filter(a => a !== right), rnd).slice(0, 3);
+    return { id: card.id, q: card.q, a: right, options: shuffle([right, ...wrong], rnd) };
+  });
+}
+
+/* ---------- CSV ----------
+   Format: Frage;Antwort;Stapel
+   Erlaubt sind ; oder , als Trennzeichen und Felder in "Anführungszeichen"
+   (darin steht "" für ein echtes Anführungszeichen). */
+
+function parseCSV(text) {
+  const firstLine = text.split('\n')[0];
+  const sep = firstLine.includes(';') ? ';' : ',';
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  // Zeichen für Zeichen durchgehen (ein kleiner "Zustandsautomat")
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; } // "" → "
+      else if (ch === '"') inQuotes = false;                         // Ende Zitat
+      else field += ch;                                              // auch \n erlaubt
+    } else if (ch === '"') inQuotes = true;
+    else if (ch === sep) { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (ch !== '\r') field += ch; // \r von Windows-Zeilenenden ignorieren
+  }
+  row.push(field);
+  rows.push(row);
+  // leere Zeilen entfernen
+  return rows.filter(r => r.some(f => f.trim() !== ''));
+}
+
+// Macht aus CSV-Text eine Liste {q, a, deck}. Kopfzeile wird übersprungen.
+function cardsFromCSV(text, defaultDeck) {
+  const rows = parseCSV(text);
+  const head = (rows[0] && rows[0][0] || '').trim().toLowerCase();
+  if (['frage', 'question'].includes(head)) rows.shift();
+  return rows
+    .map(r => ({ q: (r[0] || '').trim(), a: (r[1] || '').trim(), deck: (r[2] || '').trim() || defaultDeck }))
+    .filter(c => c.q && c.a);
+}
+
+function csvField(s) {
+  // Anführungszeichen nur, wenn nötig; " wird zu ""
+  return /[;"\n,]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function cardsToCSV(cards) {
+  const lines = ['Frage;Antwort;Stapel'];
+  cards.forEach(c => lines.push([c.q, c.a, c.deck].map(csvField).join(';')));
+  return lines.join('\n');
+}
+
+/* ---------- Fortschritt ----------
+   log sieht so aus: { "2026-12-06": { c: 12, m: 25 } }
+   c = wiederholte Karten, m = Lernminuten */
+
+function isActive(log, iso) {
+  const day = log[iso];
+  return !!day && (day.c > 0 || day.m > 0);
+}
+
+// Wie viele Tage in Folge wurde gelernt?
+// Wenn heute noch nichts passiert ist, zählt die Serie ab gestern weiter.
+function streak(log, todayIso) {
+  let day = isActive(log, todayIso) ? todayIso : addDays(todayIso, -1);
+  let count = 0;
+  while (isActive(log, day)) {
+    count++;
+    day = addDays(day, -1);
+  }
+  return count;
+}
+
+// Summe über alle Tage, z. B. total(log, 'c') = alle Wiederholungen
+function total(log, key) {
+  return Object.values(log).reduce((sum, d) => sum + (d[key] || 0), 0);
+}
+
+// Die 5 Erfolge: Name + erreicht ja/nein
+function achievements(state, todayIso) {
+  const s = streak(state.log, todayIso);
+  return [
+    { key: 'a1', ok: state.cards.length >= 1 },
+    { key: 'a2', ok: total(state.log, 'c') >= 50 },
+    { key: 'a3', ok: s >= 3 },
+    { key: 'a4', ok: s >= 7 },
+    { key: 'a5', ok: total(state.log, 'm') >= 25 }
+  ];
+}
+
+// Prüfungsplan: Wie viele Karten pro Tag, damit bis zur Prüfung alle
+// "unsicheren" Karten (Fach unter 3) einmal gelernt sind?
+function examPlan(cards, exam, todayIso) {
+  const daysLeft = daysBetween(todayIso, exam.d);
+  const weak = cards.filter(c => c.box < 3 && (!exam.deck || c.deck === exam.deck)).length;
+  const perDay = Math.ceil(weak / Math.max(1, daysLeft));
+  return { daysLeft, weak, perDay };
+}
+
+// Statistik pro Stapel: Anzahl Karten und wie viele schon sicher (Fach 3+)
+function deckStats(cards) {
+  const stats = {};
+  cards.forEach(c => {
+    stats[c.deck] = stats[c.deck] || { deck: c.deck, total: 0, safe: 0 };
+    stats[c.deck].total++;
+    if (c.box >= 3) stats[c.deck].safe++;
+  });
+  return Object.values(stats).sort((x, y) => x.deck.localeCompare(y.deck));
+}
+
+// Begrüßung je nach Uhrzeit
+function greetingKey(hour) {
+  if (hour >= 5 && hour < 11) return 'morning';
+  if (hour >= 11 && hour < 18) return 'day';
+  return 'evening';
+}
+
+/* ---------- Gespeicherte Daten prüfen / ergänzen (Migration) ----------
+   Egal ob die Daten von einer älteren Version, aus einem Backup oder ganz
+   neu sind: migrate() sorgt dafür, dass alle Felder vorhanden sind.
+   So gehen alte Daten beim Update nicht kaputt. */
+
+function migrate(raw, todayIso) {
+  const d = raw && typeof raw === 'object' ? raw : {};
+  const list = x => (Array.isArray(x) ? x : []);
+  return {
+    v: 2, // Versionsnummer des Datenformats
+    lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
+    name: typeof d.name === 'string' ? d.name : '',
+    goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
+    theme: ['auto', 'light', 'dark'].includes(d.theme) ? d.theme : 'auto',
+    big: !!d.big,
+    cards: list(d.cards).filter(c => c && c.q && c.a).map(c => ({
+      id: c.id || uid(),
+      deck: c.deck || 'Allgemein',
+      q: String(c.q),
+      a: String(c.a),
+      box: Math.min(5, Math.max(0, Number(c.box) || 0)),
+      due: typeof c.due === 'string' ? c.due : todayIso
+    })),
+    tasks: list(d.tasks).map(t => ({ id: t.id || uid(), t: String(t.t || ''), d: t.d || todayIso, done: !!t.done })),
+    notes: list(d.notes).map(n => ({ id: n.id || uid(), t: String(n.t || ''), x: String(n.x || '') })),
+    exams: list(d.exams).map(e => ({ id: e.id || uid(), t: String(e.t || ''), d: e.d || todayIso, deck: e.deck || '' })),
+    log: d.log && typeof d.log === 'object' ? d.log : {}
+  };
+}
+
+// Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
+if (typeof module !== 'undefined') {
+  module.exports = {
+    isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
+    rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
+    streak, total, achievements, examPlan, deckStats, greetingKey, migrate
+  };
+}

@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LernWerk</title>
+<meta name="description" content="LernWerk – Lernkarten, Quiz, Notizen und Lernplaner. Alle Daten bleiben auf deinem Gerät.">
+<meta name="theme-color" content="#E2001A">
+<!-- PWA: Manifest und Icons (alles lokal, keine externen Dienste) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* ===== Schrift: lokal eingebunden (DSGVO: keine Anfrage an Google) =====
+   font-display: swap → Text ist sofort mit Ersatzschrift lesbar. */
+@font-face {
+  font-family: 'Syne';
+  src: url('fonts/syne-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Design-Variablen =====
+   Alle Farben, Abstände und Schatten stehen hier an EINER Stelle.
+   Das dunkle Design überschreibt nur diese Variablen. */
+:root {
+  /* Schulfarben */
+  --red: #E2001A;      /* Logo-Rot */
+  --red-dark: #B80015; /* für Hover */
+  --peach: #F9C1A3;
+  --green: #6BAE7C;
+  --blue: #89B4E0;
+  --yellow: #FFEC00;
+
+  /* Flächen und Text (hell) */
+  --bg: #F5F4F2;
+  --card: #FFFFFF;
+  --soft: #FAF9F7;
+  --text: #1C1B1A;
+  --muted: #6B6966;
+  --line: #E7E4E0;
+  --red-text: #D10018; /* Rot für kleine Schrift: genug Kontrast */
+
+  /* Helle "Tönungen" der Schulfarben (für Icon-Hintergründe, Hinweise)
+     und dunklere "Tinten" (für Icons und Text darauf) */
+  --red-soft: rgba(226, 0, 26, .08);
+  --peach-soft: rgba(249, 193, 163, .35);   --peach-ink: #B5562A;
+  --green-soft: rgba(107, 174, 124, .18);   --green-ink: #3B7A4C;
+  --blue-soft: rgba(137, 180, 224, .22);    --blue-ink: #33689E;
+  --yellow-soft: rgba(255, 236, 0, .32);    --yellow-ink: #7A6C00;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(28, 27, 26, .05), 0 6px 20px rgba(28, 27, 26, .05);
+  --focus: #1C1B1A;
+
+  --display: 'Syne', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Dunkles Design – die Werte stehen zweimal, weil es zwei Wege gibt:
+   manuell gewählt (data-theme="dark") oder vom System (prefers-color-scheme). */
+:root[data-theme="dark"] {
+  --bg: #121212; --card: #1C1C1C; --soft: #232323; --text: #F2F2F2; --muted: #A3A3A3; --line: #2E2E2E;
+  --red-text: #FF6B7D; --red-soft: rgba(255, 80, 100, .16);
+  --peach-soft: rgba(249, 193, 163, .16); --peach-ink: #F9C1A3;
+  --green-soft: rgba(107, 174, 124, .2);  --green-ink: #94D0A4;
+  --blue-soft: rgba(137, 180, 224, .18);  --blue-ink: #AFCDEE;
+  --yellow-soft: rgba(255, 236, 0, .14);  --yellow-ink: #FFEC00;
+  --shadow: none; --focus: #FFEC00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212; --card: #1C1C1C; --soft: #232323; --text: #F2F2F2; --muted: #A3A3A3; --line: #2E2E2E;
+    --red-text: #FF6B7D; --red-soft: rgba(255, 80, 100, .16);
+    --peach-soft: rgba(249, 193, 163, .16); --peach-ink: #F9C1A3;
+    --green-soft: rgba(107, 174, 124, .2);  --green-ink: #94D0A4;
+    --blue-soft: rgba(137, 180, 224, .18);  --blue-ink: #AFCDEE;
+    --yellow-soft: rgba(255, 236, 0, .14);  --yellow-ink: #FFEC00;
+    --shadow: none; --focus: #FFEC00;
+  }
+}
+
+/* ===== Grundlagen ===== */
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+html.big { font-size: 118%; } /* Schalter "Aa": alles wird etwas größer */
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+svg { display: block; flex-shrink: 0; }
+
+/* ===== Seitenaufbau =====
+   Großer Bildschirm: Seitenleiste links, Inhalt rechts.
+   Kleiner Bildschirm: Seitenleiste wird zur Leiste oben (siehe @media unten). */
+.layout { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+.content { min-width: 0; padding: 32px 40px 48px; }
+.inner { max-width: 960px; margin: 0 auto; }
+
+/* ===== Seitenleiste ===== */
+.side {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--card); border-right: 1px solid var(--line);
+  padding: 20px 14px;
+  display: grid; grid-template-areas: "brand" "nav" "tools"; grid-template-rows: auto 1fr auto; gap: 20px;
+}
+.brand { grid-area: brand; display: flex; align-items: center; gap: 12px; padding: 0 6px; }
+.logo {
+  width: 40px; height: 40px; background: var(--red); color: #fff; border-radius: 4px;
+  display: grid; place-items: center; font: 700 1.45rem var(--display);
+}
+.brand-name { font: 700 1.1rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.brand-sub { font-size: .78rem; color: var(--muted); }
+
+.tabs { grid-area: nav; display: flex; flex-direction: column; gap: 2px; align-content: start; }
+.tab {
+  display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%;
+  background: none; border: 0; border-radius: 8px; cursor: pointer;
+  padding: 10px 12px; min-height: 42px; color: var(--muted);
+  font: 500 .95rem var(--sans); text-align: left;
+  transition: background .15s, color .15s;
+}
+.tab svg { width: 20px; height: 20px; }
+.tab:hover { background: var(--soft); color: var(--text); }
+.tab[aria-selected="true"] { background: var(--red-soft); color: var(--red-text); font-weight: 650; }
+
+.tools { grid-area: tools; display: flex; gap: 8px; padding: 0 6px; }
+
+/* ===== Seitenkopf ===== */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+h1 { font: 700 1.9rem/1.15 var(--display); margin: 0; letter-spacing: -.01em; }
+.sub { margin: 6px 0 0; color: var(--muted); }
+h2 { font: 650 1rem var(--sans); margin: 0 0 14px; }
+
+/* ===== Karten (weiße Flächen) ===== */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 20px; margin-bottom: 20px;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.card-head h2 { margin: 0; }
+.grid { display: grid; gap: 16px; margin-bottom: 20px; }
+.grid > .card { margin-bottom: 0; }
+.cols-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.cols-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* Willkommens-Banner auf "Heute" (Schulrot) */
+.hero {
+  background: var(--red); color: #fff; border-radius: var(--radius);
+  padding: 28px; margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.hero h1 { color: #fff; }
+.hero .eyebrow { opacity: .85; font-size: .9rem; margin-bottom: 4px; }
+.hero p { margin: 8px 0 0; opacity: .95; }
+
+/* Kennzahl-Kacheln: Icon + große Zahl + Beschriftung */
+.stat { display: flex; align-items: center; gap: 14px; }
+.stat-icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; }
+.stat-icon svg { width: 22px; height: 22px; }
+.stat-num { font: 700 1.7rem/1.1 var(--display); }
+.stat-label { color: var(--muted); font-size: .85rem; }
+/* Farbtöne für Icons */
+.t-red    { background: var(--red-soft);    color: var(--red-text); }
+.t-peach  { background: var(--peach-soft);  color: var(--peach-ink); }
+.t-green  { background: var(--green-soft);  color: var(--green-ink); }
+.t-blue   { background: var(--blue-soft);   color: var(--blue-ink); }
+.t-yellow { background: var(--yellow-soft); color: var(--yellow-ink); }
+
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+
+/* ===== Formulare ===== */
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.row > label { flex: 1 1 170px; }
+label { display: block; font-size: .85rem; font-weight: 550; color: var(--muted); }
+input, textarea, select {
+  display: block; width: 100%; margin-top: 6px;
+  font: inherit; font-size: 1rem; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-height: 42px;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+textarea { min-height: 140px; resize: vertical; }
+
+/* Eigene Checkbox (rundes Quadrat, rot wenn erledigt) */
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0;
+  width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0;
+  border: 2px solid var(--line); border-radius: 6px; cursor: pointer; background: var(--card);
+}
+input[type="checkbox"]:checked {
+  background: var(--red) center / 14px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+  border-color: var(--red);
+}
+
+/* ===== Buttons ===== */
+button, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 .92rem var(--sans); cursor: pointer;
+  background: var(--red); color: #fff; border: 1px solid var(--red); border-radius: 8px;
+  padding: 9px 16px; min-height: 42px; transition: background .15s, border-color .15s, transform .05s;
+}
+button:hover, .btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+button:active { transform: translateY(1px); }
+button svg, .btn svg { width: 18px; height: 18px; }
+.ghost { background: var(--card); color: var(--text); border-color: var(--line); }
+.ghost:hover { background: var(--soft); border-color: var(--line); }
+.white { background: #fff; color: var(--red); border-color: #fff; }
+.white:hover { background: #FFF1F2; border-color: #FFF1F2; }
+.icon-btn { width: 42px; padding: 0; }
+.wide { width: 100%; }
+.del { background: transparent; border-color: transparent; color: var(--muted); width: 38px; min-height: 38px; padding: 0; }
+.del:hover { background: var(--red-soft); border-color: transparent; color: var(--red-text); }
+
+/* Sichtbarer Fokus für Tastatur-Nutzer (Barrierefreiheit) */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hero :focus-visible { outline-color: #fff; }
+
+/* ===== Listen ===== */
+ul.list { list-style: none; margin: 0; padding: 0; }
+ul.list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+ul.list li:first-child { padding-top: 0; }
+ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item-title { font-weight: 600; }
+.item-sub { color: var(--muted); font-size: .9rem; }
+.done .item-title { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+
+/* Kleine "Pillen" für Stapel, Fristen usw. */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: var(--soft); color: var(--muted); border: 1px solid var(--line);
+}
+.chip.t-red    { background: var(--red-soft);    color: var(--red-text);   border-color: transparent; }
+.chip.t-green  { background: var(--green-soft);  color: var(--green-ink);  border-color: transparent; }
+.chip.t-yellow { background: var(--yellow-soft); color: var(--yellow-ink); border-color: transparent; }
+
+/* Fach-Anzeige: 5 Punkte, gefüllte = erreichtes Fach */
+.dots { display: flex; gap: 3px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--green); }
+
+/* Datum als kleiner Kalender-Block */
+.datechip {
+  width: 52px; flex-shrink: 0; text-align: center; border-radius: 10px; padding: 6px 0;
+  background: var(--red-soft); color: var(--red-text); line-height: 1.1;
+}
+.datechip b { display: block; font: 700 1.3rem var(--display); }
+.datechip span { font-size: .72rem; text-transform: uppercase; font-weight: 600; }
+
+/* Leerer Zustand: freundlicher Hinweis statt leerer Fläche */
+.empty { text-align: center; padding: 28px 12px; color: var(--muted); }
+.empty .stat-icon { margin: 0 auto 10px; }
+
+/* ===== Fortschrittsbalken ===== */
+.bar { height: 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width .3s; }
+.bar.red > span { background: var(--red); }
+
+/* ===== Lernkarte ===== */
+.study-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.flash { text-align: center; padding: 40px 24px; min-height: 240px; display: flex; flex-direction: column; justify-content: center; }
+.flash .label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.flash .q { font-size: 1.6rem; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.flash .a { font-size: 1.3rem; margin: 0; overflow-wrap: anywhere; }
+.flash hr { width: 60%; border: 0; border-top: 1px dashed var(--line); margin: 24px auto; }
+.rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.rate button { flex-direction: column; gap: 0; min-height: 60px; }
+.rate small { font-weight: 500; opacity: .8; font-size: .78rem; }
+.rate .again { background: var(--red-soft); color: var(--red-text); border-color: transparent; }
+.rate .good  { background: var(--blue-soft); color: var(--blue-ink); border-color: transparent; }
+.rate .easy  { background: var(--green-soft); color: var(--green-ink); border-color: transparent; }
+.rate button:hover { filter: brightness(.96); }
+
+/* ===== Quiz ===== */
+.options { display: grid; gap: 10px; margin-top: 20px; }
+.opt { justify-content: flex-start; text-align: left; background: var(--card); color: var(--text); border-color: var(--line); font-weight: 500; padding: 12px 14px; }
+.opt:hover { background: var(--soft); border-color: var(--muted); }
+.opt .letter {
+  width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; flex-shrink: 0;
+  background: var(--soft); border: 1px solid var(--line); font-weight: 700; font-size: .8rem;
+}
+.opt.right { background: var(--green-soft); border-color: var(--green); }
+.opt.wrong { background: var(--red-soft); border-color: var(--red); }
+.opt:disabled { cursor: default; }
+.opt:disabled:not(.right):not(.wrong) { opacity: .6; }
+.feedback { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px 16px; border-radius: 10px; flex-wrap: wrap; }
+.feedback.ok { background: var(--green-soft); color: var(--green-ink); }
+.feedback.bad { background: var(--red-soft); color: var(--red-text); }
+.score { font: 700 3.2rem/1 var(--display); margin: 8px 0; }
+
+.quiz-q { font-size: 1.4rem; font-weight: 600; margin: 4px 0 0; overflow-wrap: anywhere; }
+
+/* ===== Notizen ===== */
+.note { display: flex; flex-direction: column; gap: 6px; }
+.note-top { display: flex; gap: 8px; align-items: center; }
+.note input, .note textarea { border-color: transparent; background: transparent; margin: 0; padding: 6px 8px; }
+.note input { font: 700 1.1rem var(--display); }
+.note input:hover, .note textarea:hover { background: var(--soft); }
+
+/* ===== Diagramm ===== */
+.chart { display: flex; gap: 10px; align-items: flex-end; height: 180px; list-style: none; margin: 0; padding: 0; }
+.chart li { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; font-size: .78rem; color: var(--muted); }
+.chart .col { width: 100%; max-width: 44px; background: var(--blue); border-radius: 6px 6px 2px 2px; min-height: 4px; }
+.chart .now .col { background: var(--red); }
+.chart .now { color: var(--text); font-weight: 700; }
+
+/* Erfolge */
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.badges li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 16px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: .88rem; font-weight: 600; }
+.badges li.locked { color: var(--muted); background: var(--soft); font-weight: 500; }
+
+/* ===== Timer mit Ring ===== */
+.timer-wrap { position: relative; width: 240px; height: 240px; margin: 12px auto 24px; }
+.timer-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); } /* Ring startet oben */
+.ring-bg { stroke: var(--soft); }
+.ring { stroke: var(--red); transition: stroke-dashoffset .5s linear; }
+.ring.break { stroke: var(--green); }
+.timer { position: absolute; inset: 0; display: grid; place-items: center; font: 700 3.2rem var(--display); letter-spacing: .02em; }
+
+/* ===== Einstellungen ===== */
+.settings summary { cursor: pointer; font-weight: 650; display: flex; align-items: center; gap: 10px; list-style: none; }
+.settings summary::-webkit-details-marker { display: none; }
+.settings summary::after { content: '+'; margin-left: auto; font-size: 1.3rem; color: var(--muted); }
+.settings[open] summary::after { content: '–'; }
+.settings[open] summary { margin-bottom: 16px; }
+.settings .row { margin-bottom: 12px; }
+.file-label input { display: none; } /* echtes Datei-Feld versteckt, das Label sieht aus wie ein Button */
+.privacy { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .85rem; }
+.privacy svg { width: 16px; height: 16px; }
+
+/* Nur für Screenreader sichtbar */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== Kleine Bildschirme (Handy, Tablet hochkant) ===== */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .side {
+    position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);
+    padding: 12px; gap: 12px;
+    grid-template-areas: "brand tools" "nav nav"; grid-template-columns: 1fr auto; grid-template-rows: auto;
+  }
+  .brand { padding: 0; }
+  .tools { padding: 0; }
+  /* Tabs als 4 × 2 Raster mit Icon über dem Text */
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .tab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: .72rem; text-align: center; justify-content: center; }
+  .content { padding: 20px 14px 40px; }
+  h1 { font-size: 1.55rem; }
+  .cols-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card.stat { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+  .hero { padding: 22px; }
+  .flash { padding: 28px 16px; min-height: 200px; }
+  .flash .q { font-size: 1.3rem; }
+}
+
+/* Größere Klickflächen auf Touch-Geräten (mind. 44 px) */
+@media (pointer: coarse) {
+  button, .btn, input, select, .tab { min-height: 44px; }
+  .del { width: 44px; }
+}
+
+/* Weniger Bewegung, wenn im System eingestellt (Barrierefreiheit) */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<!-- Die App zeichnet alles in #app. Ohne JavaScript erscheint dieser Hinweis. -->
+<div id="app"><noscript><p class="wrap">LernWerk braucht JavaScript.</p></noscript></div>
+<!-- Unsichtbarer Bereich: Screenreader lesen hier Meldungen vor (z. B. "Richtig!") -->
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script src="logic.js"></script>
+<script>
+/* =====================================================================
+   LernWerk – Oberfläche
+   Aufbau:
+   1. Texte in 3 Sprachen (T)
+   2. Daten laden/speichern (S)
+   3. Ansichten (VIEWS): jede Funktion gibt HTML-Text zurück
+   4. Aktionen (A, FORMS, CHANGES): reagieren auf Klicks und Eingaben
+   5. Fokus-Timer
+   ===================================================================== */
+
+/* ---------- 1. Texte ----------
+   {n}, {a} usw. sind Platzhalter, die t() ersetzt. */
+const T = {
+  de: {
+    tagline: 'Deine Lern-App', nav: 'Bereiche',
+    tab_today: 'Heute', tab_cards: 'Karten', tab_quiz: 'Quiz', tab_notes: 'Notizen',
+    tab_exam: 'Prüfung', tab_plan: 'Planer', tab_prog: 'Fortschritt', tab_focus: 'Fokus',
+    morning: 'Guten Morgen', day: 'Guten Tag', evening: 'Guten Abend',
+    dueCards: 'Karten fällig', openTasks: 'Aufgaben heute & überfällig', nextExam: 'Nächste Prüfung',
+    noExam: 'Keine Prüfung geplant', inDays: 'in {n} Tagen', todayWord: 'heute', learnNow: 'Jetzt lernen',
+    deck: 'Stapel', question: 'Frage', answer: 'Antwort', add: 'Hinzufügen', defDeck: 'Allgemein',
+    newCard: 'Neue Karte', study: 'Lernen', dueN: '{n} Karten fällig', allDone: 'Alles gelernt für heute!',
+    show: 'Antwort zeigen', again: 'Nochmal', good: 'Gut', easy: 'Leicht', stop: 'Beenden', leftN: 'noch {n}',
+    allCards: 'Alle Karten', noCards: 'Noch keine Karten.', box: 'Fach', del: 'Löschen',
+    quizStart: 'Quiz starten', quizNeed: 'Für ein Quiz brauchst du mindestens 4 Karten mit verschiedenen Antworten.',
+    qOf: 'Frage {i} von {n}', right: 'Richtig!', wrong: 'Falsch. Richtig ist: {a}', next: 'Weiter',
+    result: 'Ergebnis: {s} von {n} richtig', newQuiz: 'Neues Quiz',
+    newNote: 'Neue Notiz', title: 'Titel', text: 'Text', noNotes: 'Noch keine Notizen.', untitled: 'Ohne Titel',
+    examName: 'Fach / Prüfung', date: 'Datum', examDeck: 'Stapel', allDecks: 'Alle Stapel', newExam: 'Neue Prüfung',
+    daysLeft: 'noch {n} Tage', examToday: 'heute!', examPast: 'vorbei',
+    perDay: 'Lerne {n} Karten pro Tag ({k} Karten sind noch unsicher).', noExams: 'Noch keine Prüfungen.',
+    task: 'Aufgabe', newTask: 'Neue Aufgabe', noTasks: 'Keine Aufgaben.', overdue: '{n} Tage überfällig',
+    dueToday: 'heute fällig', done: 'erledigt',
+    streak: 'Tage in Folge', goal: 'Tagesziel (Karten)', last7: 'Letzte 7 Tage', reviewed: 'Karten heute',
+    minutes: 'Minuten heute', badges: 'Erfolge', perDeck: 'Stapel-Statistik', safe: '{s} von {n} sicher (Fach 3+)',
+    a1: 'Erste Karte', a2: '50 Wiederholungen', a3: '3 Tage in Folge', a4: '7 Tage in Folge', a5: 'Erste Fokus-Einheit',
+    chartLabel: 'Wiederholte Karten an den letzten 7 Tagen',
+    studyMode: 'Lernzeit (25 Min.)', breakMode: 'Pause (5 Min.)', start: 'Start', hold: 'Anhalten', reset: 'Zurücksetzen',
+    sessionDone: 'Lernzeit geschafft! Zeit für eine Pause.', breakDone: 'Pause vorbei. Weiter geht’s!',
+    settings: 'Einstellungen & Daten', name: 'Dein Name (optional)', lang: 'Sprache', theme: 'Hell/Dunkel wechseln',
+    font: 'Schrift größer/kleiner', exportJ: 'Backup speichern', importJ: 'Backup laden',
+    exportC: 'Karten als CSV', importC: 'CSV importieren', imported: '{n} Karten importiert.',
+    importErr: 'Die Datei konnte nicht gelesen werden.', confirmImport: 'Alle aktuellen Daten durch das Backup ersetzen?',
+    sub_cards: 'Lernkarten mit Wiederholungssystem', sub_quiz: 'Teste dein Wissen mit deinen eigenen Karten',
+    sub_notes: 'Wird automatisch gespeichert', sub_exam: 'Plane deine Vorbereitung', sub_plan: 'Hausaufgaben und Termine',
+    sub_prog: 'Deine Lernstatistik', sub_focus: 'Konzentriert lernen: 25 Minuten lernen, 5 Minuten Pause',
+    now: 'gleich nochmal', dayShort: 'in {n} T.', quizIntro: 'Bis zu 10 Fragen aus deinen eigenen Karten.',
+    upcoming: 'Nächste Aufgaben', showAll: 'Alle anzeigen', goalReached: 'Tagesziel erreicht – super!',
+    goalLeft: 'Noch {n} Karten bis zum Tagesziel.', goalHint: 'Karten pro Tag',
+    inDays1: 'morgen', overdue1: '1 Tag überfällig', daysLeft1: 'noch 1 Tag', dueN1: '1 Karte fällig',
+    perDay1: 'Lerne 1 Karte pro Tag ({k} Karten sind noch unsicher).', goalLeft1: 'Noch 1 Karte bis zum Tagesziel.', dayShort1: 'morgen',
+    privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
+  },
+  en: {
+    tagline: 'Your study app', nav: 'Sections',
+    tab_today: 'Today', tab_cards: 'Cards', tab_quiz: 'Quiz', tab_notes: 'Notes',
+    tab_exam: 'Exam', tab_plan: 'Planner', tab_prog: 'Progress', tab_focus: 'Focus',
+    morning: 'Good morning', day: 'Good afternoon', evening: 'Good evening',
+    dueCards: 'Cards due', openTasks: 'Tasks today & overdue', nextExam: 'Next exam',
+    noExam: 'No exam planned', inDays: 'in {n} days', todayWord: 'today', learnNow: 'Study now',
+    deck: 'Deck', question: 'Question', answer: 'Answer', add: 'Add', defDeck: 'General',
+    newCard: 'New card', study: 'Study', dueN: '{n} cards due', allDone: 'All done for today!',
+    show: 'Show answer', again: 'Again', good: 'Good', easy: 'Easy', stop: 'Stop', leftN: '{n} left',
+    allCards: 'All cards', noCards: 'No cards yet.', box: 'Box', del: 'Delete',
+    quizStart: 'Start quiz', quizNeed: 'A quiz needs at least 4 cards with different answers.',
+    qOf: 'Question {i} of {n}', right: 'Correct!', wrong: 'Wrong. The answer is: {a}', next: 'Next',
+    result: 'Result: {s} of {n} correct', newQuiz: 'New quiz',
+    newNote: 'New note', title: 'Title', text: 'Text', noNotes: 'No notes yet.', untitled: 'Untitled',
+    examName: 'Subject / exam', date: 'Date', examDeck: 'Deck', allDecks: 'All decks', newExam: 'New exam',
+    daysLeft: '{n} days left', examToday: 'today!', examPast: 'over',
+    perDay: 'Study {n} cards per day ({k} cards are not yet secure).', noExams: 'No exams yet.',
+    task: 'Task', newTask: 'New task', noTasks: 'No tasks.', overdue: '{n} days overdue',
+    dueToday: 'due today', done: 'done',
+    streak: 'days in a row', goal: 'Daily goal (cards)', last7: 'Last 7 days', reviewed: 'Cards today',
+    minutes: 'Minutes today', badges: 'Achievements', perDeck: 'Deck statistics', safe: '{s} of {n} secure (box 3+)',
+    a1: 'First card', a2: '50 reviews', a3: '3 days in a row', a4: '7 days in a row', a5: 'First focus session',
+    chartLabel: 'Cards reviewed in the last 7 days',
+    studyMode: 'Study (25 min)', breakMode: 'Break (5 min)', start: 'Start', hold: 'Pause', reset: 'Reset',
+    sessionDone: 'Study session done! Time for a break.', breakDone: 'Break is over. Let’s go!',
+    settings: 'Settings & data', name: 'Your name (optional)', lang: 'Language', theme: 'Toggle light/dark',
+    font: 'Larger/smaller text', exportJ: 'Save backup', importJ: 'Load backup',
+    exportC: 'Cards as CSV', importC: 'Import CSV', imported: '{n} cards imported.',
+    importErr: 'The file could not be read.', confirmImport: 'Replace all current data with the backup?',
+    sub_cards: 'Flashcards with spaced repetition', sub_quiz: 'Test yourself with your own cards',
+    sub_notes: 'Saved automatically', sub_exam: 'Plan your preparation', sub_plan: 'Homework and deadlines',
+    sub_prog: 'Your study statistics', sub_focus: 'Focused study: 25 minutes work, 5 minutes break',
+    now: 'again soon', dayShort: 'in {n} d', quizIntro: 'Up to 10 questions from your own cards.',
+    upcoming: 'Upcoming tasks', showAll: 'Show all', goalReached: 'Daily goal reached – great!',
+    goalLeft: '{n} more cards to reach your daily goal.', goalHint: 'Cards per day',
+    inDays1: 'tomorrow', overdue1: '1 day overdue', daysLeft1: '1 day left', dueN1: '1 card due',
+    perDay1: 'Study 1 card per day ({k} cards are not yet secure).', goalLeft1: '1 more card to reach your daily goal.', dayShort1: 'tomorrow',
+    privacy: 'All data stays on this device. No account, no ads, no tracking.'
+  },
+  fr: {
+    tagline: 'Ton appli pour apprendre', nav: 'Rubriques',
+    tab_today: 'Aujourd’hui', tab_cards: 'Cartes', tab_quiz: 'Quiz', tab_notes: 'Notes',
+    tab_exam: 'Examen', tab_plan: 'Agenda', tab_prog: 'Progrès', tab_focus: 'Focus',
+    morning: 'Bonjour', day: 'Bonjour', evening: 'Bonsoir',
+    dueCards: 'Cartes à revoir', openTasks: 'Tâches du jour & en retard', nextExam: 'Prochain examen',
+    noExam: 'Aucun examen prévu', inDays: 'dans {n} jours', todayWord: 'aujourd’hui', learnNow: 'Apprendre',
+    deck: 'Paquet', question: 'Question', answer: 'Réponse', add: 'Ajouter', defDeck: 'Général',
+    newCard: 'Nouvelle carte', study: 'Apprendre', dueN: '{n} cartes à revoir', allDone: 'Tout est révisé pour aujourd’hui !',
+    show: 'Voir la réponse', again: 'Encore', good: 'Bien', easy: 'Facile', stop: 'Terminer', leftN: 'encore {n}',
+    allCards: 'Toutes les cartes', noCards: 'Pas encore de cartes.', box: 'Boîte', del: 'Supprimer',
+    quizStart: 'Lancer le quiz', quizNeed: 'Un quiz demande au moins 4 cartes avec des réponses différentes.',
+    qOf: 'Question {i} sur {n}', right: 'Correct !', wrong: 'Faux. La bonne réponse : {a}', next: 'Suivant',
+    result: 'Résultat : {s} sur {n} correctes', newQuiz: 'Nouveau quiz',
+    newNote: 'Nouvelle note', title: 'Titre', text: 'Texte', noNotes: 'Pas encore de notes.', untitled: 'Sans titre',
+    examName: 'Matière / examen', date: 'Date', examDeck: 'Paquet', allDecks: 'Tous les paquets', newExam: 'Nouvel examen',
+    daysLeft: 'encore {n} jours', examToday: 'aujourd’hui !', examPast: 'passé',
+    perDay: 'Apprends {n} cartes par jour ({k} cartes ne sont pas encore sûres).', noExams: 'Pas encore d’examens.',
+    task: 'Tâche', newTask: 'Nouvelle tâche', noTasks: 'Aucune tâche.', overdue: '{n} jours de retard',
+    dueToday: 'pour aujourd’hui', done: 'fait',
+    streak: 'jours d’affilée', goal: 'Objectif du jour (cartes)', last7: '7 derniers jours', reviewed: 'Cartes aujourd’hui',
+    minutes: 'Minutes aujourd’hui', badges: 'Succès', perDeck: 'Statistiques par paquet', safe: '{s} sur {n} sûres (boîte 3+)',
+    a1: 'Première carte', a2: '50 révisions', a3: '3 jours d’affilée', a4: '7 jours d’affilée', a5: 'Première séance focus',
+    chartLabel: 'Cartes révisées ces 7 derniers jours',
+    studyMode: 'Travail (25 min)', breakMode: 'Pause (5 min)', start: 'Démarrer', hold: 'Arrêter', reset: 'Remettre à zéro',
+    sessionDone: 'Séance terminée ! C’est l’heure de la pause.', breakDone: 'La pause est finie. On continue !',
+    settings: 'Réglages & données', name: 'Ton prénom (facultatif)', lang: 'Langue', theme: 'Clair/sombre',
+    font: 'Texte plus grand/petit', exportJ: 'Enregistrer une sauvegarde', importJ: 'Charger une sauvegarde',
+    exportC: 'Cartes en CSV', importC: 'Importer un CSV', imported: '{n} cartes importées.',
+    importErr: 'Impossible de lire le fichier.', confirmImport: 'Remplacer toutes les données par la sauvegarde ?',
+    sub_cards: 'Cartes avec répétition espacée', sub_quiz: 'Teste-toi avec tes propres cartes',
+    sub_notes: 'Enregistré automatiquement', sub_exam: 'Planifie tes révisions', sub_plan: 'Devoirs et échéances',
+    sub_prog: 'Tes statistiques', sub_focus: 'Travail concentré : 25 minutes de travail, 5 minutes de pause',
+    now: 'bientôt', dayShort: 'dans {n} j', quizIntro: 'Jusqu’à 10 questions tirées de tes cartes.',
+    upcoming: 'Prochaines tâches', showAll: 'Tout voir', goalReached: 'Objectif du jour atteint – bravo !',
+    goalLeft: 'Encore {n} cartes pour l’objectif du jour.', goalHint: 'Cartes par jour',
+    inDays1: 'demain', overdue1: '1 jour de retard', daysLeft1: 'encore 1 jour', dueN1: '1 carte à revoir',
+    perDay1: 'Apprends 1 carte par jour ({k} cartes ne sont pas encore sûres).', goalLeft1: 'Encore 1 carte pour l’objectif du jour.', dayShort1: 'demain',
+    privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
+  }
+};
+
+// Text in der aktuellen Sprache holen und Platzhalter einsetzen
+function t(key, vars = {}) {
+  // Einzahl: bei n = 1 gibt es manchmal einen eigenen Text (z. B. "1 Tag" statt "1 Tage")
+  if (vars.n === 1 && T[S.lang][key + '1']) key = key + '1';
+  let s = T[S.lang][key] || T.de[key] || key; // Fallback: Deutsch
+  for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  return s;
+}
+
+// Sicherheit: Nutzertext wird "entschärft", damit z. B. <script> nur als Text erscheint
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+}
+
+/* ---------- 2. Daten ---------- */
+const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
+let S = load();
+
+function load() {
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* kaputte Daten → neu anfangen */ }
+  return migrate(raw, today());
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* Speicher voll oder gesperrt */ }
+}
+// Heutigen Eintrag im Lernprotokoll holen (wird bei Bedarf angelegt)
+function todayLog() {
+  const d = today();
+  S.log[d] = S.log[d] || { c: 0, m: 0 };
+  return S.log[d];
+}
+function decks() {
+  return [...new Set(S.cards.map(c => c.deck))].sort();
+}
+
+// Zustand, der NICHT gespeichert wird (nur solange die Seite offen ist)
+let tab = 'today';
+let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
+let quiz = null;  // Quiz: { qs, i, score, picked }
+
+function announce(msg) { // Meldung für Screenreader
+  document.getElementById('live').textContent = msg;
+}
+
+/* ---------- Icons (inline SVG, keine externe Bibliothek) ---------- */
+const ICONS = {
+  // Tabs
+  today: '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',
+  cards: '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>',
+  quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5"/>',
+  notes: '<path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/>',
+  exam: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  plan: '<path d="M4 6l2 2 3-3M4 14l2 2 3-3M12 7h8M12 15h8"/>',
+  prog: '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',
+  focus: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+  // Weitere Symbole
+  theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  flame: '<path d="M12 3s5 4.5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-5.5 1-8z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
+};
+function icon(name) {
+  // aria-hidden: der Screenreader liest den Text daneben, nicht das Bild
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+}
+// Reihenfolge der Tabs in der Navigation
+const TABS = ['today', 'cards', 'quiz', 'notes', 'exam', 'plan', 'prog', 'focus'];
+
+/* ---------- 3. Ansichten ----------
+   Kleine Bausteine, die immer wieder vorkommen: */
+
+// Seitenkopf: Überschrift, Untertitel und optional ein Button rechts
+function pageHead(title, sub, action = '') {
+  return `<div class="page-head"><div><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${action}</div>`;
+}
+// Kennzahl-Kachel: farbiges Icon + große Zahl + Beschriftung
+function stat(iconName, tone, num, label) {
+  return `<div class="card stat"><div class="stat-icon t-${tone}">${icon(iconName)}</div>
+    <div><div class="stat-num">${num}</div><div class="stat-label">${label}</div></div></div>`;
+}
+// Hinweis, wenn eine Liste leer ist
+function empty(iconName, text) {
+  return `<div class="empty"><div class="stat-icon t-red">${icon(iconName)}</div>${text}</div>`;
+}
+// Fortschrittsbalken (pct = 0 … 100)
+function bar(pct, label, extra = '') {
+  return `<div class="bar ${extra}" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+    aria-valuenow="${pct}" aria-label="${esc(label)}"><span style="width:${pct}%"></span></div>`;
+}
+// Löschen-Button mit verständlichem Namen für Screenreader
+function delBtn(action, id, what) {
+  return `<button class="del" data-a="${action}" data-id="${id}" aria-label="${esc(t('del') + ': ' + what)}" title="${t('del')}">${icon('trash')}</button>`;
+}
+// Datum schön anzeigen, z. B. "Sonntag, 6. Dezember" (Sprache je nach Einstellung)
+function niceDate(iso, opts) {
+  return parseIso(iso).toLocaleDateString(S.lang, opts);
+}
+
+const VIEWS = {
+  today() {
+    const d = today();
+    const hello = t(greetingKey(new Date().getHours()));
+    const due = dueCards(S.cards, d).length;
+    const open = S.tasks.filter(x => !x.done).sort((a, b) => a.d.localeCompare(b.d));
+    const urgent = open.filter(x => x.d <= d).length;
+    const next = S.exams.filter(e => e.d >= d).sort((a, b) => a.d.localeCompare(b.d))[0];
+    const log = S.log[d] || { c: 0, m: 0 };
+    const pct = Math.min(100, Math.round(log.c / S.goal * 100));
+
+    let examHtml = empty('exam', t('noExam'));
+    if (next) {
+      const n = daysBetween(d, next.d);
+      examHtml = `<ul class="list"><li>${dateChip(next.d)}<div class="grow">
+        <div class="item-title">${esc(next.t)}</div>
+        <div class="item-sub">${n === 0 ? t('todayWord') : t('inDays', { n })}</div></div></li></ul>`;
+    }
+    const taskHtml = open.length
+      ? `<ul class="list">${open.slice(0, 4).map(x => `<li><div class="grow">
+          <div class="item-title">${esc(x.t)}</div></div>${dueChip(x, d)}</li>`).join('')}</ul>`
+      : empty('check', t('noTasks'));
+
+    return `
+      <section class="hero">
+        <div>
+          <div class="eyebrow">${niceDate(d, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+          <h1>${hello}${S.name ? ', ' + esc(S.name) : ''}</h1>
+          <p>${due ? t('dueN', { n: due }) : t('allDone')}</p>
+        </div>
+        <button class="white" data-a="startStudy">${t('learnNow')} ${icon('arrow')}</button>
+      </section>
+      <div class="grid cols-4">
+        ${stat('cards', 'peach', due, t('dueCards'))}
+        ${stat('plan', 'blue', urgent, t('openTasks'))}
+        ${stat('flame', 'yellow', streak(S.log, d), t('streak'))}
+        ${stat('clock', 'green', log.m, t('minutes'))}
+      </div>
+      <div class="grid cols-2">
+        <section class="card">
+          <div class="card-head"><h2>${t('goal')}</h2><span class="chip ${pct >= 100 ? 't-green' : ''}">${log.c} / ${S.goal}</span></div>
+          ${bar(pct, t('goal'))}
+          <p class="small muted">${pct >= 100 ? t('goalReached') : t('goalLeft', { n: S.goal - log.c })}</p>
+        </section>
+        <section class="card"><h2>${t('nextExam')}</h2>${examHtml}</section>
+      </div>
+      <section class="card">
+        <div class="card-head"><h2>${t('upcoming')}</h2>
+          <button class="ghost" data-t="plan">${t('showAll')}</button></div>
+        ${taskHtml}
+      </section>`;
+  },
+
+  cards() {
+    if (study) return studyView(); // Während einer Lernsitzung nur die Karte zeigen
+    const due = dueCards(S.cards, today()).length;
+    const list = S.cards.map(c => `
+      <li>
+        <div class="grow"><div class="item-title">${esc(c.q)}</div><div class="item-sub">${esc(c.a)}</div></div>
+        <span class="chip">${esc(c.deck)}</span>
+        <span class="dots" role="img" aria-label="${t('box')} ${c.box}" title="${t('box')} ${c.box}">
+          ${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.box ? 'on' : ''}"></i>`).join('')}</span>
+        ${delBtn('delCard', c.id, c.q)}
+      </li>`).join('');
+    return `
+      ${pageHead(t('tab_cards'), t('sub_cards'))}
+      <div class="grid cols-2">
+        <section class="card">
+          <div class="stat" style="margin-bottom:16px">
+            <div class="stat-icon t-peach">${icon('cards')}</div>
+            <div><div class="stat-num">${due}</div><div class="stat-label">${t('dueCards')}</div></div>
+          </div>
+          ${due
+            ? `<button class="wide" data-a="startStudy">${t('study')} ${icon('arrow')}</button>`
+            : `<p class="muted">${t('allDone')}</p>`}
+        </section>
+        <form class="card" data-f="addCard">
+          <h2>${t('newCard')}</h2>
+          <div class="row">
+            <label>${t('question')}<input name="q" id="cardQ" required></label>
+            <label>${t('answer')}<input name="a" required></label>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <label>${t('deck')}<input name="deck" list="decklist" placeholder="${t('defDeck')}"></label>
+            <button>${icon('plus')} ${t('add')}</button>
+          </div>
+          <datalist id="decklist">${decks().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+        </form>
+      </div>
+      <section class="card">
+        <div class="card-head"><h2>${t('allCards')}</h2><span class="chip">${S.cards.length}</span></div>
+        ${S.cards.length ? `<ul class="list">${list}</ul>` : empty('cards', t('noCards'))}
+      </section>`;
+  },
+
+  quiz() {
+    const head = pageHead(t('tab_quiz'), t('sub_quiz'));
+    if (!quiz) {
+      const possible = !!makeQuiz(S.cards);
+      return `${head}<section class="card empty">
+        <div class="stat-icon t-blue">${icon('quiz')}</div>
+        <p>${possible ? t('quizIntro') : t('quizNeed')}</p>
+        <button data-a="startQuiz">${t('quizStart')} ${icon('arrow')}</button></section>`;
+    }
+    if (quiz.i >= quiz.qs.length) { // Quiz ist fertig
+      const pct = Math.round(quiz.score / quiz.qs.length * 100);
+      return `${head}<section class="card empty">
+        <div class="stat-icon ${pct >= 50 ? 't-green' : 't-red'}">${icon('trophy')}</div>
+        <div class="score">${pct} %</div>
+        <p class="q">${t('result', { s: quiz.score, n: quiz.qs.length })}</p>
+        <button data-a="startQuiz">${t('newQuiz')}</button></section>`;
+    }
+    const q = quiz.qs[quiz.i];
+    const opts = q.options.map((o, n) => {
+      let cls = '';
+      if (quiz.picked !== null) { // nach der Antwort: richtig grün, falsch rot
+        if (o === q.a) cls = 'right';
+        else if (n === quiz.picked) cls = 'wrong';
+      }
+      return `<button class="opt ${cls}" data-a="answer" data-n="${n}" ${quiz.picked !== null ? 'disabled' : ''}>
+        <span class="letter">${'ABCD'[n]}</span><span>${esc(o)}</span></button>`;
+    }).join('');
+    let feedback = '';
+    if (quiz.picked !== null) {
+      const ok = q.options[quiz.picked] === q.a;
+      feedback = `<div class="feedback ${ok ? 'ok' : 'bad'}">
+        <b>${ok ? t('right') : esc(t('wrong', { a: q.a }))}</b>
+        <button data-a="nextQ" id="nextQ">${t('next')} ${icon('arrow')}</button></div>`;
+    }
+    return `${head}
+      <div class="study-top"><span class="chip">${t('qOf', { i: quiz.i + 1, n: quiz.qs.length })}</span></div>
+      ${bar(Math.round(quiz.i / quiz.qs.length * 100), t('tab_quiz'), 'red')}
+      <section class="card" style="margin-top:16px">
+        <p class="quiz-q">${esc(q.q)}</p>
+        <div class="options">${opts}</div>${feedback}
+      </section>`;
+  },
+
+  notes() {
+    const list = S.notes.map((n, i) => `
+      <section class="card note">
+        <div class="note-top">
+          <input data-i="noteT" data-id="${n.id}" value="${esc(n.t)}" placeholder="${t('untitled')}"
+                 aria-label="${t('title')}" ${i === 0 ? 'id="firstNote"' : ''}>
+          ${delBtn('delNote', n.id, n.t || t('untitled'))}
+        </div>
+        <textarea data-i="noteX" data-id="${n.id}" aria-label="${t('text')}" placeholder="${t('text')} …">${esc(n.x)}</textarea>
+      </section>`).join('');
+    return `${pageHead(t('tab_notes'), t('sub_notes'), `<button data-a="addNote">${icon('plus')} ${t('newNote')}</button>`)}
+      ${list ? `<div class="grid cols-2">${list}</div>` : `<section class="card">${empty('notes', t('noNotes'))}</section>`}`;
+  },
+
+  exam() {
+    const d = today();
+    const list = S.exams.slice().sort((a, b) => a.d.localeCompare(b.d)).map(e => {
+      const p = examPlan(S.cards, e, d);
+      let when = t('daysLeft', { n: p.daysLeft });
+      let tone = p.daysLeft <= 3 ? 't-red' : p.daysLeft <= 7 ? 't-yellow' : '';
+      if (p.daysLeft === 0) when = t('examToday');
+      if (p.daysLeft < 0) { when = t('examPast'); tone = ''; }
+      return `<li>${dateChip(e.d)}
+          <div class="grow"><div class="item-title">${esc(e.t)} ${e.deck ? `<span class="chip">${esc(e.deck)}</span>` : ''}</div>
+          ${p.daysLeft >= 0 ? `<div class="item-sub">${t('perDay', { n: p.perDay, k: p.weak })}</div>` : ''}</div>
+          <span class="chip ${tone}">${when}</span>
+          ${delBtn('delExam', e.id, e.t)}</li>`;
+    }).join('');
+    return `${pageHead(t('tab_exam'), t('sub_exam'))}
+      <form class="card" data-f="addExam">
+        <h2>${t('newExam')}</h2>
+        <div class="row">
+          <label>${t('examName')}<input name="t" required></label>
+          <label>${t('date')}<input name="d" type="date" required min="${d}"></label>
+          <label>${t('examDeck')}<select name="deck"><option value="">${t('allDecks')}</option>
+            ${decks().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
+          <button>${icon('plus')} ${t('add')}</button>
+        </div>
+      </form>
+      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('exam', t('noExams'))}</section>`;
+  },
+
+  plan() {
+    const d = today();
+    // Offene Aufgaben zuerst, dann nach Datum
+    const sorted = S.tasks.slice().sort((a, b) => (a.done - b.done) || a.d.localeCompare(b.d));
+    const list = sorted.map(x => `
+      <li class="${x.done ? 'done' : ''}">
+        <input type="checkbox" data-c="toggleTask" data-id="${x.id}" ${x.done ? 'checked' : ''}
+               aria-label="${esc(t('done') + ': ' + x.t)}">
+        <div class="grow"><div class="item-title">${esc(x.t)}</div>
+          <div class="item-sub">${niceDate(x.d, { weekday: 'short', day: 'numeric', month: 'short' })}</div></div>
+        ${dueChip(x, d)}
+        ${delBtn('delTask', x.id, x.t)}</li>`).join('');
+    return `${pageHead(t('tab_plan'), t('sub_plan'))}
+      <form class="card" data-f="addTask">
+        <h2>${t('newTask')}</h2>
+        <div class="row">
+          <label style="flex-grow:3">${t('task')}<input name="t" required></label>
+          <label>${t('date')}<input name="d" type="date" required value="${d}"></label>
+          <button>${icon('plus')} ${t('add')}</button>
+        </div>
+      </form>
+      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('check', t('noTasks'))}</section>`;
+  },
+
+  prog() {
+    const d = today();
+    const log = S.log[d] || { c: 0, m: 0 };
+    // Letzte 7 Tage: Säulenhöhe relativ zum besten Tag
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const iso = addDays(d, -i);
+      days.push({ iso, c: (S.log[iso] || {}).c || 0 });
+    }
+    const max = Math.max(1, ...days.map(x => x.c));
+    const chart = days.map(x => `
+      <li class="${x.iso === d ? 'now' : ''}"><span>${x.c}</span>
+        <span class="col" style="height:${Math.round(x.c / max * 100)}%"></span>
+        <span>${niceDate(x.iso, { weekday: 'short' })}</span></li>`).join('');
+    const badges = achievements(S, d).map(b => `
+      <li class="${b.ok ? '' : 'locked'}">
+        <div class="stat-icon ${b.ok ? 't-yellow' : ''}">${icon(b.ok ? 'trophy' : 'lock')}</div>${t(b.key)}</li>`).join('');
+    const stats = deckStats(S.cards).map(s => `
+      <li><div class="grow">
+        <div class="card-head" style="margin-bottom:8px"><span class="item-title">${esc(s.deck)}</span>
+          <span class="small muted">${t('safe', { s: s.safe, n: s.total })}</span></div>
+        ${bar(Math.round(s.safe / s.total * 100), s.deck)}</div></li>`).join('');
+    return `${pageHead(t('tab_prog'), t('sub_prog'))}
+      <div class="grid cols-4">
+        ${stat('flame', 'yellow', streak(S.log, d), t('streak'))}
+        ${stat('cards', 'peach', log.c, t('reviewed'))}
+        ${stat('clock', 'green', log.m, t('minutes'))}
+        ${stat('target', 'blue', S.cards.length, t('allCards'))}
+      </div>
+      <div class="grid cols-2">
+        <section class="card"><h2>${t('last7')}</h2>
+          <ul class="chart" aria-label="${t('chartLabel')}">${chart}</ul></section>
+        <section class="card"><h2>${t('goal')}</h2>
+          <label>${t('goalHint')}<input type="number" min="1" max="500" value="${S.goal}" data-c="goal" id="goalInput"></label>
+          <div style="margin-top:16px">${bar(Math.min(100, Math.round(log.c / S.goal * 100)), t('goal'))}</div>
+          <p class="small muted">${log.c} / ${S.goal}</p></section>
+      </div>
+      <section class="card"><h2>${t('badges')}</h2><ul class="badges">${badges}</ul></section>
+      ${stats ? `<section class="card"><h2>${t('perDeck')}</h2><ul class="list">${stats}</ul></section>` : ''}`;
+  },
+
+  focus() {
+    const isStudy = timer.mode === 'study';
+    return `${pageHead(t('tab_focus'), t('sub_focus'))}
+      <section class="card" style="text-align:center;padding:32px 20px">
+        <span class="chip ${isStudy ? 't-red' : 't-green'}">${isStudy ? t('studyMode') : t('breakMode')}</span>
+        <div class="timer-wrap">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-bg" cx="100" cy="100" r="90" fill="none" stroke-width="10"/>
+            <circle class="ring ${isStudy ? '' : 'break'}" id="ring" cx="100" cy="100" r="90" fill="none" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${ringOffset()}"/>
+          </svg>
+          <div class="timer" id="clock" role="timer">${fmt(timer.left)}</div>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button data-a="timerToggle" id="timerBtn" style="min-width:140px">${timer.running ? t('hold') : t('start')}</button>
+          <button class="ghost" data-a="timerReset">${t('reset')}</button>
+        </div>
+        <p class="small muted" style="margin-top:20px">${t('minutes')}: ${(S.log[today()] || {}).m || 0}</p>
+      </section>`;
+  }
+};
+
+// Kalender-Block für ein Datum (Tag groß, Monat klein)
+function dateChip(iso) {
+  return `<div class="datechip"><b>${parseIso(iso).getDate()}</b><span>${niceDate(iso, { month: 'short' })}</span></div>`;
+}
+// Frist einer Aufgabe als farbige Pille
+function dueChip(x, d) {
+  const n = daysBetween(d, x.d);
+  if (x.done) return `<span class="chip t-green">${t('done')}</span>`;
+  if (n < 0) return `<span class="chip t-red">${t('overdue', { n: -n })}</span>`;
+  if (n === 0) return `<span class="chip t-yellow">${t('dueToday')}</span>`;
+  return `<span class="chip">${t('inDays', { n })}</span>`;
+}
+
+// Lernsitzung (Karteikarten-Modus)
+function studyView() {
+  const card = S.cards.find(c => c.id === study.queue[0]);
+  if (!card) { // Warteschlange leer → fertig
+    study = null;
+    return VIEWS.cards();
+  }
+  const doneCount = Math.max(0, study.total - study.queue.length);
+  // Wann käme die Karte wieder? Wird unter den Bewertungs-Buttons angezeigt.
+  const later = n => t('dayShort', { n: INTERVALS[Math.min(5, card.box + n)] });
+  return `${pageHead(t('tab_cards'), '')}
+    <div class="study-top">
+      <span class="chip">${esc(card.deck)}</span>
+      <span class="small muted">${t('leftN', { n: study.queue.length })}</span>
+      <button class="ghost" data-a="stopStudy" style="margin-left:auto">${t('stop')}</button>
+    </div>
+    ${bar(Math.round(doneCount / study.total * 100), t('study'), 'red')}
+    <section class="card flash" style="margin-top:16px">
+      <p class="label">${t('question')}</p>
+      <p class="q">${esc(card.q)}</p>
+      ${study.shown ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}
+    </section>
+    ${study.shown
+      ? `<div class="rate">
+           <button class="again" data-a="rate" data-r="again" id="rateFirst">${t('again')}<small>${t('now')}</small></button>
+           <button class="good" data-a="rate" data-r="good">${t('good')}<small>${later(1)}</small></button>
+           <button class="easy" data-a="rate" data-r="easy">${t('easy')}<small>${later(2)}</small></button>
+         </div>`
+      : `<button class="wide" data-a="showAnswer" id="showBtn" style="min-height:52px">${t('show')}</button>`}`;
+}
+
+/* Alles neu zeichnen. Seitenleiste und Einstellungen werden jedes Mal mitgezeichnet,
+   damit ein Sprachwechsel überall sofort wirkt. */
+function render() {
+  // Fokus merken, damit Tastatur-Nutzer nach dem Neuzeichnen nicht "verloren" sind
+  const focusId = document.activeElement && document.activeElement.id;
+  // Sind die Einstellungen gerade aufgeklappt? Dann nach dem Neuzeichnen wieder aufklappen.
+  const details = document.querySelector('.settings');
+  const settingsOpen = details ? details.open : false;
+
+  document.documentElement.lang = S.lang;
+  document.documentElement.classList.toggle('big', S.big);
+  if (S.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.dataset.theme = S.theme;
+
+  const tabs = TABS.map(k => `
+    <button class="tab" role="tab" id="tab-${k}" data-t="${k}" aria-controls="panel"
+      aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${icon(k)}<span>${t('tab_' + k)}</span></button>`).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="layout">
+      <aside class="side">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">L</div>
+          <div><div class="brand-name">LernWerk</div><div class="brand-sub">${t('tagline')}</div></div>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="${t('nav')}">${tabs}</nav>
+        <div class="tools">
+          <button class="ghost icon-btn" data-a="theme" id="themeBtn" aria-label="${t('theme')}" title="${t('theme')}">${icon('theme')}</button>
+          <button class="ghost icon-btn" data-a="font" id="fontBtn" aria-label="${t('font')}" title="${t('font')}" aria-pressed="${S.big}">Aa</button>
+        </div>
+      </aside>
+      <div class="content">
+        <div class="inner">
+          <main id="panel" role="tabpanel" aria-labelledby="tab-${tab}">${VIEWS[tab]()}</main>
+          <footer>
+            <details class="card settings" ${settingsOpen ? 'open' : ''}>
+              <summary>${icon('gear')} ${t('settings')}</summary>
+              <div class="row">
+                <label>${t('name')}<input id="nameInput" data-c="name" value="${esc(S.name)}" maxlength="40" autocomplete="given-name"></label>
+                <label>${t('lang')}<select data-c="lang" id="langSel">
+                  ${['de', 'en', 'fr'].map(l => `<option value="${l}" ${l === S.lang ? 'selected' : ''}>${{ de: 'Deutsch', en: 'English', fr: 'Français' }[l]}</option>`).join('')}
+                </select></label>
+              </div>
+              <div class="row">
+                <button class="ghost" data-a="exportJSON">${t('exportJ')}</button>
+                <label class="btn ghost file-label">${t('importJ')}<input type="file" accept=".json,application/json" data-c="importJSON"></label>
+                <button class="ghost" data-a="exportCSV">${t('exportC')}</button>
+                <label class="btn ghost file-label">${t('importC')}<input type="file" accept=".csv,text/csv,text/plain" data-c="importCSV"></label>
+              </div>
+            </details>
+            <p class="privacy">${icon('lock')} ${t('privacy')}</p>
+          </footer>
+        </div>
+      </div>
+    </div>`;
+
+  if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
+}
+
+/* ---------- 4. Aktionen ----------
+   Statt jedem Button einen eigenen Event-Listener zu geben, gibt es nur EINEN
+   Listener für das ganze Dokument ("Event Delegation"). Er schaut nach, ob das
+   angeklickte Element ein data-a (Aktion) oder data-t (Tab) hat. */
+
+function setTab(k) {
+  tab = k;
+  render();
+  document.getElementById('tab-' + k).focus();
+}
+
+const A = {
+  theme() {
+    // Reihenfolge: auto → hell/dunkel (Gegenteil vom System) → das andere → ...
+    const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const isDark = S.theme === 'dark' || (S.theme === 'auto' && sysDark);
+    S.theme = isDark ? 'light' : 'dark';
+  },
+  font() { S.big = !S.big; },
+  startStudy() {
+    const due = dueCards(S.cards, today());
+    tab = 'cards';
+    study = due.length ? { queue: shuffle(due).map(c => c.id), shown: false, total: due.length } : null;
+  },
+  stopStudy() { study = null; },
+  showAnswer() { study.shown = true; focusAfter('rateFirst'); },
+  rate(el) {
+    const id = study.queue.shift();
+    const rating = el.dataset.r;
+    S.cards = S.cards.map(c => (c.id === id ? rateCard(c, rating, today()) : c));
+    if (rating === 'again') study.queue.push(id); // kommt in dieser Sitzung nochmal
+    study.shown = false;
+    todayLog().c++;
+    focusAfter('showBtn');
+  },
+  delCard(el) { S.cards = S.cards.filter(c => c.id !== el.dataset.id); },
+  startQuiz() {
+    const qs = makeQuiz(S.cards);
+    quiz = qs ? { qs, i: 0, score: 0, picked: null } : null;
+  },
+  answer(el) {
+    const q = quiz.qs[quiz.i];
+    quiz.picked = Number(el.dataset.n);
+    const ok = q.options[quiz.picked] === q.a;
+    if (ok) quiz.score++;
+    else S.cards = S.cards.map(c => (c.id === q.id ? { ...c, box: 0, due: today() } : c)); // falsch → zurück in Fach 0
+    todayLog().c++;
+    announce(ok ? t('right') : t('wrong', { a: q.a }));
+    focusAfter('nextQ');
+  },
+  nextQ() { quiz.i++; quiz.picked = null; },
+  addNote() { S.notes.unshift({ id: uid(), t: '', x: '' }); focusAfter('firstNote'); },
+  delNote(el) { S.notes = S.notes.filter(n => n.id !== el.dataset.id); },
+  delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
+  delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
+  timerToggle() { timer.running ? timerStop() : timerStart(); },
+  timerReset() { timerStop(); timer.left = timer.mode === 'study' ? STUDY : BREAK; },
+  exportJSON() { download('lernwerk-backup-' + today() + '.json', JSON.stringify(S, null, 2), 'application/json'); },
+  exportCSV() { download('lernwerk-karten.csv', cardsToCSV(S.cards), 'text/csv'); }
+};
+
+// Nach dem Neuzeichnen ein bestimmtes Element fokussieren (für Tastatur-Bedienung)
+let pendingFocus = null;
+function focusAfter(id) { pendingFocus = id; }
+
+// Formulare (Enter-Taste funktioniert automatisch)
+const FORMS = {
+  addCard(f) {
+    S.cards.push({ id: uid(), q: f.get('q').trim(), a: f.get('a').trim(),
+      deck: f.get('deck').trim() || t('defDeck'), box: 0, due: today() });
+    focusAfter('cardQ'); // gleich die nächste Karte eintippen
+  },
+  addExam(f) { S.exams.push({ id: uid(), t: f.get('t').trim(), d: f.get('d'), deck: f.get('deck') }); },
+  addTask(f) { S.tasks.push({ id: uid(), t: f.get('t').trim(), d: f.get('d'), done: false }); }
+};
+
+// Änderungen an Eingabefeldern (Ereignis "change" = nach dem Verlassen des Felds)
+const CHANGES = {
+  lang(el) { S.lang = el.value; },
+  name(el) { S.name = el.value.trim(); },
+  goal(el) { S.goal = Math.max(1, Number(el.value) || 20); },
+  toggleTask(el) { S.tasks = S.tasks.map(x => (x.id === el.dataset.id ? { ...x, done: el.checked } : x)); },
+  importJSON(el) {
+    readFile(el, text => {
+      const data = JSON.parse(text); // Fehler hier → readFile zeigt Meldung
+      if (!confirm(t('confirmImport'))) return;
+      S = migrate(data, today());
+    });
+  },
+  importCSV(el) {
+    readFile(el, text => {
+      const list = cardsFromCSV(text, t('defDeck'));
+      list.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today() }));
+      alert(t('imported', { n: list.length }));
+    });
+  }
+};
+
+// Nach jeder Aktion: speichern, neu zeichnen, ggf. Fokus setzen
+function after() {
+  save();
+  render();
+  if (pendingFocus) {
+    const el = document.getElementById(pendingFocus) || document.querySelector('main input, main button');
+    if (el) el.focus();
+    pendingFocus = null;
+  }
+}
+
+document.addEventListener('click', e => {
+  const tabBtn = e.target.closest('[data-t]');
+  if (tabBtn) { setTab(tabBtn.dataset.t); return; }
+  const el = e.target.closest('[data-a]');
+  if (el && A[el.dataset.a]) { A[el.dataset.a](el); after(); }
+});
+
+document.addEventListener('submit', e => {
+  const form = e.target;
+  if (!FORMS[form.dataset.f]) return;
+  e.preventDefault(); // Seite nicht neu laden
+  FORMS[form.dataset.f](new FormData(form));
+  after();
+});
+
+document.addEventListener('change', e => {
+  const c = e.target.dataset.c;
+  if (c && CHANGES[c]) { CHANGES[c](e.target); after(); }
+});
+
+// Notizen werden bei jeder Eingabe gespeichert, aber NICHT neu gezeichnet
+// (sonst würde der Cursor beim Tippen springen).
+document.addEventListener('input', e => {
+  const el = e.target;
+  const note = S.notes.find(n => n.id === el.dataset.id);
+  if (!note) return;
+  if (el.dataset.i === 'noteT') note.t = el.value;
+  if (el.dataset.i === 'noteX') note.x = el.value;
+  save();
+});
+
+// Tastatur in der Tab-Leiste: Pfeiltasten (alle vier), Pos1 und Ende wechseln den Tab
+document.addEventListener('keydown', e => {
+  if (!e.target.matches('[role="tab"]')) return;
+  const i = TABS.indexOf(tab);
+  let next = null;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % TABS.length;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + TABS.length) % TABS.length;
+  if (e.key === 'Home') next = 0;
+  if (e.key === 'End') next = TABS.length - 1;
+  if (next !== null) { e.preventDefault(); setTab(TABS[next]); }
+});
+
+// Datei herunterladen (ohne Server): Text → Blob → temporärer Link
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Ausgewählte Datei als Text lesen
+function readFile(input, onText) {
+  const file = input.files[0];
+  if (!file) return;
+  file.text().then(text => {
+    try { onText(text); after(); } catch (err) { alert(t('importErr')); }
+  });
+  input.value = ''; // damit dieselbe Datei nochmal gewählt werden kann
+}
+
+/* ---------- 5. Fokus-Timer ----------
+   Wir merken uns die Endzeit statt jede Sekunde 1 abzuziehen:
+   so bleibt der Timer genau, auch wenn der Browser den Tab verlangsamt. */
+const STUDY = 25 * 60;
+const BREAK = 5 * 60;
+const timer = { mode: 'study', left: STUDY, running: false, end: 0, id: null };
+
+// Ring um die Uhr: Umfang des Kreises (r = 90) und wie viel davon "leer" ist
+const RING = 2 * Math.PI * 90;
+function ringOffset() {
+  const total = timer.mode === 'study' ? STUDY : BREAK;
+  return RING * (1 - timer.left / total);
+}
+
+function fmt(sec) {
+  return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); // pad() kommt aus logic.js
+}
+
+function timerStart() {
+  timer.end = Date.now() + timer.left * 1000;
+  timer.running = true;
+  timer.id = setInterval(tick, 1000);
+}
+function timerStop() {
+  clearInterval(timer.id);
+  timer.running = false;
+}
+function tick() {
+  timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000));
+  if (timer.left === 0) {
+    timerStop();
+    document.title = 'LernWerk';
+    if (timer.mode === 'study') {
+      todayLog().m += 25; // fertige Lernzeit zählt im Fortschritt
+      timer.mode = 'break'; timer.left = BREAK;
+      announce(t('sessionDone')); alert(t('sessionDone'));
+    } else {
+      timer.mode = 'study'; timer.left = STUDY;
+      announce(t('breakDone')); alert(t('breakDone'));
+    }
+    save();
+    if (tab === 'focus') render();
+    return;
+  }
+  // Nur die Uhr aktualisieren, nicht die ganze Seite
+  const clock = document.getElementById('clock');
+  if (clock) clock.textContent = fmt(timer.left);
+  const ring = document.getElementById('ring');
+  if (ring) ring.style.strokeDashoffset = ringOffset();
+  document.title = (timer.running ? fmt(timer.left) + ' · ' : '') + 'LernWerk';
+}
+
+/* ---------- Start ---------- */
+render();
+
+// Service Worker registrieren → App funktioniert offline und ist installierbar.
+// (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>

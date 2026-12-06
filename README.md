@@ -1,1 +1,52 @@
-# lernwerk
+# LernWerk – Lern-App (Halbjahresarbeit)
+
+Lernkarten mit Wiederholungssystem, Quiz, Notizen, Prüfungsplan, Aufgabenplaner,
+Fortschritt und Fokus-Timer. Ohne Server, ohne Konto, ohne externe Dienste:
+alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`).
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Oberfläche: HTML, CSS (Design) und JavaScript (Ansichten, Klicks, Timer) |
+| `logic.js` | Reine Logik ohne HTML: Lernkartei, Quiz, CSV, Serie, Prüfungsplan, Daten-Migration |
+| `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
+| `manifest.webmanifest` | Macht die App installierbar (Name, Farben, Icons) |
+| `icons/` | App-Icon (rotes Quadrat mit weißem L) |
+| `fonts/` | Schrift Syne, lokal eingebunden (Lizenz: SIL OFL, siehe `OFL.txt`) |
+| `tests/` | Automatische Tests |
+| `docs/screenshots/` | Bildschirmfotos für die Dokumentation (werden nicht gebraucht, um die App zu nutzen) |
+
+## Starten
+
+Zum Ausprobieren `index.html` im Browser öffnen. Offline-Modus und Installation
+funktionieren nur über eine Webadresse (http/https), zum Beispiel lokal mit
+
+```
+python3 -m http.server 8765
+```
+
+und dann `http://localhost:8765` öffnen.
+
+## Veröffentlichen (kostenlos)
+
+Den ganzen Ordner auf **Netlify** (Drag & Drop), **GitHub Pages** oder
+**Cloudflare Pages** hochladen. Kein Build-Schritt nötig.
+
+Nach jeder Änderung in `sw.js` die Versionsnummer erhöhen
+(`lernwerk-v1` → `lernwerk-v2`), sonst sehen Nutzer weiter die alte Version.
+
+## Tests
+
+```
+npm test
+```
+
+prüft die Logik in `logic.js` (Node.js 18 oder neuer, nichts installieren).
+`tests/browser-check.js` klickt sich zusätzlich mit Playwright durch die App.
+
+## Datenschutz
+
+- Keine Anfragen an fremde Server (auch die Schrift liegt lokal).
+- Kein Konto, keine Werbung, kein Tracking.
+- Backup als JSON-Datei und Karten-Export als CSV über „Einstellungen & Daten“.
