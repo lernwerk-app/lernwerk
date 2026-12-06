@@ -7,11 +7,12 @@
    So sehen alle sofort die neue Version, sobald sie online sind.
 
    Bei jeder neuen Version die Nummer in CACHE erhöhen (dann werden alte Caches gelöscht). */
-const CACHE = 'lernwerk-v12';
+const CACHE = 'lernwerk-v13';
 const FILES = [
   './',
   'index.html',
   'datenschutz.html',
+  'impressum.html',
   'logic.js',
   'samples.js',
   'manifest.webmanifest',

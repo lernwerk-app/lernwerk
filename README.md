@@ -11,6 +11,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`).
 | `index.html` | Oberfläche: HTML, CSS (Design) und JavaScript (Ansichten, Klicks, Timer) |
 | `logic.js` | Reine Logik ohne HTML: Lernkartei, Quiz, CSV, Serie, Prüfungsplan, Mindmap, Daten-Migration |
 | `datenschutz.html` | Datenschutzerklärung (eigene Seite ohne JavaScript, im Fuß der App verlinkt) |
+| `impressum.html` | Impressum (eigene Seite, im Fuß der App verlinkt) |
 | `samples.js` | Fertige Beispiel-Stapel (Englisch, Französisch, Hauptstädte, Chemie, Mathe) |
 | `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
 | `manifest.webmanifest` | Macht die App installierbar (Name, Farben, Icons) |

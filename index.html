@@ -592,7 +592,7 @@ const T = {
     noSel: 'Wähle eine Idee aus, um sie zu bearbeiten.', color: 'Farbe', moveL: 'Nach links', moveR: 'Nach rechts',
     moveU: 'Nach oben', moveD: 'Nach unten', saveSvg: 'Als SVG speichern', savePng: 'Als PNG speichern',
     c_red: 'Rot', c_peach: 'Pfirsich', c_green: 'Grün', c_blue: 'Blau', c_yellow: 'Gelb',
-    privacyLink: 'Datenschutzerklärung',
+    privacyLink: 'Datenschutzerklärung', impressumLink: 'Impressum',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -678,7 +678,7 @@ const T = {
     noSel: 'Select an idea to edit it.', color: 'Colour', moveL: 'Move left', moveR: 'Move right',
     moveU: 'Move up', moveD: 'Move down', saveSvg: 'Save as SVG', savePng: 'Save as PNG',
     c_red: 'Red', c_peach: 'Peach', c_green: 'Green', c_blue: 'Blue', c_yellow: 'Yellow',
-    privacyLink: 'Privacy policy (German)',
+    privacyLink: 'Privacy policy (German)', impressumLink: 'Legal notice (German)',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -764,7 +764,7 @@ const T = {
     noSel: 'Choisis une idée pour la modifier.', color: 'Couleur', moveL: 'Vers la gauche', moveR: 'Vers la droite',
     moveU: 'Vers le haut', moveD: 'Vers le bas', saveSvg: 'Enregistrer en SVG', savePng: 'Enregistrer en PNG',
     c_red: 'Rouge', c_peach: 'Pêche', c_green: 'Vert', c_blue: 'Bleu', c_yellow: 'Jaune',
-    privacyLink: 'Politique de confidentialité (en allemand)',
+    privacyLink: 'Politique de confidentialité (en allemand)', impressumLink: 'Mentions légales (en allemand)',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -787,7 +787,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '12'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '13'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1752,7 +1752,7 @@ function render() {
                 <label class="btn ghost file-label">${t('importC')}<input type="file" accept=".csv,text/csv,text/plain" data-c="importCSV"></label>
               </div>
             </details>
-            <p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="datenschutz.html" hreflang="de">${t('privacyLink')}</a> · ${t('version')} ${APP_VERSION}</span></p>
+            <p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="impressum.html" hreflang="de">${t('impressumLink')}</a> · <a href="datenschutz.html" hreflang="de">${t('privacyLink')}</a> · ${t('version')} ${APP_VERSION}</span></p>
           </footer>
         </div>
       </div>
