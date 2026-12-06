@@ -64,6 +64,46 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   console.log('Nach Pfeil rechts:', await p.evaluate(() => document.activeElement.id));
   await shot('3-fortschritt');
 
+  // Beispiel-Stapel, Suche, Bearbeiten, Bild
+  await p.click('#tab-cards');
+  await p.selectOption('#sampleSel', '2'); // Hauptstädte
+  await p.click('[data-a=addSample]');
+  await p.click('[data-a=addSample]'); // zweimal → keine Doppelten
+  console.log('Karten nach Beispiel-Stapel (2x):', await p.evaluate(() => JSON.parse(localStorage.lernapp).cards.length));
+  await p.fill('#cardSearch', 'paris');
+  console.log('Suche "paris":', await p.locator('#cardList li').count(), 'Treffer, Fokus:', await p.evaluate(() => document.activeElement.id));
+  await p.fill('#cardSearch', '');
+  await p.selectOption('#deckFilter', 'Englisch');
+  console.log('Filter Englisch:', await p.locator('#cardList li').count());
+  await p.click('[data-a=editCard] >> nth=0');
+  await p.fill('#editQ', 'Hund (bearbeitet)');
+  // 1×1-Pixel-PNG als Bild hochladen
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await p.setInputFiles('form.edit input[type=file]', { name: 'bild.png', mimeType: 'image/png', buffer: png });
+  await p.click('form.edit button:not([type=button])');
+  await p.waitForSelector('#cardList .thumb');
+  console.log('Bearbeitet:', await p.locator('#cardList .item-title >> nth=0').innerText(), '| Bild gespeichert:',
+    await p.evaluate(() => JSON.parse(localStorage.lernapp).cards.some(c => c.img.startsWith('data:image/jpeg'))));
+  await p.selectOption('#deckFilter', '');
+
+  // Kalender
+  await p.click('#tab-plan'); await p.click('[data-a=planView][data-v=cal]');
+  console.log('Kalender-Tage:', await p.locator('.day').count(), '| Monat:', await p.locator('.cal-head h2').innerText());
+  await p.click('[data-a=calMove][data-step="1"]');
+  console.log('Nächster Monat:', await p.locator('.cal-head h2').innerText());
+  await p.click('[data-a=calToday]');
+  await shot('6-kalender');
+
+  // Fokus: 90 Minuten, Fach, Abbrechen zählt
+  await p.click('#tab-focus');
+  await p.selectOption('#focusMin', '90');
+  await p.fill('#focusSubject', 'Mathe'); await p.press('#focusSubject', 'Tab');
+  console.log('Uhr bei 90 min:', await p.locator('#clock').innerText());
+  await p.evaluate(() => { timer.left = 90 * 60 - 125; }); // so tun, als wären 2 Minuten vergangen
+  await p.click('[data-a=timerReset]');
+  console.log('Fach-Minuten:', await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.lernapp).log[today()].s)));
+  await shot('7-fokus');
+
   // Name und Sprache
   await p.click('summary'); await p.fill('#nameInput', 'Mila'); await p.press('#nameInput', 'Tab');
   await p.click('#tab-today'); console.log('Überschrift:', await p.locator('h1').innerText());

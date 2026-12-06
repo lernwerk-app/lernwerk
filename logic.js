@@ -212,6 +212,52 @@ function greetingKey(hour) {
   return 'evening';
 }
 
+/* ---------- Fokus-Timer ---------- */
+
+// Erlaubte Lernzeiten in Minuten (von 25 Minuten bis 3 Stunden)
+const FOCUS_OPTIONS = [25, 30, 45, 60, 90, 120, 150, 180];
+
+// Passende Pause: kurze Lernzeit → kurze Pause, lange Lernzeit → längere Pause
+function breakFor(min) {
+  if (min <= 30) return 5;
+  if (min <= 60) return 10;
+  return 15;
+}
+
+// Lernminuten pro Fach über alle Tage zusammenzählen.
+// Im Log steht pro Tag z. B. s: { Mathe: 25, Englisch: 45 }
+function subjectMinutes(log) {
+  const sum = {};
+  Object.values(log).forEach(day => {
+    const subjects = day.s || {};
+    for (const name in subjects) sum[name] = (sum[name] || 0) + subjects[name];
+  });
+  return Object.keys(sum)
+    .map(name => ({ subject: name, m: sum[name] }))
+    .sort((a, b) => b.m - a.m); // meiste Minuten zuerst
+}
+
+/* ---------- Kalender ---------- */
+
+// Gibt 42 Tage (6 Wochen) zurück, damit jeder Monat in das Raster passt.
+// Die erste Zeile beginnt am Montag vor (oder am) 1. des Monats.
+// month: 0 = Januar … 11 = Dezember (wie bei JavaScript-Date)
+function monthGrid(year, month) {
+  const first = new Date(year, month, 1);
+  const shift = (first.getDay() + 6) % 7; // getDay(): Sonntag = 0 → umrechnen auf Montag = 0
+  const start = addDays(isoDate(first), -shift);
+  return Array.from({ length: 42 }, (_, i) => addDays(start, i));
+}
+
+/* ---------- Beispiel-Stapel ---------- */
+
+// Nur die Karten zurückgeben, die es noch nicht gibt (gleiche Frage im gleichen Stapel)
+function onlyNew(existing, incoming) {
+  const key = c => c.deck + '\u0000' + c.q.trim().toLowerCase();
+  const known = new Set(existing.map(key));
+  return incoming.filter(c => !known.has(key(c)));
+}
+
 /* ---------- Gespeicherte Daten prüfen / ergänzen (Migration) ----------
    Egal ob die Daten von einer älteren Version, aus einem Backup oder ganz
    neu sind: migrate() sorgt dafür, dass alle Felder vorhanden sind.
@@ -227,13 +273,17 @@ function migrate(raw, todayIso) {
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
     theme: ['auto', 'light', 'dark'].includes(d.theme) ? d.theme : 'auto',
     big: !!d.big,
+    focusMin: FOCUS_OPTIONS.includes(Number(d.focusMin)) ? Number(d.focusMin) : 25,
+    focusSubject: typeof d.focusSubject === 'string' ? d.focusSubject : '',
     cards: list(d.cards).filter(c => c && c.q && c.a).map(c => ({
       id: c.id || uid(),
       deck: c.deck || 'Allgemein',
       q: String(c.q),
       a: String(c.a),
       box: Math.min(5, Math.max(0, Number(c.box) || 0)),
-      due: typeof c.due === 'string' ? c.due : todayIso
+      due: typeof c.due === 'string' ? c.due : todayIso,
+      // Bild nur übernehmen, wenn es wirklich ein eingebettetes Bild ist (Sicherheit)
+      img: typeof c.img === 'string' && c.img.startsWith('data:image/') ? c.img : ''
     })),
     tasks: list(d.tasks).map(t => ({ id: t.id || uid(), t: String(t.t || ''), d: t.d || todayIso, done: !!t.done })),
     notes: list(d.notes).map(n => ({ id: n.id || uid(), t: String(n.t || ''), x: String(n.x || '') })),
@@ -247,6 +297,7 @@ if (typeof module !== 'undefined') {
   module.exports = {
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
-    streak, total, achievements, examPlan, deckStats, greetingKey, migrate
+    streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
+    FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew
   };
 }

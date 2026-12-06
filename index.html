@@ -222,10 +222,10 @@ button svg, .btn svg { width: 18px; height: 18px; }
 
 /* ===== Listen ===== */
 ul.list { list-style: none; margin: 0; padding: 0; }
-ul.list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+ul.list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 ul.list li:first-child { padding-top: 0; }
 ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.grow { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; } /* mind. 180 px, sonst Umbruch in neue Zeile */
 .item-title { font-weight: 600; }
 .item-sub { color: var(--muted); font-size: .9rem; }
 .done .item-title { text-decoration: line-through; color: var(--muted); font-weight: 500; }
@@ -334,6 +334,52 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .privacy { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .85rem; }
 .privacy svg { width: 16px; height: 16px; }
 
+/* ===== Karten: Suche, Bilder, Bearbeiten ===== */
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.filters input, .filters select { margin: 0; flex: 1 1 200px; }
+.thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex-shrink: 0; }
+.card-img { display: block; max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 10px; margin: 0 auto 16px; }
+input[type="file"] { padding: 7px; font-size: .9rem; }
+.edit .row { margin-bottom: 10px; }
+label.check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; color: var(--text); }
+.mini { background: transparent; border-color: transparent; color: var(--muted); width: 38px; min-height: 38px; padding: 0; }
+.mini:hover { background: var(--soft); border-color: transparent; color: var(--text); }
+
+/* Umschalter Liste / Kalender */
+.seg { display: inline-flex; gap: 3px; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.seg button { background: transparent; border: 0; color: var(--muted); min-height: 36px; padding: 6px 12px; }
+.seg button:hover { background: var(--soft); }
+.seg button.on { background: var(--red-soft); color: var(--red-text); }
+
+/* ===== Kalender ===== */
+.cal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.cal-head h2 { margin: 0 auto 0 0; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal .wd { text-align: center; font-size: .75rem; font-weight: 600; color: var(--muted); padding: 4px 0; }
+.day {
+  flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 4px;
+  min-height: 68px; padding: 6px 8px; font-weight: 500;
+  background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+}
+.day:hover { background: var(--soft); border-color: var(--line); }
+.day.other { opacity: .4; }
+.day .num { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 999px; }
+.day.today .num { background: var(--red); color: #fff; font-weight: 700; }
+.day.sel { border-color: var(--red); box-shadow: 0 0 0 2px var(--red-soft); }
+.marks, .legend span { display: flex; gap: 4px; align-items: center; }
+.marks i, .legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.m-exam { background: var(--red); }
+.m-task { background: var(--blue); }
+.m-learn { background: var(--green); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: .8rem; color: var(--muted); }
+.legend span { gap: 6px; }
+
+/* Fokus: Einstellungen unter der Uhr */
+.focus-opts { display: flex; gap: 12px; flex-wrap: wrap; max-width: 460px; margin: 20px auto 0; text-align: left; }
+.focus-opts label { flex: 1 1 180px; }
+select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+.timer.long { font-size: 2.4rem; }
+
 /* Nur für Screenreader sichtbar */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -357,6 +403,9 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
   .hero { padding: 22px; }
   .flash { padding: 28px 16px; min-height: 200px; }
   .flash .q { font-size: 1.3rem; }
+  .day { min-height: 48px; padding: 4px; }
+  .day .num { width: 22px; height: 22px; font-size: .85rem; }
+  .cal-head .ghost:not(.icon-btn) { display: none; } /* "Heute"-Button auf dem Handy ausblenden, Platz sparen */
 }
 
 /* Größere Klickflächen auf Touch-Geräten (mind. 44 px) */
@@ -378,6 +427,7 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 <div id="live" class="sr" aria-live="polite"></div>
 
 <script src="logic.js"></script>
+<script src="samples.js"></script>
 <script>
 /* =====================================================================
    LernWerk – Oberfläche
@@ -416,7 +466,7 @@ const T = {
     minutes: 'Minuten heute', badges: 'Erfolge', perDeck: 'Stapel-Statistik', safe: '{s} von {n} sicher (Fach 3+)',
     a1: 'Erste Karte', a2: '50 Wiederholungen', a3: '3 Tage in Folge', a4: '7 Tage in Folge', a5: 'Erste Fokus-Einheit',
     chartLabel: 'Wiederholte Karten an den letzten 7 Tagen',
-    studyMode: 'Lernzeit (25 Min.)', breakMode: 'Pause (5 Min.)', start: 'Start', hold: 'Anhalten', reset: 'Zurücksetzen',
+    studyMode: 'Lernzeit', breakMode: 'Pause', start: 'Start', hold: 'Anhalten', reset: 'Zurücksetzen',
     sessionDone: 'Lernzeit geschafft! Zeit für eine Pause.', breakDone: 'Pause vorbei. Weiter geht’s!',
     settings: 'Einstellungen & Daten', name: 'Dein Name (optional)', lang: 'Sprache', theme: 'Hell/Dunkel wechseln',
     font: 'Schrift größer/kleiner', exportJ: 'Backup speichern', importJ: 'Backup laden',
@@ -424,12 +474,22 @@ const T = {
     importErr: 'Die Datei konnte nicht gelesen werden.', confirmImport: 'Alle aktuellen Daten durch das Backup ersetzen?',
     sub_cards: 'Lernkarten mit Wiederholungssystem', sub_quiz: 'Teste dein Wissen mit deinen eigenen Karten',
     sub_notes: 'Wird automatisch gespeichert', sub_exam: 'Plane deine Vorbereitung', sub_plan: 'Hausaufgaben und Termine',
-    sub_prog: 'Deine Lernstatistik', sub_focus: 'Konzentriert lernen: 25 Minuten lernen, 5 Minuten Pause',
+    sub_prog: 'Deine Lernstatistik', sub_focus: 'Konzentriert lernen: Lernzeit und Fach wählen, dann Start',
     now: 'gleich nochmal', dayShort: 'in {n} T.', quizIntro: 'Bis zu 10 Fragen aus deinen eigenen Karten.',
     upcoming: 'Nächste Aufgaben', showAll: 'Alle anzeigen', goalReached: 'Tagesziel erreicht – super!',
     goalLeft: 'Noch {n} Karten bis zum Tagesziel.', goalHint: 'Karten pro Tag',
     inDays1: 'morgen', overdue1: '1 Tag überfällig', daysLeft1: 'noch 1 Tag', dueN1: '1 Karte fällig',
     perDay1: 'Lerne 1 Karte pro Tag ({k} Karten sind noch unsicher).', goalLeft1: 'Noch 1 Karte bis zum Tagesziel.', dayShort1: 'morgen',
+    editT: 'Bearbeiten', save: 'Speichern', cancel: 'Abbrechen', search: 'Karten durchsuchen',
+    noMatch: 'Keine passenden Karten.', image: 'Bild (optional)', imgAlt: 'Bild zur Karte', removeImg: 'Bild entfernen',
+    imgErr: 'Das Bild konnte nicht geladen werden.',
+    storageFull: 'Der Speicher ist voll! Lösche Bilder oder Karten, sonst gehen neue Daten verloren.',
+    samples: 'Beispiel-Stapel', samplesHint: 'Fertige Karten zum Ausprobieren. Doppelte Karten werden übersprungen.',
+    viewLabel: 'Ansicht', listView: 'Liste', calView: 'Kalender', prevMonth: 'Vorheriger Monat', nextMonth: 'Nächster Monat',
+    calNothing: 'An diesem Tag ist nichts geplant.', legendExam: 'Prüfung', legendTask: 'Offene Aufgabe', legendLearn: 'Gelernt',
+    openN: '{n} offene Aufgaben', openN1: '1 offene Aufgabe',
+    perSubject: 'Lernzeit pro Fach', noSubjects: 'Noch keine Fokus-Einheiten.',
+    focusLen: 'Lernzeit', subject: 'Fach', subjectPh: 'z. B. Mathe', focusLocked: 'Zum Ändern erst zurücksetzen.',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -456,7 +516,7 @@ const T = {
     minutes: 'Minutes today', badges: 'Achievements', perDeck: 'Deck statistics', safe: '{s} of {n} secure (box 3+)',
     a1: 'First card', a2: '50 reviews', a3: '3 days in a row', a4: '7 days in a row', a5: 'First focus session',
     chartLabel: 'Cards reviewed in the last 7 days',
-    studyMode: 'Study (25 min)', breakMode: 'Break (5 min)', start: 'Start', hold: 'Pause', reset: 'Reset',
+    studyMode: 'Study', breakMode: 'Break', start: 'Start', hold: 'Pause', reset: 'Reset',
     sessionDone: 'Study session done! Time for a break.', breakDone: 'Break is over. Let’s go!',
     settings: 'Settings & data', name: 'Your name (optional)', lang: 'Language', theme: 'Toggle light/dark',
     font: 'Larger/smaller text', exportJ: 'Save backup', importJ: 'Load backup',
@@ -464,12 +524,22 @@ const T = {
     importErr: 'The file could not be read.', confirmImport: 'Replace all current data with the backup?',
     sub_cards: 'Flashcards with spaced repetition', sub_quiz: 'Test yourself with your own cards',
     sub_notes: 'Saved automatically', sub_exam: 'Plan your preparation', sub_plan: 'Homework and deadlines',
-    sub_prog: 'Your study statistics', sub_focus: 'Focused study: 25 minutes work, 5 minutes break',
+    sub_prog: 'Your study statistics', sub_focus: 'Focused study: pick a duration and subject, then start',
     now: 'again soon', dayShort: 'in {n} d', quizIntro: 'Up to 10 questions from your own cards.',
     upcoming: 'Upcoming tasks', showAll: 'Show all', goalReached: 'Daily goal reached – great!',
     goalLeft: '{n} more cards to reach your daily goal.', goalHint: 'Cards per day',
     inDays1: 'tomorrow', overdue1: '1 day overdue', daysLeft1: '1 day left', dueN1: '1 card due',
     perDay1: 'Study 1 card per day ({k} cards are not yet secure).', goalLeft1: '1 more card to reach your daily goal.', dayShort1: 'tomorrow',
+    editT: 'Edit', save: 'Save', cancel: 'Cancel', search: 'Search cards',
+    noMatch: 'No matching cards.', image: 'Image (optional)', imgAlt: 'Card image', removeImg: 'Remove image',
+    imgErr: 'The image could not be loaded.',
+    storageFull: 'Storage is full! Delete images or cards, otherwise new data will be lost.',
+    samples: 'Sample decks', samplesHint: 'Ready-made cards to try out. Duplicate cards are skipped.',
+    viewLabel: 'View', listView: 'List', calView: 'Calendar', prevMonth: 'Previous month', nextMonth: 'Next month',
+    calNothing: 'Nothing planned for this day.', legendExam: 'Exam', legendTask: 'Open task', legendLearn: 'Studied',
+    openN: '{n} open tasks', openN1: '1 open task',
+    perSubject: 'Study time per subject', noSubjects: 'No focus sessions yet.',
+    focusLen: 'Study time', subject: 'Subject', subjectPh: 'e.g. Maths', focusLocked: 'Reset first to change.',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -496,7 +566,7 @@ const T = {
     minutes: 'Minutes aujourd’hui', badges: 'Succès', perDeck: 'Statistiques par paquet', safe: '{s} sur {n} sûres (boîte 3+)',
     a1: 'Première carte', a2: '50 révisions', a3: '3 jours d’affilée', a4: '7 jours d’affilée', a5: 'Première séance focus',
     chartLabel: 'Cartes révisées ces 7 derniers jours',
-    studyMode: 'Travail (25 min)', breakMode: 'Pause (5 min)', start: 'Démarrer', hold: 'Arrêter', reset: 'Remettre à zéro',
+    studyMode: 'Travail', breakMode: 'Pause', start: 'Démarrer', hold: 'Arrêter', reset: 'Remettre à zéro',
     sessionDone: 'Séance terminée ! C’est l’heure de la pause.', breakDone: 'La pause est finie. On continue !',
     settings: 'Réglages & données', name: 'Ton prénom (facultatif)', lang: 'Langue', theme: 'Clair/sombre',
     font: 'Texte plus grand/petit', exportJ: 'Enregistrer une sauvegarde', importJ: 'Charger une sauvegarde',
@@ -504,12 +574,22 @@ const T = {
     importErr: 'Impossible de lire le fichier.', confirmImport: 'Remplacer toutes les données par la sauvegarde ?',
     sub_cards: 'Cartes avec répétition espacée', sub_quiz: 'Teste-toi avec tes propres cartes',
     sub_notes: 'Enregistré automatiquement', sub_exam: 'Planifie tes révisions', sub_plan: 'Devoirs et échéances',
-    sub_prog: 'Tes statistiques', sub_focus: 'Travail concentré : 25 minutes de travail, 5 minutes de pause',
+    sub_prog: 'Tes statistiques', sub_focus: 'Travail concentré : choisis la durée et la matière, puis démarre',
     now: 'bientôt', dayShort: 'dans {n} j', quizIntro: 'Jusqu’à 10 questions tirées de tes cartes.',
     upcoming: 'Prochaines tâches', showAll: 'Tout voir', goalReached: 'Objectif du jour atteint – bravo !',
     goalLeft: 'Encore {n} cartes pour l’objectif du jour.', goalHint: 'Cartes par jour',
     inDays1: 'demain', overdue1: '1 jour de retard', daysLeft1: 'encore 1 jour', dueN1: '1 carte à revoir',
     perDay1: 'Apprends 1 carte par jour ({k} cartes ne sont pas encore sûres).', goalLeft1: 'Encore 1 carte pour l’objectif du jour.', dayShort1: 'demain',
+    editT: 'Modifier', save: 'Enregistrer', cancel: 'Annuler', search: 'Rechercher des cartes',
+    noMatch: 'Aucune carte trouvée.', image: 'Image (facultatif)', imgAlt: 'Image de la carte', removeImg: 'Supprimer l’image',
+    imgErr: 'Impossible de charger l’image.',
+    storageFull: 'La mémoire est pleine ! Supprime des images ou des cartes, sinon les nouvelles données seront perdues.',
+    samples: 'Paquets d’exemple', samplesHint: 'Des cartes toutes prêtes pour essayer. Les doublons sont ignorés.',
+    viewLabel: 'Affichage', listView: 'Liste', calView: 'Calendrier', prevMonth: 'Mois précédent', nextMonth: 'Mois suivant',
+    calNothing: 'Rien de prévu ce jour-là.', legendExam: 'Examen', legendTask: 'Tâche ouverte', legendLearn: 'Révisé',
+    openN: '{n} tâches ouvertes', openN1: '1 tâche ouverte',
+    perSubject: 'Temps par matière', noSubjects: 'Pas encore de séance focus.',
+    focusLen: 'Durée', subject: 'Matière', subjectPh: 'ex. maths', focusLocked: 'Remets à zéro pour modifier.',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -539,7 +619,8 @@ function load() {
   return migrate(raw, today());
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* Speicher voll oder gesperrt */ }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { alert(t('storageFull')); } // passiert vor allem, wenn sehr viele Bilder gespeichert sind
 }
 // Heutigen Eintrag im Lernprotokoll holen (wird bei Bedarf angelegt)
 function todayLog() {
@@ -555,6 +636,12 @@ function decks() {
 let tab = 'today';
 let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
 let quiz = null;  // Quiz: { qs, i, score, picked }
+let editId = null; // ID der Karte, die gerade bearbeitet wird
+let sampleIdx = 0; // welcher Beispiel-Stapel im Auswahlfeld gewählt ist
+let cardFilter = { text: '', deck: '' }; // Suche und Stapel-Filter in der Kartenliste
+let planView = 'list'; // Planer: 'list' (Liste) oder 'cal' (Kalender)
+// Kalender: angezeigter Monat (m: 0–11) und ausgewählter Tag
+let cal = { y: new Date().getFullYear(), m: new Date().getMonth(), sel: today() };
 
 function announce(msg) { // Meldung für Screenreader
   document.getElementById('live').textContent = msg;
@@ -582,6 +669,10 @@ const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+  left: '<path d="M15 6l-6 6 6 6"/>',
+  right: '<path d="M9 6l6 6-6 6"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
 };
 function icon(name) {
@@ -678,14 +769,16 @@ const VIEWS = {
   cards() {
     if (study) return studyView(); // Während einer Lernsitzung nur die Karte zeigen
     const due = dueCards(S.cards, today()).length;
-    const list = S.cards.map(c => `
-      <li>
-        <div class="grow"><div class="item-title">${esc(c.q)}</div><div class="item-sub">${esc(c.a)}</div></div>
-        <span class="chip">${esc(c.deck)}</span>
-        <span class="dots" role="img" aria-label="${t('box')} ${c.box}" title="${t('box')} ${c.box}">
-          ${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.box ? 'on' : ''}"></i>`).join('')}</span>
-        ${delBtn('delCard', c.id, c.q)}
-      </li>`).join('');
+    const samples = `
+      <h2>${t('samples')}</h2>
+      <p class="small muted">${t('samplesHint')}</p>
+      <div class="row">
+        <label class="sr" for="sampleSel">${t('samples')}</label>
+        <select id="sampleSel" data-c="sampleSel" style="flex:1 1 220px;margin:0">
+          ${SAMPLE_DECKS.map((x, i) => `<option value="${i}" ${i === sampleIdx ? 'selected' : ''}>${esc(x.name)} (${x.cards.length})</option>`).join('')}
+        </select>
+        <button class="ghost" data-a="addSample">${icon('plus')} ${t('add')}</button>
+      </div>`;
     return `
       ${pageHead(t('tab_cards'), t('sub_cards'))}
       <div class="grid cols-2">
@@ -706,15 +799,26 @@ const VIEWS = {
           </div>
           <div class="row" style="margin-top:12px">
             <label>${t('deck')}<input name="deck" list="decklist" placeholder="${t('defDeck')}"></label>
-            <button>${icon('plus')} ${t('add')}</button>
+            <label>${t('image')}<input name="img" type="file" accept="image/*"></label>
           </div>
+          <button style="margin-top:12px">${icon('plus')} ${t('add')}</button>
           <datalist id="decklist">${decks().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
         </form>
       </div>
       <section class="card">
         <div class="card-head"><h2>${t('allCards')}</h2><span class="chip">${S.cards.length}</span></div>
-        ${S.cards.length ? `<ul class="list">${list}</ul>` : empty('cards', t('noCards'))}
-      </section>`;
+        ${S.cards.length ? `
+          <div class="filters">
+            <input type="search" id="cardSearch" value="${esc(cardFilter.text)}" placeholder="${t('search')}" aria-label="${t('search')}">
+            <select data-c="deckFilter" id="deckFilter" aria-label="${t('deck')}">
+              <option value="">${t('allDecks')}</option>
+              ${decks().map(x => `<option value="${esc(x)}" ${x === cardFilter.deck ? 'selected' : ''}>${esc(x)}</option>`).join('')}
+            </select>
+          </div>
+          <ul class="list" id="cardList">${cardListHtml()}</ul>`
+        : `${empty('cards', t('noCards'))}<div style="max-width:520px;margin:0 auto">${samples}</div>`}
+      </section>
+      ${S.cards.length ? `<section class="card">${samples}</section>` : ''}`;
   },
 
   quiz() {
@@ -755,6 +859,7 @@ const VIEWS = {
       <div class="study-top"><span class="chip">${t('qOf', { i: quiz.i + 1, n: quiz.qs.length })}</span></div>
       ${bar(Math.round(quiz.i / quiz.qs.length * 100), t('tab_quiz'), 'red')}
       <section class="card" style="margin-top:16px">
+        ${cardImg(q.id)}
         <p class="quiz-q">${esc(q.q)}</p>
         <div class="options">${opts}</div>${feedback}
       </section>`;
@@ -814,16 +919,23 @@ const VIEWS = {
           <div class="item-sub">${niceDate(x.d, { weekday: 'short', day: 'numeric', month: 'short' })}</div></div>
         ${dueChip(x, d)}
         ${delBtn('delTask', x.id, x.t)}</li>`).join('');
-    return `${pageHead(t('tab_plan'), t('sub_plan'))}
+    // Umschalter Liste / Kalender (rechts im Seitenkopf)
+    const seg = `<div class="seg" role="group" aria-label="${t('viewLabel')}">
+      <button class="${planView === 'list' ? 'on' : ''}" data-a="planView" data-v="list" aria-pressed="${planView === 'list'}">${icon('list')} ${t('listView')}</button>
+      <button class="${planView === 'cal' ? 'on' : ''}" data-a="planView" data-v="cal" aria-pressed="${planView === 'cal'}">${icon('exam')} ${t('calView')}</button>
+    </div>`;
+    return `${pageHead(t('tab_plan'), t('sub_plan'), seg)}
       <form class="card" data-f="addTask">
         <h2>${t('newTask')}</h2>
         <div class="row">
           <label style="flex-grow:3">${t('task')}<input name="t" required></label>
-          <label>${t('date')}<input name="d" type="date" required value="${d}"></label>
+          <label>${t('date')}<input name="d" type="date" required value="${planView === 'cal' ? cal.sel : d}"></label>
           <button>${icon('plus')} ${t('add')}</button>
         </div>
       </form>
-      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('check', t('noTasks'))}</section>`;
+      ${planView === 'cal'
+        ? calendarView()
+        : `<section class="card">${list ? `<ul class="list">${list}</ul>` : empty('check', t('noTasks'))}</section>`}`;
   },
 
   prog() {
@@ -863,28 +975,46 @@ const VIEWS = {
           <div style="margin-top:16px">${bar(Math.min(100, Math.round(log.c / S.goal * 100)), t('goal'))}</div>
           <p class="small muted">${log.c} / ${S.goal}</p></section>
       </div>
+      <section class="card"><h2>${t('perSubject')}</h2>${subjectsHtml()}</section>
       <section class="card"><h2>${t('badges')}</h2><ul class="badges">${badges}</ul></section>
       ${stats ? `<section class="card"><h2>${t('perDeck')}</h2><ul class="list">${stats}</ul></section>` : ''}`;
   },
 
   focus() {
     const isStudy = timer.mode === 'study';
+    // Einstellungen nur änderbar, wenn der Timer ganz am Anfang steht
+    const busy = timer.running || timer.left !== phaseSec();
+    const subjects = [...new Set([...decks(), ...subjectMinutes(S.log).map(x => x.subject)])];
+    const chipText = isStudy
+      ? `${t('studyMode')} · ${fmtMin(S.focusMin)}${S.focusSubject ? ' · ' + esc(S.focusSubject) : ''}`
+      : `${t('breakMode')} · ${fmtMin(breakFor(S.focusMin))}`;
     return `${pageHead(t('tab_focus'), t('sub_focus'))}
       <section class="card" style="text-align:center;padding:32px 20px">
-        <span class="chip ${isStudy ? 't-red' : 't-green'}">${isStudy ? t('studyMode') : t('breakMode')}</span>
+        <span class="chip ${isStudy ? 't-red' : 't-green'}">${chipText}</span>
         <div class="timer-wrap">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <circle class="ring-bg" cx="100" cy="100" r="90" fill="none" stroke-width="10"/>
             <circle class="ring ${isStudy ? '' : 'break'}" id="ring" cx="100" cy="100" r="90" fill="none" stroke-width="10"
               stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${ringOffset()}"/>
           </svg>
-          <div class="timer" id="clock" role="timer">${fmt(timer.left)}</div>
+          <div class="timer ${timer.left >= 3600 ? 'long' : ''}" id="clock" role="timer">${fmt(timer.left)}</div>
         </div>
         <div class="row" style="justify-content:center">
           <button data-a="timerToggle" id="timerBtn" style="min-width:140px">${timer.running ? t('hold') : t('start')}</button>
           <button class="ghost" data-a="timerReset">${t('reset')}</button>
         </div>
-        <p class="small muted" style="margin-top:20px">${t('minutes')}: ${(S.log[today()] || {}).m || 0}</p>
+        <div class="focus-opts">
+          <label>${t('focusLen')}
+            <select data-c="focusMin" id="focusMin" ${busy ? 'disabled' : ''}>
+              ${FOCUS_OPTIONS.map(m => `<option value="${m}" ${m === S.focusMin ? 'selected' : ''}>${fmtMin(m)}</option>`).join('')}
+            </select></label>
+          <label>${t('subject')}
+            <input data-c="focusSubject" id="focusSubject" list="subjectlist" value="${esc(S.focusSubject)}"
+                   placeholder="${t('subjectPh')}" maxlength="40" ${busy ? 'disabled' : ''}></label>
+          <datalist id="subjectlist">${subjects.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+        </div>
+        ${busy ? `<p class="small muted">${t('focusLocked')}</p>` : ''}
+        <p class="small muted" style="margin-top:16px">${t('minutes')}: ${(S.log[today()] || {}).m || 0}</p>
       </section>`;
   }
 };
@@ -900,6 +1030,122 @@ function dueChip(x, d) {
   if (n < 0) return `<span class="chip t-red">${t('overdue', { n: -n })}</span>`;
   if (n === 0) return `<span class="chip t-yellow">${t('dueToday')}</span>`;
   return `<span class="chip">${t('inDays', { n })}</span>`;
+}
+
+// Minuten lesbar anzeigen: 45 → "45 min", 90 → "1 h 30 min"
+function fmtMin(m) {
+  if (m < 60) return m + ' min';
+  return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
+}
+
+// Bild einer Karte (falls vorhanden) als <img>
+function cardImg(id) {
+  const card = S.cards.find(c => c.id === id);
+  return card && card.img ? `<img class="card-img" src="${esc(card.img)}" alt="${t('imgAlt')}">` : '';
+}
+
+// Kartenliste mit Suche und Stapel-Filter.
+// Eigene Funktion, damit die Suche beim Tippen NUR die Liste neu zeichnet.
+function cardListHtml() {
+  const text = cardFilter.text.trim().toLowerCase();
+  const shown = S.cards.filter(c =>
+    (!cardFilter.deck || c.deck === cardFilter.deck) &&
+    (!text || (c.q + ' ' + c.a).toLowerCase().includes(text)));
+  if (!shown.length) return `<li class="muted">${t('noMatch')}</li>`;
+  return shown.map(c => (c.id === editId ? editRow(c) : cardRow(c))).join('');
+}
+
+function cardRow(c) {
+  return `<li>
+    ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">` : ''}
+    <div class="grow"><div class="item-title">${esc(c.q)}</div><div class="item-sub">${esc(c.a)}</div></div>
+    <span class="chip">${esc(c.deck)}</span>
+    <span class="dots" role="img" aria-label="${t('box')} ${c.box}" title="${t('box')} ${c.box}">
+      ${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.box ? 'on' : ''}"></i>`).join('')}</span>
+    <button class="mini" data-a="editCard" data-id="${c.id}" aria-label="${esc(t('editT') + ': ' + c.q)}" title="${t('editT')}">${icon('edit')}</button>
+    ${delBtn('delCard', c.id, c.q)}
+  </li>`;
+}
+
+// Karte bearbeiten: die Zeile wird zu einem kleinen Formular
+function editRow(c) {
+  return `<li><form class="grow edit" data-f="saveCard" data-id="${c.id}">
+    <div class="row">
+      <label>${t('question')}<input name="q" id="editQ" value="${esc(c.q)}" required></label>
+      <label>${t('answer')}<input name="a" value="${esc(c.a)}" required></label>
+      <label>${t('deck')}<input name="deck" list="decklist" value="${esc(c.deck)}"></label>
+    </div>
+    <div class="row">
+      <label>${t('image')}<input name="img" type="file" accept="image/*"></label>
+      ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">
+        <label class="check"><input type="checkbox" name="noimg"> ${t('removeImg')}</label>` : ''}
+    </div>
+    <div class="row">
+      <button>${icon('check')} ${t('save')}</button>
+      <button type="button" class="ghost" data-a="cancelEdit">${t('cancel')}</button>
+    </div>
+  </form></li>`;
+}
+
+// Kalender für den Planer: Monat als Raster, Punkte für Prüfungen, Aufgaben und Lerntage
+function calendarView() {
+  const d = today();
+  const days = monthGrid(cal.y, cal.m);
+  const monthKey = cal.y + '-' + pad(cal.m + 1); // z. B. "2026-12"
+  const title = new Date(cal.y, cal.m, 1).toLocaleDateString(S.lang, { month: 'long', year: 'numeric' });
+  // Wochentags-Namen: die ersten 7 Tage des Rasters sind Montag bis Sonntag
+  const names = days.slice(0, 7).map(x => `<div class="wd" aria-hidden="true">${niceDate(x, { weekday: 'short' })}</div>`).join('');
+
+  const cells = days.map(iso => {
+    const exams = S.exams.filter(e => e.d === iso);
+    const open = S.tasks.filter(x => x.d === iso && !x.done);
+    const learned = isActive(S.log, iso);
+    // Vorlesetext für Screenreader, z. B. "Montag, 7. Dezember, Bio-Test, 1 offene Aufgabe"
+    const label = [niceDate(iso, { weekday: 'long', day: 'numeric', month: 'long' })]
+      .concat(exams.map(e => e.t))
+      .concat(open.length ? [t('openN', { n: open.length })] : [])
+      .concat(learned ? [t('legendLearn')] : []).join(', ');
+    const cls = (iso.slice(0, 7) !== monthKey ? ' other' : '') + (iso === d ? ' today' : '') + (iso === cal.sel ? ' sel' : '');
+    return `<button class="day${cls}" id="day-${iso}" data-a="calDay" data-d="${iso}" aria-label="${esc(label)}" aria-pressed="${iso === cal.sel}">
+      <span class="num">${parseIso(iso).getDate()}</span>
+      <span class="marks">${exams.length ? '<i class="m-exam"></i>' : ''}${open.length ? '<i class="m-task"></i>' : ''}${learned ? '<i class="m-learn"></i>' : ''}</span>
+    </button>`;
+  }).join('');
+
+  // Was ist am ausgewählten Tag?
+  const items = S.exams.filter(e => e.d === cal.sel).map(e => `<li>${dateChip(e.d)}<div class="grow">
+      <div class="item-title">${esc(e.t)}</div><div class="item-sub">${t('legendExam')}</div></div></li>`)
+    .concat(S.tasks.filter(x => x.d === cal.sel).map(x => `<li class="${x.done ? 'done' : ''}">
+      <input type="checkbox" data-c="toggleTask" data-id="${x.id}" ${x.done ? 'checked' : ''} aria-label="${esc(t('done') + ': ' + x.t)}">
+      <div class="grow"><div class="item-title">${esc(x.t)}</div></div>${dueChip(x, d)}</li>`)).join('');
+
+  return `<section class="card">
+      <div class="cal-head">
+        <h2>${title}</h2>
+        <button class="ghost icon-btn" data-a="calMove" data-step="-1" aria-label="${t('prevMonth')}">${icon('left')}</button>
+        <button class="ghost" data-a="calToday">${t('tab_today')}</button>
+        <button class="ghost icon-btn" data-a="calMove" data-step="1" aria-label="${t('nextMonth')}">${icon('right')}</button>
+      </div>
+      <div class="cal">${names}${cells}</div>
+      <div class="legend">
+        <span><i class="m-exam"></i>${t('legendExam')}</span>
+        <span><i class="m-task"></i>${t('legendTask')}</span>
+        <span><i class="m-learn"></i>${t('legendLearn')}</span>
+      </div>
+    </section>
+    <section class="card"><h2>${niceDate(cal.sel, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+      ${items ? `<ul class="list">${items}</ul>` : `<p class="muted">${t('calNothing')}</p>`}</section>`;
+}
+
+// Lernzeit pro Fach als Balken (längste Zeit = voller Balken)
+function subjectsHtml() {
+  const list = subjectMinutes(S.log);
+  if (!list.length) return `<p class="muted">${t('noSubjects')}</p>`;
+  const max = list[0].m;
+  return `<ul class="list">${list.map(x => `<li><div class="grow">
+      <div class="card-head" style="margin-bottom:8px"><span class="item-title">${esc(x.subject)}</span>
+        <span class="small muted">${fmtMin(x.m)}</span></div>
+      ${bar(Math.round(x.m / max * 100), x.subject)}</div></li>`).join('')}</ul>`;
 }
 
 // Lernsitzung (Karteikarten-Modus)
@@ -920,6 +1166,7 @@ function studyView() {
     </div>
     ${bar(Math.round(doneCount / study.total * 100), t('study'), 'red')}
     <section class="card flash" style="margin-top:16px">
+      ${cardImg(card.id)}
       <p class="label">${t('question')}</p>
       <p class="q">${esc(card.q)}</p>
       ${study.shown ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}
@@ -1028,6 +1275,31 @@ const A = {
     focusAfter('showBtn');
   },
   delCard(el) { S.cards = S.cards.filter(c => c.id !== el.dataset.id); },
+  editCard(el) { editId = el.dataset.id; focusAfter('editQ'); },
+  cancelEdit() { editId = null; },
+  addSample() {
+    const deck = SAMPLE_DECKS[sampleIdx];
+    const incoming = deck.cards.map(([q, a]) => ({ q, a, deck: deck.name }));
+    const fresh = onlyNew(S.cards, incoming); // keine doppelten Karten
+    fresh.forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '' }));
+    alert(t('imported', { n: fresh.length }));
+  },
+  planView(el) { planView = el.dataset.v; },
+  calMove(el) {
+    cal.m += Number(el.dataset.step);
+    if (cal.m < 0) { cal.m = 11; cal.y--; }   // vor Januar → Dezember des Vorjahres
+    if (cal.m > 11) { cal.m = 0; cal.y++; }   // nach Dezember → Januar
+  },
+  calToday() {
+    const now = new Date();
+    cal = { y: now.getFullYear(), m: now.getMonth(), sel: today() };
+  },
+  calDay(el) {
+    cal.sel = el.dataset.d;
+    const day = parseIso(cal.sel); // Tag aus dem Nachbarmonat angeklickt → dorthin wechseln
+    cal.y = day.getFullYear();
+    cal.m = day.getMonth();
+  },
   startQuiz() {
     const qs = makeQuiz(S.cards);
     quiz = qs ? { qs, i: 0, score: 0, picked: null } : null;
@@ -1048,7 +1320,16 @@ const A = {
   delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
   delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
   timerToggle() { timer.running ? timerStop() : timerStart(); },
-  timerReset() { timerStop(); timer.left = timer.mode === 'study' ? STUDY : BREAK; },
+  timerReset() {
+    timerStop();
+    // Abgebrochene Lernzeit zählt trotzdem (volle Minuten)
+    if (timer.mode === 'study') {
+      const minutes = Math.floor((phaseSec() - timer.left) / 60);
+      if (minutes > 0) logStudy(minutes);
+    }
+    timer.left = phaseSec();
+    document.title = 'LernWerk';
+  },
   exportJSON() { download('lernwerk-backup-' + today() + '.json', JSON.stringify(S, null, 2), 'application/json'); },
   exportCSV() { download('lernwerk-karten.csv', cardsToCSV(S.cards), 'text/csv'); }
 };
@@ -1059,10 +1340,23 @@ function focusAfter(id) { pendingFocus = id; }
 
 // Formulare (Enter-Taste funktioniert automatisch)
 const FORMS = {
-  addCard(f) {
+  // async: das Verkleinern des Bildes dauert einen Moment
+  async addCard(f) {
+    const img = await imageFrom(f);
     S.cards.push({ id: uid(), q: f.get('q').trim(), a: f.get('a').trim(),
-      deck: f.get('deck').trim() || t('defDeck'), box: 0, due: today() });
+      deck: f.get('deck').trim() || t('defDeck'), box: 0, due: today(), img });
     focusAfter('cardQ'); // gleich die nächste Karte eintippen
+  },
+  async saveCard(f, form) {
+    const id = form.dataset.id;
+    const old = S.cards.find(c => c.id === id);
+    let img = f.get('noimg') ? '' : old.img;
+    const newImg = await imageFrom(f);
+    if (newImg) img = newImg;
+    S.cards = S.cards.map(c => (c.id === id
+      ? { ...c, q: f.get('q').trim(), a: f.get('a').trim(), deck: f.get('deck').trim() || t('defDeck'), img }
+      : c));
+    editId = null;
   },
   addExam(f) { S.exams.push({ id: uid(), t: f.get('t').trim(), d: f.get('d'), deck: f.get('deck') }); },
   addTask(f) { S.tasks.push({ id: uid(), t: f.get('t').trim(), d: f.get('d'), done: false }); }
@@ -1073,6 +1367,13 @@ const CHANGES = {
   lang(el) { S.lang = el.value; },
   name(el) { S.name = el.value.trim(); },
   goal(el) { S.goal = Math.max(1, Number(el.value) || 20); },
+  deckFilter(el) { cardFilter.deck = el.value; },
+  sampleSel(el) { sampleIdx = Number(el.value); },
+  focusMin(el) {
+    S.focusMin = Number(el.value);
+    if (!timer.running) { timer.mode = 'study'; timer.left = phaseSec(); }
+  },
+  focusSubject(el) { S.focusSubject = el.value.trim(); },
   toggleTask(el) { S.tasks = S.tasks.map(x => (x.id === el.dataset.id ? { ...x, done: el.checked } : x)); },
   importJSON(el) {
     readFile(el, text => {
@@ -1108,11 +1409,12 @@ document.addEventListener('click', e => {
   if (el && A[el.dataset.a]) { A[el.dataset.a](el); after(); }
 });
 
-document.addEventListener('submit', e => {
+document.addEventListener('submit', async e => {
   const form = e.target;
   if (!FORMS[form.dataset.f]) return;
   e.preventDefault(); // Seite nicht neu laden
-  FORMS[form.dataset.f](new FormData(form));
+  // await: warten, falls das Formular etwas Langsames macht (z. B. Bild verkleinern)
+  await FORMS[form.dataset.f](new FormData(form), form);
   after();
 });
 
@@ -1125,6 +1427,12 @@ document.addEventListener('change', e => {
 // (sonst würde der Cursor beim Tippen springen).
 document.addEventListener('input', e => {
   const el = e.target;
+  // Kartensuche: nur die Liste neu zeichnen, damit das Suchfeld den Fokus behält
+  if (el.id === 'cardSearch') {
+    cardFilter.text = el.value;
+    document.getElementById('cardList').innerHTML = cardListHtml();
+    return;
+  }
   const note = S.notes.find(n => n.id === el.dataset.id);
   if (!note) return;
   if (el.dataset.i === 'noteT') note.t = el.value;
@@ -1153,6 +1461,34 @@ function download(name, text, type) {
   URL.revokeObjectURL(a.href);
 }
 
+// Bild verkleinern (längste Seite max. 480 px) und als Text ("data:image/jpeg;base64,…")
+// zurückgeben. So passt es in den localStorage, der nur wenige MB fasst.
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 480 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; // weißer Hintergrund (JPEG kennt keine Transparenz)
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(img.src);
+      resolve(canvas.toDataURL('image/jpeg', 0.75));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+// Bild aus einem Formular holen; ohne Bild (oder bei Fehler) → leerer Text
+async function imageFrom(form) {
+  const file = form.get('img');
+  if (!file || !file.size) return '';
+  try { return await shrinkImage(file); } catch (e) { alert(t('imgErr')); return ''; }
+}
+
 // Ausgewählte Datei als Text lesen
 function readFile(input, onText) {
   const file = input.files[0];
@@ -1166,19 +1502,51 @@ function readFile(input, onText) {
 /* ---------- 5. Fokus-Timer ----------
    Wir merken uns die Endzeit statt jede Sekunde 1 abzuziehen:
    so bleibt der Timer genau, auch wenn der Browser den Tab verlangsamt. */
-const STUDY = 25 * 60;
-const BREAK = 5 * 60;
-const timer = { mode: 'study', left: STUDY, running: false, end: 0, id: null };
+// Länge der aktuellen Phase in Sekunden (Lernzeit oder Pause, je nach Einstellung)
+function phaseSec() {
+  return (timer.mode === 'study' ? S.focusMin : breakFor(S.focusMin)) * 60;
+}
+const timer = { mode: 'study', left: S.focusMin * 60, running: false, end: 0, id: null };
+
+// Fertige Lernminuten speichern: insgesamt (m) und pro Fach (s)
+function logStudy(minutes) {
+  const day = todayLog();
+  const name = S.focusSubject || t('defDeck');
+  day.m += minutes;
+  day.s = day.s || {};
+  day.s[name] = (day.s[name] || 0) + minutes;
+}
+
+// Signal am Ende: drei kurze Pieptöne (Web Audio, keine Audiodatei nötig)
+// und Vibration auf dem Handy
+function notify() {
+  try {
+    const ctx = new AudioContext();
+    [0, 0.3, 0.6].forEach(start => {
+      const osc = ctx.createOscillator(); // Tonerzeuger
+      const gain = ctx.createGain();      // Lautstärke
+      osc.frequency.value = 880;          // Ton A (880 Hz)
+      gain.gain.value = 0.15;
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(ctx.currentTime + start);
+      osc.stop(ctx.currentTime + start + 0.18);
+    });
+  } catch (e) { /* Browser ohne Ton */ }
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
 
 // Ring um die Uhr: Umfang des Kreises (r = 90) und wie viel davon "leer" ist
 const RING = 2 * Math.PI * 90;
 function ringOffset() {
-  const total = timer.mode === 'study' ? STUDY : BREAK;
-  return RING * (1 - timer.left / total);
+  return RING * (1 - timer.left / phaseSec());
 }
 
+// Sekunden als Uhrzeit: 1500 → "25:00", 5400 → "1:30:00" (pad() kommt aus logic.js)
 function fmt(sec) {
-  return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); // pad() kommt aus logic.js
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor(sec % 3600 / 60);
+  const s = sec % 60;
+  return h ? h + ':' + pad(m) + ':' + pad(s) : pad(m) + ':' + pad(s);
 }
 
 function timerStart() {
@@ -1195,12 +1563,13 @@ function tick() {
   if (timer.left === 0) {
     timerStop();
     document.title = 'LernWerk';
+    notify();
     if (timer.mode === 'study') {
-      todayLog().m += 25; // fertige Lernzeit zählt im Fortschritt
-      timer.mode = 'break'; timer.left = BREAK;
+      logStudy(S.focusMin); // fertige Lernzeit zählt im Fortschritt
+      timer.mode = 'break'; timer.left = phaseSec();
       announce(t('sessionDone')); alert(t('sessionDone'));
     } else {
-      timer.mode = 'study'; timer.left = STUDY;
+      timer.mode = 'study'; timer.left = phaseSec();
       announce(t('breakDone')); alert(t('breakDone'));
     }
     save();
@@ -1209,7 +1578,10 @@ function tick() {
   }
   // Nur die Uhr aktualisieren, nicht die ganze Seite
   const clock = document.getElementById('clock');
-  if (clock) clock.textContent = fmt(timer.left);
+  if (clock) {
+    clock.textContent = fmt(timer.left);
+    clock.classList.toggle('long', timer.left >= 3600); // mit Stunden: etwas kleinere Schrift
+  }
   const ring = document.getElementById('ring');
   if (ring) ring.style.strokeDashoffset = ringOffset();
   document.title = (timer.running ? fmt(timer.left) + ' · ' : '') + 'LernWerk';

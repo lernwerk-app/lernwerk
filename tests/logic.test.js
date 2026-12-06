@@ -99,3 +99,46 @@ test('Begrüßung je nach Uhrzeit', () => {
   assert.equal(L.greetingKey(14), 'day');
   assert.equal(L.greetingKey(21), 'evening');
 });
+
+test('Fokus: Pause passt zur Lernzeit', () => {
+  assert.equal(L.breakFor(25), 5);
+  assert.equal(L.breakFor(45), 10);
+  assert.equal(L.breakFor(180), 15);
+  assert.equal(L.FOCUS_OPTIONS[0], 25);
+  assert.equal(L.FOCUS_OPTIONS.at(-1), 180);
+});
+
+test('Fokus: Minuten pro Fach zusammenzählen, ältere Tage ohne Fächer gehen auch', () => {
+  const log = {
+    '2026-12-05': { c: 0, m: 70, s: { Mathe: 25, Englisch: 45 } },
+    '2026-12-06': { c: 0, m: 25, s: { Mathe: 25 } },
+    '2026-12-01': { c: 3, m: 25 } // alte Daten ohne "s"
+  };
+  assert.deepEqual(L.subjectMinutes(log), [{ subject: 'Mathe', m: 50 }, { subject: 'Englisch', m: 45 }]);
+});
+
+test('Kalender: 42 Tage ab Montag', () => {
+  const days = L.monthGrid(2026, 11); // Dezember 2026, der 1. ist ein Dienstag
+  assert.equal(days.length, 42);
+  assert.equal(days[0], '2026-11-30'); // Montag davor
+  assert.equal(days[1], '2026-12-01');
+  assert.equal(L.parseIso(days[0]).getDay(), 1); // 1 = Montag
+  assert.equal(L.monthGrid(2026, 5)[0], '2026-06-01'); // Juni 2026 beginnt an einem Montag
+});
+
+test('Beispiel-Stapel: keine doppelten Karten', () => {
+  const have = [{ q: 'Hund', deck: 'Englisch' }];
+  const incoming = [{ q: ' hund ', deck: 'Englisch' }, { q: 'Hund', deck: 'Tiere' }, { q: 'Katze', deck: 'Englisch' }];
+  assert.deepEqual(L.onlyNew(have, incoming).map(c => c.deck + ':' + c.q), ['Tiere:Hund', 'Englisch:Katze']);
+});
+
+test('Migration: Bilder nur als data:image, Timer-Einstellungen werden geprüft', () => {
+  const s = L.migrate({ cards: [
+    { q: 'a', a: 'b', img: 'data:image/jpeg;base64,AAA' },
+    { q: 'c', a: 'd', img: 'javascript:alert(1)' }
+  ], focusMin: 999 }, '2026-12-06');
+  assert.equal(s.cards[0].img, 'data:image/jpeg;base64,AAA');
+  assert.equal(s.cards[1].img, '');
+  assert.equal(s.focusMin, 25);
+  assert.equal(L.migrate({ focusMin: 90 }, '2026-12-06').focusMin, 90);
+});
