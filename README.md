@@ -74,7 +74,9 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
 - **Boss** (Karten): schwache Karten (Fach 0–2) besiegen; bewertet wird wie beim Lernen.
 - **Zeitrunde** (Karten): 60 Sekunden, Rekord pro Stapel; ändert den Lernplan nicht.
 - **Konfetti und Töne**: Töne sind am Anfang aus (🔇 oben). Alles wird im Browser erzeugt.
-- **Fokus-Modus**: dunkles Vollbild mit Regen, Wellen, Rauschen oder Café – synthetisch erzeugt.
+- **Fokus-Modus**: dunkles Vollbild mit Regen, Wellen, Rauschen oder Café. Regen (71 min), Wellen und Café sind
+  frei lizenzierte Aufnahmen von Wikimedia Commons (`sounds/`, Quellen im Impressum); sie werden gestreamt und
+  mit Überblendung endlos wiederholt. Offline erzeugt die App die Geräusche selbst.
 
 ## Datenschutz
 

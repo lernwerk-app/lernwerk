@@ -1214,7 +1214,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '20'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '21'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -2933,7 +2933,7 @@ function buildAmbient(ctx, kind, out, dur = 0) {
 // Echte Aufnahmen (frei lizenziert, Quellen im Impressum). Sie liegen auf derselben Website und werden
 // beim Abspielen nach und nach geladen (Streaming) – auch die lange Regen-Aufnahme bremst die App nicht.
 // Offline, als Datei geöffnet oder bei einem Fehler gibt es automatisch das im Browser erzeugte Geräusch.
-const AMB_FILES = { wave: 'sounds/wellen.m4a', cafe: 'sounds/cafe.m4a' };
+const AMB_FILES = { rain: 'sounds/regen.m4a', wave: 'sounds/wellen.m4a', cafe: 'sounds/cafe.m4a' };
 // Endlos-Wiedergabe einer Aufnahme ohne Pause an der Nahtstelle: zwei Player wechseln sich ab
 // und werden 4 Sekunden lang ineinander überblendet. Gibt eine Stopp-Funktion zurück.
 function loopFile(ctx, url, out, onFail) {
