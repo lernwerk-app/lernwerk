@@ -1,40 +1,167 @@
 1
-00:00:00,300 --> 00:00:02,400
-LERNWERK – Lernen, das bleibt.
+00:00:00,600 --> 00:00:04,197
+Das ist LernWerk – eine kostenlose Lern-App für die Schule.
 
 2
-00:00:02,550 --> 00:00:05,500
-Alles Wichtige für heute auf einen Blick.
+00:00:04,247 --> 00:00:08,067
+Sie läuft im Browser, am Computer und auf dem Handy.
 
 3
-00:00:05,650 --> 00:00:10,750
-Karteikarten, die dann wiederkommen, wenn du sie brauchst.
+00:00:08,217 --> 00:00:11,233
+Auf der Startseite siehst du alles für heute auf einen Blick.
 
 4
-00:00:10,900 --> 00:00:16,100
-Quiz aus deinen eigenen Karten.
+00:00:11,283 --> 00:00:16,866
+Wie viele Karten fällig sind, welche Aufgaben anstehen und wie lange deine Lernserie schon läuft.
 
 5
-00:00:16,250 --> 00:00:22,350
-Aufgaben und Prüfungen im Griff.
+00:00:16,916 --> 00:00:20,561
+Dein Maskottchen Funki freut sich mit, wenn du dranbleibst.
 
 6
-00:00:22,500 --> 00:00:25,150
-Sieh, wie du besser wirst.
+00:00:20,711 --> 00:00:24,378
+Mit Karteikarten lernst du Vokabeln, Begriffe und Formeln.
 
 7
-00:00:25,300 --> 00:00:33,750
-Fokus-Timer und Spaß beim Lernen.
+00:00:24,428 --> 00:00:29,618
+Eine neue Karte ist schnell angelegt: Frage, Antwort, Stapel – fertig.
 
 8
-00:00:33,900 --> 00:00:36,900
-Stapel teilen: QR-Code oder Ausdruck.
+00:00:29,768 --> 00:00:34,375
+Beim Lernen deckst du die Antwort auf und sagst ehrlich, wie gut du sie wusstest.
 
 9
-00:00:37,050 --> 00:00:41,150
-Hell, dunkel, drei Sprachen.
+00:00:34,425 --> 00:00:39,265
+Was du sicher kannst, kommt erst nach ein paar Tagen wieder. Schwere Karten übst du öfter.
 
 10
-00:00:41,550 --> 00:00:44,550
-LernWerk – kostenlos, ohne Konto, deine Daten bleiben bei dir.
+00:00:39,315 --> 00:00:42,287
+So lernst du genau das, was du noch nicht kannst.
+
+11
+00:00:42,437 --> 00:00:45,778
+Notizen schreibst du frei oder nach der Cornell-Methode.
+
+12
+00:00:45,828 --> 00:00:50,807
+Links stehen Stichwörter und Fragen, rechts die Notizen, unten die Zusammenfassung.
+
+13
+00:00:50,857 --> 00:00:54,050
+Aus den Fragen werden mit einem Klick Karteikarten.
+
+14
+00:00:54,200 --> 00:00:57,902
+Im Erklär-Modus erklärst du ein Thema in deinen eigenen Worten.
+
+15
+00:00:57,952 --> 00:01:03,211
+Danach hakst du ab, welche Kernpunkte du genannt hast – und siehst, was noch fehlt.
+
+16
+00:01:03,361 --> 00:01:06,970
+Das Quiz macht aus deinen Karten Fragen mit vier Antworten.
+
+17
+00:01:07,020 --> 00:01:11,710
+Richtig wird grün, falsch wird rot – und du siehst sofort die richtige Lösung.
+
+18
+00:01:11,860 --> 00:01:14,714
+In den Heften schreibst und zeichnest du wie auf Papier.
+
+19
+00:01:14,764 --> 00:01:19,269
+Mit Stift, Finger oder Maus – kariert, liniert oder blanko.
+
+20
+00:01:19,419 --> 00:01:23,236
+In der Mindmap sammelst du Ideen und verbindest sie miteinander.
+
+21
+00:01:23,286 --> 00:01:25,840
+Neue Ideen hängst du einfach an.
+
+22
+00:01:26,076 --> 00:01:28,954
+Im Planer stehen deine Hausaufgaben mit Datum.
+
+23
+00:01:29,004 --> 00:01:33,056
+Auch Epochen kannst du eintragen, mit dem passenden Kartenstapel.
+
+24
+00:01:33,205 --> 00:01:38,242
+Für jede Prüfung rechnet LernWerk aus, wie viele Karten du pro Tag lernen solltest.
+
+25
+00:01:38,292 --> 00:01:42,971
+So bist du rechtzeitig fertig und musst nicht alles am letzten Abend lernen.
+
+26
+00:01:43,121 --> 00:01:48,264
+Der Kalender zeigt Prüfungen, Aufgaben und deine Lerntage im ganzen Monat.
+
+27
+00:01:48,414 --> 00:01:53,625
+Unter Fortschritt siehst du deine Lernserie, die letzten sieben Tage und deine Erfolge.
+
+28
+00:01:53,675 --> 00:01:57,111
+So merkst du, wie du jeden Tag ein bisschen besser wirst.
+
+29
+00:01:57,261 --> 00:02:02,298
+Der Fokus-Timer hilft beim Dranbleiben: fünfundzwanzig Minuten lernen, dann Pause.
+
+30
+00:02:02,348 --> 00:02:07,851
+Im Fokus-Modus wird alles dunkel und ruhig. Auf Wunsch läuft Regen oder Meeresrauschen.
+
+31
+00:02:08,001 --> 00:02:11,146
+Damit Lernen Spaß macht, gibt es Spiel-Elemente.
+
+32
+00:02:11,196 --> 00:02:16,685
+Im Boss-Kampf besiegst du ein Monster mit deinen schwachen Karten. Jede gewusste Karte ist ein Treffer.
+
+33
+00:02:16,735 --> 00:02:20,926
+Für jede Karte bekommst du Punkte, und Funki steigt im Level auf.
+
+34
+00:02:21,076 --> 00:02:25,952
+In der Zeitrunde schaffst du in sechzig Sekunden so viele Karten wie möglich.
+
+35
+00:02:26,103 --> 00:02:31,060
+Deine Stapel kannst du mit Freunden teilen: als Link, als QR-Code oder als Datei.
+
+36
+00:02:31,210 --> 00:02:35,064
+Oder du druckst sie als Karteikarten zum Ausschneiden aus.
+
+37
+00:02:35,214 --> 00:02:38,231
+Mit „Gerät wechseln“ nimmst du deine Daten aufs Handy mit.
+
+38
+00:02:38,281 --> 00:02:42,472
+Das geht über QR-Codes – ganz ohne Konto und ohne Server.
+
+39
+00:02:42,622 --> 00:02:47,858
+Es gibt ein helles und ein dunkles Design, eine große Schrift und drei Sprachen.
+
+40
+00:02:48,308 --> 00:02:51,325
+LernWerk ist kostenlos und braucht kein Konto.
+
+41
+00:02:51,375 --> 00:02:54,194
+Deine Daten bleiben bei dir, auf deinem Gerät.
+
+42
+00:02:54,244 --> 00:02:55,962
 Ein Schulprojekt.

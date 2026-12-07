@@ -1,2 +1,4 @@
 video/build/
+video/voice/*.onnx
+video/voice/*.onnx.json
 node_modules/

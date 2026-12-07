@@ -43,12 +43,27 @@ export function demoState() {
     ],
     notes: [
       { id: 'n1', type: 'free', t: 'Französisch: Begrüßung', x: 'bonjour = guten Tag\nsalut = hallo (unter Freunden)\nau revoir = auf Wiedersehen' },
-      { id: 'n2', type: 'cornell', t: 'Die Zelle', cue: 'Was steuert die Zelle?', body: 'Der Zellkern enthält die DNA und steuert alle Vorgänge.', sum: 'Jede Zelle hat Bausteine mit festen Aufgaben.' }
+      { id: 'n2', type: 'cornell', t: 'Die Zelle', cue: 'Was steuert die Zelle?\nWo entsteht Energie?', body: 'Der Zellkern enthält die DNA und steuert alle Vorgänge.\nMitochondrien liefern Energie.', sum: 'Jede Zelle hat Bausteine mit festen Aufgaben.',
+        points: ['Zellkern enthält die DNA', 'Mitochondrien liefern Energie', 'Membran regelt den Stoffaustausch'] }
     ],
     exams: [
       { id: 'e1', t: 'Französisch-Test', d: addDays(TODAY, 6), deck: 'Französisch A1' },
       { id: 'e2', t: 'Biologie-Arbeit: Zelle', d: addDays(TODAY, 14), deck: 'Biologie: Zelle' }
     ],
+    epochen: [{ id: 'ep1', name: 'Botanik-Epoche', from: addDays(TODAY, -7), to: addDays(TODAY, 11), deck: 'Biologie: Zelle' }],
+    maps: [{
+      id: 'm1', title: 'Die Zelle',
+      nodes: [
+        { id: 'a', x: 500, y: 320, text: 'Zelle', color: 'red' },
+        { id: 'b', x: 230, y: 160, text: 'Zellkern', color: 'blue' },
+        { id: 'c', x: 770, y: 160, text: 'Mitochondrien', color: 'green' },
+        { id: 'd', x: 230, y: 480, text: 'Zellmembran', color: 'peach' },
+        { id: 'e', x: 770, y: 480, text: 'Chloroplasten', color: 'yellow' }
+      ],
+      links: [{ from: 'a', to: 'b' }, { from: 'a', to: 'c' }, { from: 'a', to: 'd' }, { from: 'a', to: 'e' }]
+    }],
+    hefte: [{ id: 'h1', name: 'Biologie', color: 'green' }, { id: 'h2', name: 'Französisch', color: 'blue' }, { id: 'h3', name: 'Geschichte', color: 'peach' }],
+    konspekte: [{ id: 'k1', heft: 'h1', title: 'Aufbau der Pflanzenzelle', paper: 'grid', pages: 1, updated: TODAY }],
     log,
     pet: { name: 'Funki', kind: 0, xp: 150, on: true }, snd: false, rec: { 'Französisch A1': 9 },
     fx: { amb: 'off', vol: 0.4 }, xpLog: {}, fun: { goal: '', ms: '' }

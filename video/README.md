@@ -1,47 +1,76 @@
-# LernWerk – Werbevideo
+# LernWerk – Erklärvideo mit Sprecher
 
-Ein kurzes Video (ca. 44 s) über die App, für die Präsentation der Halbjahresarbeit.
-Alles wird per Code aus der **echten App** (`../index.html`) erzeugt – ohne KI-Videogenerator,
-ohne Stock-Material, ohne Internet.
+Ein Erklärvideo (ca. 3 Minuten) über alle Funktionen der App, für die Präsentation der
+Halbjahresarbeit. Alles wird per Code aus der **echten App** (`../index.html`) erzeugt –
+ohne KI-Videogenerator, ohne Stock-Material, ohne Online-Dienste.
 
 | Datei | Inhalt |
 |---|---|
-| `lernwerk-promo.mp4` | 1920×1080, 30 fps, H.264 (yuv420p), stille AAC-Tonspur, +faststart |
+| `lernwerk-promo.mp4` | 1920×1080, 30 fps, H.264 (yuv420p), Sprecher als AAC, +faststart |
 | `lernwerk-promo-vertical.mp4` | 1080×1920 fürs Handy (die App in ihrer Handy-Ansicht) |
-| `lernwerk-promo.srt` | deutsche Untertitel, gleiche Texte und Zeiten wie im Video |
+| `lernwerk-promo.srt`, `lernwerk-promo-vertical.srt` | deutsche Untertitel = genau der gesprochene Text |
 | `poster.png` | Vorschaubild 1920×1080 |
-| `make_video.mjs` | das Skript (Aufnahme → Zusammensetzen → ffmpeg) |
-| `demo-state.mjs` | erfundene Demo-Daten (Karten, Aufgaben, Prüfungen, Lernprotokoll) |
+| `make_video.mjs` | das Skript: Sprechertext, Drehbuch, Aufnahme, Zusammensetzen, ffmpeg |
+| `tts.py` | wandelt den Sprechertext lokal mit Piper in WAV-Dateien um |
+| `demo-state.mjs` | erfundene Demo-Daten (Karten, Notizen, Hefte, Mindmap, Prüfungen …) |
+
+## Inhalt
+
+Titel → Heute → neue Karte → Lernen mit Wiederholung → Notizen (Cornell) → Erklär-Modus →
+Quiz → Hefte (Zeichnen) → Mindmap → Planer und Epochen → Prüfungen → Kalender → Fortschritt →
+Fokus-Timer und Fokus-Modus → Boss-Kampf → Zeitrunde → Stapel teilen → Drucken →
+Gerät wechseln → Hell/Dunkel, Schrift, Sprachen → Schluss.
+
+Den Sprechertext findest du oben in `make_video.mjs` (`NARR`). Wird ein Satz geändert,
+erzeugt der nächste Lauf nur diesen Satz neu, und die Szene passt ihre Länge an.
+
+## Stimme
+
+Die Stimme ist **Piper** mit dem deutschen Modell **„Thorsten“ (high)**. Sie läuft komplett auf dem
+eigenen Rechner, es wird nichts an einen Dienst geschickt. Die Aufnahmen der Stimme
+(Thorsten-Voice) sind CC0 (gemeinfrei). Das Modell ist auf einem englischen Piper-Modell
+aufgebaut. Für ein Schulprojekt ist das unproblematisch.
+
+Das Modell (ca. 110 MB) wird nicht eingecheckt. Einmal herunterladen:
+
+```bash
+pip install piper-tts
+mkdir -p video/voice
+for f in de_DE-thorsten-high.onnx de_DE-thorsten-high.onnx.json; do
+  curl -L -o video/voice/$f "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/$f"
+done
+```
 
 ## Neu erzeugen
 
-Nötig: Node.js, Playwright mit Chromium, ffmpeg (alles lokal installiert).
+Nötig: Node.js, Playwright mit Chromium, ffmpeg, Python mit `piper-tts`.
 
 ```bash
-node video/make_video.mjs            # beide Formate (ca. 4 Minuten)
+node video/make_video.mjs            # beide Formate (ca. 20 Minuten)
 node video/make_video.mjs landscape  # nur 16:9
 ```
 
-Zwischenbilder landen in `video/build/` (wird nicht eingecheckt).
+Zwischenbilder und Sprach-Schnipsel landen in `video/build/` (wird nicht eingecheckt).
 
 ## So funktioniert es
 
-1. **Aufnahme:** Playwright öffnet `index.html` mit den Demo-Daten in `localStorage`.
-   Die Uhr der Seite ist fest (Montag, 16. März 2026, 16:20) und läuft nur, wenn das Skript sie
-   weiterdreht – so laufen Fokus-Timer, Zeitrunde und Konfetti jedes Mal gleich. Der Zufall hat einen
-   festen Startwert. Nach jedem Klick wird ein Screenshot gespeichert und eine Zeitleiste geschrieben.
-2. **Zusammensetzen:** Eine Hilfsseite (`build/*/compose.html`) baut jedes einzelne Videobild:
-   App-Fenster, runder Mauszeiger mit Klick-Welle, Untertitel-Band unter dem Fenster (verdeckt nichts),
-   0,3 s Überblendung zwischen den Szenen, leichter Zoom (max. 104 %), Titel- und Schlusskarte.
-3. **Kodieren:** ffmpeg (`libx264 -preset veryfast -crf 20`).
+1. **Stimme:** Jeder Satz wird eine WAV-Datei. Der Zufall im Stimm-Modell hat einen festen
+   Startwert, deshalb klingt jeder Lauf gleich.
+2. **Aufnahme:** Playwright öffnet `index.html` mit den Demo-Daten in `localStorage`.
+   Die Uhr der Seite ist fest (Montag, 16. März 2026) und läuft nur, wenn das Skript sie
+   weiterdreht. Der Zufall hat einen festen Startwert. Nach jedem Klick wird ein Screenshot
+   gespeichert. Die Aktionen warten auf den passenden Satz, und jede Szene dauert, bis alles gesagt ist.
+3. **Zusammensetzen:** Jedes Videobild wird einzeln gebaut: App-Fenster, Mauszeiger mit
+   Klick-Welle, Untertitel unter dem Fenster (verdeckt nichts), Überblendung, leichter Zoom.
+4. **Ton:** Die Sätze werden an ihre Zeit gelegt, leicht komprimiert und auf −16 LUFS gebracht.
 
 Die App-Datei wird nicht verändert. Nur während der Aufnahme werden CSS-Animationen und
 Scrollbalken ausgeblendet und Netzanfragen blockiert.
 
 ## Grenzen
 
-- Die Bilder sind bei jedem Lauf gleich bis auf einzelne Pixel Kantenglättung von Chromium;
-  die MP4-Datei ist deshalb nicht immer Byte für Byte identisch, sieht aber gleich aus.
+- Die Bilder sind bei jedem Lauf gleich bis auf einzelne Pixel Kantenglättung von Chromium.
+  Die MP4-Datei ist deshalb nicht immer Byte für Byte identisch, sieht aber gleich aus.
 - Die Druckansicht wird als Bildschirm-Vorschau der Druckseite gezeigt, nicht als echtes PDF.
-- Im Hochformat zeigt die App ihre normale Handy-Ansicht; dort ist die Beschriftung
-  „Mindmap“ in der Tab-Leiste am Rand knapp abgeschnitten (so sieht die App bei 412 px Breite aus).
+- Die Computerstimme ist gut verständlich, aber nicht ganz so lebendig wie ein echter Sprecher.
+  Englische Wörter werden über eine kleine Ersetzungsliste (`SAY`) deutsch ausgesprochen.
