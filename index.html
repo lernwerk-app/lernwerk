@@ -1214,7 +1214,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '19'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '20'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -2930,7 +2930,46 @@ function buildAmbient(ctx, kind, out, dur = 0) {
   }
   return stops;
 }
-let amb = null; // laufendes Hintergrundgeräusch: { gain, stops: [Funktionen] }
+// Echte Aufnahmen (frei lizenziert, Quellen im Impressum). Sie liegen auf derselben Website und werden
+// beim Abspielen nach und nach geladen (Streaming) – auch die lange Regen-Aufnahme bremst die App nicht.
+// Offline, als Datei geöffnet oder bei einem Fehler gibt es automatisch das im Browser erzeugte Geräusch.
+const AMB_FILES = { wave: 'sounds/wellen.m4a', cafe: 'sounds/cafe.m4a' };
+// Endlos-Wiedergabe einer Aufnahme ohne Pause an der Nahtstelle: zwei Player wechseln sich ab
+// und werden 4 Sekunden lang ineinander überblendet. Gibt eine Stopp-Funktion zurück.
+function loopFile(ctx, url, out, onFail) {
+  const FADE = 4;
+  const mk = () => {
+    const el = new Audio(url);
+    el.preload = 'auto';
+    const g = ctx.createGain();
+    g.gain.value = 0;
+    const node = ctx.createMediaElementSource(el); // Lautstärke über Web Audio (geht auch auf dem iPhone)
+    node.connect(g).connect(out);
+    el.addEventListener('error', onFail);
+    return { el, g, node };
+  };
+  const curve = up => Float32Array.from({ length: 64 }, (_, i) => (up ? Math.sin : Math.cos)(i / 63 * Math.PI / 2)); // gleich laut beim Überblenden
+  const fadeTo = (p, up, sec) => { p.g.gain.cancelScheduledValues(ctx.currentTime); p.g.gain.setValueCurveAtTime(curve(up), ctx.currentTime, sec); };
+  let cur = mk(), next = mk(), switching = false;
+  // zweiten Player im selben Klick „freischalten“ (sonst blockieren manche Handys das spätere Abspielen)
+  next.el.play().then(() => next.el.pause()).catch(() => {});
+  // an einer zufälligen Stelle beginnen → klingt jedes Mal etwas anders
+  cur.el.addEventListener('loadedmetadata', () => { if (isFinite(cur.el.duration)) cur.el.currentTime = Math.random() * Math.max(0, cur.el.duration - 30); }, { once: true });
+  cur.el.play().then(() => fadeTo(cur, true, 1.5)).catch(onFail);
+  const id = setInterval(() => {
+    const d = cur.el.duration;
+    if (switching || !isFinite(d) || d - cur.el.currentTime > FADE) return;
+    switching = true; // kurz vor dem Ende: der andere Player beginnt von vorn
+    next.el.currentTime = 0;
+    next.el.play().then(() => { fadeTo(next, true, FADE); fadeTo(cur, false, FADE); }).catch(onFail);
+    setTimeout(() => { cur.el.pause(); [cur, next] = [next, cur]; switching = false; }, FADE * 1000 + 300);
+  }, 250);
+  return () => {
+    clearInterval(id);
+    for (const p of [cur, next]) { try { p.el.pause(); p.el.removeAttribute('src'); p.el.load(); p.node.disconnect(); } catch (e) { /* egal */ } }
+  };
+}
+let amb = null; // laufendes Hintergrundgeräusch: { gain, stops: [Funktionen], file }
 function ambStart() {
   ambStop();
   if (S.fx.amb === 'off') return;
@@ -2938,9 +2977,19 @@ function ambStart() {
     const ctx = audio();
     if (!ctx) return;
     const out = ctx.createGain();
-    out.gain.value = S.fx.vol * 0.6;
     out.connect(ctx.destination);
-    amb = { gain: out, stops: buildAmbient(ctx, S.fx.amb, out) };
+    const kind = S.fx.amb;
+    const synth = () => { out.gain.value = S.fx.vol * 0.6; amb.file = false; amb.stops.push(...buildAmbient(ctx, kind, out)); };
+    amb = { gain: out, stops: [], file: false };
+    const url = AMB_FILES[kind];
+    if (!url || !location.protocol.startsWith('http') || !navigator.onLine) { synth(); return; }
+    out.gain.value = S.fx.vol;
+    const me = amb;
+    let failed = false;
+    const fail = () => { if (failed || amb !== me) return; failed = true; stopFile(); synth(); };
+    const stopFile = loopFile(ctx, url, out, fail);
+    amb.file = true;
+    amb.stops.push(() => stopFile());
   } catch (e) { amb = null; }
 }
 function ambStop() {
@@ -2950,7 +2999,7 @@ function ambStop() {
   amb = null;
 }
 function ambVolume() {
-  if (amb && actx) amb.gain.gain.setTargetAtTime(S.fx.vol * 0.6, actx.currentTime, 0.05);
+  if (amb && actx) amb.gain.gain.setTargetAtTime(S.fx.vol * (amb.file ? 1 : 0.6), actx.currentTime, 0.05);
 }
 
 /* ----- Bildschirm wach halten im Fokus-Modus (wenn der Browser es kann) ----- */
