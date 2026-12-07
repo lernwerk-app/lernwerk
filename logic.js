@@ -834,9 +834,67 @@ function printSheets(cards, perPage = 8, cols = 2) {
 // Schriftgröße nach Textlänge
 function printSize(text) { return text.length > 250 ? 's' : text.length > 120 ? 'm' : ''; }
 
+/* ---------------------------------------------------------------------
+   Testphase mit Feedback: Link „…/#test=07“ → 60 Minuten ausprobieren, dann bewerten.
+   Das Feedback geht nur über das eigene E-Mail-Programm des Testers raus (mailto),
+   es gibt keinen Server.
+   --------------------------------------------------------------------- */
+const TEST_MIN = 60;
+const FEEDBACK_MAIL = 'hlahazindenys@gmail.com'; // dieselbe Adresse wie im Impressum
+const FB_MAX = 600; // Zeichen pro Textfeld (mailto-Links dürfen nicht zu lang werden)
+
+// Tester-Nummer aus der Adresse lesen; nur kurze, harmlose Zeichen
+function parseTestHash(hash) {
+  const m = /^#test=([A-Za-z0-9_-]{1,12})$/.exec(String(hash || ''));
+  return m ? m[1] : null;
+}
+// Gespeicherten Teststand prüfen (kommt aus localStorage → nicht vertrauen)
+function cleanTest(x) {
+  if (!x || typeof x !== 'object' || !parseTestHash('#test=' + x.code)) return null;
+  const d = x.draft && typeof x.draft === 'object' ? x.draft : {};
+  const txt = v => (typeof v === 'string' ? v.slice(0, FB_MAX) : '');
+  return {
+    code: x.code,
+    start: Number.isFinite(x.start) ? x.start : Date.now(),
+    auto: !!x.auto, // Formular nach Ablauf schon einmal von selbst geöffnet?
+    sent: !!x.sent, // auf „Senden“ getippt?
+    draft: {
+      stars: [1, 2, 3, 4, 5].includes(d.stars) ? d.stars : 0,
+      like: txt(d.like), better: txt(d.better), bugs: txt(d.bugs),
+      again: ['yes', 'maybe', 'no'].includes(d.again) ? d.again : '',
+      name: txt(d.name).slice(0, 40)
+    }
+  };
+}
+// Restliche Minuten (aufgerundet, nie unter 0)
+function testLeft(start, now) { return Math.max(0, Math.ceil((start + TEST_MIN * 60000 - now) / 60000)); }
+function testUsed(start, now) { return Math.max(0, Math.round((now - start) / 60000)); }
+// Fertige E-Mail (Betreff + Text). Immer Deutsch, weil sie an den Entwickler geht.
+function feedbackMail(test, now, version) {
+  const d = test.draft;
+  const again = { yes: 'Ja', maybe: 'Vielleicht', no: 'Nein' }[d.again] || '–';
+  const block = (title, v) => `${title}:\n${v.trim() || '–'}\n`;
+  const subject = `LernWerk Feedback – Tester ${test.code} – ${'★'.repeat(d.stars)}${'☆'.repeat(5 - d.stars)}`;
+  const body = [
+    `Tester: ${test.code}${d.name.trim() ? ' (' + d.name.trim() + ')' : ''}`,
+    `Bewertung: ${d.stars} von 5 Sternen`,
+    `Weiter benutzen: ${again}`,
+    `Testzeit: ${testUsed(test.start, now)} Minuten · App-Version ${version}`,
+    '',
+    block('Das hat gefallen', d.like),
+    block('Das sollte besser werden', d.better),
+    block('Gefundene Fehler', d.bugs)
+  ].join('\n');
+  return { to: FEEDBACK_MAIL, subject, body };
+}
+function mailtoLink(mail) {
+  return 'mailto:' + mail.to + '?subject=' + encodeURIComponent(mail.subject) + '&body=' + encodeURIComponent(mail.body);
+}
+
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
+    TEST_MIN, FEEDBACK_MAIL, FB_MAX, parseTestHash, cleanTest, testLeft, testUsed, feedbackMail, mailtoLink,
     AMBIENTS, STREAK_MILESTONES, SPRINT_SEC, cleanGame, cleanPetName, levelXp, petLevel, petStage, lastActive, petMood, hashStr, bossLook, weakCards, bossPick, bossHit, bossHeal, sprintLeft, sprintNext, recordKey,
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,

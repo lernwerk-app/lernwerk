@@ -623,6 +623,28 @@ svg.map.linking .node { cursor: crosshair; }
   background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 700; text-align: center;
   box-shadow: 0 8px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .toast.show { opacity: 1; }
+/* Testphase: kleine Leiste unten rechts + Feedback-Formular */
+.test-bar { position: fixed; right: 16px; bottom: 16px; z-index: 45; display: flex; align-items: center; gap: 10px;
+  background: var(--card); color: var(--text); border: 2px solid var(--red); border-radius: 999px; padding: 5px 5px 5px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18); max-width: calc(100vw - 32px); font-weight: 700; font-size: .95rem; }
+.test-bar[hidden] { display: none; }
+.test-bar button { min-height: 44px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+body.has-test .content { padding-bottom: 96px; }
+@media (max-width: 520px) { .test-bar { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; font-size: .9rem; } }
+.overlay .card.fb { max-width: 540px; text-align: left; }
+.fb h2 { margin: 0 0 6px; }
+.fb .fb-q { display: block; font-weight: 700; margin: 16px 0 6px; }
+.fb .stars { display: flex; gap: 4px; }
+.fb .stars label { width: 48px; height: 48px; display: grid; place-items: center; font-size: 2.1rem; line-height: 1; cursor: pointer;
+  color: var(--line); border-radius: 10px; }
+.fb .stars label.on { color: var(--red); }
+.fb .stars input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.fb textarea { min-height: 64px; }
+.fb .seg button { min-height: 44px; }
+.fb .seg button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.fb [hidden] { display: none; }
+.fb .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.fb .fb-actions button { min-height: 44px; }
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 70; }
 /* Fokus-Modus: immer dunkel und kontrastreich, egal welches Design */
 :root.zen-dark:not(.x) { --bg: #0D0D0F; --card: #17171A; --soft: #222226; --text: #F5F5F5; --muted: #BDBDC2; --line: #34343A; --focus: #FFEC00;
@@ -728,6 +750,8 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
 <div id="pr"></div>
 <!-- Kurze Meldungen (Level-Up, Tagesziel, Rekord …) -->
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="testBar" class="test-bar" hidden></div>
+<div id="fbRoot"></div>
 
 <script src="logic.js"></script>
 <script src="samples.js"></script>
@@ -894,6 +918,17 @@ const T = {
     snd: 'Ton an/aus', sndon: 'Ton an 🔊', sndoff: 'Ton aus 🔇', goalhit: 'Tagesziel erreicht! 🎯', streakms: '{c} Tage in Folge – stark! 🔥', perfect: 'Alles richtig! ⭐',
     fmode: '🎧 Fokus-Modus', fexit: 'Beenden', famb: 'Hintergrundgeräusch', faoff: 'Aus', farain: 'Regen', fawave: 'Wellen', fanoise: 'Rauschen', facafe: 'Café',
     fvol: 'Lautstärke', fblock: 'Block geschafft! {n} Minuten Pause 🎉', fgo: 'Weiter geht\'s 💪',
+    // Testphase mit Feedback
+    tbar: 'Testphase · noch {n} Min.', tbar1: 'Testphase · noch 1 Min.', tbarEnd: 'Die Testzeit ist um', tbarSent: 'Danke fürs Testen!',
+    tbtn: 'Jetzt bewerten', tbtnEdit: 'Feedback ändern',
+    fbTitle: 'Wie gefällt dir LernWerk?', fbIntro: 'Dein Feedback hilft mir, die App für meine Halbjahresarbeit zu verbessern. Es wird nur verschickt, wenn du selbst auf „Senden“ tippst.',
+    fbStars: 'Deine Bewertung', fbStar: '{n} von 5 Sternen', fbStar1: '1 von 5 Sternen',
+    fbLike: 'Was hat dir gefallen?', fbBetter: 'Was sollte besser werden?', fbBugs: 'Hast du Fehler gefunden?',
+    fbAgain: 'Würdest du LernWerk weiter benutzen?', fbYes: 'Ja', fbMaybe: 'Vielleicht', fbNo: 'Nein',
+    fbName: 'Dein Name (freiwillig)', fbSend: 'Per E-Mail senden', fbCopy: 'Text kopieren', fbLater: 'Später',
+    fbNeedStars: 'Bitte wähle zuerst 1 bis 5 Sterne.', fbCopied: 'Text kopiert – schick ihn an {m}.',
+    fbThanks: 'Danke für dein Feedback! 💛', fbMailHint: 'Dein E-Mail-Programm öffnet sich mit dem fertigen Text – tippe dort auf „Senden“. Hat sich nichts geöffnet? Dann kopiere den Text und schick ihn an {m}.',
+    fbClose: 'Schließen', fbTester: 'Tester {c}',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -1043,6 +1078,17 @@ const T = {
     snd: 'Sound on/off', sndon: 'Sound on 🔊', sndoff: 'Sound off 🔇', goalhit: 'Daily goal reached! 🎯', streakms: '{c} days in a row – strong! 🔥', perfect: 'All correct! ⭐',
     fmode: '🎧 Focus mode', fexit: 'Exit', famb: 'Background sound', faoff: 'Off', farain: 'Rain', fawave: 'Waves', fanoise: 'Noise', facafe: 'Café',
     fvol: 'Volume', fblock: 'Block done! {n} minute break 🎉', fgo: 'Let\'s keep going 💪',
+    // Test phase with feedback
+    tbar: 'Test phase · {n} min left', tbar1: 'Test phase · 1 min left', tbarEnd: 'Test time is over', tbarSent: 'Thanks for testing!',
+    tbtn: 'Rate now', tbtnEdit: 'Edit feedback',
+    fbTitle: 'How do you like LernWerk?', fbIntro: 'Your feedback helps me improve the app for my school project. It is only sent when you tap “Send” yourself.',
+    fbStars: 'Your rating', fbStar: '{n} of 5 stars', fbStar1: '1 of 5 stars',
+    fbLike: 'What did you like?', fbBetter: 'What should be better?', fbBugs: 'Did you find any bugs?',
+    fbAgain: 'Would you keep using LernWerk?', fbYes: 'Yes', fbMaybe: 'Maybe', fbNo: 'No',
+    fbName: 'Your name (optional)', fbSend: 'Send by email', fbCopy: 'Copy text', fbLater: 'Later',
+    fbNeedStars: 'Please choose 1 to 5 stars first.', fbCopied: 'Text copied – send it to {m}.',
+    fbThanks: 'Thank you for your feedback! 💛', fbMailHint: 'Your email app opens with the finished text – tap “Send” there. Nothing opened? Copy the text and send it to {m}.',
+    fbClose: 'Close', fbTester: 'Tester {c}',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -1192,6 +1238,17 @@ const T = {
     snd: 'Son activé/désactivé', sndon: 'Son activé 🔊', sndoff: 'Son coupé 🔇', goalhit: 'Objectif du jour atteint ! 🎯', streakms: '{c} jours d’affilée – bravo ! 🔥', perfect: 'Tout juste ! ⭐',
     fmode: '🎧 Mode focus', fexit: 'Quitter', famb: 'Fond sonore', faoff: 'Aucun', farain: 'Pluie', fawave: 'Vagues', fanoise: 'Bruit', facafe: 'Café',
     fvol: 'Volume', fblock: 'Bloc terminé ! {n} minutes de pause 🎉', fgo: 'On continue 💪',
+    // Phase de test avec avis
+    tbar: 'Phase de test · encore {n} min', tbar1: 'Phase de test · encore 1 min', tbarEnd: 'Le temps de test est écoulé', tbarSent: 'Merci d’avoir testé !',
+    tbtn: 'Donner mon avis', tbtnEdit: 'Modifier mon avis',
+    fbTitle: 'Comment trouves-tu LernWerk ?', fbIntro: 'Ton avis m’aide à améliorer l’appli pour mon projet scolaire. Il n’est envoyé que si tu appuies toi-même sur « Envoyer ».',
+    fbStars: 'Ta note', fbStar: '{n} étoiles sur 5', fbStar1: '1 étoile sur 5',
+    fbLike: 'Qu’est-ce qui t’a plu ?', fbBetter: 'Qu’est-ce qui pourrait être mieux ?', fbBugs: 'As-tu trouvé des erreurs ?',
+    fbAgain: 'Continuerais-tu à utiliser LernWerk ?', fbYes: 'Oui', fbMaybe: 'Peut-être', fbNo: 'Non',
+    fbName: 'Ton prénom (facultatif)', fbSend: 'Envoyer par e-mail', fbCopy: 'Copier le texte', fbLater: 'Plus tard',
+    fbNeedStars: 'Choisis d’abord 1 à 5 étoiles.', fbCopied: 'Texte copié – envoie-le à {m}.',
+    fbThanks: 'Merci pour ton avis ! 💛', fbMailHint: 'Ton appli e-mail s’ouvre avec le texte prêt – appuie sur « Envoyer ». Rien ne s’est ouvert ? Copie le texte et envoie-le à {m}.',
+    fbClose: 'Fermer', fbTester: 'Testeur {c}',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -1214,7 +1271,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '21'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '22'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -2695,6 +2752,7 @@ function render() {
     </div>
     ${qrOpen ? qrOverlayHtml() : ''}`;
 
+  testBarRender(); // Testphase: Leiste in der richtigen Sprache
   if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
   if (tab === 'hefte' && ink && !ink.loading) inkMount(); // Seiten der Hefte zeichnen
   if (pendingScrollPage !== null) {
@@ -4486,11 +4544,168 @@ function tick() {
   document.title = (timer.running ? fmt(timer.left) + ' · ' : '') + 'LernWerk';
 }
 
+/* ---------- Testphase mit Feedback ----------
+   Ein Tester-Link („…/#test=07“) startet 60 Minuten Testzeit. Unten rechts steht eine kleine Leiste
+   mit der Restzeit und „Jetzt bewerten“. Nach Ablauf öffnet sich das Formular einmal von selbst.
+   Gesendet wird nur über das eigene E-Mail-Programm (mailto) – es gibt keinen Server.
+   Der Teststand liegt unter einem eigenen Schlüssel, S bleibt unverändert. */
+const TEST_KEY = 'lernwerk-test';
+let test = null;     // { code, start, auto, sent, draft }
+let fbOpen = false;  // Formular offen?
+let fbDone = false;  // Danke-Ansicht zeigen?
+function testLoad() {
+  try { test = cleanTest(JSON.parse(localStorage.getItem(TEST_KEY))); } catch (e) { test = null; }
+}
+function testSave() {
+  try { localStorage.setItem(TEST_KEY, JSON.stringify(test)); } catch (e) { /* voll → Entwurf bleibt nur im Speicher */ }
+}
+function testReceive() {
+  const code = parseTestHash(location.hash);
+  if (!code) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  // Derselbe Link noch einmal → die Uhr läuft weiter; ein anderer Code → neuer Test
+  if (!test || test.code !== code) { test = cleanTest({ code, start: Date.now() }); testSave(); }
+  return true;
+}
+window.addEventListener('hashchange', () => { if (testReceive()) testBarRender(); });
+
+function testBarRender() {
+  const bar = document.getElementById('testBar');
+  if (!bar) return;
+  if (!test) { bar.hidden = true; document.body.classList.remove('has-test'); return; }
+  const left = testLeft(test.start, Date.now());
+  const label = test.sent ? t('tbarSent') : left ? t('tbar', { n: left }) : t('tbarEnd');
+  const btn = t(test.sent ? 'tbtnEdit' : 'tbtn');
+  // Nur Texte tauschen, damit ein fokussierter Knopf den Fokus behält
+  if (!bar.firstChild) {
+    bar.innerHTML = `<span class="tb-ic" aria-hidden="true"></span><span class="tb-txt"></span>
+      <button type="button" id="fbOpenBtn"></button>`;
+    bar.querySelector('button').addEventListener('click', fbShow);
+  }
+  bar.querySelector('.tb-ic').textContent = test.sent ? '✅' : '🧪';
+  bar.querySelector('.tb-txt').textContent = label;
+  bar.querySelector('button').textContent = btn;
+  bar.hidden = false;
+  document.body.classList.add('has-test');
+  // Zeit um → Formular einmal von selbst öffnen (nicht mitten im Fokus-Timer stören)
+  if (!left && !test.auto && !test.sent && !fbOpen && !timer.running) { test.auto = true; testSave(); fbShow(); }
+}
+
+function fbHtml() {
+  const d = test.draft;
+  const mail = esc(FEEDBACK_MAIL);
+  if (fbDone) {
+    return `<div class="overlay" id="fbOverlay"><section class="card fb" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+      <h2 id="fbTitle">${t('fbThanks')}</h2>
+      <p class="muted">${t('fbMailHint', { m: mail })}</p>
+      <div class="fb-actions">
+        <button type="button" class="ghost" id="fbCopy">${t('fbCopy')}</button>
+        <button type="button" id="fbClose">${t('fbClose')}</button>
+      </div></section></div>`;
+  }
+  const stars = [1, 2, 3, 4, 5].map(n => `<input type="radio" class="sr" name="fbStars" id="fbS${n}" value="${n}" ${d.stars === n ? 'checked' : ''}>
+      <label for="fbS${n}" class="${n <= d.stars ? 'on' : ''}" title="${t('fbStar', { n })}"><span aria-hidden="true">★</span><span class="sr">${t('fbStar', { n })}</span></label>`).join('');
+  const again = ['yes', 'maybe', 'no'].map(v => `<button type="button" data-again="${v}" aria-pressed="${d.again === v}">${t({ yes: 'fbYes', maybe: 'fbMaybe', no: 'fbNo' }[v])}</button>`).join('');
+  const area = (id, key) => `<label class="fb-q" for="${id}">${t(key)}</label>
+      <textarea id="${id}" data-fb="${id.slice(2).toLowerCase()}" maxlength="${FB_MAX}">${esc(d[id.slice(2).toLowerCase()])}</textarea>`;
+  return `<div class="overlay" id="fbOverlay"><section class="card fb" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+      <span class="chip">${esc(t('fbTester', { c: test.code }))}</span>
+      <h2 id="fbTitle" style="margin-top:10px">${t('fbTitle')}</h2>
+      <p class="small muted">${t('fbIntro')}</p>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="fb-q">${t('fbStars')}</legend><div class="stars">${stars}</div></fieldset>
+      <p class="feedback bad" id="fbMsg" role="alert" hidden></p>
+      ${area('fbLike', 'fbLike')}
+      ${area('fbBetter', 'fbBetter')}
+      ${area('fbBugs', 'fbBugs')}
+      <span class="fb-q" id="fbAgainL">${t('fbAgain')}</span>
+      <div class="seg" role="group" aria-labelledby="fbAgainL">${again}</div>
+      <label class="fb-q" for="fbName">${t('fbName')}</label>
+      <input id="fbName" data-fb="name" maxlength="40" value="${esc(d.name)}" autocomplete="given-name">
+      <div class="fb-actions">
+        <button type="button" id="fbSend">${t('fbSend')}</button>
+        <button type="button" class="ghost" id="fbCopy">${t('fbCopy')}</button>
+        <button type="button" class="ghost" id="fbLater">${t('fbLater')}</button>
+      </div></section></div>`;
+}
+function fbDraw(focusId) {
+  const root = document.getElementById('fbRoot');
+  root.innerHTML = fbOpen ? fbHtml() : '';
+  if (!fbOpen) return;
+  const el = document.getElementById(focusId) || root.querySelector('input:checked, input, button');
+  if (el) el.focus();
+}
+function fbShow() {
+  if (!test) return;
+  fbOpen = true; fbDone = false;
+  fbDraw(test.draft.stars ? 'fbS' + test.draft.stars : 'fbS1');
+}
+function fbHide() {
+  fbOpen = false; fbDone = false;
+  fbDraw();
+  testBarRender();
+  focusOn('fbOpenBtn');
+}
+function fbText() {
+  const m = feedbackMail(test, Date.now(), APP_VERSION);
+  return { m, text: m.subject + '\n\n' + m.body };
+}
+function fbSend() {
+  if (!test.draft.stars) {
+    const msg = document.getElementById('fbMsg');
+    msg.textContent = t('fbNeedStars'); msg.hidden = false;
+    focusOn('fbS1');
+    return;
+  }
+  test.sent = true; testSave();
+  location.href = mailtoLink(feedbackMail(test, Date.now(), APP_VERSION)); // öffnet das E-Mail-Programm
+  fbDone = true;
+  fbDraw('fbClose');
+  testBarRender();
+}
+// Eingaben sofort im Entwurf speichern → nichts geht verloren, auch nicht beim Neuladen
+document.getElementById('fbRoot').addEventListener('input', e => {
+  const el = e.target;
+  if (el.name === 'fbStars') {
+    test.draft.stars = Number(el.value);
+    document.querySelectorAll('#fbRoot .stars label').forEach((l, i) => l.classList.toggle('on', i < test.draft.stars));
+    const msg = document.getElementById('fbMsg'); if (msg) msg.hidden = true;
+  } else if (el.dataset.fb) {
+    test.draft[el.dataset.fb] = el.value.slice(0, el.dataset.fb === 'name' ? 40 : FB_MAX);
+  }
+  testSave();
+});
+document.getElementById('fbRoot').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) { if (e.target.id === 'fbOverlay') fbHide(); return; } // Klick auf den dunklen Rand = später
+  if (b.dataset.again) {
+    test.draft.again = test.draft.again === b.dataset.again ? '' : b.dataset.again;
+    testSave();
+    document.querySelectorAll('#fbRoot [data-again]').forEach(x => x.setAttribute('aria-pressed', x.dataset.again === test.draft.again));
+  } else if (b.id === 'fbSend') fbSend();
+  else if (b.id === 'fbCopy') copyText(fbText().text).then(() => toast(t('fbCopied', { m: FEEDBACK_MAIL })));
+  else if (b.id === 'fbLater' || b.id === 'fbClose') fbHide();
+});
+// Esc schließt, Tab bleibt im Formular
+document.getElementById('fbRoot').addEventListener('keydown', e => {
+  if (!fbOpen) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fbHide(); return; }
+  if (e.key !== 'Tab') return;
+  const items = [...document.querySelectorAll('#fbRoot button, #fbRoot textarea, #fbRoot input:not([type="radio"]), #fbRoot input:checked, #fbRoot .stars input')]
+    .filter((x, i, a) => a.indexOf(x) === i && !(x.type === 'radio' && !x.checked && a.some(y => y.type === 'radio' && y.checked)));
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
 /* ---------- Start ---------- */
 syncReceive(); // wurde die App über einen „Gerät wechseln“-Link geöffnet?
 render();
 if (syncIn) focusOn('syncBack');
 deckReceive(); // … oder über einen geteilten Stapel („#stapel=…“)?
+testLoad();    // … oder über einen Tester-Link („#test=07“)?
+testReceive();
+testBarRender();
+setInterval(testBarRender, 15000); // Restzeit alle 15 Sekunden neu
 
 // Service Worker registrieren → App funktioniert offline und ist installierbar.
 // (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)
