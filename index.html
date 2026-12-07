@@ -1214,7 +1214,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '18'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '19'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -2787,42 +2787,77 @@ function audio() {
     return actx;
   } catch (e) { return null; }
 }
-// Ein Ton mit sanftem Ein- und Ausblenden (keine Knackser, höchstens 0.15 laut)
-function tone(ctx, freq, at, dur, type = 'sine', peak = 0.12, dest = ctx.destination) {
+// Ein Ton mit sanftem Ein- und Ausblenden (keine Knackser). to = Zielhöhe für ein Gleiten (z. B. nach unten)
+function tone(ctx, freq, at, dur, type = 'sine', peak = 0.12, dest = sfxBus(ctx), to = 0) {
   const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = type; o.frequency.value = freq;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, at);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, at + dur);
   g.gain.setValueAtTime(0.0001, at);
-  g.gain.exponentialRampToValueAtTime(Math.min(0.15, peak), at + 0.01);
+  g.gain.exponentialRampToValueAtTime(Math.min(0.15, peak), at + 0.006);
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
   o.connect(g).connect(dest);
   o.start(at); o.stop(at + dur + 0.02);
 }
+// Kurzes gefiltertes Rauschen (Schlag, Regentropfen, Klick)
+function burst(ctx, at, dur, type, freq, peak, dest = sfxBus(ctx), q = 1) {
+  const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  src.buffer = noiseBuffer(ctx, 'white');
+  src.loopStart = 0; src.loop = false;
+  f.type = type; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(Math.min(0.15, peak), at);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  src.connect(f).connect(g).connect(dest);
+  const off = Math.random() * 2; // andere Stelle im Rauschen → jeder Tropfen klingt etwas anders
+  src.start(at, off); src.stop(at + dur + 0.01);
+}
+// Glocke: Grundton + „unharmonische“ Obertöne (klingt wie Metall/Glas)
+function bell(ctx, freq, at, dur, peak, dest = sfxBus(ctx)) {
+  tone(ctx, freq, at, dur, 'sine', peak, dest);
+  tone(ctx, freq * 2.76, at, dur * 0.6, 'sine', peak * 0.4, dest);
+  tone(ctx, freq * 5.4, at, dur * 0.3, 'sine', peak * 0.2, dest);
+}
+// Gemeinsamer Ausgang für Effekte mit Begrenzer → auch übereinander nie zu laut
+const busCache = new WeakMap();
+function sfxBus(ctx) {
+  if (!busCache.has(ctx)) {
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -12; comp.ratio.value = 8;
+    comp.connect(ctx.destination);
+    busCache.set(ctx, comp);
+  }
+  return busCache.get(ctx);
+}
+// Jeder Effekt hat einen eigenen, gut erkennbaren Charakter
+const SFX = {
+  ok(ctx, t) { bell(ctx, 1047, t, 0.35, 0.1); bell(ctx, 1568, t + 0.08, 0.45, 0.1); },             // „Pling-pling“ nach oben
+  no(ctx, t) { tone(ctx, 330, t, 0.32, 'sine', 0.13, undefined, 150); tone(ctx, 165, t, 0.32, 'triangle', 0.05, undefined, 80); }, // weiches „Bwoop“ nach unten
+  hit(ctx, t) { tone(ctx, 170, t, 0.22, 'sine', 0.15, undefined, 45); burst(ctx, t, 0.09, 'highpass', 1800, 0.12); },      // dumpfer Schlag + Knall
+  tick(ctx, t) { tone(ctx, 1900, t, 0.035, 'triangle', 0.06); },                                          // leises „Tock“
+  win(ctx, t) { // kleine Fanfare: drei Töne und ein Schlussakkord
+    [523, 659, 784].forEach((f, i) => tone(ctx, f, t + i * 0.12, 0.16, 'triangle', 0.1));
+    [1047, 1319, 1568].forEach(f => { tone(ctx, f, t + 0.36, 0.8, 'triangle', 0.035); tone(ctx, f * 2, t + 0.36, 0.5, 'sine', 0.01); });
+  },
+  level(ctx, t) { // magisches „Wuuusch“ nach oben + Funkeln
+    tone(ctx, 300, t, 0.4, 'sawtooth', 0.04, undefined, 1600);
+    tone(ctx, 600, t, 0.4, 'sine', 0.06, undefined, 2400);
+    [2093, 2637, 3136, 4186].forEach((f, i) => bell(ctx, f, t + 0.38 + i * 0.07, 0.3, 0.05));
+  }
+};
 function sfx(name) {
   if (!S.snd) return; // Ton aus → nichts tun (es wird auch kein AudioContext erzeugt)
   try {
     const ctx = audio();
-    if (!ctx) return;
-    const t0 = ctx.currentTime + 0.01;
-    if (name === 'ok') { tone(ctx, 660, t0, 0.09, 'triangle'); tone(ctx, 990, t0 + 0.08, 0.12, 'triangle'); }
-    else if (name === 'no') tone(ctx, 220, t0, 0.18, 'sine', 0.1);
-    else if (name === 'tick') tone(ctx, 1500, t0, 0.03, 'square', 0.03);
-    else if (name === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(ctx, f, t0 + i * 0.11, 0.22, 'triangle'));
-    else if (name === 'level') [659, 784, 988, 1319].forEach((f, i) => tone(ctx, f, t0 + i * 0.09, 0.25, 'square', 0.06));
-    else if (name === 'hit') {
-      const src = ctx.createBufferSource(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
-      src.buffer = noiseBuffer(ctx, 'white');
-      lp.type = 'lowpass'; lp.frequency.value = 1800;
-      g.gain.setValueAtTime(0.15, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
-      src.connect(lp).connect(g).connect(ctx.destination);
-      src.start(t0); src.stop(t0 + 0.2);
-    }
+    if (ctx && SFX[name]) SFX[name](ctx, ctx.currentTime + 0.02);
   } catch (e) { /* ohne Ton geht es auch */ }
 }
 
 /* ----- Rauschen für die Fokus-Geräusche: einmal erzeugt, nahtlos wiederholbar ----- */
-const noiseCache = {};
+const noiseCache = new WeakMap(); // pro AudioContext
 function noiseBuffer(ctx, kind) {
-  if (noiseCache[kind]) return noiseCache[kind];
+  if (!noiseCache.has(ctx)) noiseCache.set(ctx, {});
+  const cache = noiseCache.get(ctx);
+  if (cache[kind]) return cache[kind];
   const rate = ctx.sampleRate, len = rate * 3, fade = Math.floor(rate * 0.25);
   const raw = new Float32Array(len + fade);
   let b0 = 0, b1 = 0, b2 = 0, last = 0;
@@ -2831,7 +2866,7 @@ function noiseBuffer(ctx, kind) {
     if (kind === 'pink') { // rosa Rauschen: tiefer, weicher
       b0 = 0.997 * b0 + w * 0.029591; b1 = 0.985 * b1 + w * 0.032534; b2 = 0.95 * b2 + w * 0.048056;
       raw[i] = (b0 + b1 + b2 + w * 0.1848) * 0.9;
-    } else if (kind === 'brown') { // braunes Rauschen: wie fernes Meer
+    } else if (kind === 'brown') { // braunes Rauschen: tiefes Brummen wie fernes Meer
       last = (last + 0.02 * w) / 1.02; raw[i] = last * 3.5;
     } else raw[i] = w;
   }
@@ -2839,10 +2874,63 @@ function noiseBuffer(ctx, kind) {
   const buf = ctx.createBuffer(1, len, rate), out = buf.getChannelData(0);
   for (let i = 0; i < len; i++) out[i] = raw[i];
   for (let i = 0; i < fade; i++) { const k = i / fade; out[i] = raw[i] * k + raw[len + i] * (1 - k); }
-  noiseCache[kind] = buf;
+  cache[kind] = buf;
   return buf;
 }
-let amb = null; // laufendes Hintergrundgeräusch: { gain, stop: [Funktionen] }
+// Zufällige Ereignisse (Tropfen, Tassen): im Voraus für die nächsten Zehntelsekunden planen.
+// dur > 0: alles auf einmal planen (zum Aufnehmen in eine Datei).
+function randomEvents(ctx, perSec, fn, stops, dur) {
+  const plan = (from, to) => { for (let t = from; t < to; t += -Math.log(1 - Math.random()) / perSec) if (t > from) fn(t); };
+  if (dur) { plan(0.05, dur); return; }
+  let until = ctx.currentTime + 0.05;
+  const id = setInterval(() => { const to = ctx.currentTime + 0.4; plan(until, to); until = to; }, 200);
+  stops.push(() => clearInterval(id));
+}
+// Ein Hintergrundgeräusch aufbauen. Jedes hat einen eigenen Charakter:
+// Regen = helles Rauschen + viele Tropfen · Wellen = tiefes Rauschen, das alle 10 s anschwillt und „bricht“
+// Rauschen = gleichmäßiges, weiches Rauschen · Café = Stimmengemurmel, das schwankt + Tassenklirren
+function buildAmbient(ctx, kind, out, dur = 0) {
+  const stops = [];
+  const filter = (type, f, q = 0.7) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; return n; };
+  const level = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
+  const loop = (noise, ...chain) => {
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(ctx, noise); src.loop = true;
+    [src, ...chain].reduce((a, b) => a.connect(b)).connect(out);
+    src.start(); stops.push(() => src.stop());
+  };
+  const lfo = (hz, amount, target) => { // langsame Schwingung, die einen Wert hoch und runter bewegt
+    const o = ctx.createOscillator(), g = level(amount);
+    o.frequency.value = hz; o.connect(g).connect(target); o.start(); stops.push(() => o.stop());
+  };
+  if (kind === 'rain') {
+    loop('white', filter('highpass', 900), filter('lowpass', 7000), level(0.22)); // feines Prasseln
+    loop('pink', filter('bandpass', 2400, 0.8), level(0.35));
+    randomEvents(ctx, 14, t => burst(ctx, t, 0.012 + Math.random() * 0.02, 'bandpass', 1800 + Math.random() * 4500, 0.04 + Math.random() * 0.08, out, 4), stops, dur);
+  } else if (kind === 'wave') {
+    const swell = level(0.4), lp = filter('lowpass', 650);
+    lfo(0.1, 0.38, swell.gain);      // lauter – leiser, eine Welle alle 10 Sekunden
+    lfo(0.1, 450, lp.frequency);     // beim Brechen wird sie heller
+    loop('brown', lp, swell);
+    const foam = level(0.04);        // Gischt: leises Zischen, das mit der Welle kommt
+    lfo(0.1, 0.04, foam.gain);
+    loop('white', filter('highpass', 3500), foam);
+  } else if (kind === 'noise') {
+    loop('brown', filter('lowpass', 900), level(0.9)); // ganz gleichmäßig
+  } else if (kind === 'cafe') {
+    // Zwei „Stimmen“-Bänder (wie Vokale), die unabhängig voneinander in Silben-Tempo schwanken
+    const v1 = level(0.4), v2 = level(0.3);
+    loop('pink', filter('bandpass', 600, 2.5), v1);
+    loop('pink', filter('bandpass', 1300, 3), v2);
+    loop('brown', filter('lowpass', 160), level(0.12)); // leises Raumbrummen
+    randomEvents(ctx, 6, t => v1.gain.setTargetAtTime(0.08 + Math.random() * 0.9, t, 0.05), stops, dur);
+    randomEvents(ctx, 5, t => v2.gain.setTargetAtTime(0.05 + Math.random() * 0.7, t, 0.05), stops, dur);
+    // Tassen und Löffel (leise, aber gut zu erkennen)
+    randomEvents(ctx, 0.6, t => { bell(ctx, 1900 + Math.random() * 1200, t, 0.5, 0.06, out); if (Math.random() < 0.5) bell(ctx, 2600 + Math.random() * 900, t + 0.09, 0.3, 0.035, out); }, stops, dur);
+  }
+  return stops;
+}
+let amb = null; // laufendes Hintergrundgeräusch: { gain, stops: [Funktionen] }
 function ambStart() {
   ambStop();
   if (S.fx.amb === 'off') return;
@@ -2852,33 +2940,7 @@ function ambStart() {
     const out = ctx.createGain();
     out.gain.value = S.fx.vol * 0.6;
     out.connect(ctx.destination);
-    const stops = [];
-    const loop = (kind, ...chain) => { // Rauschen → Filter … → Ausgang
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuffer(ctx, kind); src.loop = true;
-      [src, ...chain].reduce((a, b) => a.connect(b)).connect(out);
-      src.start(); stops.push(() => src.stop());
-    };
-    const filter = (type, f, q = 0.7) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; return n; };
-    const level = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
-    // zufällige leise Töne (Regentropfen, Tassen im Café)
-    const sprinkle = (ms, chance, fn) => { const id = setInterval(() => { if (Math.random() < chance) fn(ctx.currentTime + 0.01); }, ms); stops.push(() => clearInterval(id)); };
-    if (S.fx.amb === 'rain') {
-      loop('pink', filter('bandpass', 1200, 0.5), level(0.9));
-      sprinkle(90, 0.35, at => tone(ctx, 2500 + Math.random() * 2500, at, 0.03, 'sine', 0.02, out));
-    } else if (S.fx.amb === 'wave') {
-      const swell = level(0.55);
-      const lfo = ctx.createOscillator(), depth = level(0.45);
-      lfo.frequency.value = 0.1; // eine Welle alle 10 Sekunden
-      lfo.connect(depth).connect(swell.gain); lfo.start(); stops.push(() => lfo.stop());
-      loop('brown', filter('lowpass', 500), swell);
-    } else if (S.fx.amb === 'noise') {
-      loop('brown', level(0.8));
-    } else if (S.fx.amb === 'cafe') {
-      loop('pink', filter('bandpass', 380, 0.8), level(0.8));
-      sprinkle(700, 0.25, at => { tone(ctx, 2300 + Math.random() * 900, at, 0.35, 'sine', 0.012, out); tone(ctx, 3500, at, 0.2, 'sine', 0.006, out); });
-    }
-    amb = { gain: out, stops };
+    amb = { gain: out, stops: buildAmbient(ctx, S.fx.amb, out) };
   } catch (e) { amb = null; }
 }
 function ambStop() {
