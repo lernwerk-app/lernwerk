@@ -505,7 +505,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 7, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte)
+    v: 8, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -527,7 +527,8 @@ function migrate(raw, todayIso) {
       points: list(c.points).map(String),
       expl: typeof c.expl === 'number' ? c.expl : null
     })),
-    tasks: list(d.tasks).map(t => ({ id: t.id || uid(), t: String(t.t || ''), d: t.d || todayIso, done: !!t.done })),
+    // xp: gab es für diese Aufgabe schon Punkte? (alte erledigte Aufgaben zählen als „schon bekommen“)
+    tasks: list(d.tasks).map(t => ({ id: t.id || uid(), t: String(t.t || ''), d: t.d || todayIso, done: !!t.done, xp: !!t.xp || !!t.done })),
     // Notizen: type 'free' (nur Text x) oder 'cornell' (cue = Stichwörter/Fragen, body = Notizen,
     // sum = Zusammenfassung). Alle Felder sind immer da, damit beim Umschalten nichts verloren geht.
     notes: list(d.notes).map(n => ({
@@ -557,9 +558,104 @@ function migrate(raw, todayIso) {
     // Hier steht nur die Übersicht – der Inhalt der Seiten und Fotos liegt in IndexedDB (hefte.js).
     ...cleanHefte(d),
     inkFinger: d.inkFinger !== false, // mit dem Finger zeichnen? (aus, wenn ein Stift benutzt wird)
-    log: d.log && typeof d.log === 'object' ? d.log : {}
+    log: d.log && typeof d.log === 'object' ? d.log : {},
+    // Neu in Version 8: Spiel (Maskottchen, Ton, Rekorde, Fokus-Geräusche)
+    ...cleanGame(d)
   };
 }
+
+/* ---------------------------------------------------------------------
+   Spiel: Maskottchen, Erfahrungspunkte (XP), Boss, Zeitrunde
+   --------------------------------------------------------------------- */
+const AMBIENTS = ['off', 'rain', 'wave', 'noise', 'cafe'];
+const PET_NAME_MAX = 16;
+const STREAK_MILESTONES = [3, 7, 14, 30];
+const SPRINT_SEC = 60;
+
+// Objekt mit nur gültigen Zahlen (für Rekorde und XP pro Tag)
+function numMap(x) {
+  const out = {};
+  if (x && typeof x === 'object' && !Array.isArray(x)) {
+    for (const k of Object.keys(x)) { const n = Number(x[k]); if (Number.isFinite(n) && n >= 0) out[String(k)] = Math.floor(n); }
+  }
+  return out;
+}
+function cleanPetName(name) { return (typeof name === 'string' ? name.trim().slice(0, PET_NAME_MAX).trim() : '') || 'Lernie'; }
+function cleanGame(d) {
+  const p = d.pet && typeof d.pet === 'object' ? d.pet : {};
+  const fx = d.fx && typeof d.fx === 'object' ? d.fx : {};
+  const fun = d.fun && typeof d.fun === 'object' ? d.fun : {};
+  const vol = Number(fx.vol);
+  return {
+    pet: { name: cleanPetName(p.name), kind: [0, 1, 2, 3].includes(p.kind) ? p.kind : 0, xp: Math.max(0, Math.floor(Number(p.xp) || 0)), on: p.on !== false },
+    snd: d.snd === true, // Ton ist am Anfang AUS
+    rec: numMap(d.rec),  // Zeitrunde: bester Wert pro Stapel ('*' = alle Stapel)
+    fx: { amb: AMBIENTS.includes(fx.amb) ? fx.amb : 'off', vol: Number.isFinite(vol) ? clamp(vol, 0, 1) : 0.4 },
+    xpLog: numMap(d.xpLog),
+    // An welchem Tag gab es zuletzt den Tagesziel-Bonus / die Serien-Feier? (nur einmal pro Tag)
+    fun: { goal: typeof fun.goal === 'string' ? fun.goal : '', ms: typeof fun.ms === 'string' ? fun.ms : '' }
+  };
+}
+
+// Level aus XP: Level n+1 braucht insgesamt 20·n(n+1)/2 XP → 20, 60, 120, 200 …
+// Ohne XP ist man Level 1.
+function levelXp(n) { return 10 * n * (n + 1); } // XP für den Schritt auf Level n+1
+function petLevel(xp) {
+  let n = 0;
+  while (xp >= levelXp(n + 1)) n++;
+  const from = levelXp(n), to = levelXp(n + 1);
+  return { level: n + 1, from, to, into: xp - from, need: to - xp, pct: Math.round((xp - from) / (to - from) * 100) };
+}
+function petStage(level) { return level >= 10 ? 'Legend' : level >= 6 ? 'Pro' : level >= 3 ? 'Teen' : 'Baby'; }
+
+// Stimmung nach dem letzten aktiven Tag: heute → happy, gestern → ok, vor 2–3 Tagen → sleepy, länger → waiting
+function lastActive(log, todayIso) {
+  const days = Object.keys(log || {}).filter(k => k <= todayIso && isActive(log, k)).sort();
+  return days.length ? days[days.length - 1] : null;
+}
+function petMood(log, todayIso) {
+  const last = lastActive(log, todayIso);
+  if (!last) return 'ok'; // noch nie gelernt → einfach bereit
+  const n = daysBetween(last, todayIso);
+  return n === 0 ? 'happy' : n === 1 ? 'ok' : n <= 3 ? 'sleepy' : 'waiting';
+}
+
+// Einfacher, fester Hash (FNV-1a) → gleicher Stapelname = gleicher Boss
+function hashStr(text) {
+  let h = 2166136261;
+  for (const ch of String(text)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+// Aussehen des Bosses: Form, Farbe, Augen, Hörner, Name (Indizes in Wortlisten)
+function bossLook(deck, nA = 8, nB = 8) {
+  const h = hashStr(deck || '*');
+  return { shape: h % 3, color: (h >>> 2) % 4, eyes: (h >>> 4) % 3, horns: (h >>> 6) % 3, a: (h >>> 8) % nA, b: (h >>> 13) % nB };
+}
+// Schwache Karten: Fach 0–2 und mit Antwort; im gewählten Stapel oder alle
+function weakCards(cards, deck) {
+  return cards.filter(c => c.box <= 2 && c.a.trim() && (!deck || c.deck === deck));
+}
+// Für den Kampf: die schwächsten zuerst (bei Gleichstand zufällig), höchstens 20
+function bossPick(cards, deck, rnd = Math.random) {
+  return shuffle(weakCards(cards, deck), rnd).sort((a, b) => a.box - b.box).slice(0, 20);
+}
+// Boss-Treffer und Heilen: nie unter 0, nie über das Maximum
+function bossHit(hp) { return Math.max(0, hp - 1); }
+function bossHeal(hp, max) { return Math.min(max, hp + 1); }
+
+// Zeitrunde: Restzeit aus Zeitstempeln (stimmt auch, wenn der Browser den Tab bremst)
+function sprintLeft(end, now) { return Math.max(0, Math.ceil((end - now) / 1000)); }
+// Nächste Karte ohne Wiederholung; ist der Stapel durch, wird neu gemischt
+function sprintNext(sp, rnd = Math.random) {
+  if (!sp.order.length) {
+    sp.order = shuffle(sp.pool, rnd);
+    // nicht zweimal dieselbe Karte direkt hintereinander (an der Grenze zwischen zwei Runden)
+    if (sp.order.length > 1 && sp.order[0] === sp.last) [sp.order[0], sp.order[1]] = [sp.order[1], sp.order[0]];
+  }
+  sp.last = sp.order.shift();
+  return sp.last;
+}
+function recordKey(deck) { return deck || '*'; }
 
 /* ---------------------------------------------------------------------
    Gerät wechseln (ohne Konto, ohne Server)
@@ -741,6 +837,7 @@ function printSize(text) { return text.length > 250 ? 's' : text.length > 120 ? 
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
+    AMBIENTS, STREAK_MILESTONES, SPRINT_SEC, cleanGame, cleanPetName, levelXp, petLevel, petStage, lastActive, petMood, hashStr, bossLook, weakCards, bossPick, bossHit, bossHeal, sprintLeft, sprintNext, recordKey,
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,

@@ -265,7 +265,8 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .bar.red > span { background: var(--red); }
 
 /* ===== Lernkarte ===== */
-.study-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.study-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.study-top .chip { max-width: 100%; overflow-wrap: anywhere; }
 .flash { text-align: center; padding: 40px 24px; min-height: 240px; display: flex; flex-direction: column; justify-content: center; }
 .flash .label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
 .flash .q { font-size: 1.6rem; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
@@ -575,6 +576,69 @@ svg.map.linking .node { cursor: crosshair; }
 }
 @keyframes zenIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* ===== Spiel: Maskottchen, Boss, Zeitrunde, Konfetti, Fokus-Modus ===== */
+.pet-card { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; align-items: center; }
+.pet-pic { display: flex; justify-content: center; }
+.pet-svg { display: block; overflow: visible; }
+.pet-name { margin: 0; overflow-wrap: anywhere; }
+.pet-lvl { margin: 4px 0 8px; }
+.pet-mood { margin: 10px 0 0; font-weight: 600; }
+.pet-actions { margin-top: 10px; }
+.pet-edit { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; border-top: 1px solid var(--line); padding-top: 14px; }
+.pet-edit label { flex: 1 1 180px; }
+.swatches { border: 0; padding: 0; margin: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.swatches legend { font-size: .85rem; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.swatch { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; background: var(--sw); border: 3px solid var(--line); }
+.swatch:hover { background: var(--sw); border-color: var(--text); }
+.swatch[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 3px var(--card) inset; }
+.pet-off { margin: 0 0 12px; }
+@media (max-width: 520px) { .pet-card { grid-template-columns: 1fr; text-align: center; } .pet-actions { justify-content: center; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pet-pic.happy .pet-svg { animation: petBounce 2.4s ease-in-out infinite; }
+  .pet-pic.react .pet-svg { animation: petWiggle .6s ease-in-out 2; }
+  .pet-pic.cheer .pet-svg { animation: petBounce .7s ease-in-out 4; }
+  .boss-pic.hit svg { animation: bossShake .45s ease-in-out; }
+  .boss-pic.heal svg { animation: bossGlow .6s ease-in-out; }
+}
+@keyframes petBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes petWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes bossShake { 0%, 100% { transform: translateX(0); filter: none; } 20% { transform: translateX(-10px); filter: brightness(1.6); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); filter: brightness(1.4); } 80% { transform: translateX(4px); } }
+@keyframes bossGlow { 50% { filter: drop-shadow(0 0 12px var(--green)); } }
+.boss-arena { text-align: center; }
+.boss-pic { display: flex; justify-content: center; }
+.boss-pic svg { max-width: 100%; height: auto; }
+.boss-pic.beaten svg { opacity: .45; transform: rotate(-8deg); }
+.boss-title { margin: 8px 0 10px; overflow-wrap: anywhere; }
+.hp { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hp-bar { flex: 1 1 200px; max-width: 360px; height: 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
+.hp-bar span { display: block; height: 100%; background: var(--red); transition: width .3s; }
+.boss-msg { font-weight: 700; color: var(--red-text); min-width: 1ch; }
+.game-row { margin-top: 14px; }
+.game-row button { flex: 1 1 150px; }
+#gameMsg:empty { display: none; }
+.sprint-big { font-family: var(--display); font-size: clamp(3rem, 14vw, 5.5rem); line-height: 1; font-weight: 700; }
+.sprint-time { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 4px 0 8px; }
+.sprint-rate { grid-template-columns: 1fr 1fr; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; max-width: min(92vw, 460px);
+  background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 700; text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 70; }
+/* Fokus-Modus: immer dunkel und kontrastreich, egal welches Design */
+:root.zen-dark:not(.x) { --bg: #0D0D0F; --card: #17171A; --soft: #222226; --text: #F5F5F5; --muted: #BDBDC2; --line: #34343A; --focus: #FFEC00;
+  --red-text: #FF8A98; --red-soft: rgba(255, 80, 100, .18); --green-soft: rgba(107, 174, 124, .22); --green-ink: #A8DDB6; }
+:root.zen-dark body { background: var(--bg); color: var(--text); }
+.fm { text-align: center; }
+.fm-label { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; margin: 0; color: var(--muted); }
+.fm .timer-wrap { width: min(78vw, 380px); height: min(78vw, 380px); }
+.fm .timer { font-size: clamp(3.2rem, 15vw, 5rem); }
+.fm .ring-bg { stroke: #2A2A30; }
+.fm-opts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+.fm-opts label { flex: 0 1 220px; text-align: left; }
+.fm-opts input[type="range"] { width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; accent-color: var(--red); }
+.fm-pet { margin-top: 12px; }
+.fm-msg { min-height: 1.5em; font-weight: 700; margin: 8px 0 0; }
+
 /* Stapel teilen */
 .share-box { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .share-box h3 { margin: 0 0 10px; }
@@ -662,6 +726,8 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
 <div id="live" class="sr" aria-live="polite"></div>
 <!-- Druck-Bereich für „Stapel drucken“ (wird nur kurz beim Drucken gefüllt) -->
 <div id="pr"></div>
+<!-- Kurze Meldungen (Level-Up, Tagesziel, Rekord …) -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="logic.js"></script>
 <script src="samples.js"></script>
@@ -811,6 +877,23 @@ const T = {
     sclose: 'Schließen', sbad: 'Ungültige Datei oder ungültiger Link.', simp: 'Stapel importieren',
     dprint: '🖨️ Drucken (PDF)', phint: 'Im Druckdialog „Als PDF speichern“ wählen. Für Vorder-/Rückseite: beidseitig drucken, Spiegelung an der langen Kante.',
     pboth: 'Vorder- und Rückseite', pfold: 'Zum Falten (einseitig)', plist: 'Nur Liste', pfoldS: 'Zum Falten', psheet: 'Blatt {i} von {k}', pcut: 'An den gestrichelten Linien ausschneiden', pcutB: 'Rückseite – beidseitig drucken (lange Kante)', pfoldHint: 'Ohne Duplex-Drucker: „Zum Falten“ wählen – ausschneiden und in der Mitte falten.', pfront: 'Vorderseite', pback: 'Rückseite', pq: 'Frage', pa: 'Antwort', pmode: 'Druckart',
+    petlvl: 'Level {l}', petxp: '{x} XP bis Level {n}', petrename: 'Name', petcolor: 'Farbe', petedit: 'Anpassen', pethide: 'Ausblenden',
+    petshow: 'Maskottchen anzeigen', pethappy: '{n} freut sich über deine Lernserie! 🎉', petok: '{n} ist bereit, wenn du es bist.',
+    petsleepy: '{n} macht ein Nickerchen … wecken mit einer Runde Karten?', petwait: '{n} wartet gespannt auf dich 💛',
+    petlevelup: 'Level-Up! {n} ist jetzt Level {l} 🚀', stBaby: 'Baby', stTeen: 'Teen', stPro: 'Pro', stLegend: 'Legende',
+    petc0: 'Rot', petc1: 'Pfirsich', petc2: 'Grün', petc3: 'Blau', pettitle: 'Dein Maskottchen', petxpnow: '{x} / {n} XP',
+    boss: '⚔️ Boss', bossfew: 'Noch zu wenig schwache Karten für einen Boss – gut so! 💪', bosshit: 'Treffer!', bossheal: 'Autsch, er heilt sich …',
+    bosshp: 'HP {c}/{x}', bossgive: 'Aufgeben', bossagain: 'Nochmal kämpfen', bossback: 'Zurück', bosswin: 'Boss besiegt! 🏆',
+    bosswin2: '{n} ist Geschichte – {c} Treffer, +15 XP.', bosshint: '{c} schwache Karten warten – Zeit für einen Boss?',
+    bossintro: 'Jede gewusste Karte ist ein Treffer.', bossname: '{a}-{b}', allDecksW: 'Alle Stapel',
+    bossA: 'Vokabel|Formel|Grammatik|Komma|Zahlen|Fakten|Wissens|Hausaufgaben', bossB: 'Monster|Drache|Krake|Gespenst|Klops|Troll|Zottel|Brummer',
+    sprint: '⏱️ Zeitrunde', sprintneed: 'Für die Zeitrunde brauchst du mindestens 5 Karten.', sprintgo: 'Los!', sprintknown: 'Gewusst ✅',
+    sprintnot: 'Nicht gewusst ❌', sprintscore: 'Geschafft: {c} Karten', sprintrec: 'Rekord: {c}', sprintnew: 'Neuer Rekord! 🏆',
+    sprintagain: 'Nochmal', sprintcancel: 'Abbrechen', sprintsec: '{t} s', sprintpts: 'Punkte: {c}', sprintstreak: 'Serie: {c} 🔥',
+    sprintleft: 'Noch {t} Sekunden', sprintready: 'Mach dich bereit …', sprintinfo: '60 Sekunden, so viele Karten wie möglich. Dein Lernplan bleibt unverändert.',
+    snd: 'Ton an/aus', sndon: 'Ton an 🔊', sndoff: 'Ton aus 🔇', goalhit: 'Tagesziel erreicht! 🎯', streakms: '{c} Tage in Folge – stark! 🔥', perfect: 'Alles richtig! ⭐',
+    fmode: '🎧 Fokus-Modus', fexit: 'Beenden', famb: 'Hintergrundgeräusch', faoff: 'Aus', farain: 'Regen', fawave: 'Wellen', fanoise: 'Rauschen', facafe: 'Café',
+    fvol: 'Lautstärke', fblock: 'Block geschafft! {n} Minuten Pause 🎉', fgo: 'Weiter geht\'s 💪',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -943,6 +1026,23 @@ const T = {
     sclose: 'Close', sbad: 'Invalid file or link.', simp: 'Import deck',
     dprint: '🖨️ Print (PDF)', phint: 'In the print dialog choose “Save as PDF”. For front/back: print double-sided, flip on long edge.',
     pboth: 'Front and back', pfold: 'Fold cards (one-sided)', plist: 'List only', pfoldS: 'Fold cards', psheet: 'Sheet {i} of {k}', pcut: 'Cut along the dashed lines', pcutB: 'Back – print double-sided (long edge)', pfoldHint: 'No duplex printer? Choose “Fold cards” – cut out and fold in the middle.', pfront: 'Front', pback: 'Back', pq: 'Question', pa: 'Answer', pmode: 'Print layout',
+    petlvl: 'Level {l}', petxp: '{x} XP to level {n}', petrename: 'Name', petcolor: 'Colour', petedit: 'Customise', pethide: 'Hide',
+    petshow: 'Show mascot', pethappy: '{n} loves your study streak! 🎉', petok: '{n} is ready when you are.',
+    petsleepy: '{n} is taking a nap … wake them with a round of cards?', petwait: '{n} can\'t wait to see you 💛',
+    petlevelup: 'Level up! {n} is now level {l} 🚀', stBaby: 'Baby', stTeen: 'Teen', stPro: 'Pro', stLegend: 'Legend',
+    petc0: 'Red', petc1: 'Peach', petc2: 'Green', petc3: 'Blue', pettitle: 'Your mascot', petxpnow: '{x} / {n} XP',
+    boss: '⚔️ Boss', bossfew: 'Not enough weak cards for a boss yet – nice! 💪', bosshit: 'Hit!', bossheal: 'Ouch, it\'s healing …',
+    bosshp: 'HP {c}/{x}', bossgive: 'Give up', bossagain: 'Fight again', bossback: 'Back', bosswin: 'Boss defeated! 🏆',
+    bosswin2: '{n} is history – {c} hits, +15 XP.', bosshint: '{c} weak cards are waiting – time for a boss?',
+    bossintro: 'Every card you know is a hit.', bossname: '{a} {b}', allDecksW: 'All decks',
+    bossA: 'Vocab|Formula|Grammar|Comma|Number|Fact|Brain|Homework', bossB: 'Monster|Dragon|Kraken|Ghost|Blob|Troll|Fuzzball|Grumbler',
+    sprint: '⏱️ Time round', sprintneed: 'You need at least 5 cards for a time round.', sprintgo: 'Go!', sprintknown: 'Knew it ✅',
+    sprintnot: 'Didn\'t know ❌', sprintscore: 'Done: {c} cards', sprintrec: 'Record: {c}', sprintnew: 'New record! 🏆',
+    sprintagain: 'Again', sprintcancel: 'Cancel', sprintsec: '{t} s', sprintpts: 'Points: {c}', sprintstreak: 'Streak: {c} 🔥',
+    sprintleft: '{t} seconds left', sprintready: 'Get ready …', sprintinfo: '60 seconds, as many cards as you can. Your study plan stays the same.',
+    snd: 'Sound on/off', sndon: 'Sound on 🔊', sndoff: 'Sound off 🔇', goalhit: 'Daily goal reached! 🎯', streakms: '{c} days in a row – strong! 🔥', perfect: 'All correct! ⭐',
+    fmode: '🎧 Focus mode', fexit: 'Exit', famb: 'Background sound', faoff: 'Off', farain: 'Rain', fawave: 'Waves', fanoise: 'Noise', facafe: 'Café',
+    fvol: 'Volume', fblock: 'Block done! {n} minute break 🎉', fgo: 'Let\'s keep going 💪',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -1075,6 +1175,23 @@ const T = {
     sclose: 'Fermer', sbad: 'Fichier ou lien invalide.', simp: 'Importer un paquet',
     dprint: '🖨️ Imprimer (PDF)', phint: 'Dans la boîte d’impression, choisir « Enregistrer au format PDF ». Recto-verso : impression recto verso, retournement sur le bord long.',
     pboth: 'Recto et verso', pfold: 'À plier (recto seul)', plist: 'Liste seulement', pfoldS: 'À plier', psheet: 'Feuille {i} sur {k}', pcut: 'Découper le long des pointillés', pcutB: 'Verso – imprimer recto verso (bord long)', pfoldHint: 'Pas d’imprimante recto verso ? Choisis « À plier » – découpe et plie au milieu.', pfront: 'Recto', pback: 'Verso', pq: 'Question', pa: 'Réponse', pmode: 'Mise en page',
+    petlvl: 'Niveau {l}', petxp: '{x} XP jusqu’au niveau {n}', petrename: 'Nom', petcolor: 'Couleur', petedit: 'Personnaliser', pethide: 'Masquer',
+    petshow: 'Afficher la mascotte', pethappy: '{n} adore ta série de révisions ! 🎉', petok: '{n} est prêt quand tu l’es.',
+    petsleepy: '{n} fait la sieste … tu le réveilles avec quelques cartes ?', petwait: '{n} t’attend avec impatience 💛',
+    petlevelup: 'Niveau supérieur ! {n} est maintenant niveau {l} 🚀', stBaby: 'Bébé', stTeen: 'Ado', stPro: 'Pro', stLegend: 'Légende',
+    petc0: 'Rouge', petc1: 'Pêche', petc2: 'Vert', petc3: 'Bleu', pettitle: 'Ta mascotte', petxpnow: '{x} / {n} XP',
+    boss: '⚔️ Boss', bossfew: 'Pas encore assez de cartes faibles pour un boss – tant mieux ! 💪', bosshit: 'Touché !', bossheal: 'Aïe, il se soigne …',
+    bosshp: 'PV {c}/{x}', bossgive: 'Abandonner', bossagain: 'Rejouer le combat', bossback: 'Retour', bosswin: 'Boss vaincu ! 🏆',
+    bosswin2: '{n}, c’est fini – {c} coups, +15 XP.', bosshint: '{c} cartes faibles t’attendent – l’heure d’un boss ?',
+    bossintro: 'Chaque carte connue est un coup réussi.', bossname: '{b} {a}', allDecksW: 'Tous les paquets',
+    bossA: 'des Mots|des Formules|de la Grammaire|des Virgules|des Nombres|des Faits|du Savoir|des Devoirs', bossB: 'Monstre|Dragon|Kraken|Fantôme|Blob|Troll|Touffu|Grognon',
+    sprint: '⏱️ Chrono', sprintneed: 'Il te faut au moins 5 cartes pour le chrono.', sprintgo: 'C’est parti !', sprintknown: 'Je savais ✅',
+    sprintnot: 'Je ne savais pas ❌', sprintscore: 'Réussi : {c} cartes', sprintrec: 'Record : {c}', sprintnew: 'Nouveau record ! 🏆',
+    sprintagain: 'Encore', sprintcancel: 'Annuler', sprintsec: '{t} s', sprintpts: 'Points : {c}', sprintstreak: 'Série : {c} 🔥',
+    sprintleft: 'Encore {t} secondes', sprintready: 'Prépare-toi …', sprintinfo: '60 secondes, le plus de cartes possible. Ton planning ne change pas.',
+    snd: 'Son activé/désactivé', sndon: 'Son activé 🔊', sndoff: 'Son coupé 🔇', goalhit: 'Objectif du jour atteint ! 🎯', streakms: '{c} jours d’affilée – bravo ! 🔥', perfect: 'Tout juste ! ⭐',
+    fmode: '🎧 Mode focus', fexit: 'Quitter', famb: 'Fond sonore', faoff: 'Aucun', farain: 'Pluie', fawave: 'Vagues', fanoise: 'Bruit', facafe: 'Café',
+    fvol: 'Volume', fblock: 'Bloc terminé ! {n} minutes de pause 🎉', fgo: 'On continue 💪',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -1097,7 +1214,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '17'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '18'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1287,6 +1404,7 @@ const VIEWS = {
         </div>
         <button class="white" data-a="startStudy">${t('learnNow')} ${icon('arrow')}</button>
       </section>
+      ${petCardHtml()}
       ${epochNowHtml(d)}
       <div class="grid cols-4">
         ${stat('cards', 'peach', due, t('dueCards'))}
@@ -1313,6 +1431,8 @@ const VIEWS = {
   cards() {
     if (study) return studyView(); // Während einer Lernsitzung nur die Karte zeigen
     if (explain && explain.kind === 'card') return explainView();
+    if (boss) return bossView();     // Boss-Kampf
+    if (sprint) return sprintView(); // Zeitrunde
     const due = dueCards(S.cards, today()).length;
     const samples = `
       <h2>${t('samples')}</h2>
@@ -1362,6 +1482,7 @@ const VIEWS = {
               ${decks().map(x => `<option value="${esc(x)}" ${x === cardFilter.deck ? 'selected' : ''}>${esc(x)}</option>`).join('')}
             </select>
           </div>
+          ${gameButtonsHtml()}
           <ul class="list" id="cardList">${cardListHtml()}</ul>
           ${shareBoxHtml()}`
         : `${empty('cards', t('noCards'))}<div style="max-width:520px;margin:0 auto">${samples}</div>`}
@@ -1634,11 +1755,10 @@ const VIEWS = {
         <div class="row" style="justify-content:center">
           <button data-a="timerToggle" id="timerBtn" style="min-width:140px">${timer.running ? t('hold') : t('start')}</button>
           <button class="ghost" data-a="timerReset">${t('reset')}</button>
-          ${zen ? '' : `<button class="ghost" data-a="zenOn" id="zenBtn">${icon('expand')} ${t('zen')}</button>`}
+          ${zen ? '' : `<button class="ghost" data-a="zenOn" id="zenBtn">${t('fmode')}</button>`}
         </div>`;
     // Fokusmodus: nur Art, Timer und Knöpfe
-    if (zen) return `<section style="text-align:center">
-        <span class="chip ${isStudy ? 't-red' : 't-green'}">${chipText}</span>${ring}</section>`;
+    if (zen) return focusModeHtml(chipText, ring, isStudy); // Fokus-Modus: dunkel, mit Geräusch und Maskottchen
     return `${pageHead(t('tab_focus'), t('sub_focus'))}
       <section class="card" style="text-align:center;padding:32px 20px">
         <span class="chip ${isStudy ? 't-red' : 't-green'}">${chipText}</span>
@@ -2522,6 +2642,7 @@ function render() {
   if (zen && !(tab === 'focus' || (tab === 'cards' && study && study.queue.length))) zenOff(); // z. B. Lernsitzung fertig
   document.documentElement.lang = S.lang;
   document.documentElement.classList.toggle('big', S.big);
+  document.documentElement.classList.toggle('zen-dark', zen && tab === 'focus');
   if (S.theme === 'auto') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.dataset.theme = S.theme;
 
@@ -2532,7 +2653,7 @@ function render() {
   document.getElementById('app').innerHTML = `
     <div class="layout ${zen ? 'zen' : ''}">
       ${zen ? `<div class="zen-bar"><span class="small muted">${t('zenHint')}</span>
-        <button class="ghost" data-a="zenOff" id="zenExit">${icon('x')} ${t('zenExit')}</button></div>` : ''}
+        <button class="ghost" data-a="zenOff" id="zenExit">${icon('x')} ${t(tab === 'focus' ? 'fexit' : 'zenExit')}</button></div>` : ''}
       <aside class="side">
         <div class="brand">
           <div class="logo" aria-hidden="true">L</div>
@@ -2541,6 +2662,7 @@ function render() {
         <nav class="tabs" role="tablist" aria-label="${t('nav')}">${tabs}</nav>
         <div class="tools">
           <button class="ghost icon-btn" data-a="openSync" id="syncBtn" aria-label="${t('sync')}" title="${t('sync')}" aria-pressed="${tab === 'sync'}">${icon('sync')}</button>
+          <button class="ghost icon-btn" data-a="snd" id="sndBtn" aria-label="${t('snd')}" title="${t('snd')}" aria-pressed="${S.snd}"><span aria-hidden="true">${S.snd ? '🔊' : '🔇'}</span></button>
           <button class="ghost icon-btn" data-a="theme" id="themeBtn" aria-label="${t('theme')}" title="${t('theme')}">${icon('theme')}</button>
           <button class="ghost icon-btn" data-a="font" id="fontBtn" aria-label="${t('font')}" title="${t('font')}" aria-pressed="${S.big}">Aa</button>
         </div>
@@ -2581,6 +2703,580 @@ function render() {
     pendingScrollPage = null;
   }
   if (document.getElementById('shareBox')) sharePrepare(); // Link für den Stapel bauen (asynchron)
+}
+
+/* =====================================================================
+   SPIEL: Maskottchen, XP, Boss, Zeitrunde, Konfetti, Töne, Fokus-Geräusche
+   Alles wird im Browser erzeugt (SVG-Formen, Web Audio) – keine Dateien, keine Anfragen.
+   ===================================================================== */
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ----- Meldungen oben (Toast): nacheinander, je ca. 3 Sekunden ----- */
+const toastQueue = [];
+let toastBusy = false;
+function toast(msg) {
+  toastQueue.push(msg);
+  if (!toastBusy) toastNext();
+}
+function toastNext() {
+  const el = document.getElementById('toast');
+  const msg = toastQueue.shift();
+  if (!el || msg === undefined) { toastBusy = false; if (el) el.classList.remove('show'); return; }
+  toastBusy = true;
+  el.textContent = msg; // textContent: Nutzertext (z. B. Name) kann kein HTML werden
+  el.classList.add('show');
+  setTimeout(toastNext, 3000);
+}
+// Feiern: Meldung + Konfetti + Ton (Konfetti nicht bei „weniger Bewegung“)
+function celebrate(msg, sound = 'level') {
+  toast(msg);
+  confetti();
+  sfx(sound);
+}
+
+/* ----- Konfetti: ein Canvas über allem, entfernt sich selbst ----- */
+const CONFETTI_COLORS = ['#E2001A', '#F9C1A3', '#6BAE7C', '#89B4E0', '#FFEC00'];
+function confetti(count = 110) {
+  if (reducedMotion()) return false; // statt Bewegung reicht die Meldung
+  const c = document.createElement('canvas');
+  c.className = 'confetti';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  const dpr = window.devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  const ctx = c.getContext('2d');
+  if (!ctx) { c.remove(); return false; }
+  ctx.scale(dpr, dpr);
+  const parts = Array.from({ length: Math.min(140, Math.max(80, count)) }, () => ({
+    x: innerWidth / 2 + (Math.random() - 0.5) * innerWidth * 0.5, y: innerHeight * 0.35,
+    vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 9 - 3, // nach oben und zur Seite
+    r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+    w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, round: Math.random() < 0.3,
+    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]
+  }));
+  const start = performance.now();
+  const frame = now => {
+    const t = (now - start) / 2000; // 0 … 1 in zwei Sekunden
+    if (t >= 1 || !c.isConnected) { c.remove(); return; }
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.globalAlpha = 1 - t * t; // langsam ausblenden
+    for (const p of parts) {
+      p.vy += 0.25; p.vx *= 0.99; // Schwerkraft und Luftwiderstand
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.color;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.h / 2, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  return true;
+}
+
+/* ----- Töne (Web Audio). Ein gemeinsamer AudioContext, erst nach einem Klick erzeugt ----- */
+let actx = null;
+function audio() {
+  try {
+    if (!actx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      actx = new Ctx();
+    }
+    if (actx.state === 'suspended' && actx.resume) actx.resume().catch(() => {});
+    return actx;
+  } catch (e) { return null; }
+}
+// Ein Ton mit sanftem Ein- und Ausblenden (keine Knackser, höchstens 0.15 laut)
+function tone(ctx, freq, at, dur, type = 'sine', peak = 0.12, dest = ctx.destination) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(Math.min(0.15, peak), at + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  o.connect(g).connect(dest);
+  o.start(at); o.stop(at + dur + 0.02);
+}
+function sfx(name) {
+  if (!S.snd) return; // Ton aus → nichts tun (es wird auch kein AudioContext erzeugt)
+  try {
+    const ctx = audio();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.01;
+    if (name === 'ok') { tone(ctx, 660, t0, 0.09, 'triangle'); tone(ctx, 990, t0 + 0.08, 0.12, 'triangle'); }
+    else if (name === 'no') tone(ctx, 220, t0, 0.18, 'sine', 0.1);
+    else if (name === 'tick') tone(ctx, 1500, t0, 0.03, 'square', 0.03);
+    else if (name === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(ctx, f, t0 + i * 0.11, 0.22, 'triangle'));
+    else if (name === 'level') [659, 784, 988, 1319].forEach((f, i) => tone(ctx, f, t0 + i * 0.09, 0.25, 'square', 0.06));
+    else if (name === 'hit') {
+      const src = ctx.createBufferSource(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      src.buffer = noiseBuffer(ctx, 'white');
+      lp.type = 'lowpass'; lp.frequency.value = 1800;
+      g.gain.setValueAtTime(0.15, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+      src.connect(lp).connect(g).connect(ctx.destination);
+      src.start(t0); src.stop(t0 + 0.2);
+    }
+  } catch (e) { /* ohne Ton geht es auch */ }
+}
+
+/* ----- Rauschen für die Fokus-Geräusche: einmal erzeugt, nahtlos wiederholbar ----- */
+const noiseCache = {};
+function noiseBuffer(ctx, kind) {
+  if (noiseCache[kind]) return noiseCache[kind];
+  const rate = ctx.sampleRate, len = rate * 3, fade = Math.floor(rate * 0.25);
+  const raw = new Float32Array(len + fade);
+  let b0 = 0, b1 = 0, b2 = 0, last = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const w = Math.random() * 2 - 1;
+    if (kind === 'pink') { // rosa Rauschen: tiefer, weicher
+      b0 = 0.997 * b0 + w * 0.029591; b1 = 0.985 * b1 + w * 0.032534; b2 = 0.95 * b2 + w * 0.048056;
+      raw[i] = (b0 + b1 + b2 + w * 0.1848) * 0.9;
+    } else if (kind === 'brown') { // braunes Rauschen: wie fernes Meer
+      last = (last + 0.02 * w) / 1.02; raw[i] = last * 3.5;
+    } else raw[i] = w;
+  }
+  // Ende sanft in den Anfang überblenden → kein Knacken beim Wiederholen
+  const buf = ctx.createBuffer(1, len, rate), out = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) out[i] = raw[i];
+  for (let i = 0; i < fade; i++) { const k = i / fade; out[i] = raw[i] * k + raw[len + i] * (1 - k); }
+  noiseCache[kind] = buf;
+  return buf;
+}
+let amb = null; // laufendes Hintergrundgeräusch: { gain, stop: [Funktionen] }
+function ambStart() {
+  ambStop();
+  if (S.fx.amb === 'off') return;
+  try {
+    const ctx = audio();
+    if (!ctx) return;
+    const out = ctx.createGain();
+    out.gain.value = S.fx.vol * 0.6;
+    out.connect(ctx.destination);
+    const stops = [];
+    const loop = (kind, ...chain) => { // Rauschen → Filter … → Ausgang
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer(ctx, kind); src.loop = true;
+      [src, ...chain].reduce((a, b) => a.connect(b)).connect(out);
+      src.start(); stops.push(() => src.stop());
+    };
+    const filter = (type, f, q = 0.7) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; return n; };
+    const level = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
+    // zufällige leise Töne (Regentropfen, Tassen im Café)
+    const sprinkle = (ms, chance, fn) => { const id = setInterval(() => { if (Math.random() < chance) fn(ctx.currentTime + 0.01); }, ms); stops.push(() => clearInterval(id)); };
+    if (S.fx.amb === 'rain') {
+      loop('pink', filter('bandpass', 1200, 0.5), level(0.9));
+      sprinkle(90, 0.35, at => tone(ctx, 2500 + Math.random() * 2500, at, 0.03, 'sine', 0.02, out));
+    } else if (S.fx.amb === 'wave') {
+      const swell = level(0.55);
+      const lfo = ctx.createOscillator(), depth = level(0.45);
+      lfo.frequency.value = 0.1; // eine Welle alle 10 Sekunden
+      lfo.connect(depth).connect(swell.gain); lfo.start(); stops.push(() => lfo.stop());
+      loop('brown', filter('lowpass', 500), swell);
+    } else if (S.fx.amb === 'noise') {
+      loop('brown', level(0.8));
+    } else if (S.fx.amb === 'cafe') {
+      loop('pink', filter('bandpass', 380, 0.8), level(0.8));
+      sprinkle(700, 0.25, at => { tone(ctx, 2300 + Math.random() * 900, at, 0.35, 'sine', 0.012, out); tone(ctx, 3500, at, 0.2, 'sine', 0.006, out); });
+    }
+    amb = { gain: out, stops };
+  } catch (e) { amb = null; }
+}
+function ambStop() {
+  if (!amb) return;
+  amb.stops.forEach(f => { try { f(); } catch (e) { /* schon gestoppt */ } });
+  try { amb.gain.disconnect(); } catch (e) { /* egal */ }
+  amb = null;
+}
+function ambVolume() {
+  if (amb && actx) amb.gain.gain.setTargetAtTime(S.fx.vol * 0.6, actx.currentTime, 0.05);
+}
+
+/* ----- Bildschirm wach halten im Fokus-Modus (wenn der Browser es kann) ----- */
+let wakeLock = null;
+async function wakeOn() {
+  try {
+    if (!wakeLock && navigator.wakeLock) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    }
+  } catch (e) { wakeLock = null; } // abgelehnt (z. B. Akku sparen) → egal
+}
+function wakeOff() {
+  try { if (wakeLock) wakeLock.release(); } catch (e) { /* egal */ }
+  wakeLock = null;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && zen && tab === 'focus' && timer.running) wakeOn();
+});
+
+/* ----- XP und Level ----- */
+function addXP(n) {
+  if (!(n > 0)) return;
+  const before = petLevel(S.pet.xp).level;
+  S.pet.xp += n;
+  const d = today();
+  S.xpLog[d] = (S.xpLog[d] || 0) + n;
+  const after = petLevel(S.pet.xp).level;
+  save();
+  if (after > before) celebrate(t('petlevelup', { n: S.pet.name, l: after }));
+}
+// Tagesziel und Serien-Meilensteine: jeweils nur einmal pro Tag feiern
+function checkDaily() {
+  const d = today();
+  const log = S.log[d] || { c: 0, m: 0 };
+  if (log.c >= S.goal && S.fun.goal !== d) {
+    S.fun.goal = d;
+    addXP(10);
+    celebrate(t('goalhit'), 'win');
+  }
+  const st = streak(S.log, d);
+  if (isActive(S.log, d) && STREAK_MILESTONES.includes(st) && S.fun.ms !== d) {
+    S.fun.ms = d;
+    celebrate(t('streakms', { c: st }), 'win');
+  }
+}
+// Eine Karte bewerten – gemeinsam für Lernen und Boss: Lernplan, Tageszähler und XP genau einmal
+function applyRating(id, rating, quiet = false) {
+  S.cards = S.cards.map(c => (c.id === id ? rateCard(c, rating, today()) : c));
+  todayLog().c++;
+  addXP(1);
+  if (!quiet) sfx(rating === 'again' ? 'no' : 'ok');
+  petPing();
+  checkDaily();
+}
+
+/* ----- Maskottchen ----- */
+const PET_COLORS = [['#E2001A', '#9E0012'], ['#F9C1A3', '#C97C55'], ['#6BAE7C', '#3B7A4C'], ['#89B4E0', '#33689E']];
+let petEdit = false;   // Anpassen-Bereich offen?
+let petReactAt = 0;    // Zeitpunkt der letzten kleinen Reaktion (Wackeln)
+let petCheerUntil = 0; // im Fokus-Modus: jubeln bis …
+let svgSeq = 0;        // eindeutige ids in SVGs
+function petPing() { petReactAt = Date.now(); }
+
+// Zeichnung: abgerundetes Quadrat mit Augen, Mund und Füßen. Je nach Level mehr Extras.
+function petSvg(kind, level, mood, size = 120, label = '') {
+  const [body, dark] = PET_COLORS[kind] || PET_COLORS[0];
+  const stage = petStage(level);
+  const baby = stage === 'Baby';
+  const id = 'pg' + (++svgSeq);
+  // Körper: Baby kleiner, später größer
+  const b = baby ? { x: 30, y: 44, w: 60, h: 54, r: 22 } : { x: 22, y: 34, w: 76, h: 66, r: 24 };
+  const eyeR = baby ? 10 : 8;
+  const ey = b.y + b.h * 0.42, ex1 = 60 - (baby ? 13 : 16), ex2 = 60 + (baby ? 13 : 16);
+  const look = mood === 'waiting' ? -3 : 0; // hoffnungsvoll nach oben schauen
+  let eyes;
+  if (mood === 'sleepy') {
+    eyes = [ex1, ex2].map(x => `<path d="M${x - eyeR} ${ey} q${eyeR} ${eyeR * 0.7} ${eyeR * 2} 0" stroke="#1C1B1A" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('');
+  } else {
+    eyes = [ex1, ex2].map(x => `<circle cx="${x}" cy="${ey}" r="${eyeR}" fill="#fff" stroke="#1C1B1A" stroke-width="2"/>
+      <circle cx="${x + 1}" cy="${ey + look + 1}" r="${eyeR * 0.5}" fill="#1C1B1A"/>
+      <circle cx="${x + 3}" cy="${ey + look - 2}" r="${eyeR * 0.18}" fill="#fff"/>`).join('');
+  }
+  const my = b.y + b.h * 0.72;
+  const mouth = {
+    happy: `<path d="M52 ${my} q8 9 16 0" stroke="#1C1B1A" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    cheer: `<path d="M50 ${my - 2} q10 14 20 0 z" fill="#1C1B1A"/>`,
+    ok: `<path d="M54 ${my + 2} h12" stroke="#1C1B1A" stroke-width="3" stroke-linecap="round"/>`,
+    sleepy: `<circle cx="60" cy="${my + 2}" r="3" fill="#1C1B1A"/>`,
+    waiting: `<path d="M54 ${my + 1} q6 5 12 0" stroke="#1C1B1A" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  }[mood] || '';
+  const cheeks = mood === 'happy' || mood === 'cheer'
+    ? `<circle cx="${ex1 - 4}" cy="${my - 3}" r="4" fill="#FF8FA0" opacity=".7"/><circle cx="${ex2 + 4}" cy="${my - 3}" r="4" fill="#FF8FA0" opacity=".7"/>` : '';
+  const feet = `<ellipse cx="${60 - b.w * 0.25}" cy="${b.y + b.h + 2}" rx="${baby ? 8 : 10}" ry="5" fill="${dark}"/>
+    <ellipse cx="${60 + b.w * 0.25}" cy="${b.y + b.h + 2}" rx="${baby ? 8 : 10}" ry="5" fill="${dark}"/>`;
+  // Extras je Stufe
+  const antenna = `<path d="M60 ${b.y} v-12" stroke="${dark}" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="${b.y - 15}" r="5" fill="#FFEC00" stroke="${dark}" stroke-width="2"/>`;
+  const band = `<rect x="${b.x}" y="${b.y + 10}" width="${b.w}" height="8" fill="#FFEC00" stroke="#1C1B1A" stroke-width="1.5"/>`;
+  const crown = `<path d="M44 ${b.y + 2} l-2 -18 l10 9 l8 -14 l8 14 l10 -9 l-2 18 z" fill="#FFEC00" stroke="#1C1B1A" stroke-width="2" stroke-linejoin="round"/>`;
+  const glow = `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#FFEC00" stop-opacity=".55"/><stop offset="1" stop-color="#FFEC00" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="60" cy="64" r="58" fill="url(#${id})"/>`;
+  const extra = { Baby: '', Teen: antenna, Pro: antenna, Legend: '' }[stage];
+  const top = { Baby: '', Teen: '', Pro: band, Legend: band + crown }[stage];
+  const zzz = mood === 'sleepy' ? `<text x="${b.x + b.w - 2}" y="${b.y - 4}" font-size="16" font-weight="700" fill="${dark}" font-family="system-ui,sans-serif">z</text>` : '';
+  const sparkle = mood === 'cheer' ? `<path d="M18 30 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z M100 22 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#FFEC00" stroke="#1C1B1A" stroke-width="1"/>` : '';
+  return `<svg class="pet-svg" viewBox="0 0 120 120" width="${size}" height="${size}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>
+    ${stage === 'Legend' ? glow : ''}${extra}${feet}
+    <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${b.r}" fill="${body}" stroke="${dark}" stroke-width="3"/>
+    ${top}${cheeks}${eyes}${mouth}${zzz}${sparkle}</svg>`;
+}
+function petMoodText(mood) {
+  const key = { happy: 'pethappy', ok: 'petok', sleepy: 'petsleepy', waiting: 'petwait' }[mood] || 'petok';
+  return t(key, { n: esc(S.pet.name) });
+}
+// Karte auf „Heute“
+function petCardHtml() {
+  if (!S.pet.on) return `<p class="pet-off"><button class="ghost" data-a="petShow" id="petShow">${t('petshow')}</button></p>`;
+  const lv = petLevel(S.pet.xp);
+  const mood = petMood(S.log, today());
+  const react = Date.now() - petReactAt < 1500 ? 'react' : '';
+  const weak = weakCards(S.cards, '').length;
+  const label = `${S.pet.name} · ${t('petlvl', { l: lv.level })} · ${t('st' + petStage(lv.level))}`;
+  const editor = petEdit ? `
+      <div class="pet-edit" id="petEditBox">
+        <label>${t('petrename')}<input id="petName" data-c="petName" value="${esc(S.pet.name)}" maxlength="16" autocomplete="off"></label>
+        <fieldset class="swatches"><legend>${t('petcolor')}</legend>
+          ${PET_COLORS.map(([c], i) => `<button class="swatch" data-a="petKind" data-k="${i}" id="petKind${i}" style="--sw:${c}"
+             aria-pressed="${S.pet.kind === i}" aria-label="${t('petcolor')} ${i + 1}: ${t('petc' + i)}" title="${t('petc' + i)}"></button>`).join('')}
+        </fieldset>
+        <button class="ghost" data-a="petHide" id="petHide">${t('pethide')}</button>
+      </div>` : '';
+  return `
+    <section class="card pet-card" aria-labelledby="petTitle">
+      <div class="pet-pic ${mood} ${react}">${petSvg(S.pet.kind, lv.level, mood, 120, label)}</div>
+      <div class="pet-info">
+        <h2 id="petTitle" class="pet-name">${esc(S.pet.name)}</h2>
+        <p class="pet-lvl"><b>${t('petlvl', { l: lv.level })}</b> · ${t('st' + petStage(lv.level))}
+          <span class="muted small">· ${t('petxpnow', { x: S.pet.xp, n: lv.to })}</span></p>
+        ${bar(lv.pct, t('petxp', { x: lv.need, n: lv.level + 1 }))}
+        <p class="small muted" style="margin:6px 0 0">${t('petxp', { x: lv.need, n: lv.level + 1 })}</p>
+        <p class="pet-mood" role="status">${petMoodText(mood)}</p>
+        <div class="row pet-actions">
+          <button class="ghost" data-a="petEdit" id="petEditBtn" aria-expanded="${petEdit}" aria-controls="petEditBox">${t('petedit')}</button>
+          ${weak >= 3 ? `<button data-a="bossStart" data-all="1" id="bossToday">${t('boss')}</button>` : ''}
+        </div>
+        ${weak >= 3 ? `<p class="small muted" style="margin:6px 0 0">${t('bosshint', { c: weak })}</p>` : ''}
+      </div>
+      ${editor}
+    </section>`;
+}
+
+/* ----- Boss ----- */
+let boss = null;   // { deck, ids, queue, max, hp, hits, shown, rated:Set, fx, msg, won }
+let gameMsg = '';  // Hinweis unter den Spiel-Knöpfen (z. B. zu wenig Karten)
+function bossName(deck) {
+  const A = t('bossA').split('|'), B = t('bossB').split('|');
+  const look = bossLook(deck, A.length, B.length);
+  return t('bossname', { a: A[look.a], b: B[look.b] });
+}
+// Boss-Zeichnung aus dem Stapelnamen (gleicher Name → gleicher Boss)
+function bossSvg(deck, label) {
+  const L = bossLook(deck);
+  const [body, dark] = PET_COLORS[L.color];
+  const shapes = [
+    `<ellipse cx="80" cy="82" rx="56" ry="48" fill="${body}" stroke="${dark}" stroke-width="4"/>`,
+    `<rect x="26" y="36" width="108" height="92" rx="26" fill="${body}" stroke="${dark}" stroke-width="4"/>`,
+    `<path d="M80 30 C120 30 140 80 136 108 C132 128 28 128 24 108 C20 80 40 30 80 30 Z" fill="${body}" stroke="${dark}" stroke-width="4"/>`
+  ];
+  const horns = [
+    `<path d="M44 52 L34 14 L62 42 Z M116 52 L126 14 L98 42 Z" fill="#FFEC00" stroke="#1C1B1A" stroke-width="3" stroke-linejoin="round"/>`,
+    `<path d="M40 44 l10 -20 l10 16 l10 -20 l10 18 l10 -20 l10 18 l10 -20 l10 20" fill="#FFEC00" stroke="#1C1B1A" stroke-width="3" stroke-linejoin="round"/>`,
+    `<circle cx="38" cy="46" r="12" fill="${dark}"/><circle cx="122" cy="46" r="12" fill="${dark}"/>`
+  ];
+  const eye = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#1C1B1A" stroke-width="3"/><circle cx="${x}" cy="${y + 2}" r="${r * 0.45}" fill="#1C1B1A"/>`;
+  const eyes = [
+    eye(60, 74, 11) + eye(100, 74, 11) + `<path d="M46 58 l24 8 M114 58 l-24 8" stroke="#1C1B1A" stroke-width="4" stroke-linecap="round"/>`,
+    eye(80, 72, 18),
+    eye(56, 76, 9) + eye(80, 64, 10) + eye(104, 76, 9)
+  ];
+  const mouth = `<path d="M54 100 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8" fill="none" stroke="#1C1B1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 160 140" width="180" height="158" role="img" aria-label="${esc(label)}">
+    ${L.horns === 2 ? horns[2] : ''}${shapes[L.shape]}${L.horns < 2 ? horns[L.horns] : ''}${eyes[L.eyes]}${mouth}</svg>`;
+}
+function bossBegin(deck) {
+  const pick = bossPick(S.cards, deck);
+  if (pick.length < 3) { gameMsg = t('bossfew'); boss = null; return false; }
+  gameMsg = '';
+  const ids = pick.map(c => c.id);
+  boss = { deck, ids, queue: [...ids], max: ids.length, hp: ids.length, hits: 0, shown: false, rated: new Set(), fx: '', msg: '', won: false };
+  return true;
+}
+function bossView() {
+  const name = bossName(boss.deck);
+  const deckLabel = boss.deck ? esc(boss.deck) : t('allDecksW');
+  const fx = boss.fx; boss.fx = ''; // Effekt nur einmal zeigen
+  if (boss.won) {
+    const more = weakCards(S.cards, boss.deck).length >= 3;
+    return `${pageHead(t('bosswin'), '')}
+      <section class="card boss-end" style="text-align:center">
+        <div class="boss-pic beaten">${bossSvg(boss.deck, name)}</div>
+        <p class="q" role="status">${t('bosswin2', { n: esc(name), c: boss.hits })}</p>
+        <div class="row" style="justify-content:center">
+          ${more ? `<button data-a="bossAgain" id="bossAgain">${t('bossagain')}</button>` : ''}
+          <button class="ghost" data-a="bossBack" id="bossBack">${t('bossback')}</button>
+        </div>
+      </section>`;
+  }
+  const card = S.cards.find(c => c.id === boss.queue[0]);
+  const hpPct = Math.round(boss.hp / boss.max * 100);
+  return `<div class="study-top">
+      <span class="chip">${deckLabel}</span>
+      <span class="small muted">${t('bossintro')}</span>
+      <button class="ghost" data-a="bossQuit" id="bossQuit" style="margin-left:auto">${t('bossgive')}</button>
+    </div>
+    <section class="card boss-arena">
+      <div class="boss-pic ${fx}">${bossSvg(boss.deck, name)}</div>
+      <h2 class="boss-title">${esc(name)}</h2>
+      <div class="hp" role="status" aria-live="polite">
+        <div class="hp-bar" aria-hidden="true"><span style="width:${hpPct}%"></span></div>
+        <b>${t('bosshp', { c: boss.hp, x: boss.max })}</b>
+        <span class="boss-msg">${boss.msg}</span>
+      </div>
+    </section>
+    <section class="card flash">
+      ${card ? `<p class="label">${t('question')}</p><p class="q">${esc(card.q)}</p>
+      ${boss.shown ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}` : ''}
+    </section>
+    ${boss.shown
+      ? `<div class="rate">
+           <button class="again" data-a="bossRate" data-r="again" id="bossFirst">${t('again')}</button>
+           <button class="good" data-a="bossRate" data-r="good">${t('good')}</button>
+           <button class="easy" data-a="bossRate" data-r="easy">${t('easy')}</button>
+         </div>`
+      : `<button class="wide" data-a="bossShow" id="bossShowBtn" style="min-height:52px">${t('show')}</button>`}`;
+}
+function bossRate(rating) {
+  const id = boss.queue.shift();
+  boss.shown = false;
+  if (rating === 'again') {
+    applyRating(id, 'again'); // wie beim Lernen: Karte zurück in Fach 0
+    boss.rated.delete(id);
+    boss.queue.push(id);
+    boss.hp = bossHeal(boss.hp, boss.max);
+    boss.msg = t('bossheal'); boss.fx = 'heal';
+    return;
+  }
+  // Schon in diesem Kampf richtig bewertet? Dann zählt der Treffer, der Lernplan aber nicht doppelt.
+  if (!boss.rated.has(id)) { applyRating(id, rating, true); boss.rated.add(id); }
+  boss.hp = bossHit(boss.hp);
+  boss.hits++;
+  boss.msg = t('bosshit'); boss.fx = 'hit';
+  sfx('hit');
+  if (boss.hp === 0) {
+    boss.won = true;
+    addXP(15);
+    celebrate(t('bosswin'), 'win');
+    return;
+  }
+  // Alle Karten durch, aber der Boss hat sich geheilt → Karten kommen noch einmal
+  if (!boss.queue.length) boss.queue = shuffle(boss.ids);
+}
+
+/* ----- Zeitrunde (60 Sekunden) ----- */
+let sprint = null;     // { deck, pool, order, last, phase, t0, end, score, streak, best, shown, old, newRec, tickAt }
+let sprintTimer = null;
+function sprintBegin(deck) {
+  const pool = S.cards.filter(c => c.a.trim() && (!deck || c.deck === deck)).map(c => c.id);
+  if (pool.length < 5) { gameMsg = t('sprintneed'); sprint = null; return false; }
+  gameMsg = '';
+  sprintStop();
+  sprint = { deck, pool, order: [], last: null, phase: 'count', t0: Date.now() + 3000, end: 0, score: 0, streak: 0, best: 0, shown: false, old: S.rec[recordKey(deck)] || 0, newRec: false, tickAt: 0 };
+  sprintTimer = setInterval(sprintTick, 200);
+  return true;
+}
+function sprintStop() { clearInterval(sprintTimer); sprintTimer = null; }
+// Läuft alle 200 ms, rechnet aber immer mit Date.now() (stimmt auch bei gebremsten Tabs)
+function sprintTick() {
+  if (!sprint || tab !== 'cards') { sprintStop(); return; }
+  const now = Date.now();
+  if (sprint.phase === 'count') {
+    const n = Math.ceil((sprint.t0 - now) / 1000);
+    if (n > 0) { const el = document.getElementById('sprintCount'); if (el && el.textContent !== String(n)) el.textContent = n; return; }
+    sprint.phase = 'run';
+    sprint.end = sprint.t0 + SPRINT_SEC * 1000;
+    sprintNext(sprint);
+    render(); focusOn('sprintShow');
+    return;
+  }
+  if (sprint.phase !== 'run') { sprintStop(); return; }
+  const left = sprintLeft(sprint.end, now);
+  if (left === 0) { sprintFinish(); return; }
+  const el = document.getElementById('sprintT');
+  if (el) {
+    el.textContent = left;
+    document.getElementById('sprintBar').style.width = (left / SPRINT_SEC * 100) + '%';
+    if (left % 10 === 0 || left <= 5) document.getElementById('sprintSr').textContent = t('sprintleft', { t: left });
+  }
+  if (left <= 5 && sprint.tickAt !== left) { sprint.tickAt = left; sfx('tick'); }
+}
+function sprintFinish() {
+  sprintStop();
+  sprint.phase = 'done';
+  const key = recordKey(sprint.deck);
+  if (sprint.score > (S.rec[key] || 0)) {
+    S.rec[key] = sprint.score;
+    sprint.newRec = true;
+    celebrate(t('sprintnew'));
+  }
+  save();
+  render();
+  focusOn('sprintAgain');
+}
+function sprintAnswer(known) {
+  if (!sprint || sprint.phase !== 'run') return;
+  if (Date.now() >= sprint.end) { sprintFinish(); return; } // Zeit ist um → zählt nicht mehr
+  if (known) { sprint.score++; sprint.streak++; sprint.best = Math.max(sprint.best, sprint.streak); addXP(1); sfx('ok'); }
+  else { sprint.streak = 0; sfx('no'); }
+  sprint.shown = false;
+  sprintNext(sprint);
+}
+function sprintView() {
+  const deckLabel = sprint.deck ? esc(sprint.deck) : t('allDecksW');
+  const cancel = `<button class="ghost" data-a="sprintCancel" id="sprintCancel" style="margin-left:auto">${t('sprintcancel')}</button>`;
+  if (sprint.phase === 'count') {
+    return `<div class="study-top"><span class="chip">${deckLabel}</span>${cancel}</div>
+      <section class="card sprint-count" style="text-align:center">
+        <p class="muted">${t('sprintready')}</p>
+        <div class="sprint-big" id="sprintCount" aria-live="polite">${Math.max(1, Math.ceil((sprint.t0 - Date.now()) / 1000))}</div>
+        <p class="small muted">${t('sprintinfo')}</p>
+      </section>`;
+  }
+  if (sprint.phase === 'done') {
+    const rec = S.rec[recordKey(sprint.deck)] || 0;
+    return `${pageHead(t('sprint'), deckLabel)}
+      <section class="card" style="text-align:center">
+        <div class="sprint-big">${sprint.score}</div>
+        <p class="q" role="status">${t('sprintscore', { c: sprint.score })}${sprint.newRec ? ' · ' + t('sprintnew') : ''}</p>
+        <p class="muted">${t('sprintrec', { c: rec })} · ${t('sprintstreak', { c: sprint.best })}</p>
+        <div class="row" style="justify-content:center">
+          <button data-a="sprintAgain" id="sprintAgain">${t('sprintagain')}</button>
+          <button class="ghost" data-a="sprintBack" id="sprintBack">${t('bossback')}</button>
+        </div>
+      </section>`;
+  }
+  const left = sprintLeft(sprint.end, Date.now());
+  const card = S.cards.find(c => c.id === sprint.last);
+  return `<div class="study-top"><span class="chip">${deckLabel}</span>
+      <span class="chip t-yellow" role="status">${t('sprintpts', { c: sprint.score })} · ${t('sprintstreak', { c: sprint.streak })}</span>${cancel}</div>
+    <div class="sprint-time">
+      <span class="sprint-big" id="sprintT" aria-hidden="true">${left}</span><span class="muted" aria-hidden="true">s</span>
+      <span class="sr" id="sprintSr" aria-live="polite">${t('sprintleft', { t: left })}</span>
+    </div>
+    <div class="bar red" aria-hidden="true"><span id="sprintBar" style="width:${left / SPRINT_SEC * 100}%;transition:none"></span></div>
+    <section class="card flash" style="margin-top:16px">
+      <p class="label">${t('question')}</p><p class="q">${card ? esc(card.q) : ''}</p>
+      ${sprint.shown && card ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}
+    </section>
+    ${sprint.shown
+      ? `<div class="rate sprint-rate">
+           <button class="again" data-a="sprintNo" id="sprintNo">${t('sprintnot')}</button>
+           <button class="easy" data-a="sprintYes" id="sprintYes">${t('sprintknown')}</button>
+         </div>`
+      : `<button class="wide" data-a="sprintReveal" id="sprintShow" style="min-height:52px">${t('show')}</button>`}`;
+}
+// Knöpfe „Boss“ und „Zeitrunde“ in der Kartenliste
+function gameButtonsHtml() {
+  return `<div class="row game-row">
+      <button class="ghost" data-a="bossStart" id="bossBtn">${t('boss')}</button>
+      <button class="ghost" data-a="sprintStart" id="sprintBtn">${t('sprint')}</button>
+    </div>
+    <p class="small" id="gameMsg" role="status">${gameMsg}</p>`;
+}
+
+/* ----- Fokus-Modus (Vollbild, dunkel, mit Geräusch) ----- */
+let focusMsg = '';
+function focusModeHtml(chipText, ring, isStudy) {
+  const mood = Date.now() < petCheerUntil ? 'cheer' : timer.running && isStudy ? 'sleepy' : 'happy';
+  const ambs = AMBIENTS.map(a => `<option value="${a}" ${S.fx.amb === a ? 'selected' : ''}>${t({ off: 'faoff', rain: 'farain', wave: 'fawave', noise: 'fanoise', cafe: 'facafe' }[a])}</option>`).join('');
+  return `<section class="fm" aria-label="${esc(t('fmode'))}">
+      <p class="fm-label">${chipText}</p>
+      ${ring}
+      <div class="fm-opts">
+        <label>${t('famb')}<select data-c="fxAmb" id="fxAmb">${ambs}</select></label>
+        <label>${t('fvol')}<input type="range" id="fxVol" min="0" max="1" step="0.05" value="${S.fx.vol}" data-c="fxVol"></label>
+      </div>
+      ${S.pet.on ? `<div class="fm-pet pet-pic ${mood}">${petSvg(S.pet.kind, petLevel(S.pet.xp).level, mood, 72, S.pet.name)}</div>` : ''}
+      <p class="fm-msg" id="fmMsg" role="status">${focusMsg}</p>
+    </section>`;
 }
 
 /* ---------- Stapel teilen ----------
@@ -2767,6 +3463,8 @@ let copiedTimer = null;
 function setTab(k) {
   tab = k;
   explain = null; // Erklär-Modus beim Wechsel des Tabs beenden
+  if (sprint) { sprintStop(); sprint = null; } // Zeitrunde endet beim Verlassen
+  gameMsg = '';
   render();
   focusOn('tab-' + k);
 }
@@ -2835,10 +3533,9 @@ const A = {
   rate(el) {
     const id = study.queue.shift();
     const rating = el.dataset.r;
-    S.cards = S.cards.map(c => (c.id === id ? rateCard(c, rating, today()) : c));
+    applyRating(id, rating); // Lernplan + Tageszähler + XP (genau einmal)
     if (rating === 'again') study.queue.push(id); // kommt in dieser Sitzung nochmal
     study.shown = false;
-    todayLog().c++;
     focusAfter('showBtn');
   },
   delCard(el) { S.cards = S.cards.filter(c => c.id !== el.dataset.id); },
@@ -2874,13 +3571,44 @@ const A = {
     const q = quiz.qs[quiz.i];
     quiz.picked = Number(el.dataset.n);
     const ok = q.options[quiz.picked] === q.a;
-    if (ok) quiz.score++;
+    if (ok) { quiz.score++; addXP(2); }
     else S.cards = S.cards.map(c => (c.id === q.id ? { ...c, box: 0, due: today() } : c)); // falsch → zurück in Fach 0
+    sfx(ok ? 'ok' : 'no');
     todayLog().c++;
+    checkDaily();
     announce(ok ? t('right') : t('wrong', { a: q.a }));
     focusAfter('nextQ');
   },
-  nextQ() { quiz.i++; quiz.picked = null; },
+  nextQ() {
+    quiz.i++; quiz.picked = null;
+    if (quiz.i >= quiz.qs.length && quiz.score === quiz.qs.length) celebrate(t('perfect'), 'win'); // alles richtig
+  },
+  // Ton an/aus (beim Einschalten ein kurzer Bestätigungston)
+  snd() { S.snd = !S.snd; announce(t(S.snd ? 'sndon' : 'sndoff')); if (S.snd) sfx('ok'); },
+  // Maskottchen
+  petEdit() { petEdit = !petEdit; focusAfter(petEdit ? 'petName' : 'petEditBtn'); },
+  petKind(el) { S.pet.kind = Number(el.dataset.k); petPing(); focusAfter(el.id); },
+  petHide() { S.pet.on = false; petEdit = false; focusAfter('petShow'); },
+  petShow() { S.pet.on = true; focusAfter('petEditBtn'); },
+  // Boss
+  bossStart(el) {
+    const deck = el.dataset.all ? '' : cardFilter.deck;
+    tab = 'cards'; study = null;
+    focusAfter(bossBegin(deck) ? 'bossShowBtn' : 'bossBtn');
+  },
+  bossShow() { boss.shown = true; focusAfter('bossFirst'); },
+  bossRate(el) { bossRate(el.dataset.r); focusAfter(boss.won ? 'bossAgain' : 'bossShowBtn'); },
+  bossQuit() { boss = null; focusAfter('bossBtn'); }, // ohne Strafe; bewertete Karten bleiben bewertet
+  bossBack() { boss = null; focusAfter('bossBtn'); },
+  bossAgain() { focusAfter(bossBegin(boss.deck) ? 'bossShowBtn' : 'bossBtn'); },
+  // Zeitrunde
+  sprintStart() { focusAfter(sprintBegin(cardFilter.deck) ? 'sprintCancel' : 'sprintBtn'); },
+  sprintReveal() { sprint.shown = true; focusAfter('sprintYes'); },
+  sprintYes() { sprintAnswer(true); focusAfter(sprint.phase === 'run' ? 'sprintShow' : 'sprintAgain'); },
+  sprintNo() { sprintAnswer(false); focusAfter(sprint.phase === 'run' ? 'sprintShow' : 'sprintAgain'); },
+  sprintCancel() { sprintStop(); sprint = null; focusAfter('sprintBtn'); },
+  sprintBack() { sprintStop(); sprint = null; focusAfter('sprintBtn'); },
+  sprintAgain() { focusAfter(sprintBegin(sprint.deck) ? 'sprintCancel' : 'sprintBtn'); },
   addNote(el) {
     // data-v="cornell" → Cornell-Notiz, sonst freie Notiz
     S.notes.unshift({ id: uid(), type: el.dataset.v === 'cornell' ? 'cornell' : 'free', t: '', x: '', cue: '', body: '', sum: '',
@@ -3200,7 +3928,15 @@ const CHANGES = {
     if (!timer.running) { timer.mode = 'study'; timer.left = phaseSec(); }
   },
   focusSubject(el) { S.focusSubject = el.value.trim(); },
-  toggleTask(el) { S.tasks = S.tasks.map(x => (x.id === el.dataset.id ? { ...x, done: el.checked } : x)); },
+  toggleTask(el) {
+    const x = S.tasks.find(k => k.id === el.dataset.id);
+    if (!x) return;
+    x.done = el.checked;
+    if (x.done && !x.xp) { x.xp = true; addXP(3); sfx('ok'); petPing(); } // Punkte nur einmal pro Aufgabe
+  },
+  petName(el) { S.pet.name = cleanPetName(el.value); },
+  fxAmb(el) { S.fx.amb = AMBIENTS.includes(el.value) ? el.value : 'off'; if (timer.running) ambStart(); },
+  fxVol(el) { S.fx.vol = clamp(Number(el.value) || 0, 0, 1); ambVolume(); },
   importJSON(el) {
     readFile(el, text => {
       const data = JSON.parse(text); // Fehler hier → readFile zeigt Meldung
@@ -3255,6 +3991,7 @@ document.addEventListener('change', e => {
 // (sonst würde der Cursor beim Tippen springen).
 document.addEventListener('input', e => {
   const el = e.target;
+  if (el.id === 'fxVol') { S.fx.vol = clamp(Number(el.value) || 0, 0, 1); ambVolume(); return; } // sofort hören, gespeichert wird bei "change"
   if (el.id === 'nodeText') {
     updateMap(m => ({ ...m, nodes: m.nodes.map(n => (n.id === selNode ? { ...n, text: el.value } : n)) }));
     save();
@@ -3287,6 +4024,7 @@ function zenStart() {
 }
 function zenOff() {
   zen = false;
+  ambStop(); wakeOff(); focusMsg = ''; // Geräusch aus, Bildschirm darf wieder ausgehen
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 }
 // Esc beendet den Fokusmodus. (Im Vollbild fängt der Browser Esc selbst ab → siehe fullscreenchange.)
@@ -3589,24 +4327,38 @@ function timerStart() {
   timer.end = Date.now() + timer.left * 1000;
   timer.running = true;
   timer.id = setInterval(tick, 1000);
+  if (zen && tab === 'focus') { focusMsg = ''; ambStart(); wakeOn(); } // Start = Nutzerklick → Ton darf beginnen
 }
 function timerStop() {
   clearInterval(timer.id);
   timer.running = false;
+  ambStop(); wakeOff();
 }
 function tick() {
   timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000));
   if (timer.left === 0) {
     timerStop();
     document.title = 'LernWerk';
-    notify();
-    if (timer.mode === 'study') {
+    const wasStudy = timer.mode === 'study';
+    const fm = zen && tab === 'focus'; // im Fokus-Modus: keine Alert-Box (würde das Vollbild beenden)
+    if (wasStudy) {
       logStudy(S.focusMin); // fertige Lernzeit zählt im Fortschritt
+      addXP(S.focusMin);    // +1 XP pro Lernminute
+      checkDaily();
       timer.mode = 'break'; timer.left = phaseSec();
-      announce(t('sessionDone')); alert(t('sessionDone'));
     } else {
       timer.mode = 'study'; timer.left = phaseSec();
-      announce(t('breakDone')); alert(t('breakDone'));
+    }
+    if (fm) {
+      focusMsg = wasStudy ? t('fblock', { n: breakFor(S.focusMin) }) : t('fgo');
+      announce(focusMsg);
+      if (wasStudy) { petCheerUntil = Date.now() + 6000; confetti(); }
+      sfx('level'); // nur wenn Ton an
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    } else {
+      notify();
+      const msg = t(wasStudy ? 'sessionDone' : 'breakDone');
+      announce(msg); alert(msg);
     }
     save();
     if (tab === 'focus') render();

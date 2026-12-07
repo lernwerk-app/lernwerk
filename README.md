@@ -67,6 +67,15 @@ Fragen und Antworten (`{"lernwerk":1,"deck":…,"cards":[{"q":…,"a":…}]}`), 
 (8 pro A4-Seite mit Kartennummer, Rückseite gespiegelt für beidseitigen Druck),
 Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinander) oder eine Liste.
 
+## Spiel-Elemente
+
+- **Maskottchen** auf „Heute“: wächst mit XP (Karten, Quiz, Aufgaben, Fokus-Minuten, Tagesziel,
+  Boss, Zeitrunde). Level n+1 ab 20·n(n+1)/2 XP. Name, Farbe, ausblenden über „Anpassen“.
+- **Boss** (Karten): schwache Karten (Fach 0–2) besiegen; bewertet wird wie beim Lernen.
+- **Zeitrunde** (Karten): 60 Sekunden, Rekord pro Stapel; ändert den Lernplan nicht.
+- **Konfetti und Töne**: Töne sind am Anfang aus (🔇 oben). Alles wird im Browser erzeugt.
+- **Fokus-Modus**: dunkles Vollbild mit Regen, Wellen, Rauschen oder Café – synthetisch erzeugt.
+
 ## Datenschutz
 
 - Keine Anfragen an fremde Server (auch die Schrift liegt lokal).

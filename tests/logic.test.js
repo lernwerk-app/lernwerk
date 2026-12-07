@@ -249,7 +249,7 @@ test('Migration: Epochen fehlen in alten Daten → leere Liste; vertauschte Date
   const s = L.migrate({ epochen: [{ name: 'X', from: '2026-12-20', to: '2026-12-01' }, { name: 'ohne Datum' }] }, '2026-12-06');
   assert.equal(s.epochen.length, 1);
   assert.deepEqual([s.epochen[0].from, s.epochen[0].to], ['2026-12-01', '2026-12-20']);
-  assert.equal(s.v, 7);
+  assert.equal(s.v, 8);
 });
 
 test('Cornell: jede Zeile der Stichwörter wird eine Karte ohne Antwort', () => {
@@ -275,7 +275,7 @@ test('Migration: alte Notizen werden "free", Cornell-Felder bleiben erhalten', (
   const s = L.migrate({ notes: [{ id: 'a', t: 'Alt', x: 'Text' }, { id: 'b', type: 'cornell', t: 'C', cue: 'F?', body: 'B', sum: 'S' }] }, '2026-12-06');
   assert.deepEqual(s.notes[0], { id: 'a', type: 'free', t: 'Alt', x: 'Text', cue: '', body: '', sum: '', points: [], expl: null });
   assert.deepEqual([s.notes[1].type, s.notes[1].cue, s.notes[1].body, s.notes[1].sum], ['cornell', 'F?', 'B', 'S']);
-  assert.equal(s.v, 7);
+  assert.equal(s.v, 8);
 });
 
 test('Erklär-Modus: Kernpunkte aus Text, Ergebnis berechnen', () => {
