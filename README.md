@@ -64,7 +64,8 @@ WhatsApp, Telegram, Link kopieren, QR-Code oder Datei. Geteilt werden nur Stapel
 Fragen und Antworten (`{"lernwerk":1,"deck":…,"cards":[{"q":…,"a":…}]}`), im Link nach
 `#stapel=`. Wer den Link öffnet, wird gefragt, ob er den Stapel haben will. Dateien gehen
 über „Einstellungen & Daten → Stapel importieren“. „Drucken (PDF)“ macht Ausschneide-Karten
-(8 pro A4-Seite, Rückseite gespiegelt für beidseitigen Druck) oder eine Liste.
+(8 pro A4-Seite mit Kartennummer, Rückseite gespiegelt für beidseitigen Druck),
+Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinander) oder eine Liste.
 
 ## Datenschutz
 

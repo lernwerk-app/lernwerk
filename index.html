@@ -607,21 +607,46 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
   body.print-deck #pr { display: block; color: #000; background: #fff; font-family: Georgia, 'Times New Roman', serif;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4; margin: 10mm; }
+  /* Eine A4-Seite: Kopf (Titel + Hinweis), Karten, Fuß */
   .pr-page { position: relative; height: 276mm; break-after: page; page-break-after: always; break-inside: avoid; }
   .pr-page:last-child { break-after: auto; page-break-after: auto; }
+  .pr-head { display: flex; justify-content: space-between; align-items: baseline; height: 9mm; font: 8pt system-ui, sans-serif; color: #555; }
+  .pr-head b { font-size: 12pt; color: #000; }
+  .pr-head .pr-cut { color: #888; }
+  .pr-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font: 7pt system-ui, sans-serif; color: #888; }
+  /* Karten-Raster: 2 × 4 Karten à 95 × 65 mm; gestrichelte Linien = Schnittlinien (jede Linie nur einmal) */
   .pr-grid { display: grid; grid-template-columns: 95mm 95mm; grid-auto-rows: 65mm; }
-  .pr-cell { border: .3mm dashed #999; display: flex; align-items: center; justify-content: center; text-align: center;
-    padding: 5mm; overflow: hidden; font-size: 14pt; line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
-  .pr-cell.m { font-size: 11pt; }
-  .pr-cell.s { font-size: 9pt; }
-  .pr-cell.empty { border-color: transparent; }
-  .pr-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font: 7pt sans-serif; color: #777; }
-  .pr-list h1 { font-size: 16pt; margin: 0 0 6mm; }
+  .pr-cell { position: relative; display: flex; flex-direction: column; padding: 4mm 6mm; overflow: hidden; break-inside: avoid;
+    border-right: .25mm dashed #9a9a9a; border-bottom: .25mm dashed #9a9a9a; }
+  .pr-cell.l { border-left: .25mm dashed #9a9a9a; }
+  .pr-cell.t { border-top: .25mm dashed #9a9a9a; }
+  .pr-cell.empty { border: 0; }
+  /* Kleine Kopfzeile jeder Karte: Art + Nummer links, Stapel rechts → Karten passen nach dem Ausschneiden zusammen */
+  .pr-tag { display: flex; justify-content: space-between; gap: 3mm; font: 700 7pt system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #E2001A; }
+  .pr-tag span:last-child { color: #999; font-weight: 400; text-transform: none; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+  .pr-a .pr-tag { color: #1E7A46; }
+  .pr-text { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+    font-size: 15pt; line-height: 1.3; white-space: pre-wrap; overflow-wrap: anywhere; hyphens: auto; }
+  .pr-q .pr-text { font-weight: 700; }
+  .m .pr-text { font-size: 11.5pt; }
+  .s .pr-text { font-size: 9pt; line-height: 1.25; }
+  /* Zum Falten: eine Karte = eine Zeile, links Frage, rechts Antwort, Faltlinie in der Mitte */
+  .pr-fold { display: grid; grid-auto-rows: 52mm; }
+  .pr-frow { display: grid; grid-template-columns: 95mm 95mm; border: .25mm dashed #9a9a9a; border-top: 0; break-inside: avoid; }
+  .pr-frow:first-child { border-top: .25mm dashed #9a9a9a; }
+  .pr-frow .pr-cell { border: 0; }
+  .pr-frow .pr-cell + .pr-cell { border-left: .3mm dotted #E2001A; }
+  /* Liste */
+  .pr-list h1 { font-size: 18pt; margin: 0 0 1mm; }
+  .pr-list .pr-sub { font: 8pt system-ui, sans-serif; color: #777; margin: 0 0 5mm; }
   .pr-list table { width: 100%; border-collapse: collapse; font-size: 11pt; }
   .pr-list thead { display: table-header-group; }
   .pr-list tr { break-inside: avoid; page-break-inside: avoid; }
-  .pr-list th, .pr-list td { border: .3mm solid #999; padding: 2mm 3mm; text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; width: 50%; }
-  .pr-list th { background: #eee; }
+  .pr-list th, .pr-list td { border-bottom: .2mm solid #ccc; padding: 2.5mm 3mm; text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pr-list th { font: 700 8pt system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: #E2001A; border: 0; }
+  .pr-list td.n { width: 8mm; color: #999; font: 8pt system-ui, sans-serif; padding-top: 3.3mm; }
+  .pr-list td.q { width: 46%; font-weight: 700; }
+  .pr-list tbody tr:nth-child(even) td { background: #f5f5f5; }
 }
 
 /* Weniger Bewegung, wenn im System eingestellt (Barrierefreiheit) */
@@ -785,7 +810,7 @@ const T = {
     sask: 'Stapel „{n}“ – {c} Karten. Willst du ihn haben?', syes: 'Ja, her damit 🙌', sno: 'Nee, danke', sdone: '{c} Karten drin ✅ Los geht\'s!', sgo: 'Jetzt üben',
     sclose: 'Schließen', sbad: 'Ungültige Datei oder ungültiger Link.', simp: 'Stapel importieren',
     dprint: '🖨️ Drucken (PDF)', phint: 'Im Druckdialog „Als PDF speichern“ wählen. Für Vorder-/Rückseite: beidseitig drucken, Spiegelung an der langen Kante.',
-    pboth: 'Vorder- und Rückseite', plist: 'Nur Liste', pfront: 'Vorderseite', pback: 'Rückseite', pq: 'Frage', pa: 'Antwort', pmode: 'Druckart',
+    pboth: 'Vorder- und Rückseite', pfold: 'Zum Falten (einseitig)', plist: 'Nur Liste', pfoldS: 'Zum Falten', psheet: 'Blatt {i} von {k}', pcut: 'An den gestrichelten Linien ausschneiden', pcutB: 'Rückseite – beidseitig drucken (lange Kante)', pfoldHint: 'Ohne Duplex-Drucker: „Zum Falten“ wählen – ausschneiden und in der Mitte falten.', pfront: 'Vorderseite', pback: 'Rückseite', pq: 'Frage', pa: 'Antwort', pmode: 'Druckart',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -917,7 +942,7 @@ const T = {
     sask: 'Deck “{n}” – {c} cards. Want it?', syes: 'Yes, give it 🙌', sno: 'Nah, thanks', sdone: '{c} cards added ✅ Let\'s go!', sgo: 'Practice now',
     sclose: 'Close', sbad: 'Invalid file or link.', simp: 'Import deck',
     dprint: '🖨️ Print (PDF)', phint: 'In the print dialog choose “Save as PDF”. For front/back: print double-sided, flip on long edge.',
-    pboth: 'Front and back', plist: 'List only', pfront: 'Front', pback: 'Back', pq: 'Question', pa: 'Answer', pmode: 'Print layout',
+    pboth: 'Front and back', pfold: 'Fold cards (one-sided)', plist: 'List only', pfoldS: 'Fold cards', psheet: 'Sheet {i} of {k}', pcut: 'Cut along the dashed lines', pcutB: 'Back – print double-sided (long edge)', pfoldHint: 'No duplex printer? Choose “Fold cards” – cut out and fold in the middle.', pfront: 'Front', pback: 'Back', pq: 'Question', pa: 'Answer', pmode: 'Print layout',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -1049,7 +1074,7 @@ const T = {
     sask: 'Paquet « {n} » – {c} cartes. Tu le veux ?', syes: 'Oui, vas-y 🙌', sno: 'Non merci', sdone: '{c} cartes ajoutées ✅ C\'est parti !', sgo: 'S\'entraîner',
     sclose: 'Fermer', sbad: 'Fichier ou lien invalide.', simp: 'Importer un paquet',
     dprint: '🖨️ Imprimer (PDF)', phint: 'Dans la boîte d’impression, choisir « Enregistrer au format PDF ». Recto-verso : impression recto verso, retournement sur le bord long.',
-    pboth: 'Recto et verso', plist: 'Liste seulement', pfront: 'Recto', pback: 'Verso', pq: 'Question', pa: 'Réponse', pmode: 'Mise en page',
+    pboth: 'Recto et verso', pfold: 'À plier (recto seul)', plist: 'Liste seulement', pfoldS: 'À plier', psheet: 'Feuille {i} sur {k}', pcut: 'Découper le long des pointillés', pcutB: 'Verso – imprimer recto verso (bord long)', pfoldHint: 'Pas d’imprimante recto verso ? Choisis « À plier » – découpe et plie au milieu.', pfront: 'Recto', pback: 'Verso', pq: 'Question', pa: 'Réponse', pmode: 'Mise en page',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -1072,7 +1097,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '16'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '17'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -2591,11 +2616,12 @@ function shareBoxHtml() {
         <label class="sr" for="printMode">${t('pmode')}</label>
         <select id="printMode" data-c="printMode">
           <option value="both" ${printMode === 'both' ? 'selected' : ''}>${t('pboth')}</option>
+          <option value="fold" ${printMode === 'fold' ? 'selected' : ''}>${t('pfold')}</option>
           <option value="list" ${printMode === 'list' ? 'selected' : ''}>${t('plist')}</option>
         </select>
         <button class="ghost" data-a="printDeck" id="printBtn">${t('dprint')}</button>
       </div>
-      <p class="small muted" style="margin-bottom:0">${t('phint')}</p>
+      <p class="small muted" style="margin-bottom:0">${t('phint')} ${t('pfoldHint')}</p>
     </div>`;
 }
 
@@ -2674,18 +2700,35 @@ window.addEventListener('hashchange', deckReceive);
 
 // Drucken: #pr füllen, drucken, danach wieder leeren
 function printHtml(d, mode) {
-  const cards = d.cards.slice(0, DECK_LIMITS.cards);
+  const cards = d.cards.slice(0, DECK_LIMITS.cards).map((c, i) => ({ ...c, n: i + 1 })); // Nummer für jede Karte
+  const name = esc(d.deck);
   if (mode === 'list') {
-    return `<div class="pr-list"><h1>${esc(d.deck)}</h1><table>
-      <thead><tr><th>${t('pq')}</th><th>${t('pa')}</th></tr></thead>
-      <tbody>${cards.map(c => `<tr><td>${esc(c.q)}</td><td>${esc(c.a)}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="pr-list"><h1>${name}</h1><p class="pr-sub">${t('scount', { n: cards.length })} · LernWerk</p><table>
+      <thead><tr><th>#</th><th>${t('pq')}</th><th>${t('pa')}</th></tr></thead>
+      <tbody>${cards.map(c => `<tr><td class="n">${c.n}</td><td class="q">${esc(c.q)}</td><td>${esc(c.a)}</td></tr>`).join('')}</tbody></table></div>`;
   }
-  const cell = text => (text === null ? '<div class="pr-cell empty"></div>'
-    : `<div class="pr-cell ${printSize(text)}">${esc(text)}</div>`);
-  const page = (list, side) => `<section class="pr-page"><div class="pr-grid">${list.join('')}</div>
-    <div class="pr-foot"><span>${esc(d.deck)}</span><span>LernWerk</span><span>${t(side)}</span></div></section>`;
-  return printSheets(cards).map(s =>
-    page(s.front.map(c => cell(c && c.q)), 'pfront') + page(s.back.map(c => cell(c && c.a)), 'pback')).join('');
+  // Eine Karte (Vorder- oder Rückseite). cls: l/t = Schnittlinie links/oben nötig (Nachbar fehlt)
+  const cell = (c, side, cls = '') => (c === null ? '<div class="pr-cell empty"></div>'
+    : `<div class="pr-cell ${side === 'q' ? 'pr-q' : 'pr-a'} ${printSize(c[side])} ${cls}">
+        <div class="pr-tag"><span>${t(side === 'q' ? 'pq' : 'pa')} ${c.n}</span><span>${name}</span></div>
+        <div class="pr-text">${esc(c[side])}</div></div>`);
+  const page = (body, side, i, total) => `<section class="pr-page">
+      <div class="pr-head"><b>${name}</b><span class="pr-cut">✂ ${t(side === 'pback' ? 'pcutB' : 'pcut')}</span></div>
+      ${body}
+      <div class="pr-foot"><span>LernWerk</span><span>${t(side)} · ${t('psheet', { i, k: total })}</span></div></section>`;
+  if (mode === 'fold') {
+    const pages = [];
+    for (let i = 0; i < cards.length; i += 5) pages.push(cards.slice(i, i + 5));
+    return pages.map((list, i) => page(`<div class="pr-fold">${list.map(c =>
+      `<div class="pr-frow">${cell(c, 'q')}${cell(c, 'a')}</div>`).join('')}</div>`, 'pfoldS', i + 1, pages.length)).join('');
+  }
+  const sheets = printSheets(cards);
+  return sheets.map((s, i) => {
+    // Schnittlinie links/oben nur, wenn dort keine Nachbarkarte ihre Linie schon zeichnet
+    const side = (list, key) => `<div class="pr-grid">${list.map((c, k) =>
+      cell(c, key, (k % 2 === 0 || list[k - 1] === null ? 'l ' : '') + (k < 2 || list[k - 2] === null ? 't' : ''))).join('')}</div>`;
+    return page(side(s.front, 'q'), 'pfront', i + 1, sheets.length) + page(side(s.back, 'a'), 'pback', i + 1, sheets.length);
+  }).join('');
 }
 function printDeck() {
   const pr = document.getElementById('pr');
