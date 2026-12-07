@@ -191,6 +191,19 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   const doc = await p.evaluate(async () => (await inkDB.get('ink', S.konspekte[0].id)).items.map(i => i.t + (i.text ? ':' + i.text : '')));
   console.log('Heft gespeichert:', doc.join(', '), '| eingeschleuste <b>:', await p.locator('main b').count());
 
+  // Gerät wechseln: QR-Code erscheint, Listen „wird übertragen / nicht übertragen“
+  await p.click('#syncBtn'); await p.waitForSelector('.qr-frame svg');
+  const sync = await p.evaluate(() => ({ codes: syncCodes.urls.length, link: syncCodes.urls[0].slice(0, 50) }));
+  console.log('Gerät wechseln:', sync.codes, 'Code(s) | Link:', sync.link + '…', '|', await p.locator('.tl.no h3').innerText());
+  await shot('13-geraet');
+  // Link auf demselben Gerät öffnen → Empfangsansicht
+  const url = await p.evaluate(() => syncCodes.urls.map(u => u.replace(APP_URL, location.href.split('#')[0])));
+  await p.click('#syncBack');
+  if (url.length === 1) {
+    await p.goto(url[0]); await p.waitForSelector('#recvApply');
+    console.log('Empfang:', await p.locator('main h1').innerText()); await p.click('[data-a=syncDiscard] >> nth=-1');
+  }
+
   // Name und Sprache
   await p.click('details.settings summary'); await p.fill('#nameInput', 'Mila'); await p.press('#nameInput', 'Tab');
   await p.click('#tab-today'); console.log('Überschrift:', await p.locator('h1').innerText());

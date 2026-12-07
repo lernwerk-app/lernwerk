@@ -13,6 +13,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 | `datenschutz.html` | Datenschutzerklärung (eigene Seite ohne JavaScript, im Fuß der App verlinkt) |
 | `impressum.html` | Impressum (eigene Seite, im Fuß der App verlinkt) |
 | `hefte.js` | Hefte: Zeichnen (Stift, Marker, Radierer, Text, Emoji, Foto), Speicher in IndexedDB |
+| `qr.js` | QR-Code-Erzeuger ohne Bibliothek (für „Gerät wechseln“) |
 | `samples.js` | Fertige Beispiel-Stapel (Englisch, Französisch, Hauptstädte, Chemie, Mathe) |
 | `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
 | `manifest.webmanifest` | Macht die App installierbar (Name, Farben, Icons) |
@@ -48,6 +49,13 @@ npm test
 
 prüft die Logik in `logic.js` (Node.js 18 oder neuer, nichts installieren).
 `tests/browser-check.js` klickt sich zusätzlich mit Playwright durch die App.
+
+## Gerät wechseln (ohne Konto)
+
+Die Lerndaten werden komprimiert und als Links in QR-Codes gezeigt; die Kamera des
+anderen Geräts öffnet den Link. Die Daten stehen nach `#` und werden daher nie an
+einen Server geschickt. Kartenbilder und Hefte sind dafür zu groß – sie gehen über
+die Sicherungsdatei.
 
 ## Datenschutz
 

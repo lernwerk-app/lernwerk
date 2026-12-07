@@ -419,7 +419,7 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
 
 /* ===== Kleine Bildschirme (Handy, Tablet hochkant) ===== */
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; align-content: start; } /* kurze Seiten: Kopfbereich nicht strecken */
   .side {
     position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);
     padding: 12px; gap: 12px;
@@ -448,6 +448,61 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
 @media (pointer: coarse) {
   button, .btn, input, select, .tab { min-height: 44px; }
   .del { width: 44px; }
+}
+
+/* Gerät wechseln */
+.sync-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: center;
+  padding: 28px; border-radius: 20px; color: #fff; margin-bottom: 18px;
+  background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.18) 0 60px, transparent 61px),
+              radial-gradient(circle at 10% 110%, rgba(255,255,255,.12) 0 90px, transparent 91px),
+              linear-gradient(135deg, #E2001A 0%, #F2453B 55%, #F79A78 100%); }
+.sync-hero h1 { color: #fff; margin: 0 0 6px; }
+.sync-hero p { margin: 0 0 14px; opacity: .95; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.steps li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #E2001A; font-size: .9rem; }
+.sync-art { width: 100%; height: auto; }
+.sync-art .beam { stroke-dasharray: 4 9; animation: beam 1.2s linear infinite; }
+.sync-art .pulse { transform-origin: 223px 58px; animation: pulse 1.8s ease-in-out infinite; }
+@keyframes beam { to { stroke-dashoffset: -26; } }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.qr-card { text-align: center; }
+.qr-head { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.qr-dots { display: flex; gap: 6px; }
+.qr-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.qr-dots i.on { background: var(--red); }
+.qr-frame { position: relative; width: min(100%, 360px); margin: 0 auto; padding: 14px; background: #fff; border-radius: 22px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 18px 40px rgba(226,0,26,.15); }
+.qr-frame::before, .qr-frame::after { content: ''; position: absolute; width: 44px; height: 44px; border: 5px solid var(--red); }
+.qr-frame::before { top: -4px; left: -4px; border-right: 0; border-bottom: 0; border-radius: 24px 0 0 0; }
+.qr-frame::after { bottom: -4px; right: -4px; border-left: 0; border-top: 0; border-radius: 0 0 24px 0; }
+.qr-frame svg { display: block; width: 100%; height: auto; }
+.qr-wait { aspect-ratio: 1; display: grid; place-items: center; color: #6B6966; }
+.transfer-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-top: 20px; }
+.tl { border-radius: 14px; padding: 14px 16px; }
+.tl h3 { margin: 0 0 8px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.tl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tl li { display: flex; gap: 8px; align-items: baseline; }
+.tl li::before { flex: none; font-weight: 800; }
+.tl.yes { background: var(--green-soft); } .tl.yes h3, .tl.yes li::before { color: var(--green-ink); } .tl.yes li::before { content: '✓'; }
+.tl.no { background: var(--red-soft); } .tl.no h3, .tl.no li::before { color: var(--red-text); } .tl.no li::before { content: '✕'; }
+.tl .small { margin: 10px 0 0; }
+.ic-line { display: flex; align-items: center; gap: 8px; }
+.ic-line > svg { flex: none; }
+.sync-note { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+  background: var(--yellow-soft); color: var(--text); font-size: .92rem; }
+.recv-ring { width: 150px; height: 150px; margin: 6px auto 12px; position: relative; }
+.recv-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.recv-ring .num { position: absolute; inset: 0; display: grid; place-items: center; font: 700 1.9rem var(--display); }
+.recv-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0 12px; }
+.done-check { width: 96px; height: 96px; margin: 8px auto 14px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center;
+  animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.done-check svg { width: 52px; height: 52px; stroke-width: 3; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+@media (max-width: 700px) {
+  .sync-hero { grid-template-columns: 1fr; padding: 22px; }
+  .sync-art { max-width: 240px; margin: 0 auto; order: -1; }
+  .transfer-lists { grid-template-columns: 1fr; }
 }
 
 /* Hefte */
@@ -543,6 +598,7 @@ svg.map.linking .node { cursor: crosshair; }
 <script src="logic.js"></script>
 <script src="samples.js"></script>
 <script src="hefte.js"></script>
+<script src="qr.js"></script>
 <script>
 /* =====================================================================
    LernWerk – Oberfläche
@@ -658,6 +714,29 @@ const T = {
     noIdb: 'Dein Browser erlaubt hier keinen Speicher für Hefte (IndexedDB). Probier einen anderen Browser oder verlasse den privaten Modus.',
     col_black: 'Schwarz', col_blue: 'Blau', col_red: 'Rot', col_green: 'Grün', col_orange: 'Orange', col_purple: 'Lila',
     col_yellow: 'Gelb', col_pink: 'Pink',
+    sync: 'Gerät wechseln', syncSub: 'Deine Lerndaten in Sekunden auf Handy, Tablet oder Laptop – ohne Konto und ohne Server.',
+    syncStep1: 'Code auf diesem Gerät zeigen', syncStep2: 'Mit der Kamera des anderen Geräts scannen', syncStep3: 'Link öffnen und „Übernehmen“ tippen',
+    syncCode: 'Code {i} von {n}', syncPrev: 'Vorheriger Code', syncNext: 'Nächster Code', syncHow: 'Kamera-App öffnen, auf den Code halten, den Link antippen.',
+    syncHowMany: 'Mehrere Codes: einen nach dem anderen scannen – die Reihenfolge ist egal.', syncPreparing: 'Code wird erstellt …',
+    syncTooBig: 'Zu viele Daten für QR-Codes ({n} Codes nötig). Bitte unten die Datei benutzen.',
+    yesTitle: 'Wird übertragen', noTitle: 'Wird nicht übertragen',
+    y_cards: '{n} Karten (Text und Lernstand)', y_notes: '{n} Notizen', y_tasks: '{n} Aufgaben', y_exams: '{n} Prüfungen', y_epochen: '{n} Epochen',
+    y_maps: '{n} Mindmaps', y_days: 'Lernstatistik ({n} Tage)', y_settings: 'Einstellungen (Name, Sprache, Design, Tagesziel)',
+    y_cards1: '{n} Karte (Text und Lernstand)', y_notes1: '{n} Notiz', y_tasks1: '{n} Aufgabe', y_exams1: '{n} Prüfung', y_epochen1: '{n} Epoche',
+    y_maps1: '{n} Mindmap', y_days1: 'Lernstatistik ({n} Tag)', n_images1: '{n} Bild auf einer Karte',
+    n_images: '{n} Bilder auf Karten', n_hefte: 'Hefte: {n}, Konspekte: {k} (Handschrift und Fotos)', n_useFile: 'Dafür unten „Alles mit Datei“ benutzen.',
+    syncReplace: 'Auf dem anderen Gerät werden die Lerndaten ersetzt. Seine Hefte und vorhandene Kartenbilder bleiben erhalten.',
+    fileTitle: 'Alles übertragen – mit Datei', fileText: 'Für Hefte, Fotos und Kartenbilder: Datei an dich selbst schicken (AirDrop, E-Mail, USB-Stick) und auf dem anderen Gerät hier öffnen.',
+    fileAll: 'Alles: Lerndaten, Kartenbilder, Hefte mit Handschrift und Fotos', fileShare: 'Datei teilen / speichern', fileOpen: 'Datei öffnen',
+    fileWarn: 'Beim Öffnen einer Datei werden alle Daten auf dem Gerät ersetzt.',
+    syncPrivacy: 'Datenschutz: Die Daten stecken im Teil des Links nach „#“. Diesen Teil schicken Browser nie an einen Server – die Daten gehen direkt vom Bildschirm in die Kamera.',
+    syncIos: 'iPhone/iPad: Wenn du LernWerk zum Home-Bildschirm hinzugefügt hast, öffnet die Kamera den Link in Safari – die Daten landen dann in Safari, nicht in der App. Nutze in diesem Fall die Datei.',
+    recvTitle: 'Daten empfangen', recvGot: '{k} von {n} Codes empfangen', recvNext: 'Scanne jetzt noch: {list}',
+    recvTabs: 'Jeder Scan öffnet vielleicht einen neuen Tab – das ist in Ordnung, die Teile werden gesammelt.',
+    recvReady: 'Alles angekommen!', recvArrives: 'Das kommt an', recvStays: 'Bleibt auf diesem Gerät', s_hefte: 'Deine Hefte ({n})',
+    s_images: 'Bilder bei Karten, die es hier schon gibt', recvApply: 'Übernehmen', recvDiscard: 'Verwerfen',
+    recvAsk: 'Die Lerndaten auf diesem Gerät werden durch die neuen ersetzt.',
+    recvBroken: 'Dieser Code ist beschädigt oder unvollständig. Bitte noch einmal scannen.', recvDone: 'Fertig! Deine Daten sind da.', toToday: 'Zu „Heute“',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -761,6 +840,29 @@ const T = {
     noIdb: 'Your browser does not allow storage for notebooks here (IndexedDB). Try another browser or leave private mode.',
     col_black: 'Black', col_blue: 'Blue', col_red: 'Red', col_green: 'Green', col_orange: 'Orange', col_purple: 'Purple',
     col_yellow: 'Yellow', col_pink: 'Pink',
+    sync: 'Switch device', syncSub: 'Your study data on phone, tablet or laptop in seconds – no account, no server.',
+    syncStep1: 'Show the code on this device', syncStep2: 'Scan it with the other device’s camera', syncStep3: 'Open the link and tap “Apply”',
+    syncCode: 'Code {i} of {n}', syncPrev: 'Previous code', syncNext: 'Next code', syncHow: 'Open the camera app, point it at the code, tap the link.',
+    syncHowMany: 'Several codes: scan them one after another – any order is fine.', syncPreparing: 'Creating code …',
+    syncTooBig: 'Too much data for QR codes ({n} codes needed). Please use the file below.',
+    yesTitle: 'Will be transferred', noTitle: 'Will not be transferred',
+    y_cards: '{n} cards (text and progress)', y_notes: '{n} notes', y_tasks: '{n} tasks', y_exams: '{n} exams', y_epochen: '{n} main lessons',
+    y_maps: '{n} mind maps', y_days: 'Statistics ({n} days)', y_settings: 'Settings (name, language, theme, daily goal)',
+    y_cards1: '{n} card (text and progress)', y_notes1: '{n} note', y_tasks1: '{n} task', y_exams1: '{n} exam', y_epochen1: '{n} main lesson',
+    y_maps1: '{n} mind map', y_days1: 'Statistics ({n} day)', n_images1: '{n} image on a card',
+    n_images: '{n} images on cards', n_hefte: 'Notebooks: {n}, notes: {k} (handwriting and photos)', n_useFile: 'Use “Everything with a file” below for these.',
+    syncReplace: 'The study data on the other device will be replaced. Its notebooks and existing card images are kept.',
+    fileTitle: 'Transfer everything – with a file', fileText: 'For notebooks, photos and card images: send the file to yourself (AirDrop, e-mail, USB stick) and open it here on the other device.',
+    fileAll: 'Everything: study data, card images, notebooks with handwriting and photos', fileShare: 'Share / save file', fileOpen: 'Open file',
+    fileWarn: 'Opening a file replaces all data on the device.',
+    syncPrivacy: 'Privacy: the data is in the part of the link after “#”. Browsers never send this part to a server – the data goes straight from the screen into the camera.',
+    syncIos: 'iPhone/iPad: if you added LernWerk to the home screen, the camera opens the link in Safari – the data then ends up in Safari, not in the app. Use the file in that case.',
+    recvTitle: 'Receiving data', recvGot: '{k} of {n} codes received', recvNext: 'Now scan: {list}',
+    recvTabs: 'Each scan may open a new tab – that’s fine, the parts are collected.',
+    recvReady: 'Everything arrived!', recvArrives: 'Arriving', recvStays: 'Stays on this device', s_hefte: 'Your notebooks ({n})',
+    s_images: 'Images on cards that already exist here', recvApply: 'Apply', recvDiscard: 'Discard',
+    recvAsk: 'The study data on this device will be replaced by the new data.',
+    recvBroken: 'This code is damaged or incomplete. Please scan it again.', recvDone: 'Done! Your data is here.', toToday: 'Go to “Today”',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -864,6 +966,29 @@ const T = {
     noIdb: 'Ton navigateur ne permet pas de stocker les cahiers ici (IndexedDB). Essaie un autre navigateur ou quitte le mode privé.',
     col_black: 'Noir', col_blue: 'Bleu', col_red: 'Rouge', col_green: 'Vert', col_orange: 'Orange', col_purple: 'Violet',
     col_yellow: 'Jaune', col_pink: 'Rose',
+    sync: 'Changer d’appareil', syncSub: 'Tes données sur téléphone, tablette ou ordinateur en quelques secondes – sans compte ni serveur.',
+    syncStep1: 'Afficher le code sur cet appareil', syncStep2: 'Le scanner avec l’appareil photo de l’autre appareil', syncStep3: 'Ouvrir le lien et toucher « Appliquer »',
+    syncCode: 'Code {i} sur {n}', syncPrev: 'Code précédent', syncNext: 'Code suivant', syncHow: 'Ouvre l’appareil photo, vise le code, touche le lien.',
+    syncHowMany: 'Plusieurs codes : scanne-les l’un après l’autre – l’ordre n’a pas d’importance.', syncPreparing: 'Création du code …',
+    syncTooBig: 'Trop de données pour des QR codes ({n} codes nécessaires). Utilise le fichier ci-dessous.',
+    yesTitle: 'Sera transféré', noTitle: 'Ne sera pas transféré',
+    y_cards: '{n} cartes (texte et progression)', y_notes: '{n} notes', y_tasks: '{n} tâches', y_exams: '{n} examens', y_epochen: '{n} périodes',
+    y_maps: '{n} cartes mentales', y_days: 'Statistiques ({n} jours)', y_settings: 'Réglages (prénom, langue, thème, objectif)',
+    y_cards1: '{n} carte (texte et progression)', y_notes1: '{n} note', y_tasks1: '{n} tâche', y_exams1: '{n} examen', y_epochen1: '{n} période',
+    y_maps1: '{n} carte mentale', y_days1: 'Statistiques ({n} jour)', n_images1: '{n} image sur une carte',
+    n_images: '{n} images sur les cartes', n_hefte: 'Cahiers : {n}, résumés : {k} (écriture et photos)', n_useFile: 'Pour cela, utilise « Tout avec un fichier » ci-dessous.',
+    syncReplace: 'Les données de l’autre appareil seront remplacées. Ses cahiers et les images de cartes existantes sont conservés.',
+    fileTitle: 'Tout transférer – avec un fichier', fileText: 'Pour les cahiers, photos et images : envoie-toi le fichier (AirDrop, e-mail, clé USB) et ouvre-le ici sur l’autre appareil.',
+    fileAll: 'Tout : données, images des cartes, cahiers avec écriture et photos', fileShare: 'Partager / enregistrer', fileOpen: 'Ouvrir un fichier',
+    fileWarn: 'Ouvrir un fichier remplace toutes les données de l’appareil.',
+    syncPrivacy: 'Confidentialité : les données sont dans la partie du lien après « # ». Les navigateurs n’envoient jamais cette partie à un serveur – les données vont directement de l’écran à l’appareil photo.',
+    syncIos: 'iPhone/iPad : si tu as ajouté LernWerk à l’écran d’accueil, l’appareil photo ouvre le lien dans Safari – les données arrivent alors dans Safari, pas dans l’app. Utilise le fichier dans ce cas.',
+    recvTitle: 'Réception des données', recvGot: '{k} codes reçus sur {n}', recvNext: 'Scanne encore : {list}',
+    recvTabs: 'Chaque scan peut ouvrir un nouvel onglet – pas de souci, les parties sont rassemblées.',
+    recvReady: 'Tout est arrivé !', recvArrives: 'Ce qui arrive', recvStays: 'Reste sur cet appareil', s_hefte: 'Tes cahiers ({n})',
+    s_images: 'Images des cartes qui existent déjà ici', recvApply: 'Appliquer', recvDiscard: 'Annuler',
+    recvAsk: 'Les données de cet appareil seront remplacées par les nouvelles.',
+    recvBroken: 'Ce code est abîmé ou incomplet. Scanne-le encore une fois.', recvDone: 'Terminé ! Tes données sont là.', toToday: 'Vers « Aujourd’hui »',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -886,7 +1011,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '14'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '15'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -913,6 +1038,13 @@ let tab = 'today';
 let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
 let quiz = null;  // Quiz: { qs, i, score, picked }
 let editId = null; // ID der Karte, die gerade bearbeitet wird
+// Gerät wechseln: erzeugte Codes (Senden) und gesammelte Teile (Empfangen)
+let syncCodes = null; // { urls, i, svg: [], summary, tooBig }
+let syncIn = null;    // { id, n, parts: {nr: daten}, ts, data?, summary?, error?, done? }
+let syncFrom = 'today'; // Tab, zu dem „Zurück“ führt
+const SYNC_KEY = 'lernwerk-transfer';
+// Adresse der App für die Links (beim Öffnen als Datei: die veröffentlichte Adresse)
+const APP_URL = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://lernwerk-app.github.io/lernwerk/';
 // Hefte: welches Heft ist offen, welcher Konspekt wird bearbeitet (Inhalt kommt aus IndexedDB)
 let heftId = null;
 let pendingScrollPage = null; // nach „Seite hinzufügen“ zur neuen Seite scrollen
@@ -970,6 +1102,7 @@ const ICONS = {
   check: '<path d="M5 12l5 5 9-10"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  sync: '<path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.7L4 16M4 21v-5h5"/>',
   hefte: '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5zM5 21.5A2.5 2.5 0 0 0 7.5 22H20M9 7h7"/>',
   book: '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5zM5 21.5A2.5 2.5 0 0 0 7.5 22H20M9 7h7"/>',
   pen: '<path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4zM14 7l3 3"/>',
@@ -1187,6 +1320,8 @@ const VIEWS = {
         <div class="options">${opts}</div>${feedback}
       </section>`;
   },
+
+  sync() { return syncIn ? receiveView() : syncView(); },
 
   hefte() {
     if (ink) return inkView();
@@ -1687,6 +1822,183 @@ function subjectsHtml(list = subjectMinutes(S.log)) {
       ${bar(Math.round(x.m / max * 100), x.subject)}</div></li>`).join('')}</ul>`;
 }
 
+/* ----- Gerät wechseln: Senden ----- */
+// Bildchen oben: Laptop → Strahl → Handy (Bewegung nur, wenn erlaubt)
+const SYNC_ART = `<svg class="sync-art" viewBox="0 0 260 120" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="22" width="96" height="62" rx="7" fill="rgba(255,255,255,.15)"/>
+  <path d="M2 92h108l-8 8H10z" fill="rgba(255,255,255,.25)"/>
+  <g fill="#fff" stroke="none"><rect x="38" y="35" width="11" height="11" rx="2"/><rect x="63" y="35" width="11" height="11" rx="2"/>
+    <rect x="38" y="60" width="11" height="11" rx="2"/><rect x="55" y="52" width="6" height="6"/><rect x="66" y="62" width="8" height="8"/></g>
+  <path class="beam" d="M108 50 Q160 0 200 44"/>
+  <g class="pulse"><rect x="200" y="14" width="46" height="88" rx="10" fill="rgba(255,255,255,.15)"/>
+    <circle cx="223" cy="24" r="2.5" fill="#fff" stroke="none"/>
+    <path d="M211 46v-6h6M235 46v-6h-6M211 70v6h6M235 70v6h-6"/></g>
+</svg>`;
+
+// Liste „wird übertragen / nicht übertragen“ – steht immer unter dem QR-Code
+function transferListsHtml(sum) {
+  const yes = [['y_cards', sum.cards], ['y_notes', sum.notes], ['y_tasks', sum.tasks], ['y_exams', sum.exams],
+    ['y_epochen', sum.epochen], ['y_maps', sum.maps], ['y_days', sum.days]].map(([k, n]) => `<li>${t(k, { n })}</li>`).join('');
+  return `<div class="transfer-lists">
+      <div class="tl yes"><h3>${icon('check')} ${t('yesTitle')}</h3><ul>${yes}<li>${t('y_settings')}</li></ul></div>
+      <div class="tl no"><h3>${icon('x')} ${t('noTitle')}</h3><ul>
+        <li>${t('n_images', { n: sum.images })}</li>
+        <li>${t('n_hefte', { n: sum.hefte, k: sum.konspekte })}</li></ul>
+        <p class="small ic-line">${icon('arrow')}<span>${t('n_useFile')}</span></p></div>
+    </div>`;
+}
+
+// Codes erzeugen (komprimieren dauert einen Moment → asynchron)
+async function syncPrepare() {
+  const text = await encodeTransfer(transferData(S));
+  const parts = splitChunks(text);
+  const id = Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+  syncCodes = {
+    urls: parts.map((p, i) => `${APP_URL}#lw=${id}.${i + 1}.${parts.length}.${p}`),
+    i: 0, svg: [], summary: transferSummary(S), tooBig: parts.length > TRANSFER_MAX, count: parts.length
+  };
+  if (tab === 'sync') render();
+}
+
+function syncView() {
+  const c = syncCodes;
+  let code = `<div class="qr-frame"><div class="qr-wait">${t('syncPreparing')}</div></div>`;
+  let head = '';
+  if (c && c.tooBig) {
+    code = `<p class="feedback bad">${t('syncTooBig', { n: c.count })}</p>`;
+  } else if (c) {
+    if (!c.svg[c.i]) { // QR-Code nur einmal berechnen
+      const m = qrMatrix(c.urls[c.i]);
+      c.svg[c.i] = qrSvg(m);
+      c.mods = m.length + 8; // Module inkl. weißem Rand
+    }
+    // Ganze Bildschirm-Pixel pro Kästchen → auch auf normalen Bildschirmen scharf (Kamera liest besser)
+    const dpr = window.devicePixelRatio || 1;
+    const k = Math.max(2, Math.floor(Math.min(480, window.innerWidth - 76) * dpr / c.mods)) / dpr;
+    const n = c.urls.length;
+    head = `<div class="qr-head"><span class="chip t-red" aria-live="polite">${t('syncCode', { i: c.i + 1, n })}</span>
+      ${n > 1 ? `<span class="qr-dots" aria-hidden="true">${c.urls.map((_, i) => `<i class="${i === c.i ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>`;
+    code = `<div class="qr-frame" style="width:${c.mods * k + 28}px;max-width:100%" role="img" aria-label="${t('syncCode', { i: c.i + 1, n })}">${c.svg[c.i]}</div>
+      ${n > 1 ? `<div class="row" style="justify-content:center;margin-top:16px">
+        <button class="ghost" data-a="syncStep" data-v="-1" id="syncPrev" ${c.i === 0 ? 'disabled' : ''}>${icon('left')} ${t('syncPrev')}</button>
+        <button data-a="syncStep" data-v="1" id="syncNext" ${c.i === n - 1 ? 'disabled' : ''}>${t('syncNext')} ${icon('right')}</button></div>` : ''}`;
+  }
+  return `<div class="row" style="margin-bottom:12px"><button class="ghost" data-a="syncClose" id="syncBack">${icon('left')} ${t('back')}</button></div>
+    <section class="sync-hero">
+      <div><h1>${t('sync')}</h1><p>${t('syncSub')}</p>
+        <ol class="steps"><li><b>1</b>${t('syncStep1')}</li><li><b>2</b>${t('syncStep2')}</li><li><b>3</b>${t('syncStep3')}</li></ol></div>
+      ${SYNC_ART}
+    </section>
+    <section class="card qr-card">
+      ${head}${code}
+      <p class="small muted" style="margin-top:14px">${t('syncHow')}${c && c.urls.length > 1 ? ' ' + t('syncHowMany') : ''}</p>
+      ${transferListsHtml(c ? c.summary : transferSummary(S))}
+      <p class="sync-note">${icon('target')}<span>${t('syncReplace')}</span></p>
+    </section>
+    <section class="card">
+      <h2 class="ic-line">${icon('book')}<span>${t('fileTitle')}</span></h2>
+      <p class="muted">${t('fileText')}</p>
+      <div class="tl yes"><ul><li>${t('fileAll')}</li></ul></div>
+      <div class="row" style="margin-top:14px">
+        <button data-a="syncShare" id="syncShareBtn">${icon('arrow')} ${t('fileShare')}</button>
+        <label class="btn ghost file-label">${t('fileOpen')}<input type="file" accept=".json,application/json" data-c="importJSON"></label>
+      </div>
+      <p class="small muted" style="margin-top:10px">${t('fileWarn')}</p>
+    </section>
+    <section class="card small muted">
+      <p class="ic-line" style="margin-top:0;align-items:flex-start">${icon('lock')}<span>${t('syncPrivacy')}</span></p>
+      <p style="margin-bottom:0">${t('syncIos')}</p>
+    </section>`;
+}
+
+/* ----- Gerät wechseln: Empfangen ----- */
+// Beim Öffnen eines Links "#lw=…": Teil speichern, Adresszeile säubern, Empfangs-Ansicht zeigen
+function syncReceive() {
+  if (!location.hash.startsWith('#lw=')) return false;
+  const part = parseTransferHash(location.hash);
+  history.replaceState(null, '', location.pathname + location.search); // Daten nicht in der Adresszeile lassen
+  tab = 'sync';
+  if (!part) { syncIn = { error: true }; return true; }
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(SYNC_KEY)); } catch (e) { /* egal */ }
+  // Andere Übertragung oder älter als ein Tag → neu anfangen
+  if (!st || st.id !== part.id || st.n !== part.n || Date.now() - st.ts > 864e5) st = { id: part.id, n: part.n, parts: {} };
+  st.parts[part.i] = part.data;
+  st.ts = Date.now();
+  try { localStorage.setItem(SYNC_KEY, JSON.stringify(st)); } catch (e) { alert(t('storageFull')); }
+  syncIn = st;
+  syncCheckComplete();
+  return true;
+}
+// Alle Teile da? → zusammensetzen und entpacken
+function syncCheckComplete() {
+  if (!syncIn || syncIn.data || syncIn.error || Object.keys(syncIn.parts).length < syncIn.n) return;
+  let text = '';
+  for (let i = 1; i <= syncIn.n; i++) text += syncIn.parts[i];
+  decodeTransfer(text)
+    .then(data => { syncIn.data = data; syncIn.summary = transferSummary(migrate(data, today())); render(); focusOn('recvApply'); })
+    .catch(() => { syncIn.error = true; render(); });
+}
+// Ein anderer Tab hat einen Teil empfangen → hier mitzählen
+window.addEventListener('storage', e => {
+  if (e.key !== SYNC_KEY || !syncIn || syncIn.done) return;
+  try { const st = JSON.parse(e.newValue); if (st && st.id === syncIn.id) { syncIn.parts = st.parts; render(); syncCheckComplete(); } } catch (err) { /* egal */ }
+});
+window.addEventListener('hashchange', () => { if (syncReceive()) render(); });
+
+function receiveView() {
+  const back = `<div class="row" style="margin-bottom:12px"><button class="ghost" data-a="syncDiscard" id="syncBack">${icon('left')} ${t('back')}</button></div>`;
+  if (syncIn.done) {
+    return `<section class="card" style="text-align:center;padding:36px 20px">
+      <div class="done-check">${icon('check')}</div>
+      <h1 style="margin:0 0 16px">${t('recvDone')}</h1>
+      <button data-a="syncFinish" id="syncFinish">${icon('today')} ${t('toToday')}</button></section>`;
+  }
+  if (syncIn.error) return `${back}<p class="feedback bad">${t('recvBroken')}</p>`;
+  const got = Object.keys(syncIn.parts).length;
+  const n = syncIn.n;
+  const R = 2 * Math.PI * 64;
+  const ring = `<div class="recv-ring"><svg viewBox="0 0 150 150" aria-hidden="true">
+      <circle cx="75" cy="75" r="64" fill="none" stroke="var(--soft)" stroke-width="12"/>
+      <circle cx="75" cy="75" r="64" fill="none" stroke="var(--green)" stroke-width="12" stroke-linecap="round"
+        stroke-dasharray="${R}" stroke-dashoffset="${R * (1 - got / n)}"/></svg>
+      <div class="num">${got}/${n}</div></div>`;
+  if (!syncIn.data) {
+    const missing = [];
+    for (let i = 1; i <= n; i++) if (!syncIn.parts[i]) missing.push(i);
+    return `${back}<section class="card" style="text-align:center">
+      <h1 style="margin-top:0">${t('recvTitle')}</h1>${ring}
+      <p role="status"><b>${t('recvGot', { k: got, n })}</b></p>
+      <div class="recv-chips">${Array.from({ length: n }, (_, i) => `<span class="chip ${syncIn.parts[i + 1] ? 't-green' : ''}">${syncIn.parts[i + 1] ? '✓' : '○'} ${i + 1}</span>`).join('')}</div>
+      ${got < n ? `<p>${t('recvNext', { list: missing.join(', ') })}</p>` : `<p class="muted">${t('syncPreparing')}</p>`}
+      <p class="small muted">${t('recvTabs')}</p></section>`;
+  }
+  // Alles da: Vorschau, was ankommt und was bleibt
+  const s = syncIn.summary;
+  const local = transferSummary(S);
+  const yes = [['y_cards', s.cards], ['y_notes', s.notes], ['y_tasks', s.tasks], ['y_exams', s.exams],
+    ['y_epochen', s.epochen], ['y_maps', s.maps], ['y_days', s.days]].map(([k, v]) => `<li>${t(k, { n: v })}</li>`).join('');
+  return `${back}<section class="card" style="text-align:center">
+      ${ring}<h1 style="margin:0 0 6px">${t('recvReady')}</h1>
+      <div class="transfer-lists">
+        <div class="tl yes"><h3>${icon('check')} ${t('recvArrives')}</h3><ul>${yes}<li>${t('y_settings')}</li></ul></div>
+        <div class="tl yes" style="background:var(--blue-soft)"><h3 style="color:var(--blue-ink)">${icon('lock')} ${t('recvStays')}</h3><ul>
+          <li>${t('s_hefte', { n: local.hefte })}</li><li>${t('s_images')}</li></ul></div>
+      </div>
+      <p class="sync-note">${icon('target')}<span>${t('recvAsk')}</span></p>
+      <div class="row" style="justify-content:center;margin-top:16px">
+        <button data-a="syncApply" id="recvApply">${icon('check')} ${t('recvApply')}</button>
+        <button class="ghost" data-a="syncDiscard">${t('recvDiscard')}</button></div>
+    </section>`;
+}
+
+// Sicherungsdatei als Text (inkl. Hefte aus IndexedDB, falls vorhanden)
+async function backupText() {
+  const data = { ...S };
+  try { if (S.konspekte.length) data.ink = await inkExportAll(); } catch (e) { /* ohne IndexedDB: nur die normalen Daten */ }
+  return JSON.stringify(data, null, 2);
+}
+
 /* ----- Hefte: Übersicht, ein Heft, Editor ----- */
 function hefteList() {
   const subjects = [...new Set([...decks(), ...subjectMinutes(S.log).map(x => x.subject)])];
@@ -2136,6 +2448,7 @@ function render() {
         </div>
         <nav class="tabs" role="tablist" aria-label="${t('nav')}">${tabs}</nav>
         <div class="tools">
+          <button class="ghost icon-btn" data-a="openSync" id="syncBtn" aria-label="${t('sync')}" title="${t('sync')}" aria-pressed="${tab === 'sync'}">${icon('sync')}</button>
           <button class="ghost icon-btn" data-a="theme" id="themeBtn" aria-label="${t('theme')}" title="${t('theme')}">${icon('theme')}</button>
           <button class="ghost icon-btn" data-a="font" id="fontBtn" aria-label="${t('font')}" title="${t('font')}" aria-pressed="${S.big}">Aa</button>
         </div>
@@ -2153,6 +2466,7 @@ function render() {
                 </select></label>
               </div>
               <div class="row">
+                <button data-a="openSync">${icon('sync')} ${t('sync')}</button>
                 <button class="ghost" data-a="exportJSON">${t('exportJ')}</button>
                 <label class="btn ghost file-label">${t('importJ')}<input type="file" accept=".json,application/json" data-c="importJSON"></label>
                 <button class="ghost" data-a="exportCSV">${t('exportC')}</button>
@@ -2183,7 +2497,7 @@ function setTab(k) {
   tab = k;
   explain = null; // Erklär-Modus beim Wechsel des Tabs beenden
   render();
-  document.getElementById('tab-' + k).focus();
+  focusOn('tab-' + k);
 }
 
 const A = {
@@ -2443,11 +2757,38 @@ const A = {
     timer.left = phaseSec();
     document.title = 'LernWerk';
   },
-  async exportJSON() {
-    const data = { ...S };
-    try { if (S.konspekte.length) data.ink = await inkExportAll(); } catch (e) { /* ohne IndexedDB: nur die normalen Daten */ }
-    download('lernwerk-backup-' + today() + '.json', JSON.stringify(data, null, 2), 'application/json');
+  async exportJSON() { download('lernwerk-backup-' + today() + '.json', await backupText(), 'application/json'); },
+  // ----- Gerät wechseln -----
+  openSync() {
+    if (tab !== 'sync') syncFrom = tab;
+    tab = 'sync';
+    syncIn = null;
+    syncCodes = null;
+    syncPrepare();
+    focusAfter('syncBack');
   },
+  syncClose() { tab = syncFrom; syncCodes = null; focusAfter('tab-' + tab); },
+  syncStep(el) {
+    syncCodes.i = Math.max(0, Math.min(syncCodes.urls.length - 1, syncCodes.i + Number(el.dataset.v)));
+    focusAfter(el.id);
+  },
+  async syncShare() {
+    // Auf Handys: Teilen-Menü (AirDrop, Mail …); sonst normal herunterladen
+    const name = 'lernwerk-backup-' + today() + '.json';
+    const text = await backupText();
+    const file = typeof File !== 'undefined' ? new File([text], name, { type: 'application/json' }) : null;
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'LernWerk' }).catch(() => {});
+    } else download(name, text, 'application/json');
+  },
+  syncApply() {
+    S = applyTransfer(S, syncIn.data, today());
+    localStorage.removeItem(SYNC_KEY);
+    syncIn = { done: true };
+    focusAfter('syncFinish');
+  },
+  syncDiscard() { localStorage.removeItem(SYNC_KEY); syncIn = null; tab = 'today'; focusAfter('tab-today'); },
+  syncFinish() { syncIn = null; tab = 'today'; focusAfter('tab-today'); },
   exportCSV() { download('lernwerk-karten.csv', cardsToCSV(S.cards), 'text/csv'); }
 };
 
@@ -2949,7 +3290,9 @@ function tick() {
 }
 
 /* ---------- Start ---------- */
+syncReceive(); // wurde die App über einen „Gerät wechseln“-Link geöffnet?
 render();
+if (syncIn) focusOn('syncBack');
 
 // Service Worker registrieren → App funktioniert offline und ist installierbar.
 // (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)

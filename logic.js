@@ -561,6 +561,83 @@ function migrate(raw, todayIso) {
   };
 }
 
+/* ---------------------------------------------------------------------
+   Gerät wechseln (ohne Konto, ohne Server)
+   Die Lerndaten werden komprimiert, in Stücke geteilt und als Links in QR-Codes
+   gezeigt. Der Teil nach „#“ eines Links wird von Browsern NIE an einen Server
+   geschickt – die Daten gehen also direkt von Bildschirm zu Kamera.
+   Per QR übertragen: alles außer Kartenbildern und Hefte-Inhalten (zu groß).
+   --------------------------------------------------------------------- */
+const TRANSFER_CHUNK = 900; // Zeichen pro QR-Code (klein genug, damit Kameras ihn sicher lesen)
+const TRANSFER_MAX = 40;    // mehr Codes wären unpraktisch → dann Datei benutzen
+
+// Was in den QR-Code kommt: Lerndaten ohne Bilder und ohne Hefte
+function transferData(s) {
+  const { hefte, konspekte, inkFinger, ...rest } = s;
+  return { ...rest, cards: s.cards.map(c => ({ ...c, img: '' })) };
+}
+
+// Zahlen für die Anzeige „wird übertragen / bleibt hier“
+function transferSummary(s) {
+  return {
+    cards: s.cards.length, notes: s.notes.length, tasks: s.tasks.length, exams: s.exams.length,
+    epochen: s.epochen.length, maps: (s.maps || []).length, days: Object.keys(s.log || {}).length,
+    images: s.cards.filter(c => c.img).length, hefte: (s.hefte || []).length, konspekte: (s.konspekte || []).length
+  };
+}
+
+// Ankommende Daten übernehmen: ersetzt die Lerndaten, aber die Hefte dieses Geräts bleiben,
+// und Kartenbilder bleiben bei Karten erhalten, die es hier schon gibt (gleiche id).
+function applyTransfer(local, incoming, todayIso) {
+  const imgs = Object.fromEntries(local.cards.filter(c => c.img).map(c => [c.id, c.img]));
+  return migrate({
+    ...incoming,
+    cards: (Array.isArray(incoming.cards) ? incoming.cards : []).map(c => ({ ...c, img: imgs[c.id] || '' })),
+    hefte: local.hefte, konspekte: local.konspekte, inkFinger: local.inkFinger
+  }, todayIso);
+}
+
+// Text in gleich große Stücke teilen
+function splitChunks(text, size = TRANSFER_CHUNK) {
+  const parts = [];
+  for (let i = 0; i < text.length; i += size) parts.push(text.slice(i, i + size));
+  return parts.length ? parts : [''];
+}
+
+// Link-Ende "#lw=ID.NR.ANZAHL.DATEN" lesen; bei allem Ungültigen → null
+function parseTransferHash(hash) {
+  const m = /^#lw=([A-Za-z0-9]{4,12})\.(\d{1,2})\.(\d{1,2})\.([A-Za-z0-9_-]*)$/.exec(String(hash || ''));
+  if (!m) return null;
+  const i = Number(m[2]);
+  const n = Number(m[3]);
+  if (n < 1 || n > TRANSFER_MAX || i < 1 || i > n) return null;
+  return { id: m[1], i, n, data: m[4] };
+}
+
+// Base64url: wie Base64, aber nur Zeichen, die in Links erlaubt sind
+function toBase64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function fromBase64Url(text) {
+  const bin = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(bin, ch => ch.charCodeAt(0));
+}
+// Daten → kurzer Text. "z" = komprimiert (deflate), "j" = ohne Kompression (alte Browser)
+async function encodeTransfer(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  if (typeof CompressionStream === 'undefined') return 'j' + toBase64Url(bytes);
+  const packed = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+  return 'z' + toBase64Url(new Uint8Array(packed));
+}
+async function decodeTransfer(text) {
+  const bytes = fromBase64Url(text.slice(1));
+  if (text[0] === 'j') return JSON.parse(new TextDecoder().decode(bytes));
+  const plain = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  return JSON.parse(plain);
+}
+
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
@@ -568,6 +645,7 @@ if (typeof module !== 'undefined') {
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
     FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards, parsePoints, feynmanScore, feynmanRating, applyFeynman,
-    MAP_W, MAP_H, MAP_COLORS, cleanHefte, clamp, wrapText, nodeSize, moveNode, removeNode, toggleLink, cleanMap
+    MAP_W, MAP_H, MAP_COLORS, cleanHefte,
+    TRANSFER_CHUNK, TRANSFER_MAX, transferData, transferSummary, applyTransfer, splitChunks, parseTransferHash, encodeTransfer, decodeTransfer, clamp, wrapText, nodeSize, moveNode, removeNode, toggleLink, cleanMap
   };
 }
