@@ -19,7 +19,12 @@ ohne KI-Videogenerator, ohne Stock-Material, ohne Online-Dienste.
 Titel → Heute → neue Karte → Lernen mit Wiederholung → Notizen (Cornell) → Erklär-Modus →
 Quiz → Hefte (Zeichnen) → Mindmap → Planer und Epochen → Prüfungen → Kalender → Fortschritt →
 Fokus-Timer und Fokus-Modus → Boss-Kampf → Zeitrunde → Stapel teilen → Drucken →
-Gerät wechseln → Hell/Dunkel, Schrift, Sprachen → Schluss.
+Gerät wechseln → Hell/Dunkel, Schrift, Sprachen → Schluss → Abspann.
+
+Der **Abspann** zeigt das Logo der Schule (`assets/schule-logo.png`, aus dem von der Schule
+bereitgestellten Bild freigestellt), die Schule, wer die App gemacht hat und die Betreuung.
+Die Angaben stehen in `make_video.mjs` unter `CARDS.credits`, der gesprochene Text unter `NARR.credits`.
+Vorschau nur des Abspanns: `CARD_PREVIEW=credits node video/make_video.mjs`.
 
 Den Sprechertext findest du oben in `make_video.mjs` (`NARR`). Wird ein Satz geändert,
 erzeugt der nächste Lauf nur diesen Satz neu, und die Szene passt ihre Länge an.

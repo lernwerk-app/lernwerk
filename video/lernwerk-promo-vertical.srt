@@ -165,3 +165,19 @@ Deine Daten bleiben bei dir, auf deinem Gerät.
 42
 00:02:54,244 --> 00:02:55,962
 Ein Schulprojekt.
+
+43
+00:02:56,412 --> 00:03:00,648
+Entwickelt wurde LernWerk von Denys Hlahazin aus der neunten Klasse.
+
+44
+00:03:00,698 --> 00:03:05,653
+Es ist eine Halbjahresarbeit an der Goetheschule, der Freien Waldorfschule Pforzheim.
+
+45
+00:03:05,703 --> 00:03:08,267
+Betreut wurde die Arbeit von Frau Schwarz.
+
+46
+00:03:08,317 --> 00:03:10,186
+Danke fürs Zuschauen!

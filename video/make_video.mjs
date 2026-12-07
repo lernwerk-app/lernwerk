@@ -101,15 +101,25 @@ const NARR = {
   look: ['Es gibt ein helles und ein dunkles Design, eine große Schrift und drei Sprachen.'],
   end: ['LernWerk ist kostenlos und braucht kein Konto.',
     'Deine Daten bleiben bei dir, auf deinem Gerät.',
-    'Ein Schulprojekt.']
+    'Ein Schulprojekt.'],
+  credits: ['Entwickelt wurde LernWerk von Denys Hlahazin aus der neunten Klasse.',
+    'Es ist eine Halbjahresarbeit an der Goetheschule, der Freien Waldorfschule Pforzheim.',
+    'Betreut wurde die Arbeit von Frau Schwarz.',
+    'Danke fürs Zuschauen!']
 };
 const SAY = [[/LernWerk/g, 'Lernwerk'], [/QR-Code/g, 'Ku-Er-Code'], [/Mindmap/g, 'Maindmäp'],
-  [/Quiz/g, 'Kwiss'], [/[„“]/g, ''], [/ – /g, ', ']];
+  [/Quiz/g, 'Kwiss'], [/Denys Hlahazin/g, 'Denis Hlahasin'], [/[„“]/g, ''], [/ – /g, ', ']];
 const say = text => SAY.reduce((s, [a, b]) => s.replace(a, b), text);
 
 const CARDS = {
   title: { big: 'LERNWERK', line: 'Lernen, das bleibt.' },
-  end: { big: 'LERNWERK', line: 'kostenlos, ohne Konto, deine Daten bleiben bei dir.', small: 'Ein Schulprojekt.' }
+  end: { big: 'LERNWERK', line: 'kostenlos, ohne Konto, deine Daten bleiben bei dir.', small: 'Ein Schulprojekt.' },
+  // Abspann: wer die App gemacht hat (Logo der Schule mit deren Erlaubnis)
+  credits: {
+    logo: pathToFileURL(path.join(HERE, 'assets', 'schule-logo.png')).href,
+    rows: [['Konzept und Umsetzung', 'Denys Hlahazin, 9. Klasse'], ['Betreuung', 'Frau Schwarz'], ['Halbjahresarbeit', 'Schuljahr 2026/27']],
+    school: 'Goetheschule – Freie Waldorfschule Pforzheim'
+  }
 };
 
 /* =====================================================================
@@ -603,7 +613,9 @@ async function capture(fmtName, VOICE) {
   }
 
   card('end', 3.2);
+  card('credits', 4);
   closeScene();
+  T += 1.2; tl.scenes[tl.scenes.length - 1].t1 = T; // Abspann nach dem letzten Satz noch kurz stehen lassen
   tl.duration = T;
 
   await browser.close();
@@ -658,16 +670,17 @@ function frameState(tl, caps, t) {
   const sc = tl.scenes.find(s => t >= s.t0 && t < s.t1) || tl.scenes[tl.scenes.length - 1];
   const i = tl.scenes.indexOf(sc);
   const prev = tl.scenes[i - 1];
-  const st = { layers: [], card: null, caption: null };
+  const st = { layers: [], cards: [], caption: null };
   const fade = prev ? clamp01((t - sc.t0) / XF) : 1;
   const addApp = (s, tt, op) => st.layers.push({ ...layerAt(tl, s, tt), op });
   if (sc.kind === 'card') {
     if (prev && prev.kind === 'app' && fade < 1) addApp(prev, prev.t1 - 1e-4, 1);
-    st.card = { name: sc.name, k: t - sc.t0, op: prev ? fade : 1 };
+    if (prev && prev.kind === 'card' && fade < 1) st.cards.push({ name: prev.name, k: t - prev.t0, op: 1 });
+    st.cards.push({ name: sc.name, k: t - sc.t0, op: prev ? fade : 1 });
   } else {
     if (prev && prev.kind === 'app' && fade < 1) addApp(prev, prev.t1 - 1e-4, 1);
     addApp(sc, t, fade);
-    if (prev && prev.kind === 'card' && fade < 1) st.card = { name: prev.name, k: t - prev.t0, op: 1 - fade };
+    if (prev && prev.kind === 'card' && fade < 1) st.cards.push({ name: prev.name, k: t - prev.t0, op: 1 - fade });
   }
   // Auf Titel- und Schlusskarte stehen die Worte schon groß im Bild
   if (sc.kind === 'app') st.caption = captionAt(caps, t);
@@ -701,6 +714,13 @@ body { background: linear-gradient(150deg, #FBD3BD 0%, #F9C1A3 55%, #F4AE8C 100%
 .bar { width: 160px; height: 12px; background: #FFEC00; margin: 34px 0 30px; border-radius: 6px; }
 .line { font-family: Georgia, 'DejaVu Serif', serif; font-size: ${land ? 54 : 56}px; color: #FFF4EC; max-width: 1500px; line-height: 1.25; }
 .small { font-size: 40px; margin-top: 36px; color: #F9C1A3; }
+.credits { background: #fff; color: #1C1B1A; }
+.slogo { width: ${land ? 760 : 860}px; max-width: 90%; }
+.school { font-family: Georgia, 'DejaVu Serif', serif; font-size: ${land ? 44 : 46}px; margin-top: 30px; color: #1C1B1A; }
+.credits .bar { background: #E2001A; margin: 30px 0 26px; }
+.credits dl { display: grid; grid-template-columns: ${land ? 'auto auto' : '1fr'}; gap: ${land ? '14px 36px' : '6px'}; text-align: ${land ? 'left' : 'center'}; }
+.credits dt { font-size: ${land ? 30 : 30}px; color: #8A8784; align-self: baseline; }
+.credits dd { margin: 0 0 ${land ? 0 : 18}px; font-size: ${land ? 40 : 44}px; align-self: baseline; }
 </style></head><body><div id="root"></div>
 <script>
 const S = ${s}, CARDS = ${JSON.stringify(CARDS)};
@@ -708,6 +728,14 @@ const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const eOut = k => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
 function cardHtml(c) {
   const d = CARDS[c.name];
+  if (d.logo) { // Abspann: weiß, Logo der Schule, Namen
+    const a = eOut(c.k / 0.6), b = eOut((c.k - 0.5) / 0.6), e = eOut((c.k - 1) / 0.6);
+    return '<div class="card credits" style="opacity:' + c.op + '">'
+      + '<img class="slogo" src="' + d.logo + '" style="opacity:' + a + ';transform:translateY(' + (24 * (1 - a)) + 'px)">'
+      + '<div class="school" style="opacity:' + b + '">' + esc(d.school) + '</div>'
+      + '<div class="bar" style="transform:scaleX(' + b + ')"></div>'
+      + '<dl style="opacity:' + e + '">' + d.rows.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl></div>';
+  }
   const a = eOut(c.k / 0.6), b = eOut((c.k - 0.35) / 0.6), e = eOut((c.k - 0.9) / 0.6);
   return '<div class="card" style="opacity:' + c.op + '">'
     + '<div class="logo" style="opacity:' + a + ';transform:scale(' + (0.8 + 0.2 * a) + ')">L</div>'
@@ -728,7 +756,7 @@ window.setFrame = async st => {
       + '</div></div></div>';
   }
   if (st.caption) h += '<div class="cap" style="opacity:' + st.caption.op + '">' + esc(st.caption.text) + '</div>';
-  if (st.card) h += cardHtml(st.card);
+  for (const c of st.cards || []) h += cardHtml(c);
   document.getElementById('root').innerHTML = h;
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
 };
@@ -818,6 +846,22 @@ function writeSrt(tl, file) {
 }
 
 /* ===================================================================== */
+// Nur Titel-/Schluss-/Abspann-Karten als Standbild ansehen: CARD_PREVIEW=credits node video/make_video.mjs
+if (process.env.CARD_PREVIEW) {
+  for (const f of ['landscape', 'portrait']) {
+    const F = FORMATS[f], dir = path.join(BUILD, 'preview');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, f + '.html'), composeHtml(F));
+    const browser = await chromium.launch({ args: DET });
+    const page = await browser.newPage({ viewport: { width: F.W, height: F.H } });
+    await page.goto(pathToFileURL(path.join(dir, f + '.html')).href);
+    await page.evaluate(() => document.fonts.load("700 40px 'Syne'"));
+    await page.evaluate(n => window.setFrame({ layers: [], cards: [{ name: n, k: 5, op: 1 }] }), process.env.CARD_PREVIEW);
+    await page.screenshot({ path: path.join(dir, f + '-' + process.env.CARD_PREVIEW + '.png') });
+    await browser.close();
+  }
+  process.exit(0);
+}
 const VOICE = voices();
 const which = process.argv[2] ? [process.argv[2]] : ['landscape', 'portrait'];
 for (const f of which) {
