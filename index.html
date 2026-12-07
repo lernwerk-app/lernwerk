@@ -575,12 +575,53 @@ svg.map.linking .node { cursor: crosshair; }
 }
 @keyframes zenIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* Stapel teilen */
+.share-box { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.share-box h3 { margin: 0 0 10px; }
+.share-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.share-grid > * { min-height: 44px; margin: 0; justify-content: center; }
+@media (max-width: 600px) { .share-grid { grid-template-columns: 1fr 1fr; } }
+a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
+.share-print { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.share-print select { flex: 1 1 200px; margin: 0; }
+.deck-in { border: 2px solid var(--red); }
+.deck-in .row { margin-top: 12px; }
+/* QR-Fenster über der Seite */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .55); display: grid; place-items: center; padding: 16px; }
+.overlay .card { max-width: 440px; width: 100%; text-align: center; margin: 0; max-height: 100%; overflow: auto; }
+.overlay .qr-box { background: #fff; border-radius: 10px; padding: 8px; display: inline-block; }
+.overlay .qr-box svg { display: block; }
+.overlay .q-name { font-weight: 700; margin: 12px 0; overflow-wrap: anywhere; }
+/* Druck-Bereich: auf dem Bildschirm unsichtbar */
+#pr { display: none; }
+
 /* Drucken (z. B. Konspekt als PDF speichern): nur die Seiten */
 @media print {
   .side, footer, .ink-bar, .ink-foot, .page-head, .zen-bar, .no-print { display: none !important; }
   body, .content { background: #fff; padding: 0 !important; }
   .ink-wrap { box-shadow: none; border-radius: 0; margin: 0; max-width: none; break-after: page; }
   .ink-num { display: none; }
+  /* Stapel drucken: nur #pr zeigen (nur während body.print-deck gesetzt ist) */
+  body.print-deck #app, body.print-deck #live { display: none !important; }
+  body.print-deck { background: #fff; }
+  body.print-deck #pr { display: block; color: #000; background: #fff; font-family: Georgia, 'Times New Roman', serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 10mm; }
+  .pr-page { position: relative; height: 276mm; break-after: page; page-break-after: always; break-inside: avoid; }
+  .pr-page:last-child { break-after: auto; page-break-after: auto; }
+  .pr-grid { display: grid; grid-template-columns: 95mm 95mm; grid-auto-rows: 65mm; }
+  .pr-cell { border: .3mm dashed #999; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 5mm; overflow: hidden; font-size: 14pt; line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+  .pr-cell.m { font-size: 11pt; }
+  .pr-cell.s { font-size: 9pt; }
+  .pr-cell.empty { border-color: transparent; }
+  .pr-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font: 7pt sans-serif; color: #777; }
+  .pr-list h1 { font-size: 16pt; margin: 0 0 6mm; }
+  .pr-list table { width: 100%; border-collapse: collapse; font-size: 11pt; }
+  .pr-list thead { display: table-header-group; }
+  .pr-list tr { break-inside: avoid; page-break-inside: avoid; }
+  .pr-list th, .pr-list td { border: .3mm solid #999; padding: 2mm 3mm; text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; width: 50%; }
+  .pr-list th { background: #eee; }
 }
 
 /* Weniger Bewegung, wenn im System eingestellt (Barrierefreiheit) */
@@ -594,6 +635,8 @@ svg.map.linking .node { cursor: crosshair; }
 <div id="app"><noscript><p class="wrap">LernWerk braucht JavaScript.</p></noscript></div>
 <!-- Unsichtbarer Bereich: Screenreader lesen hier Meldungen vor (z. B. "Richtig!") -->
 <div id="live" class="sr" aria-live="polite"></div>
+<!-- Druck-Bereich für „Stapel drucken“ (wird nur kurz beim Drucken gefüllt) -->
+<div id="pr"></div>
 
 <script src="logic.js"></script>
 <script src="samples.js"></script>
@@ -737,6 +780,12 @@ const T = {
     s_images: 'Bilder bei Karten, die es hier schon gibt', recvApply: 'Übernehmen', recvDiscard: 'Verwerfen',
     recvAsk: 'Die Lerndaten auf diesem Gerät werden durch die neuen ersetzt.',
     recvBroken: 'Dieser Code ist beschädigt oder unvollständig. Bitte noch einmal scannen.', recvDone: 'Fertig! Deine Daten sind da.', toToday: 'Zu „Heute“',
+    share: 'Teil den Stapel 🚀', snat: '📱 Teilen', swa: '💬 WhatsApp', stg: '✈️ Telegram', slink: '🔗 Link kopieren', sqr: '🔳 QR-Code', sfile: '📁 Als Datei',
+    scopied: 'Kopiert ✅', smsg: 'Lern mit mir:', scount: '{n} Karten', scount1: '{n} Karte', sbig: 'Zu groß für Link/QR – nimm die Datei 📁', sqrbig: 'Für QR zu groß – nimm Link oder Datei.',
+    sask: 'Stapel „{n}“ – {c} Karten. Willst du ihn haben?', syes: 'Ja, her damit 🙌', sno: 'Nee, danke', sdone: '{c} Karten drin ✅ Los geht\'s!', sgo: 'Jetzt üben',
+    sclose: 'Schließen', sbad: 'Ungültige Datei oder ungültiger Link.', simp: 'Stapel importieren',
+    dprint: '🖨️ Drucken (PDF)', phint: 'Im Druckdialog „Als PDF speichern“ wählen. Für Vorder-/Rückseite: beidseitig drucken, Spiegelung an der langen Kante.',
+    pboth: 'Vorder- und Rückseite', plist: 'Nur Liste', pfront: 'Vorderseite', pback: 'Rückseite', pq: 'Frage', pa: 'Antwort', pmode: 'Druckart',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -863,6 +912,12 @@ const T = {
     s_images: 'Images on cards that already exist here', recvApply: 'Apply', recvDiscard: 'Discard',
     recvAsk: 'The study data on this device will be replaced by the new data.',
     recvBroken: 'This code is damaged or incomplete. Please scan it again.', recvDone: 'Done! Your data is here.', toToday: 'Go to “Today”',
+    share: 'Share this deck 🚀', snat: '📱 Share', swa: '💬 WhatsApp', stg: '✈️ Telegram', slink: '🔗 Copy link', sqr: '🔳 QR code', sfile: '📁 As file',
+    scopied: 'Copied ✅', smsg: 'Study with me:', scount: '{n} cards', scount1: '{n} card', sbig: 'Too big for link/QR – use the file 📁', sqrbig: 'Too big for a QR – use link or file.',
+    sask: 'Deck “{n}” – {c} cards. Want it?', syes: 'Yes, give it 🙌', sno: 'Nah, thanks', sdone: '{c} cards added ✅ Let\'s go!', sgo: 'Practice now',
+    sclose: 'Close', sbad: 'Invalid file or link.', simp: 'Import deck',
+    dprint: '🖨️ Print (PDF)', phint: 'In the print dialog choose “Save as PDF”. For front/back: print double-sided, flip on long edge.',
+    pboth: 'Front and back', plist: 'List only', pfront: 'Front', pback: 'Back', pq: 'Question', pa: 'Answer', pmode: 'Print layout',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -989,6 +1044,12 @@ const T = {
     s_images: 'Images des cartes qui existent déjà ici', recvApply: 'Appliquer', recvDiscard: 'Annuler',
     recvAsk: 'Les données de cet appareil seront remplacées par les nouvelles.',
     recvBroken: 'Ce code est abîmé ou incomplet. Scanne-le encore une fois.', recvDone: 'Terminé ! Tes données sont là.', toToday: 'Vers « Aujourd’hui »',
+    share: 'Partage le paquet 🚀', snat: '📱 Partager', swa: '💬 WhatsApp', stg: '✈️ Telegram', slink: '🔗 Copier le lien', sqr: '🔳 QR code', sfile: '📁 En fichier',
+    scopied: 'Copié ✅', smsg: 'Révise avec moi :', scount: '{n} cartes', scount1: '{n} carte', sbig: 'Trop grand pour lien/QR – utilise le fichier 📁', sqrbig: 'Trop grand pour un QR – utilise le lien ou le fichier.',
+    sask: 'Paquet « {n} » – {c} cartes. Tu le veux ?', syes: 'Oui, vas-y 🙌', sno: 'Non merci', sdone: '{c} cartes ajoutées ✅ C\'est parti !', sgo: 'S\'entraîner',
+    sclose: 'Fermer', sbad: 'Fichier ou lien invalide.', simp: 'Importer un paquet',
+    dprint: '🖨️ Imprimer (PDF)', phint: 'Dans la boîte d’impression, choisir « Enregistrer au format PDF ». Recto-verso : impression recto verso, retournement sur le bord long.',
+    pboth: 'Recto et verso', plist: 'Liste seulement', pfront: 'Recto', pback: 'Verso', pq: 'Question', pa: 'Réponse', pmode: 'Mise en page',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -1011,7 +1072,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '15'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '16'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1070,6 +1131,11 @@ let zen = false;
 let explain = null;
 let sampleIdx = 0; // welcher Beispiel-Stapel im Auswahlfeld gewählt ist
 let cardFilter = { text: '', deck: '' }; // Suche und Stapel-Filter in der Kartenliste
+// Stapel teilen (nichts davon wird gespeichert)
+let shareCache = { key: '', link: '' }; // fertiger Link für den gerade gewählten Stapel
+let qrOpen = false;    // QR-Fenster offen?
+let printMode = 'both'; // 'both' = Vorder-/Rückseite, 'list' = nur Liste
+let deckIn = null;     // empfangener Stapel: { deck, cards } | { error: true } | { done: true, deck, c }
 // Kalender: angezeigter Monat (m: 0–11) und ausgewählter Tag
 let cal = { y: new Date().getFullYear(), m: new Date().getMonth(), sel: today() };
 
@@ -1271,7 +1337,8 @@ const VIEWS = {
               ${decks().map(x => `<option value="${esc(x)}" ${x === cardFilter.deck ? 'selected' : ''}>${esc(x)}</option>`).join('')}
             </select>
           </div>
-          <ul class="list" id="cardList">${cardListHtml()}</ul>`
+          <ul class="list" id="cardList">${cardListHtml()}</ul>
+          ${shareBoxHtml()}`
         : `${empty('cards', t('noCards'))}<div style="max-width:520px;margin:0 auto">${samples}</div>`}
       </section>
       ${S.cards.length ? `<section class="card">${samples}</section>` : ''}`;
@@ -2455,7 +2522,7 @@ function render() {
       </aside>
       <div class="content">
         <div class="inner">
-          <main id="panel" role="tabpanel" aria-labelledby="tab-${tab}">${VIEWS[tab]()}</main>
+          <main id="panel" role="tabpanel" aria-labelledby="tab-${tab}">${deckInHtml()}${VIEWS[tab]()}</main>
           <footer>
             <details class="card settings" ${settingsOpen ? 'open' : ''}>
               <summary>${icon('gear')} ${t('settings')}</summary>
@@ -2471,13 +2538,15 @@ function render() {
                 <label class="btn ghost file-label">${t('importJ')}<input type="file" accept=".json,application/json" data-c="importJSON"></label>
                 <button class="ghost" data-a="exportCSV">${t('exportC')}</button>
                 <label class="btn ghost file-label">${t('importC')}<input type="file" accept=".csv,text/csv,text/plain" data-c="importCSV"></label>
+                <label class="btn ghost file-label">${t('simp')}<input type="file" id="fd" accept=".json,application/json" data-c="importDeck"></label>
               </div>
             </details>
             <p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="impressum.html" hreflang="de">${t('impressumLink')}</a> · <a href="datenschutz.html" hreflang="de">${t('privacyLink')}</a> · ${t('version')} ${APP_VERSION}</span></p>
           </footer>
         </div>
       </div>
-    </div>`;
+    </div>
+    ${qrOpen ? qrOverlayHtml() : ''}`;
 
   if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
   if (tab === 'hefte' && ink && !ink.loading) inkMount(); // Seiten der Hefte zeichnen
@@ -2486,7 +2555,166 @@ function render() {
     if (page) page.scrollIntoView({ block: 'start' });
     pendingScrollPage = null;
   }
+  if (document.getElementById('shareBox')) sharePrepare(); // Link für den Stapel bauen (asynchron)
 }
+
+/* ---------- Stapel teilen ----------
+   Alles passiert im Browser. Der Stapel steckt im Teil des Links nach „#“ – diesen Teil
+   schickt der Browser nie an einen Server. WhatsApp/Telegram öffnen sich nur nach einem Tippen. */
+function shareDeckData() { return deckShareData(S.cards, cardFilter.deck); }
+function shareText(d) { return t('smsg') + ' ' + d.deck + ' (' + t('scount', { n: d.cards.length }) + ') 📚'; }
+
+function shareBoxHtml() {
+  if (!cardFilter.deck) return '';
+  const d = shareDeckData();
+  if (!d.cards.length) return '';
+  const ready = shareCache.key === JSON.stringify(d) && shareCache.link; // Link schon fertig?
+  const big = ready && shareCache.link.length > DECK_LIMITS.link;
+  const off = !ready || big; // Knöpfe 1–5 aus, solange kein (passender) Link da ist
+  const urls = ready ? shareUrls(shareText(d), shareCache.link) : { wa: '', tg: '' };
+  const linkBtn = (id, url, label) => off
+    ? `<button class="ghost" id="${id}" disabled>${label}</button>`
+    : `<a class="btn ghost" id="${id}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  return `
+    <div class="share-box" id="shareBox">
+      <h3>${t('share')}</h3>
+      <div class="share-grid">
+        ${navigator.share ? `<button class="ghost" data-a="shareNative" id="shareNat" ${off ? 'disabled' : ''}>${t('snat')}</button>` : ''}
+        ${linkBtn('shareWa', urls.wa, t('swa'))}
+        ${linkBtn('shareTg', urls.tg, t('stg'))}
+        <button class="ghost" data-a="shareCopy" id="shareCopy" ${off ? 'disabled' : ''}>${t('slink')}</button>
+        <button class="ghost" data-a="shareQr" id="shareQr" ${off ? 'disabled' : ''}>${t('sqr')}</button>
+        <button class="ghost" data-a="shareFile" id="shareFile">${t('sfile')}</button>
+      </div>
+      <p class="small" id="shareStatus" role="status">${big ? t('sbig') : ''}</p>
+      <div class="share-print">
+        <label class="sr" for="printMode">${t('pmode')}</label>
+        <select id="printMode" data-c="printMode">
+          <option value="both" ${printMode === 'both' ? 'selected' : ''}>${t('pboth')}</option>
+          <option value="list" ${printMode === 'list' ? 'selected' : ''}>${t('plist')}</option>
+        </select>
+        <button class="ghost" data-a="printDeck" id="printBtn">${t('dprint')}</button>
+      </div>
+      <p class="small muted" style="margin-bottom:0">${t('phint')}</p>
+    </div>`;
+}
+
+// Link bauen (Komprimieren ist asynchron) und danach nur den Teilen-Bereich neu zeichnen
+function sharePrepare() {
+  const d = shareDeckData();
+  const key = JSON.stringify(d);
+  if (!d.cards.length || shareCache.key === key) return;
+  shareCache = { key, link: '' };
+  encodeDeck(d).then(payload => {
+    if (shareCache.key !== key) return; // inzwischen anderer Stapel gewählt
+    shareCache.link = pageBase(location) + '#stapel=' + payload;
+    const box = document.getElementById('shareBox');
+    if (!box) return;
+    const focusId = document.activeElement && document.activeElement.id;
+    box.outerHTML = shareBoxHtml();
+    if (focusId) focusOn(focusId);
+  });
+}
+
+// QR-Fenster: M-Fehlerkorrektur wenn möglich, sonst L; höchstens Version 15
+function qrOverlayHtml() {
+  const d = shareDeckData();
+  const link = shareCache.link;
+  const ecl = link ? qrFitEcl(link, 15) : null;
+  let qr = `<p class="feedback bad" style="justify-content:center">${t('sqrbig')}</p>`;
+  if (ecl) {
+    const m = qrMatrix(link, ecl);
+    const mods = m.length + 8; // mit Ruhezone (4 Module je Seite)
+    const dpr = window.devicePixelRatio || 1;
+    // Ganze Bildschirm-Pixel pro Modul → scharfe Kanten; mindestens 240 px
+    const k = Math.max(Math.ceil(240 * dpr / mods), Math.floor(Math.min(360, innerWidth - 80) * dpr / mods)) / dpr;
+    qr = `<div class="qr-box"><div role="img" aria-label="${esc(t('sqr') + ': ' + d.deck)}" style="width:${mods * k}px;height:${mods * k}px">
+      ${qrSvg(m, 4).replace('<svg', '<svg aria-hidden="true" width="100%" height="100%"')}</div></div>`;
+  }
+  return `<div class="overlay" id="qrOverlay">
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="qrName">
+      ${qr}
+      <p class="q-name" id="qrName">${esc(d.deck)}</p>
+      <button data-a="qrClose" id="qrClose">${t('sclose')}</button>
+    </div></div>`;
+}
+function qrCloseNow() { qrOpen = false; render(); focusOn('shareQr'); }
+
+// Karte oben: empfangener Stapel (fragen), Fehler oder „fertig“
+function deckInHtml() {
+  if (!deckIn) return '';
+  if (deckIn.error) {
+    return `<section class="card deck-in" aria-live="polite"><p class="feedback bad" style="margin-top:0">${t('sbad')}</p>
+      <div class="row"><button class="ghost" data-a="deckNo" id="deckNo">${t('sclose')}</button></div></section>`;
+  }
+  if (deckIn.done) {
+    return `<section class="card deck-in"><p class="feedback ok" style="margin-top:0">${t('sdone', { c: deckIn.c })}</p>
+      <div class="row"><button data-a="deckGo" id="deckGo">${t('sgo')} ${icon('arrow')}</button>
+      <button class="ghost" data-a="deckNo">${t('sclose')}</button></div></section>`;
+  }
+  return `<section class="card deck-in" aria-labelledby="deckAsk">
+    <p class="q" id="deckAsk" style="margin:0">${t('sask', { n: esc(deckIn.deck), c: deckIn.cards.length })}</p>
+    <div class="row"><button data-a="deckYes" id="deckYes">${t('syes')}</button>
+    <button class="ghost" data-a="deckNo" id="deckNo">${t('sno')}</button></div></section>`;
+}
+
+// Link „#stapel=…“ geöffnet → prüfen, fragen, Adresszeile säubern
+function deckReceive() {
+  if (!location.hash.startsWith('#stapel=')) return;
+  const payload = location.hash.slice(8);
+  history.replaceState(null, '', location.pathname + location.search);
+  decodeDeck(payload).then(d => {
+    deckIn = d || { error: true };
+    tab = 'cards'; study = null; explain = null;
+    render();
+    focusOn(d ? 'deckYes' : 'deckNo');
+  });
+}
+window.addEventListener('hashchange', deckReceive);
+
+// Drucken: #pr füllen, drucken, danach wieder leeren
+function printHtml(d, mode) {
+  const cards = d.cards.slice(0, DECK_LIMITS.cards);
+  if (mode === 'list') {
+    return `<div class="pr-list"><h1>${esc(d.deck)}</h1><table>
+      <thead><tr><th>${t('pq')}</th><th>${t('pa')}</th></tr></thead>
+      <tbody>${cards.map(c => `<tr><td>${esc(c.q)}</td><td>${esc(c.a)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  const cell = text => (text === null ? '<div class="pr-cell empty"></div>'
+    : `<div class="pr-cell ${printSize(text)}">${esc(text)}</div>`);
+  const page = (list, side) => `<section class="pr-page"><div class="pr-grid">${list.join('')}</div>
+    <div class="pr-foot"><span>${esc(d.deck)}</span><span>LernWerk</span><span>${t(side)}</span></div></section>`;
+  return printSheets(cards).map(s =>
+    page(s.front.map(c => cell(c && c.q)), 'pfront') + page(s.back.map(c => cell(c && c.a)), 'pback')).join('');
+}
+function printDeck() {
+  const pr = document.getElementById('pr');
+  pr.innerHTML = printHtml(shareDeckData(), printMode);
+  document.body.classList.add('print-deck');
+  let timer = null;
+  const clean = () => {
+    clearTimeout(timer);
+    window.removeEventListener('afterprint', clean);
+    pr.innerHTML = '';
+    document.body.classList.remove('print-deck');
+  };
+  window.addEventListener('afterprint', clean);
+  timer = setTimeout(clean, 60000); // falls „afterprint“ nie kommt (manche Handy-Browser)
+  window.print();
+}
+
+// Text kopieren: moderne Zwischenablage, sonst alter Weg über ein verstecktes Textfeld
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(() => copyOld(text));
+  return Promise.resolve(copyOld(text));
+}
+function copyOld(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } finally { ta.remove(); }
+}
+let copiedTimer = null;
 
 /* ---------- 4. Aktionen ----------
    Statt jedem Button einen eigenen Event-Listener zu geben, gibt es nur EINEN
@@ -2517,6 +2745,49 @@ const A = {
     study = due.length ? { queue: queue.map(c => c.id), shown: false, total: due.length } : null;
   },
   stopStudy() { study = null; },
+  // Stapel teilen
+  shareNative() {
+    const d = shareDeckData();
+    navigator.share({ title: d.deck, text: shareText(d), url: shareCache.link })
+      .catch(e => { if (e.name !== 'AbortError') alert(e.message); }); // Abbrechen ist kein Fehler
+  },
+  shareCopy() {
+    copyText(shareCache.link).then(() => {
+      const st = document.getElementById('shareStatus');
+      if (!st) return;
+      st.textContent = t('scopied');
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(() => { const el = document.getElementById('shareStatus'); if (el) el.textContent = ''; }, 3000);
+    });
+    focusAfter('shareCopy');
+  },
+  shareQr() { qrOpen = true; focusAfter('qrClose'); },
+  qrClose() { qrOpen = false; focusAfter('shareQr'); },
+  shareFile() {
+    const d = shareDeckData();
+    download('lernwerk-stapel-' + deckSlug(d.deck) + '.json', JSON.stringify(d, null, 2), 'application/json');
+    focusAfter('shareFile');
+  },
+  printDeck() { printDeck(); focusAfter('printBtn'); },
+  // Empfangenen Stapel übernehmen
+  deckYes() {
+    const r = importDeckCards(S.cards, deckIn.deck, deckIn.cards, today());
+    S.cards = r.cards;
+    tab = 'cards'; cardFilter = { text: '', deck: deckIn.deck };
+    deckIn = { done: true, deck: deckIn.deck, c: r.added };
+    focusAfter('deckGo');
+  },
+  deckNo() { deckIn = null; focusAfter('tab-' + tab); },
+  deckGo() {
+    // Lernen nur mit diesem Stapel (neue Karten sind heute fällig)
+    const deck = deckIn.deck;
+    deckIn = null;
+    tab = 'cards';
+    let list = dueCards(S.cards, today()).filter(c => c.deck === deck);
+    if (!list.length) list = S.cards.filter(c => c.deck === deck && c.a.trim()); // alles schon gelernt → trotzdem üben
+    study = list.length ? { queue: shuffle(list).map(c => c.id), shown: false, total: list.length } : null;
+    focusAfter('showBtn');
+  },
   showAnswer() { study.shown = true; focusAfter('rateFirst'); },
   rate(el) {
     const id = study.queue.shift();
@@ -2844,6 +3115,18 @@ const CHANGES = {
   name(el) { S.name = el.value.trim(); },
   goal(el) { S.goal = Math.max(1, Number(el.value) || 20); },
   deckFilter(el) { cardFilter.deck = el.value; },
+  printMode(el) { printMode = el.value; },
+  importDeck(el) {
+    const file = el.files[0];
+    if (!file) return;
+    if (file.size > DECK_LIMITS.file) { el.value = ''; deckIn = { error: true }; tab = 'cards'; focusAfter('deckNo'); return; }
+    readFile(el, text => {
+      const d = parseDeckFile(text);
+      deckIn = d || { error: true };
+      tab = 'cards'; study = null; explain = null;
+      focusAfter(d ? 'deckYes' : 'deckNo');
+    });
+  },
   heftRename(el) { const h = S.hefte.find(x => x.id === heftId); h.name = el.value.trim(); },
   heftColor(el) { const h = S.hefte.find(x => x.id === heftId); h.color = el.value; },
   inkTitle(el) { inkKon().title = el.value.trim(); },
@@ -2966,6 +3249,14 @@ function zenOff() {
 // Esc beendet den Fokusmodus. (Im Vollbild fängt der Browser Esc selbst ab → siehe fullscreenchange.)
 document.addEventListener('keydown', e => {
   if (zen && e.key === 'Escape') { e.preventDefault(); zenOff(); render(); focusOn('zenBtn'); }
+});
+// QR-Fenster: Klick auf den dunklen Rand daneben schließt
+document.addEventListener('click', e => { if (qrOpen && e.target.id === 'qrOverlay') qrCloseNow(); });
+// QR-Fenster: Esc schließt, Tab bleibt im Fenster (nur ein Knopf darin)
+document.addEventListener('keydown', e => {
+  if (!qrOpen) return;
+  if (e.key === 'Escape') { e.preventDefault(); qrCloseNow(); }
+  if (e.key === 'Tab') { e.preventDefault(); focusOn('qrClose'); }
 });
 // Vollbild wurde vom Browser beendet (Esc, F11, Wischgeste) → Fokusmodus auch beenden
 document.addEventListener('fullscreenchange', () => {
@@ -3293,6 +3584,7 @@ function tick() {
 syncReceive(); // wurde die App über einen „Gerät wechseln“-Link geöffnet?
 render();
 if (syncIn) focusOn('syncBack');
+deckReceive(); // … oder über einen geteilten Stapel („#stapel=…“)?
 
 // Service Worker registrieren → App funktioniert offline und ist installierbar.
 // (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)

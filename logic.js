@@ -638,6 +638,106 @@ async function decodeTransfer(text) {
   return JSON.parse(plain);
 }
 
+/* ---------------------------------------------------------------------
+   Stapel teilen (mit Mitschülern) und drucken
+   Format: {"lernwerk":1,"deck":"Name","cards":[{"q":"…","a":"…"}]}
+   Geteilt werden NUR Stapelname, Fragen und Antworten – nie Lernstand, ids oder andere Daten.
+   --------------------------------------------------------------------- */
+const DECK_LIMITS = { link: 6000, payload: 200000, file: 1048576, cards: 500, text: 500, name: 60 };
+
+// Was geteilt wird: Karten des Stapels (in der Reihenfolge, in der sie angelegt wurden)
+function deckShareData(cards, deck) {
+  return { lernwerk: 1, deck, cards: cards.filter(c => c.deck === deck && c.q.trim() && c.a.trim()).map(c => ({ q: c.q, a: c.a })) };
+}
+
+// Fremde Daten prüfen (Link oder Datei). Ungültig → null. Alles außer deck/q/a wird ignoriert.
+function validateDeck(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj) || obj.lernwerk !== 1 || !Array.isArray(obj.cards)) return null;
+  const deck = (typeof obj.deck === 'string' ? obj.deck.trim().slice(0, DECK_LIMITS.name).trim() : '') || 'Import';
+  const cards = obj.cards
+    .filter(c => c && typeof c === 'object' && typeof c.q === 'string' && typeof c.a === 'string')
+    .map(c => ({ q: c.q.trim(), a: c.a.trim() }))
+    .filter(c => c.q && c.a && c.q.length <= DECK_LIMITS.text && c.a.length <= DECK_LIMITS.text) // zu lange Karten fallen weg
+    .slice(0, DECK_LIMITS.cards);
+  return cards.length ? { deck, cards } : null;
+}
+
+// Stapel → Text für den Link: "z." + komprimiert (wenn der Browser das kann), sonst ohne Präfix
+async function encodeDeck(obj, compress = typeof CompressionStream !== 'undefined') {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  if (!compress) return toBase64Url(bytes);
+  const packed = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+  return 'z.' + toBase64Url(new Uint8Array(packed));
+}
+// Link-Text → geprüfter Stapel oder null (wirft nie)
+async function decodeDeck(payload) {
+  try {
+    if (typeof payload !== 'string' || payload.length > DECK_LIMITS.payload) return null;
+    const packed = payload.startsWith('z.');
+    const body = packed ? payload.slice(2) : payload;
+    if (!/^[A-Za-z0-9_-]+$/.test(body)) return null;
+    const bytes = fromBase64Url(body);
+    const text = packed
+      ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()
+      : new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    if (text.length > DECK_LIMITS.file) return null;
+    return validateDeck(JSON.parse(text));
+  } catch (e) { return null; }
+}
+// Datei-Text → geprüfter Stapel oder null
+function parseDeckFile(text) {
+  try { return typeof text === 'string' && text.length <= DECK_LIMITS.file ? validateDeck(JSON.parse(text)) : null; } catch (e) { return null; }
+}
+
+// Adresse der Seite ohne #… (bei file:// ist location.origin "null")
+function pageBase(loc) {
+  return loc.origin && loc.origin !== 'null' ? loc.origin + loc.pathname : String(loc.href).split('#')[0];
+}
+// Links für WhatsApp und Telegram (öffnen nur die App – LernWerk schickt selbst nichts)
+function shareUrls(text, link) {
+  return {
+    wa: 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + link),
+    tg: 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text)
+  };
+}
+// Dateiname: klein, nur a–z/0–9, sonst "-"; max. 40 Zeichen
+function deckSlug(name) {
+  return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'stapel';
+}
+
+// Importieren: neue Karten (neue id, Fach 0, heute fällig); gleiche Frage+Antwort im selben Stapel wird übersprungen
+function importDeckCards(cards, deck, incoming, todayIso) {
+  const key = c => c.q + '\u0000' + c.a;
+  const seen = new Set(cards.filter(c => c.deck === deck).map(key));
+  const added = [];
+  for (const c of incoming) {
+    if (seen.has(key(c))) continue;
+    seen.add(key(c));
+    added.push({ id: uid(), deck, q: c.q, a: c.a, box: 0, due: todayIso, img: '', points: [], expl: null });
+  }
+  return { cards: [...cards, ...added], added: added.length };
+}
+
+// Druck-Seiten: je 8 Karten eine Vorder- und eine Rückseite. Auf der Rückseite sind links und rechts
+// in jeder Zeile getauscht – so liegt beim beidseitigen Druck (Spiegelung an der langen Kante)
+// jede Antwort genau hinter ihrer Frage. Leere Plätze = null.
+function printSheets(cards, perPage = 8, cols = 2) {
+  const sheets = [];
+  for (let i = 0; i < cards.length; i += perPage) {
+    const chunk = cards.slice(i, i + perPage);
+    const front = Array.from({ length: perPage }, (_, k) => (k < chunk.length ? chunk[k] : null));
+    const back = front.map((_, k) => {
+      const row = Math.floor(k / cols);
+      const col = k % cols;
+      return front[row * cols + (cols - 1 - col)];
+    });
+    sheets.push({ front, back });
+  }
+  return sheets;
+}
+// Schriftgröße nach Textlänge
+function printSize(text) { return text.length > 250 ? 's' : text.length > 120 ? 'm' : ''; }
+
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
@@ -646,6 +746,6 @@ if (typeof module !== 'undefined') {
     streak, total, achievements, examPlan, deckStats, greetingKey, migrate,
     FOCUS_OPTIONS, breakFor, subjectMinutes, monthGrid, onlyNew, dailyPlan, MIN_PER_CARD, weekStart, calendarDay, epochStatus, currentEpoch, epochsOn, prioritize, cueToCards, parsePoints, feynmanScore, feynmanRating, applyFeynman,
     MAP_W, MAP_H, MAP_COLORS, cleanHefte,
-    TRANSFER_CHUNK, TRANSFER_MAX, transferData, transferSummary, applyTransfer, splitChunks, parseTransferHash, encodeTransfer, decodeTransfer, clamp, wrapText, nodeSize, moveNode, removeNode, toggleLink, cleanMap
+    TRANSFER_CHUNK, TRANSFER_MAX, DECK_LIMITS, deckShareData, validateDeck, encodeDeck, decodeDeck, parseDeckFile, pageBase, shareUrls, deckSlug, importDeckCards, printSheets, printSize, transferData, transferSummary, applyTransfer, splitChunks, parseTransferHash, encodeTransfer, decodeTransfer, clamp, wrapText, nodeSize, moveNode, removeNode, toggleLink, cleanMap
   };
 }

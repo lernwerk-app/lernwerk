@@ -260,6 +260,13 @@ function qrSvg(matrix, quiet = 4) {
     <rect width="${size}" height="${size}" fill="#fff"/><path d="${path}" fill="#1C1B1A"/></svg>`;
 }
 
+// Passende Fehlerkorrektur bis zu einer Höchst-Version: M, wenn es passt, sonst L; passt nichts → null
+function qrFitEcl(text, maxVer = 40) {
+  const len = new TextEncoder().encode(text).length;
+  for (const ecl of ['M', 'L']) { const v = qrVersionFor(len, ecl); if (v > 0 && v <= maxVer) return ecl; }
+  return null;
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { qrMatrix, qrSvg, qrVersionFor, qrDataBytes, gfMul, rsRemainder, rsDivisor };
+  module.exports = { qrFitEcl, qrMatrix, qrSvg, qrVersionFor, qrDataBytes, gfMul, rsRemainder, rsDivisor };
 }
