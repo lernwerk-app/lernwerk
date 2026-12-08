@@ -67,6 +67,8 @@ const NARR = {
     'Dein Maskottchen Funki freut sich mit, wenn du dranbleibst.'],
   newcard: ['Mit Karteikarten lernst du Vokabeln, Begriffe und Formeln.',
     'Eine neue Karte ist schnell angelegt: Frage, Antwort, Stapel – fertig.'],
+  cloze: ['Neu sind Lückenkarten: Du markierst ein Wort im Satz und klickst auf „Lücke“.',
+    'Beim Lernen ist das Wort verdeckt. Die Antwort füllt LernWerk automatisch aus.'],
   study: ['Beim Lernen deckst du die Antwort auf und sagst ehrlich, wie gut du sie wusstest.',
     'Was du sicher kannst, kommt erst nach ein paar Tagen wieder. Schwere Karten übst du öfter.',
     'So lernst du genau das, was du noch nicht kannst.'],
@@ -85,6 +87,8 @@ const NARR = {
     'Auch Epochen kannst du eintragen, mit dem passenden Kartenstapel.'],
   exam: ['Für jede Prüfung rechnet LernWerk aus, wie viele Karten du pro Tag lernen solltest.',
     'So bist du rechtzeitig fertig und musst nicht alles am letzten Abend lernen.'],
+  grades: ['Neu ist auch der Notenrechner. Du trägst deine Noten ein, und LernWerk rechnet den Schnitt aus.',
+    'Er sagt dir sogar, welche Note du in der nächsten Arbeit brauchst, um dein Ziel zu schaffen.'],
   cal: ['Der Kalender zeigt Prüfungen, Aufgaben und deine Lerntage im ganzen Monat.'],
   prog: ['Unter Fortschritt siehst du deine Lernserie, die letzten sieben Tage und deine Erfolge.',
     'So merkst du, wie du jeden Tag ein bisschen besser wirst.'],
@@ -98,6 +102,8 @@ const NARR = {
   print: ['Oder du druckst sie als Karteikarten zum Ausschneiden aus.'],
   sync: ['Mit „Gerät wechseln“ nimmst du deine Daten aufs Handy mit.',
     'Das geht über QR-Codes – ganz ohne Konto und ohne Server.'],
+  search: ['Mit der Lupe oder Strg + K durchsuchst du alles auf einmal: Karten, Notizen, Hefte und Termine.',
+    'Ein Klick auf einen Treffer, und du bist direkt dort.'],
   look: ['Es gibt ein helles und ein dunkles Design, eine große Schrift und drei Sprachen.'],
   end: ['LernWerk ist kostenlos und braucht kein Konto.',
     'Deine Daten bleiben bei dir, auf deinem Gerät.',
@@ -108,7 +114,7 @@ const NARR = {
     'Danke fürs Zuschauen!']
 };
 const SAY = [[/LernWerk/g, 'Lernwerk'], [/QR-Code/g, 'Ku-Er-Code'], [/Mindmap/g, 'Maindmäp'],
-  [/Quiz/g, 'Kwiss'], [/Denys Hlahazin/g, 'Denis Hlahasin'], [/[„“]/g, ''], [/ – /g, ', ']];
+  [/Quiz/g, 'Kwiss'], [/Denys Hlahazin/g, 'Denis Hlahasin'], [/[„“]/g, ''], [/ – /g, ', '], [/Strg \+ K/g, 'Steuerung K']];
 const say = text => SAY.reduce((s, [a, b]) => s.replace(a, b), text);
 
 const CARDS = {
@@ -355,6 +361,33 @@ async function capture(fmtName, VOICE) {
   await click('form[data-f="addCard"] button:not([type="button"])', 0.45);
   wait(0.4);
 
+  // Lückenkarte
+  await scene('cloze', 'form[data-f="addCard"]');
+  await click('#cardQ', 0.5);
+  await typeText('Die Mitochondrien liefern Energie.', 0.04);
+  await page.evaluate(() => { const q = document.getElementById('cardQ'); q.setSelectionRange(4, 17); });
+  wait(0.3); await snap();
+  await click('form[data-f="addCard"] [data-cloze]', 0.5);
+  wait(0.5);
+  await click('form[data-f="addCard"] input[name="deck"]', 0.4);
+  await page.keyboard.press('Control+A');
+  await typeText('Biologie: Zelle', 0.035);
+  at(1);
+  await click('form[data-f="addCard"] button:not([type="button"])', 0.45);
+  // Lückenkarte gleich lernen (nur dieser Stapel)
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.evaluate(() => {
+    const c = S.cards.find(x => x.q.includes('{{'));
+    study = { queue: [c.id], shown: false, total: 1 }; render();
+  });
+  await page.clock.runFor(50);
+  wait(0.3); await snap();
+  await moveTo('.flash, .card', 0.5);
+  wait(0.8);
+  await click('#showBtn', 0.5);
+  wait(1.2);
+  await page.click('[data-a="stopStudy"]'); await page.clock.runFor(50);
+
   // Lernen mit Wiederholung
   await page.evaluate(() => scrollTo(0, 0));
   await page.click('section.card [data-a="startStudy"]'); await page.clock.runFor(50);
@@ -481,6 +514,30 @@ async function capture(fmtName, VOICE) {
   at(1);
   await moveTo('.list li:nth-child(2) .item-sub, .list li:nth-child(2)', 0.6, 0.35, 0.5);
 
+  // Noten und Rechner „Was brauche ich?“
+  await scrollTo(await top('form[data-f="addGrade"]') - (portrait ? 20 : 30), 0.7);
+  await scene('grades', 'form[data-f="addGrade"]');
+  await click('#grSub', 0.5);
+  await typeText('Mathe', 0.06);
+  await click('#grN', 0.4);
+  await typeText('2-', 0.12);
+  await click('form[data-f="addGrade"] button', 0.45);
+  wait(0.4);
+  at(1);
+  await scrollTo(await top('#grCalcSub') - F.vh * (portrait ? 0.3 : 0.35), 0.6);
+  await moveTo('#grCalcSub', 0.45);
+  for (const v of ['Mathe']) {
+    wait(0.1); tl.clicks.push({ t: T, ...cur });
+    await page.selectOption('#grCalcSub', v); await page.clock.runFor(50);
+    wait(0.1); await snap();
+  }
+  wait(0.4);
+  await moveTo('#grCalcTarget', 0.4);
+  wait(0.1); tl.clicks.push({ t: T, ...cur });
+  await page.selectOption('#grCalcTarget', '2.5'); await page.clock.runFor(50);
+  wait(0.1); await snap();
+  await moveTo('.grade-top .feedback', 0.5);
+
   // Kalender
   await tab('cal');
   await scene('cal', '.card');
@@ -592,8 +649,20 @@ async function capture(fmtName, VOICE) {
   await click('#syncNext', 0.5);
   wait(0.6);
 
-  // Hell/Dunkel, Schrift und Sprachen
+  // Suche über alles
   await page.click('#syncBack').catch(() => {});
+  await tab('today');
+  await scene('search', '#searchBtn');
+  await click('#searchBtn', 0.6);
+  wait(0.3);
+  await typeText('Zelle', 0.09);
+  wait(0.6);
+  at(1);
+  await moveTo('.gs-list li:nth-child(2) .gs-item', 0.5);
+  await click('.gs-list li:nth-child(2) .gs-item', 0.3);
+  wait(1);
+
+  // Hell/Dunkel, Schrift und Sprachen
   await tab('today');
   await scene('look', '.hero');
   await click('#themeBtn', 0.6);

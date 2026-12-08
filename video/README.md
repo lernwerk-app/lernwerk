@@ -1,6 +1,6 @@
 # LernWerk – Erklärvideo mit Sprecher
 
-Ein Erklärvideo (ca. 3 Minuten) über alle Funktionen der App, für die Präsentation der
+Ein Erklärvideo (ca. 3½ Minuten) über alle Funktionen der App, für die Präsentation der
 Halbjahresarbeit. Alles wird per Code aus der **echten App** (`../index.html`) erzeugt –
 ohne KI-Videogenerator, ohne Stock-Material, ohne Online-Dienste.
 
@@ -12,14 +12,14 @@ ohne KI-Videogenerator, ohne Stock-Material, ohne Online-Dienste.
 | `poster.png` | Vorschaubild 1920×1080 |
 | `make_video.mjs` | das Skript: Sprechertext, Drehbuch, Aufnahme, Zusammensetzen, ffmpeg |
 | `tts.py` | wandelt den Sprechertext lokal mit Piper in WAV-Dateien um |
-| `demo-state.mjs` | erfundene Demo-Daten (Karten, Notizen, Hefte, Mindmap, Prüfungen …) |
+| `demo-state.mjs` | erfundene Demo-Daten (Karten, Notizen, Hefte, Mindmap, Prüfungen, Noten …) |
 
 ## Inhalt
 
-Titel → Heute → neue Karte → Lernen mit Wiederholung → Notizen (Cornell) → Erklär-Modus →
-Quiz → Hefte (Zeichnen) → Mindmap → Planer und Epochen → Prüfungen → Kalender → Fortschritt →
+Titel → Heute → neue Karte → Lückenkarte → Lernen mit Wiederholung → Notizen (Cornell) → Erklär-Modus →
+Quiz → Hefte (Zeichnen) → Mindmap → Planer und Epochen → Prüfungen → Noten und Notenrechner → Kalender → Fortschritt →
 Fokus-Timer und Fokus-Modus → Boss-Kampf → Zeitrunde → Stapel teilen → Drucken →
-Gerät wechseln → Hell/Dunkel, Schrift, Sprachen → Schluss → Abspann.
+Gerät wechseln → Suche (Lupe, Strg + K) → Hell/Dunkel, Schrift, Sprachen → Schluss → Abspann.
 
 Der **Abspann** zeigt das Logo der Schule (`assets/schule-logo.png`, aus dem von der Schule
 bereitgestellten Bild freigestellt), die Schule, wer die App gemacht hat und die Betreuung.

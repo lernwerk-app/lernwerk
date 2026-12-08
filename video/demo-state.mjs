@@ -33,7 +33,7 @@ export function demoState() {
     .forEach(([n, c, m]) => { log[addDays(TODAY, n)] = { c, m, s: m ? { 'Französisch A1': m } : {} }; });
   log[addDays(TODAY, -8)] = { c: 6, m: 0 };
   return {
-    v: 8, lang: 'de', name: '', goal: 10, theme: 'light', big: false, focusMin: 25, focusSubject: 'Französisch A1',
+    v: 9, lang: 'de', name: '', goal: 10, theme: 'light', big: false, focusMin: 25, focusSubject: 'Französisch A1',
     cards: [...mk('Französisch A1', FR, 'fr'), ...mk('Biologie: Zelle', BIO, 'bio')],
     tasks: [
       { id: 't1', t: 'Vokabeln Lektion 3 wiederholen', d: addDays(TODAY, 0), done: false, xp: false },
@@ -66,6 +66,12 @@ export function demoState() {
     konspekte: [{ id: 'k1', heft: 'h1', title: 'Aufbau der Pflanzenzelle', paper: 'grid', pages: 1, updated: TODAY }],
     log,
     pet: { name: 'Funki', kind: 0, xp: 150, on: true }, snd: false, rec: { 'Französisch A1': 9 },
-    fx: { amb: 'off', vol: 0.4 }, xpLog: {}, fun: { goal: '', ms: '' }
+    fx: { amb: 'off', vol: 0.4 }, xpLog: {}, fun: { goal: '', ms: '' },
+    // Noten (w: 2 = schriftlich, zählt doppelt)
+    grades: [
+      ['Französisch', 2, 2], ['Französisch', 2.75, 2], ['Französisch', 2, 1],
+      ['Biologie', 1.25, 2], ['Biologie', 2, 1],
+      ['Mathe', 3, 2], ['Mathe', 3.5, 2], ['Mathe', 2, 1]
+    ].map(([sub, n, w], i) => ({ id: 'g' + i, sub, n, w }))
   };
 }

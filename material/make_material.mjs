@@ -3,9 +3,11 @@
 //   material/fragebogen.pdf         – Feedback-Bogen auf Papier (A4)
 //   material/plakat.pdf             – Plakat (A3, lässt sich auch auf A4 verkleinert drucken)
 //   material/praesentation.pdf      – Folien für die Präsentation (16:9)
+//   material/praesentation.pptx     – dieselben Folien zum Bearbeiten in PowerPoint
 // Aufruf: node material/make_material.mjs   (vorher einmal: node material/pruefen.mjs)
 import { createRequire } from 'module';
 import { readFileSync, existsSync } from 'fs';
+import { execFileSync } from 'child_process';
 import { fileURLToPath, pathToFileURL } from 'url';
 import path from 'path';
 import { demoState, NOW } from '../video/demo-state.mjs';
@@ -439,5 +441,208 @@ const FEATURES = [
   .endrow code { font-size: 46px; }
   </style></head><body>${slides.join('')}</body></html>`;
   await pdf(html, 'praesentation.pdf', { width: '1920px', height: '1080px', preview: { width: 1920, height: 1080 } });
+}
+/* =====================================================================
+   5. Präsentation als PowerPoint (zum Bearbeiten, gleiche Inhalte wie das PDF)
+   ===================================================================== */
+{
+  const PptxGenJS = require('pptxgenjs');
+  const pres = new PptxGenJS();
+  pres.layout = 'LAYOUT_WIDE'; // 13,33 × 7,5 Zoll
+  pres.author = WHO.name;
+  pres.title = 'LernWerk – Halbjahresarbeit';
+  pres.theme = { headFontFace: 'Arial', bodyFontFace: 'Arial' };
+  const RED = 'E2001A', INK = '1C1B1A', INK2 = '45413C', INK3 = '6B6660', SOFT = 'F5F3F0', ROSE = 'FDE6E8';
+  const img = d => d.replace(/^data:/, ''); // pptxgenjs will „image/png;base64,…“
+  // QR-Code als Bild (SVG → PNG über den Browser)
+  const qrPage = await browser.newPage({ viewport: { width: 600, height: 600 } });
+  await qrPage.setContent(`<body style="margin:0;background:#fff"><div style="width:600px;height:600px">${QR.replace('<svg', '<svg width="600" height="600"')}</div></body>`);
+  const QR_PNG = 'image/png;base64,' + (await qrPage.screenshot()).toString('base64');
+  await qrPage.close();
+
+  // Folien-Vorlagen (Layouts): Titel rot, Inhalt weiß; Seitenzahl unten rechts
+  const num = { x: 12.3, y: 6.95, w: 0.7, h: 0.35, fontSize: 13, color: 'B8B2AA', bold: true, align: 'right' };
+  pres.defineSlideMaster({
+    title: 'LW_TITEL', background: { color: RED },
+    objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.97, y: 2.2, w: 10.5, h: 1.9, fontSize: 43, bold: true, color: 'FFFFFF', valign: 'top', align: 'left', margin: 0 }, text: '' } }],
+    slideNumber: { ...num, color: 'F3A0A9' }
+  });
+  pres.defineSlideMaster({
+    title: 'LW_INHALT', background: { color: 'FFFFFF' },
+    objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.97, y: 0.55, w: 11.4, h: 0.9, fontSize: 36, bold: true, color: INK, valign: 'top', align: 'left', margin: 0 }, text: '' } }],
+    slideNumber: { ...num }
+  });
+  const add = (title, section, notes) => {
+    if (section) pres.addSection({ title: section });
+    const sl = pres.addSlide({ masterName: 'LW_INHALT', sectionTitle: section || add.sec });
+    if (section) add.sec = section;
+    sl.addText(title, { placeholder: 'title' });
+    if (notes) sl.addNotes(notes);
+    return sl;
+  };
+  const T = (sl, text, o) => sl.addText(text, { isTextBox: true, margin: 0, color: INK2, fontSize: 17, valign: 'top', ...o });
+  const box = (sl, x, y, w, h, fill = SOFT) => sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.15 });
+  const shot = (sl, data, x, y, w, ratio) => sl.addImage({ data: img(data), x, y, w, h: w * ratio, rounding: false,
+    shadow: { type: 'outer', color: '000000', opacity: 0.18, blur: 10, offset: 3, angle: 90 } });
+  const phone = (sl, data, x, y, h) => {
+    const w = h * 390 / 844;
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x - 0.06, y: y - 0.06, w: w + 0.12, h: h + 0.12, fill: { color: INK }, line: { color: INK }, rectRadius: 0.2 });
+    sl.addImage({ data: img(data), x, y, w, h });
+  };
+  const tiles = (sl, items, y) => items.forEach(([big, label], i) => {
+    const x = 0.97 + i * 2.9;
+    box(sl, x, y, 2.6, 2.3);
+    T(sl, big, { x: x + 0.3, y: y + 0.3, w: 2.1, h: 1.0, fontSize: 54, bold: true, color: RED });
+    T(sl, label, { x: x + 0.3, y: y + 1.35, w: 2.1, h: 0.8, fontSize: 16 });
+  });
+
+  // 1 Titel
+  pres.addSection({ title: 'Einstieg' }); add.sec = 'Einstieg';
+  {
+    const sl = pres.addSlide({ masterName: 'LW_TITEL', sectionTitle: 'Einstieg' });
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.97, y: 0.8, w: 0.64, h: 0.64, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' }, rectRadius: 0.15 });
+    T(sl, 'L', { x: 0.97, y: 0.8, w: 0.64, h: 0.64, fontSize: 30, bold: true, color: RED, align: 'center', valign: 'middle' });
+    T(sl, 'LERNWERK', { x: 1.8, y: 0.8, w: 5, h: 0.64, fontSize: 25, bold: true, color: 'FFFFFF', valign: 'middle', charSpacing: 4 });
+    sl.addText('Eine Lern-App, die beim Lernen hilft und nichts über dich verrät', { placeholder: 'title' });
+    T(sl, `${WHO.name} · ${WHO.klasse} · Halbjahresarbeit ${WHO.year.replace('Schuljahr ', '')}\nBetreuung: ${WHO.teacher}`,
+      { x: 0.97, y: 4.5, w: 7, h: 1.0, fontSize: 19, color: 'FFFFFF', lineSpacingMultiple: 1.3 });
+    const lw = 3.6, lh = lw * 546 / 1845;
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.9, y: 5.6, w: lw + 0.3, h: lh + 0.3, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' }, rectRadius: 0.15 });
+    sl.addImage({ data: img(LOGO), x: 9.05, y: 5.75, w: lw, h: lh, altText: WHO.school });
+    sl.addNotes('Begrüßung. Ich stelle meine Halbjahresarbeit vor: LernWerk, eine kostenlose Lern-App ohne Konto und ohne Datensammeln.');
+  }
+  // 2 Ausgangsfrage
+  {
+    const sl = add('Ausgangsfrage', null, 'Warum ich die App gebaut habe: Die meisten Lern-Apps wollen ein Konto oder zeigen Werbung.');
+    T(sl, [{ text: 'Wie kann eine App Schülerinnen und Schülern beim Lernen helfen, ' },
+      { text: 'ohne Konto, ohne Werbung und ohne Daten zu sammeln?', options: { color: RED, bold: true } }],
+      { x: 0.97, y: 1.75, w: 11.2, h: 1.4, fontSize: 25 });
+    [['Problem 1', 'Viele Lern-Apps brauchen ein Konto, zeigen Werbung oder kosten Geld.'],
+      ['Problem 2', 'Lernstoff, Noten und Notizen sind persönlich – sie gehören nicht auf fremde Server.'],
+      ['Problem 3', 'Wer kurz vor der Arbeit alles auf einmal lernt, vergisst es schnell wieder.']].forEach(([h, d], i) => {
+      const x = 0.97 + i * 3.85;
+      box(sl, x, 3.7, 3.55, 2.6);
+      T(sl, h, { x: x + 0.3, y: 3.95, w: 3, h: 0.5, fontSize: 19, bold: true, color: RED });
+      T(sl, d, { x: x + 0.3, y: 4.55, w: 3, h: 1.6, fontSize: 16 });
+    });
+  }
+  // 3 Ziele
+  {
+    const sl = add('Ziele', 'Idee und Methode', 'Fünf Ziele, an denen ich die App am Ende messe.');
+    const goals = [['Kostenlos', ', ohne Anmeldung, auf Handy, Tablet und Computer'], ['Verteilte Wiederholung', ' statt Pauken'],
+      ['Alle Werkzeuge an einem Ort', ': Karten, Notizen, Hefte, Planer, Fokus'], ['Datenschutz durch Technik', ': alle Daten bleiben auf dem Gerät'],
+      ['Für alle bedienbar', ': Tastatur, Screenreader, große Schrift, Dunkelmodus']];
+    goals.forEach(([b, r], i) => {
+      const y = 1.8 + i * 0.95;
+      sl.addShape(pres.shapes.OVAL, { x: 0.97, y, w: 0.6, h: 0.6, fill: { color: RED }, line: { color: RED } });
+      T(sl, String(i + 1), { x: 0.97, y, w: 0.6, h: 0.6, fontSize: 18, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' });
+      T(sl, [{ text: b, options: { bold: true, color: INK } }, { text: r }], { x: 1.85, y: y - 0.05, w: 7.4, h: 0.7, fontSize: 20, valign: 'middle' });
+    });
+    phone(sl, SHOT.mToday, 10.0, 1.55, 5.4);
+  }
+  // 4 Lernmethode
+  {
+    const sl = add('Die Lernmethode', null, 'Leitner-System: Gewusste Karten wandern ein Fach weiter und kommen später wieder. Nicht gewusste fangen vorne an.');
+    T(sl, 'Lernkartei nach Leitner: Jede Karte wandert in ein Fach. Wer sie kann, sieht sie später wieder – wer nicht, gleich noch mal.',
+      { x: 0.97, y: 1.7, w: 7.9, h: 1.3, fontSize: 19 });
+    [['1', '1 Tag'], ['2', '3 Tage'], ['3', '7 Tage'], ['4', '14 Tage'], ['5', '30 Tage']].forEach(([f, d], i) => {
+      const h = 0.75 + i * 0.36, x = 0.97 + i * 1.6, y = 5.45 - h;
+      box(sl, x, y, 1.42, h, ROSE);
+      T(sl, [{ text: 'Fach ' + f, options: { bold: true, color: INK, breakLine: true } }, { text: d }],
+        { x: x + 0.12, y: y + h - 0.68, w: 1.2, h: 0.6, fontSize: 14, valign: 'bottom' });
+    });
+    T(sl, 'Dazu: Erklär-Modus nach Feynman (in eigenen Worten erklären, Kernpunkte abhaken).', { x: 0.97, y: 5.8, w: 7.9, h: 0.8, fontSize: 15, color: INK3 });
+    phone(sl, SHOT.mClozeA, 10.0, 1.55, 5.4);
+  }
+  // 5 Funktionen
+  {
+    const sl = add('Funktionen', 'Die App', 'Überblick über alle Bereiche der App.');
+    FEATURES.forEach(([h, d], i) => {
+      const x = 0.97 + (i % 2) * 5.85, y = 1.6 + Math.floor(i / 2) * 1.3;
+      box(sl, x, y, 5.55, 1.15);
+      T(sl, h, { x: x + 0.25, y: y + 0.13, w: 5.1, h: 0.4, fontSize: 17, bold: true, color: INK });
+      T(sl, d, { x: x + 0.25, y: y + 0.5, w: 5.1, h: 0.6, fontSize: 14, color: INK2 });
+    });
+  }
+  // 6 + 7 Bildschirmfotos
+  for (const [title, a, b, cap, notes] of [
+    ['So sieht es aus', SHOT.today, SHOT.map, 'Startseite „Heute“ mit Tagesplan und Maskottchen · Mindmap', 'Hier am besten live die App zeigen.'],
+    ['Neu: Noten und Suche', SHOT.exam, SHOT.search, 'Notenrechner „Was brauche ich?“ · Suche über alles (Strg + K)', 'Der Notenrechner sagt, welche Note man in der nächsten Arbeit braucht. Die Suche findet Karten, Notizen, Hefte und Termine.']]) {
+    const sl = add(title, null, notes);
+    shot(sl, a, 0.97, 1.75, 5.5, 800 / 1280);
+    shot(sl, b, 6.86, 1.75, 5.5, 800 / 1280);
+    T(sl, cap, { x: 0.97, y: 5.55, w: 11.4, h: 0.5, fontSize: 15, color: INK3, align: 'center' });
+  }
+  // 8 Technik
+  {
+    const sl = add('Technik', 'Umsetzung', 'Alles selbst geschrieben, ohne fremde Bibliotheken in der App.');
+    const kb = P.size.reduce((s2, f) => s2 + f.gz, 0);
+    const cols = [[['Progressive Web-App', 'Eine Webseite, die sich wie eine App installieren lässt und offline läuft (Service Worker).'],
+      ['Ohne Bibliotheken', `HTML, CSS und JavaScript – selbst geschrieben, ca. ${de(kb)} KB gepackt.`], ['Kostenlos veröffentlicht', 'GitHub Pages; kein eigener Server nötig.']],
+      [['Speicher nur im Browser', 'localStorage für Lerndaten, IndexedDB für Handschrift und Fotos.'],
+        ['Teilen ohne Server', 'Stapel und Gerätewechsel stecken komplett im Link bzw. QR-Code (selbst programmierter QR-Generator).'], ['Drei Sprachen', 'Deutsch, Englisch, Französisch.']]];
+    cols.forEach((col, c) => col.forEach(([h, d], i) => {
+      const x = 0.97 + c * 5.85, y = 1.65 + i * 1.65;
+      box(sl, x, y, 5.55, 1.45);
+      T(sl, h, { x: x + 0.3, y: y + 0.18, w: 5, h: 0.45, fontSize: 19, bold: true, color: INK });
+      T(sl, d, { x: x + 0.3, y: y + 0.65, w: 5, h: 0.75, fontSize: 15 });
+    }));
+  }
+  // 9 Datenschutz
+  {
+    const sl = add('Datenschutz durch Technik', null, 'Die App schickt keine Daten weg. Das wurde automatisch geprüft: alle Netzanfragen wurden mitgeschnitten.');
+    tiles(sl, [['0', 'Server'], ['0', 'Konten'], ['0', 'Cookies'], [String(P.net.external.length), 'fremde Anfragen']], 1.75);
+    T(sl, 'Was man nicht sammelt, kann nicht verloren gehen. Feedback in der Testphase geht nur über das eigene E-Mail-Programm – erst wenn man selbst auf „Senden“ tippt.',
+      { x: 0.97, y: 4.5, w: 11.2, h: 1.5, fontSize: 19 });
+  }
+  // 10 Qualität
+  {
+    const sl = add('Qualität – automatisch geprüft', null, 'Tests, Barrierefreiheit (axe-core, WCAG 2.2 AA), Offline-Start und Ladezeit wurden automatisch geprüft.');
+    tiles(sl, [[String(P.tests.pass), 'Tests bestanden'], [String(Object.keys(P.a11y.violations).length), `Verstöße WCAG 2.2 AA (${P.a11y.runs} Prüfungen)`],
+      [P.offline.ok ? '✓' : '✗', 'läuft offline'], [de(P.speed.dcl), 'ms bis bedienbar']], 1.75);
+    T(sl, 'Die Prüfung hat echte Fehler gefunden (zu blasse Farben, zu kleine Knöpfe). Sie wurden behoben und erneut geprüft.',
+      { x: 0.97, y: 4.5, w: 11.2, h: 1.5, fontSize: 19 });
+  }
+  // 11 Testphase
+  {
+    const sl = add('Testphase mit 10 Personen', 'Test und Fazit', 'Hier die Ergebnisse aus tester/auswertung.html zeigen oder eintragen.');
+    ['Jede Person bekommt eine Karte mit eigenem Link und QR-Code.', 'Eine Stunde lang ausprobieren – ein Zähler zeigt die Zeit.',
+      'Bewertung in der App: Sterne, Lob, Kritik, Fehler.', 'Auswertung: Durchschnitt, Verteilung, alle Kommentare.'].forEach((txt, i) => {
+      const y = 1.75 + i * 1.1;
+      sl.addShape(pres.shapes.OVAL, { x: 0.97, y, w: 0.6, h: 0.6, fill: { color: RED }, line: { color: RED } });
+      T(sl, String(i + 1), { x: 0.97, y, w: 0.6, h: 0.6, fontSize: 18, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' });
+      T(sl, txt, { x: 1.85, y: y - 0.1, w: 4.8, h: 0.85, fontSize: 18, valign: 'middle' });
+    });
+    box(sl, 7.2, 1.65, 5.15, 4.3);
+    T(sl, 'Ergebnisse', { x: 7.55, y: 1.95, w: 4.5, h: 0.5, fontSize: 21, bold: true, color: INK });
+    T(sl, 'Durchschnitt: … von 5 Sternen\nWürden weiter benutzen: … %\nGefundene Fehler: …\n\n(aus tester/auswertung.html eintragen)',
+      { x: 7.55, y: 2.6, w: 4.5, h: 3.1, fontSize: 17, paraSpaceAfter: 6 });
+  }
+  // 12 Fazit
+  {
+    const sl = add('Fazit und Ausblick', null, 'Was ich gelernt habe und wie es weitergeht.');
+    [['Gelernt', ['eine komplette App planen, bauen und veröffentlichen', 'Datenschutz und Barrierefreiheit von Anfang an mitdenken', 'mit Tests und echten Nutzern prüfen']],
+      ['Nächste Schritte', ['Rückmeldungen der Testphase umsetzen', 'mehr Beispiel-Stapel für Fächer', 'mit der Klasse ausprobieren']]].forEach(([h, list], c) => {
+      const x = 0.97 + c * 5.85;
+      box(sl, x, 1.65, 5.55, 4.3);
+      T(sl, h, { x: x + 0.35, y: 1.95, w: 4.9, h: 0.5, fontSize: 21, bold: true, color: RED });
+      T(sl, list.map((li, i) => ({ text: li, options: { bullet: true, breakLine: i < list.length - 1 } })),
+        { x: x + 0.35, y: 2.65, w: 4.9, h: 3.0, fontSize: 18, paraSpaceAfter: 10 });
+    });
+  }
+  // 13 Danke
+  {
+    const sl = add('Danke!', null, 'Fragen? Wer möchte, kann die App gleich über den QR-Code ausprobieren.');
+    sl.addImage({ data: QR_PNG, x: 0.97, y: 1.8, w: 3.6, h: 3.6, altText: 'QR-Code zur App' });
+    T(sl, 'Jetzt ausprobieren:', { x: 5.2, y: 2.3, w: 7, h: 0.6, fontSize: 23 });
+    T(sl, 'lernwerk-app.github.io/lernwerk', { x: 5.2, y: 3.0, w: 7.5, h: 0.7, fontSize: 26, bold: true, color: RED, fontFace: 'Courier New',
+      hyperlink: { url: APP_URL } });
+    T(sl, `${WHO.name} · ${WHO.school}`, { x: 5.2, y: 4.4, w: 7.5, h: 0.6, fontSize: 16, color: INK3 });
+  }
+  const pptxFile = path.join(OUT, 'praesentation.pptx');
+  await pres.writeFile({ fileName: pptxFile });
+  // Ordner-Einträge aus dem ZIP entfernen (sonst Probleme beim Öffnen über Cloud-Dienste)
+  try { execFileSync('zip', ['-dq', pptxFile, '*/']); } catch { /* keine Ordner-Einträge */ }
+  console.log('fertig: material/praesentation.pptx');
 }
 await browser.close();
