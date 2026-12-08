@@ -90,6 +90,11 @@ Testnummer, Startzeit und Entwurf liegen lokal unter dem eigenen Schlüssel `ler
 Die Karten zum Ausdrucken (QR-Code, Link, Anleitung, dazu eine Liste zum Abhaken) liegen in
 `tester/tester-karten.pdf`. Neu erzeugen: `node tester/make_cards.mjs`.
 
+Zum Auswerten: `tester/auswertung.html` öffnen (auch online unter `…/lernwerk/tester/auswertung.html`) und den Text
+der Feedback-Mails einfügen. Die Seite zeigt Durchschnitt, Verteilung der Sterne, „weiter benutzen“, alle Kommentare
+(Verbesserungen und Fehler zum Abhaken) und eine Tabelle. „Zusammenfassung kopieren“ liefert einen Text für die
+Halbjahresarbeit, „Drucken / als PDF“ eine Seite zum Abgeben. Die Daten bleiben lokal (Schlüssel `lernwerk-auswertung`).
+
 ## Datenschutz
 
 - Keine Anfragen an fremde Server (auch die Schrift liegt lokal).

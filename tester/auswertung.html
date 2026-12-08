@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LernWerk – Auswertung der Testphase</title>
+<style>
+@font-face { font-family: 'Syne'; src: url(../fonts/syne-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  --red: #E2001A; --red-text: #D10018; --red-soft: rgba(226, 0, 26, .08);
+  --ink: #1C1B1A; --ink-2: #45413C; --ink-3: #6B6660;
+  --bg: #F7F5F2; --card: #fff; --line: #E6E1DB; --track: #F0ECE7;
+  --display: 'Syne', system-ui, sans-serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 var(--sans); }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font: 700 clamp(1.7rem, 4vw, 2.4rem)/1.15 var(--display); margin: 0 0 6px; }
+h1 span { color: var(--red); }
+h2 { font: 700 1.15rem var(--display); margin: 0 0 12px; }
+.lead { color: var(--ink-2); margin: 0 0 24px; max-width: 64ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+label { font-weight: 600; display: block; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 150px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: .92rem/1.45 ui-monospace, 'DejaVu Sans Mono', monospace; color: var(--ink); resize: vertical; }
+.hint { color: var(--ink-3); font-size: .88rem; margin: 6px 0 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+button { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 .95rem var(--sans); cursor: pointer; }
+button:hover { border-color: var(--ink-3); }
+button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+button.primary:hover { background: #B80015; }
+button.link { border: 0; background: none; color: var(--red-text); padding: 0 6px; min-width: 44px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.msg { min-height: 1.4em; margin: 10px 0 0; font-size: .92rem; color: var(--ink-2); }
+.msg.bad { color: var(--red-text); font-weight: 600; }
+.demo { background: #FFF6D6; border: 1px solid #EBD58A; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.tile .k { color: var(--ink-3); font-size: .85rem; font-weight: 600; }
+.tile .v { font: 700 2.2rem/1.1 var(--display); margin-top: 4px; }
+.tile .v small { font: 600 .95rem var(--sans); color: var(--ink-3); margin-left: 4px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.charts .card { margin-bottom: 0; }
+.sub { color: var(--ink-3); font-size: .88rem; margin: -8px 0 14px; }
+/* Balken: eine Reihe = Name | Balken | Zahl */
+.bars { display: grid; grid-template-columns: max-content 1fr 2.5em; gap: 10px 12px; align-items: center; }
+.bar-label { font-size: .92rem; color: var(--ink-2); white-space: nowrap; }
+.bar-track { height: 18px; position: relative; cursor: default; border-radius: 0 4px 4px 0; }
+.bar-track::before { content: ''; position: absolute; inset: 0; border-left: 1px solid var(--line); }
+.bar { height: 18px; background: var(--red); border-radius: 0 4px 4px 0; min-width: 0; }
+.bar-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; z-index: 10; }
+.tip strong { margin-right: 4px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; margin-top: 16px; }
+.cols .card { margin-bottom: 0; }
+ul.notes { list-style: none; margin: 0; padding: 0; }
+ul.notes li { border-top: 1px solid var(--line); padding: 10px 0; display: flex; gap: 10px; align-items: flex-start; }
+ul.notes li:first-child { border-top: 0; }
+.who { flex: none; font-size: .78rem; font-weight: 700; color: var(--red-text); background: var(--red-soft); border-radius: 10px; padding: 2px 8px; margin-top: 2px; }
+.note-text { white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+.done .note-text { text-decoration: line-through; color: var(--ink-3); }
+.check { position: relative; display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -10px -8px -10px 0; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--red); }
+.empty { color: var(--ink-3); font-style: italic; margin: 0; }
+.table-wrap { overflow-x: auto; position: relative; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th { text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); padding: 8px; border-bottom: 2px solid var(--ink); }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.num { font-variant-numeric: tabular-nums; }
+.stars { color: var(--red); letter-spacing: 1px; white-space: nowrap; }
+.foot { color: var(--ink-3); font-size: .85rem; margin-top: 24px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+@media print {
+  body { background: #fff; }
+  main { padding: 0; max-width: none; }
+  .no-print, .demo button, td:last-child, th:last-child, .check { display: none !important; }
+  .card, .tile { break-inside: avoid; border-color: #ccc; }
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Auswertung der Testphase <span>LernWerk</span></h1>
+  <p class="lead">Füge hier die Feedback-Mails deiner Tester ein. Die Seite rechnet Bewertung und Antworten zusammen
+    und sammelt alle Kommentare. Alles bleibt in diesem Browser – nichts wird verschickt.</p>
+
+  <section class="card no-print" aria-labelledby="inTitle">
+    <h2 id="inTitle">Mails einfügen</h2>
+    <label for="input">Text einer oder mehrerer Feedback-Mails</label>
+    <textarea id="input" spellcheck="false" placeholder="Tester: 07&#10;Bewertung: 4 von 5 Sternen&#10;Weiter benutzen: Ja&#10;…"></textarea>
+    <p class="hint">Einfach den ganzen Mail-Text kopieren, auch mehrere hintereinander. Kommt von einer Nummer
+      eine neue Mail, ersetzt sie die alte.</p>
+    <div class="row">
+      <button class="primary" id="add">Übernehmen</button>
+      <button id="demo">Beispiel ansehen</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <div id="out"></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <p class="foot">LernWerk · Halbjahresarbeit · Diese Seite speichert die eingefügten Rückmeldungen nur lokal
+    (Schlüssel „lernwerk-auswertung“). „Alles löschen“ entfernt sie wieder.</p>
+</main>
+
+<script src="auswertung.js"></script>
+<script>
+// Seite der Auswertung. Daten kommen nur aus dem eingefügten Text und aus localStorage.
+const KEY = 'lernwerk-auswertung';
+const TESTER = 10; // so viele Karten wurden verteilt
+let list = load();
+let demo = null; // Beispieldaten: nur angezeigt, nie gespeichert
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function load() {
+  try { return cleanList(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return []; }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { say('Speichern hat nicht geklappt.', true); }
+}
+function say(text, bad) {
+  const m = document.getElementById('msg');
+  m.textContent = text;
+  m.className = 'msg' + (bad ? ' bad' : '');
+}
+function current() { return demo || list; }
+function starStr(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
+const AGAIN_TXT = { yes: 'Ja', maybe: 'Vielleicht', no: 'Nein', '': '–' };
+
+// Balkendiagramm aus Zeilen [Name, Anzahl]; Tooltip-Text kommt in data-Attribute (escaped)
+function bars(rows, total, unit) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return '<div class="bars">' + rows.map(([name, v]) => {
+    const pct = total ? Math.round(v / total * 100) : 0;
+    const tip = `${v} ${v === 1 ? unit[0] : unit[1]} · ${pct} %`;
+    return `<span class="bar-label">${esc(name)}</span>
+      <div class="bar-track" tabindex="0" data-tip-v="${esc(tip)}" data-tip-k="${esc(name)}" aria-label="${esc(name + ': ' + tip)}">
+        <div class="bar" style="width:${v / max * 100}%"></div></div>
+      <span class="bar-val" aria-hidden="true">${v}</span>`;
+  }).join('') + '</div>';
+}
+
+function notes(key, title, checkable) {
+  const rows = current().filter(it => it[key]);
+  const items = rows.map(it => {
+    const done = checkable && it.done && it.done[key];
+    const box = checkable ? `<label class="check"><span class="sr">Erledigt: Tester ${esc(it.code)}</span>
+      <input type="checkbox" data-done="${esc(key)}" data-code="${esc(it.code)}"${done ? ' checked' : ''}></label>` : '';
+    return `<li class="${done ? 'done' : ''}"><span class="who">${esc(it.code)}</span>
+      <span class="note-text">${esc(it[key])}</span>${box}</li>`;
+  }).join('');
+  return `<section class="card" aria-label="${esc(title)}"><h2>${esc(title)} <small style="color:var(--ink-3);font:600 .9rem var(--sans)">${rows.length}</small></h2>
+    ${rows.length ? `<ul class="notes">${items}</ul>` : '<p class="empty">Noch nichts.</p>'}
+    ${checkable && rows.length ? '<p class="hint no-print">Hake ab, was du schon verbessert hast.</p>' : ''}</section>`;
+}
+
+function render() {
+  const out = document.getElementById('out');
+  const data = current();
+  if (!data.length) { out.innerHTML = ''; return; }
+  const s = feedbackStats(data);
+  const banner = demo ? `<div class="demo" role="note"><span><strong>Beispieldaten</strong> – erfunden, damit du siehst,
+    wie die Auswertung aussieht. Sie werden nicht gespeichert.</span><button id="demoOff">Beispiel schließen</button></div>` : '';
+  const table = data.map(it => `<tr>
+      <td><strong>${esc(it.code)}</strong></td><td>${esc(it.name || '–')}</td>
+      <td><span class="stars" aria-label="${it.stars} von 5 Sternen">${starStr(it.stars)}</span></td>
+      <td>${AGAIN_TXT[it.again]}</td><td class="num">${it.minutes == null ? '–' : it.minutes + ' min'}</td>
+      <td>${it.bugs ? 'ja' : '–'}</td>
+      <td>${demo ? '' : `<button class="link" data-del="${esc(it.code)}" aria-label="Rückmeldung von Tester ${esc(it.code)} entfernen">Entfernen</button>`}</td>
+    </tr>`).join('');
+
+  out.innerHTML = banner + `
+  <div class="tiles">
+    <div class="tile"><div class="k">Rückmeldungen</div><div class="v">${s.n}<small>von ${Math.max(TESTER, s.n)}</small></div></div>
+    <div class="tile"><div class="k">Durchschnittliche Bewertung</div><div class="v">${esc(String(s.avg).replace('.', ','))}<small>von 5 ★</small></div></div>
+    <div class="tile"><div class="k">Würden weiter benutzen</div><div class="v">${s.yesPct} %<small>${s.again.yes} × „Ja“</small></div></div>
+    <div class="tile"><div class="k">Durchschnittliche Testzeit</div><div class="v">${s.avgMin == null ? '–' : s.avgMin}<small>Minuten</small></div></div>
+  </div>
+  <div class="charts">
+    <section class="card"><h2>Bewertungen</h2><p class="sub">Anzahl der Tester je Sternzahl</p>
+      ${bars([5, 4, 3, 2, 1].map(k => [starStr(k), s.stars[k - 1]]), s.n, ['Tester', 'Tester'])}</section>
+    <section class="card"><h2>Würdest du LernWerk weiter benutzen?</h2><p class="sub">Anzahl der Antworten</p>
+      ${bars([['Ja', s.again.yes], ['Vielleicht', s.again.maybe], ['Nein', s.again.no]].concat(s.again.none ? [['keine Angabe', s.again.none]] : []), s.n, ['Antwort', 'Antworten'])}</section>
+  </div>
+  <div class="cols">
+    ${notes('like', 'Das hat gefallen', false)}
+    ${notes('better', 'Das sollte besser werden', true)}
+    ${notes('bugs', 'Gefundene Fehler', true)}
+  </div>
+  <section class="card" style="margin-top:16px" aria-labelledby="tTitle"><h2 id="tTitle">Alle Tester</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Nr.</th><th scope="col">Name</th><th scope="col">Bewertung</th><th scope="col">Weiter benutzen</th><th scope="col">Testzeit</th><th scope="col">Fehler</th><th scope="col"><span class="sr">Aktion</span></th></tr></thead>
+      <tbody>${table}</tbody></table></div></section>
+  <div class="row no-print" style="margin-top:8px">
+    <button class="primary" id="copy">Zusammenfassung kopieren</button>
+    <button id="print">Drucken / als PDF</button>
+    ${demo ? '' : '<button id="clear">Alles löschen</button>'}
+  </div>`;
+}
+
+// Text in die Zwischenablage, mit Ausweichweg für ältere Browser
+function copy(text) {
+  const done = () => say('Zusammenfassung kopiert – du kannst sie in deine Arbeit einfügen.');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallback());
+  } else fallback();
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { say('Kopieren ging nicht.', true); }
+    ta.remove();
+  }
+}
+
+// Beispieldaten: Mails werden mit demselben Leser eingelesen wie echte
+function demoData() {
+  const m = (code, stars, again, min, like, better, bugs, name) =>
+    `Tester: ${code}${name ? ' (' + name + ')' : ''}\nBewertung: ${stars} von 5 Sternen\nWeiter benutzen: ${again}\nTestzeit: ${min} Minuten · App-Version 22\n\nDas hat gefallen:\n${like || '–'}\n\nDas sollte besser werden:\n${better || '–'}\n\nGefundene Fehler:\n${bugs || '–'}\n`;
+  return mergeFeedback([], parseFeedback([
+    m('01', 5, 'Ja', 60, 'Der Boss-Kampf macht richtig Spaß.', '', '', 'Beispiel A'),
+    m('02', 4, 'Ja', 55, 'Karten und Wiederholung sind übersichtlich.', 'Mehr Farben für die Fächer.', ''),
+    m('03', 4, 'Vielleicht', 42, 'Fokus-Timer', 'Erklärung beim ersten Start', 'Mindmap ruckelt auf meinem alten Handy.'),
+    m('05', 5, 'Ja', 60, 'Hefte zum Zeichnen!', '', ''),
+    m('06', 3, 'Vielleicht', 30, '', 'Schrift auf dem Handy etwas klein.', ''),
+    m('08', 4, 'Ja', 47, 'Dass alles ohne Konto geht.', 'Dunkler Modus noch dunkler', ''),
+    m('09', 2, 'Nein', 18, '', 'Zu viele Funktionen auf einmal.', 'Zurück-Knopf im Quiz reagiert nicht.')
+  ].join('\n')).items);
+}
+
+document.getElementById('add').addEventListener('click', () => {
+  const ta = document.getElementById('input');
+  const { items, skipped } = parseFeedback(ta.value);
+  if (!items.length) {
+    say(ta.value.trim() ? 'Keine Rückmeldung erkannt. Kopiere den Text ab „Tester: …“ mit.' : 'Füge zuerst den Text einer Mail ein.', true);
+    ta.focus();
+    return;
+  }
+  demo = null;
+  const before = new Set(list.map(it => it.code));
+  list = mergeFeedback(list, items);
+  save();
+  ta.value = '';
+  const neu = items.filter(it => !before.has(it.code)).length;
+  say(`${items.length} Rückmeldung${items.length === 1 ? '' : 'en'} übernommen (${neu} neu, ${items.length - neu} ersetzt).` +
+    (skipped ? ` ${skipped} Teil${skipped === 1 ? '' : 'e'} unvollständig, übersprungen.` : ''));
+  render();
+});
+document.getElementById('demo').addEventListener('click', () => { demo = demoData(); say('Beispiel wird angezeigt.'); render(); });
+
+document.getElementById('out').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'demoOff') { demo = null; say(''); render(); document.getElementById('demo').focus(); }
+  else if (b.id === 'copy') copy(summaryText(current()) + (demo ? '\n\n(Beispieldaten)' : ''));
+  else if (b.id === 'print') window.print();
+  else if (b.id === 'clear') {
+    if (!confirm('Alle eingefügten Rückmeldungen löschen?')) return;
+    list = []; save(); say('Alles gelöscht.'); render(); document.getElementById('input').focus();
+  } else if (b.dataset.del) {
+    list = list.filter(it => it.code !== b.dataset.del); save();
+    say(`Rückmeldung von Tester ${b.dataset.del} entfernt.`); render();
+  }
+});
+document.getElementById('out').addEventListener('change', e => {
+  const c = e.target.closest('input[data-done]');
+  if (!c) return;
+  const it = current().find(x => x.code === c.dataset.code);
+  if (!it) return;
+  it.done = it.done || {};
+  it.done[c.dataset.done] = c.checked;
+  c.closest('li').classList.toggle('done', c.checked);
+  if (!demo) save();
+});
+
+// Tooltip über den Balken (Maus und Tastatur); Inhalt nur per textContent
+const tip = document.getElementById('tip');
+function showTip(el, x, y) {
+  tip.textContent = '';
+  const strong = document.createElement('strong');
+  strong.textContent = el.dataset.tipV;
+  tip.append(strong, document.createTextNode(el.dataset.tipK));
+  tip.hidden = false;
+  const w = tip.offsetWidth;
+  tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2)) + 'px';
+  tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+}
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest && e.target.closest('.bar-track');
+  if (el) showTip(el, e.clientX, e.clientY); else if (!tip.hidden && document.activeElement?.closest?.('.bar-track') == null) tip.hidden = true;
+});
+document.addEventListener('focusin', e => {
+  const el = e.target.closest('.bar-track');
+  if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); } else tip.hidden = true;
+});
+document.addEventListener('focusout', () => { tip.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tip.hidden = true; });
+
+render();
+</script>
+</body>
+</html>
