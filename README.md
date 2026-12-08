@@ -67,6 +67,19 @@ Fragen und Antworten (`{"lernwerk":1,"deck":…,"cards":[{"q":…,"a":…}]}`), 
 (8 pro A4-Seite mit Kartennummer, Rückseite gespiegelt für beidseitigen Druck),
 Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinander) oder eine Liste.
 
+## Lückenkarten, Noten, Suche, Einführung
+
+- **Lückenkarten:** In die Frage `{{Wort}}` schreiben (oder Wort markieren und „Lücke“ tippen), z. B.
+  „Die Hauptstadt von Frankreich ist {{Paris}}.“ Vorne steht „[…]“, hinten ist das Wort markiert.
+  Die Antwort füllt sich selbst aus; Quiz, Boss-Kampf, Zeitrunde, Drucken und CSV funktionieren damit.
+- **Notenrechner** (im Tab „Prüfung“): Noten 1–6 je Fach, auch „2+“, „2-“, „2,5“. Schriftliche Noten zählen doppelt.
+  Zeigt den Schnitt je Fach, den Gesamtschnitt und „Was brauche ich?“ für einen Wunsch-Schnitt.
+  Gespeichert in `S.grades` (Datenformat Version 9, alte Daten werden automatisch übernommen).
+- **Suche über alles:** Lupe in der Seitenleiste oder `Strg + K`. Findet Karten, Notizen, Mindmaps, Hefte, Prüfungen,
+  Aufgaben, Epochen und Noten (auch ohne Akzente) und springt direkt dorthin.
+- **Einführung:** 4 kurze Schritte beim allerersten Start (nur ohne eigene Daten). Später wieder über
+  „Einstellungen & Daten → Einführung ansehen“. Gemerkt wird nur „schon gesehen“ (Schlüssel `lernwerk-intro`).
+
 ## Spiel-Elemente
 
 - **Maskottchen** auf „Heute“: wächst mit XP (Karten, Quiz, Aufgaben, Fokus-Minuten, Tagesziel,

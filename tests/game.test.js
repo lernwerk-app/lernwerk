@@ -5,7 +5,7 @@ const L = require('../logic.js');
 
 test('Alte Daten ohne Spiel-Felder bekommen Standardwerte', () => {
   const s = L.migrate({ cards: [{ q: 'a', a: 'b' }], tasks: [{ id: 't', t: 'x', done: true }, { id: 'u', t: 'y' }] }, '2026-12-07');
-  assert.equal(s.v, 8);
+  assert.equal(s.v, 9);
   assert.deepEqual(s.pet, { name: 'Lernie', kind: 0, xp: 0, on: true });
   assert.equal(s.snd, false);
   assert.deepEqual(s.rec, {});

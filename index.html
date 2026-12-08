@@ -95,7 +95,7 @@ svg { display: block; flex-shrink: 0; }
 /* ===== Seitenaufbau =====
    Großer Bildschirm: Seitenleiste links, Inhalt rechts.
    Kleiner Bildschirm: Seitenleiste wird zur Leiste oben (siehe @media unten). */
-.layout { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+.layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
 .content { min-width: 0; padding: 32px 40px 48px; }
 .inner { max-width: 960px; margin: 0 auto; }
 
@@ -126,7 +126,7 @@ svg { display: block; flex-shrink: 0; }
 .tab:hover { background: var(--soft); color: var(--text); }
 .tab[aria-selected="true"] { background: var(--red-soft); color: var(--red-text); font-weight: 650; }
 
-.tools { grid-area: tools; display: flex; gap: 8px; padding: 0 6px; }
+.tools { grid-area: tools; display: flex; gap: 4px; padding: 0; }
 
 /* ===== Seitenkopf ===== */
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
@@ -645,6 +645,61 @@ body.has-test .content { padding-bottom: 96px; }
 .fb [hidden] { display: none; }
 .fb .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .fb .fb-actions button { min-height: 44px; }
+/* Lückenkarten */
+.cloze-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 10px; }
+.cloze-row p { margin: 0; flex: 1 1 220px; }
+.cloze-row button { min-height: 44px; font-family: ui-monospace, monospace; }
+.cloze-gap { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--red); color: var(--red-text); text-align: center; font-weight: 700; }
+mark.cloze { background: var(--yellow-soft); color: inherit; border-radius: 4px; padding: 0 3px; font-weight: 700; }
+/* Noten */
+.grid.cols-3 { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.grade-sub h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.grade-list { list-style: none; margin: 12px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.grade-list li { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding-left: 10px; }
+.grade { font-weight: 700; font-variant-numeric: tabular-nums; }
+.grade small { font-size: .7rem; margin-left: 2px; color: var(--red-text); vertical-align: super; }
+.grade-list li:has(.w2) { border-color: var(--red); }
+.grade-list .del { min-width: 44px; min-height: 44px; }
+/* Suche */
+.gs-overlay { place-items: start center; padding-top: min(12vh, 90px); }
+.overlay .card.gs { max-width: 620px; text-align: left; padding: 12px; }
+.gs-top { display: flex; align-items: center; gap: 8px; }
+.gs-top input { flex: 1; min-height: 48px; font-size: 1.05rem; margin: 0; }
+.gs-icon { color: var(--muted); display: flex; padding-left: 4px; }
+.gs-msg { margin: 12px 6px 4px; }
+.gs-list { list-style: none; margin: 0; padding: 0; max-height: 55vh; overflow: auto; }
+.gs-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; text-align: left; background: none; border: 0;
+  border-radius: 10px; padding: 8px; color: var(--text); font-weight: 400; }
+.gs-item:hover, .gs-item:focus-visible { background: var(--soft); }
+.gs-item .item-title, .gs-item .item-sub { display: block; overflow-wrap: anywhere; }
+.gs-item .chip { flex: none; }
+.gs-key { margin: 8px 6px 2px; }
+@media (hover: none) { .gs-key { display: none; } }
+.gs-hit { animation: gsHit 2.2s ease-out; }
+@keyframes gsHit { 0%, 40% { box-shadow: 0 0 0 3px var(--red); } 100% { box-shadow: 0 0 0 3px transparent; } }
+/* Einführung: schwebende Karte unten, ohne Abdunkeln */
+.intro { position: fixed; z-index: 45; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(460px, calc(100vw - 24px));
+  background: var(--card); border: 2px solid var(--red); border-radius: 20px; padding: 20px 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, .25);
+  max-height: calc(100vh - 48px); overflow: auto; }
+body.has-test .intro { bottom: 96px; }
+.intro h2 { margin: 2px 0 6px; }
+.intro p { margin: 0; }
+.intro-art { display: flex; justify-content: center; margin-bottom: 6px; }
+.intro-icons { display: flex; gap: 8px; }
+.intro-step { text-align: center; }
+.intro-dots { display: flex; gap: 6px; justify-content: center; margin: 14px 0; }
+.intro-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.intro-dots i.on { background: var(--red); width: 22px; border-radius: 4px; }
+.intro-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.intro-btns button { min-height: 44px; }
+.tab.intro-hi { box-shadow: inset 0 0 0 2px var(--red); background: var(--red-soft); }
+/* Sehr schmale Handys: Knöpfe in eine eigene Zeile unter dem Logo (sonst passen sie nicht neben den Namen) */
+@media (max-width: 440px) {
+  .side { grid-template-areas: "brand" "tools" "nav"; grid-template-columns: 1fr; }
+  .tools { justify-content: space-between; }
+}
+.grade-top { align-items: start; }
+@media (prefers-reduced-motion: reduce) { .gs-hit { animation: none; outline: 3px solid var(--red); } }
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 70; }
 /* Fokus-Modus: immer dunkel und kontrastreich, egal welches Design */
 :root.zen-dark:not(.x) { --bg: #0D0D0F; --card: #17171A; --soft: #222226; --text: #F5F5F5; --muted: #BDBDC2; --line: #34343A; --focus: #FFEC00;
@@ -929,6 +984,24 @@ const T = {
     fbNeedStars: 'Bitte wähle zuerst 1 bis 5 Sterne.', fbCopied: 'Text kopiert – schick ihn an {m}.',
     fbThanks: 'Danke für dein Feedback! 💛', fbMailHint: 'Dein E-Mail-Programm öffnet sich mit dem fertigen Text – tippe dort auf „Senden“. Hat sich nichts geöffnet? Dann kopiere den Text und schick ihn an {m}.',
     fbClose: 'Schließen', fbTester: 'Tester {c}',
+    // Lückenkarten, Noten, Suche, Einführung
+    clozeHint: 'Tipp: {{Wort}} macht eine Lücke – die Antwort wird dann automatisch ausgefüllt.', clozeBtn: 'Lücke',
+    clozeBtnL: 'Markierten Text in der Frage zur Lücke machen', needAnswer: 'Bitte gib eine Antwort ein – oder mache in der Frage eine Lücke mit {{…}}.',
+    grTitle: 'Noten', grHint: 'Schriftliche Noten zählen doppelt. Auch 2+, 2- oder 2,5 gehen.', grSubject: 'Fach', grGrade: 'Note',
+    grPh: 'z. B. 2+ oder 2,5', grKind: 'Art', grWritten: 'Schriftlich (zählt doppelt)', grOral: 'Mündlich (zählt einfach)', grAdd: 'Note eintragen',
+    grBad: 'Bitte eine Note von 1 bis 6 eingeben (z. B. 2, 2+, 2- oder 2,5).', grNone: 'Noch keine Noten. Trag deine erste Note ein.',
+    grAvg: 'Schnitt', grAll: 'Gesamtschnitt', grCount: '{n} Noten', grCount1: '1 Note', grDel: 'Note {g} in {s} löschen', grW: 'schriftlich',
+    grCalc: 'Was brauche ich?', grCalcHint: 'Welche Note brauchst du in der nächsten Arbeit für deinen Wunsch-Schnitt?', grTarget: 'Wunsch-Schnitt',
+    grNext: 'Nächste Note', grNeedOk: 'Du brauchst höchstens eine {n}.', grNeedSafe: 'Das schaffst du mit jeder Note. 🎉',
+    grNeedNo: 'Mit nur einer Note geht das leider nicht mehr – aber jede gute Note bringt dich näher.',
+    gsTitle: 'Suchen', gsLabel: 'Alles durchsuchen', gsPh: 'Karten, Notizen, Hefte …', gsNone: 'Nichts gefunden.', gsShort: 'Gib mindestens 2 Buchstaben ein.',
+    gsCount: '{n} Treffer', gsCount1: '1 Treffer', gsKey: 'Tipp: Strg + K öffnet die Suche überall.',
+    gsK_card: 'Karte', gsK_note: 'Notiz', gsK_map: 'Mindmap', gsK_heft: 'Heft', gsK_kon: 'Konspekt', gsK_exam: 'Prüfung', gsK_task: 'Aufgabe', gsK_epoch: 'Epoche', gsK_grade: 'Noten',
+    in1T: 'Willkommen bei LernWerk!', in1X: 'Deine Lern-App für die Schule – ganz ohne Konto. Alles bleibt auf deinem Gerät. Hier ein kurzer Rundgang in 4 Schritten.',
+    in2T: 'Karten und Wiederholung', in2X: 'Schreib Karteikarten oder nimm einen Beispiel-Stapel. LernWerk fragt dich genau dann ab, wenn du kurz vor dem Vergessen bist. Dazu gibt es Quiz, Boss-Kampf und Zeitrunde.',
+    in3T: 'Notizen, Hefte und Mindmaps', in3X: 'Schreib Notizen (auch nach Cornell), zeichne in Heften mit Stift oder Finger und sammle Ideen in Mindmaps.',
+    in4T: 'Planen und dranbleiben', in4X: 'Trag Prüfungen, Aufgaben und Noten ein. Der Fokus-Timer hilft beim Lernen – und Lernie wächst mit jedem Lerntag. Mit 🔍 findest du alles wieder.',
+    inNext: 'Weiter', inBack: 'Zurück', inSkip: 'Überspringen', inStart: 'Los geht’s', inSample: 'Mit Beispiel-Karten starten', inStep: 'Schritt {i} von {n}', inAgain: 'Einführung ansehen',
     privacy: 'Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.'
   },
   en: {
@@ -1089,6 +1162,23 @@ const T = {
     fbNeedStars: 'Please choose 1 to 5 stars first.', fbCopied: 'Text copied – send it to {m}.',
     fbThanks: 'Thank you for your feedback! 💛', fbMailHint: 'Your email app opens with the finished text – tap “Send” there. Nothing opened? Copy the text and send it to {m}.',
     fbClose: 'Close', fbTester: 'Tester {c}',
+    clozeHint: 'Tip: {{word}} makes a gap – the answer is then filled in automatically.', clozeBtn: 'Gap',
+    clozeBtnL: 'Turn the selected text in the question into a gap', needAnswer: 'Please enter an answer – or make a gap in the question with {{…}}.',
+    grTitle: 'Grades', grHint: 'Written grades count double. 2+, 2- or 2.5 work too (German scale 1–6).', grSubject: 'Subject', grGrade: 'Grade',
+    grPh: 'e.g. 2+ or 2.5', grKind: 'Type', grWritten: 'Written (counts double)', grOral: 'Oral (counts once)', grAdd: 'Add grade',
+    grBad: 'Please enter a grade from 1 to 6 (e.g. 2, 2+, 2- or 2.5).', grNone: 'No grades yet. Add your first one.',
+    grAvg: 'Average', grAll: 'Overall average', grCount: '{n} grades', grCount1: '1 grade', grDel: 'Delete grade {g} in {s}', grW: 'written',
+    grCalc: 'What do I need?', grCalcHint: 'Which grade do you need in your next test to reach your target average?', grTarget: 'Target average',
+    grNext: 'Next grade', grNeedOk: 'You need {n} or better.', grNeedSafe: 'Any grade will do. 🎉',
+    grNeedNo: 'One grade alone can’t get you there any more – but every good grade brings you closer.',
+    gsTitle: 'Search', gsLabel: 'Search everything', gsPh: 'Cards, notes, notebooks …', gsNone: 'Nothing found.', gsShort: 'Type at least 2 letters.',
+    gsCount: '{n} results', gsCount1: '1 result', gsKey: 'Tip: Ctrl + K opens search anywhere.',
+    gsK_card: 'Card', gsK_note: 'Note', gsK_map: 'Mind map', gsK_heft: 'Notebook', gsK_kon: 'Notes page', gsK_exam: 'Exam', gsK_task: 'Task', gsK_epoch: 'Period', gsK_grade: 'Grades',
+    in1T: 'Welcome to LernWerk!', in1X: 'Your study app for school – no account needed. Everything stays on your device. Here is a short tour in 4 steps.',
+    in2T: 'Cards and review', in2X: 'Write flashcards or pick a sample deck. LernWerk asks you right before you would forget. There are also quizzes, boss fights and time rounds.',
+    in3T: 'Notes, notebooks and mind maps', in3X: 'Write notes (Cornell style too), draw in notebooks with a pen or finger and collect ideas in mind maps.',
+    in4T: 'Plan and keep going', in4X: 'Add exams, tasks and grades. The focus timer helps you study – and Lernie grows with every study day. Use 🔍 to find anything again.',
+    inNext: 'Next', inBack: 'Back', inSkip: 'Skip', inStart: 'Let’s go', inSample: 'Start with sample cards', inStep: 'Step {i} of {n}', inAgain: 'Show introduction',
     privacy: 'All data stays on this device. No account, no ads, no tracking.'
   },
   fr: {
@@ -1249,6 +1339,23 @@ const T = {
     fbNeedStars: 'Choisis d’abord 1 à 5 étoiles.', fbCopied: 'Texte copié – envoie-le à {m}.',
     fbThanks: 'Merci pour ton avis ! 💛', fbMailHint: 'Ton appli e-mail s’ouvre avec le texte prêt – appuie sur « Envoyer ». Rien ne s’est ouvert ? Copie le texte et envoie-le à {m}.',
     fbClose: 'Fermer', fbTester: 'Testeur {c}',
+    clozeHint: 'Astuce : {{mot}} crée un trou – la réponse est alors remplie automatiquement.', clozeBtn: 'Trou',
+    clozeBtnL: 'Transformer le texte sélectionné de la question en trou', needAnswer: 'Saisis une réponse – ou crée un trou dans la question avec {{…}}.',
+    grTitle: 'Notes scolaires', grHint: 'Les notes écrites comptent double. 2+, 2- ou 2,5 fonctionnent aussi (échelle allemande 1–6).', grSubject: 'Matière', grGrade: 'Note',
+    grPh: 'p. ex. 2+ ou 2,5', grKind: 'Type', grWritten: 'Écrit (compte double)', grOral: 'Oral (compte une fois)', grAdd: 'Ajouter la note',
+    grBad: 'Saisis une note de 1 à 6 (p. ex. 2, 2+, 2- ou 2,5).', grNone: 'Pas encore de notes. Ajoute ta première note.',
+    grAvg: 'Moyenne', grAll: 'Moyenne générale', grCount: '{n} notes', grCount1: '1 note', grDel: 'Supprimer la note {g} en {s}', grW: 'écrit',
+    grCalc: 'De quoi ai-je besoin ?', grCalcHint: 'Quelle note te faut-il au prochain devoir pour atteindre ta moyenne souhaitée ?', grTarget: 'Moyenne souhaitée',
+    grNext: 'Prochaine note', grNeedOk: 'Il te faut {n} ou mieux.', grNeedSafe: 'Ça passe avec n’importe quelle note. 🎉',
+    grNeedNo: 'Une seule note ne suffit plus – mais chaque bonne note te rapproche.',
+    gsTitle: 'Rechercher', gsLabel: 'Tout rechercher', gsPh: 'Cartes, notes, cahiers …', gsNone: 'Aucun résultat.', gsShort: 'Tape au moins 2 lettres.',
+    gsCount: '{n} résultats', gsCount1: '1 résultat', gsKey: 'Astuce : Ctrl + K ouvre la recherche partout.',
+    gsK_card: 'Carte', gsK_note: 'Note', gsK_map: 'Carte mentale', gsK_heft: 'Cahier', gsK_kon: 'Page de cours', gsK_exam: 'Examen', gsK_task: 'Tâche', gsK_epoch: 'Période', gsK_grade: 'Notes scolaires',
+    in1T: 'Bienvenue dans LernWerk !', in1X: 'Ton appli pour réviser – sans compte. Tout reste sur ton appareil. Voici une petite visite en 4 étapes.',
+    in2T: 'Cartes et révisions', in2X: 'Écris des fiches ou prends un paquet d’exemple. LernWerk t’interroge juste avant que tu oublies. Il y a aussi le quiz, le combat de boss et la course contre la montre.',
+    in3T: 'Notes, cahiers et cartes mentales', in3X: 'Prends des notes (aussi en Cornell), dessine dans des cahiers au stylet ou au doigt et rassemble tes idées dans des cartes mentales.',
+    in4T: 'Planifier et persévérer', in4X: 'Ajoute examens, tâches et notes. Le minuteur t’aide à te concentrer – et Lernie grandit chaque jour où tu révises. Avec 🔍 tu retrouves tout.',
+    inNext: 'Suivant', inBack: 'Retour', inSkip: 'Passer', inStart: 'C’est parti', inSample: 'Commencer avec des cartes d’exemple', inStep: 'Étape {i} sur {n}', inAgain: 'Revoir l’introduction',
     privacy: 'Toutes les données restent sur cet appareil. Pas de compte, pas de pub, pas de suivi.'
   }
 };
@@ -1271,7 +1378,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '22'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '23'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1337,6 +1444,15 @@ let printMode = 'both'; // 'both' = Vorder-/Rückseite, 'list' = nur Liste
 let deckIn = null;     // empfangener Stapel: { deck, cards } | { error: true } | { done: true, deck, c }
 // Kalender: angezeigter Monat (m: 0–11) und ausgewählter Tag
 let cal = { y: new Date().getFullYear(), m: new Date().getMonth(), sel: today() };
+// Suche über alles (Fenster). pendingEl: Funktion, die nach dem Neuzeichnen das Ziel liefert (Sprung zum Treffer)
+let gsOpen = false, gsQuery = '', gsReturn = null;
+let pendingEl = null;
+// Noten: halb ausgefülltes Formular (bleibt bei Fehlern stehen), Meldung, Rechner „Was brauche ich?“
+let gradeDraft = { sub: '', n: '', w: 2 }, gradeMsg = '';
+let gradeCalc = { sub: '', target: 2, w: 2 };
+// Einführung beim ersten Start: null = zu, sonst Schritt 0 … 3. Gemerkt wird nur „schon gesehen“ (eigener Schlüssel).
+let introStep = null;
+const INTRO_KEY = 'lernwerk-intro';
 
 function announce(msg) { // Meldung für Screenreader
   document.getElementById('live').textContent = msg;
@@ -1344,6 +1460,7 @@ function announce(msg) { // Meldung für Screenreader
 
 /* ---------- Icons (inline SVG, keine externe Bibliothek) ---------- */
 const ICONS = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   // Tabs
   today: '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',
   cards: '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>',
@@ -1516,9 +1633,11 @@ const VIEWS = {
         <form class="card" data-f="addCard">
           <h2>${t('newCard')}</h2>
           <div class="row">
-            <label>${t('question')}<input name="q" id="cardQ" required></label>
+            <label>${t('question')}<input name="q" id="cardQ" required aria-describedby="clozeHint"></label>
             <label>${t('answer')}<input name="a" required></label>
           </div>
+          <div class="cloze-row"><button type="button" class="ghost" data-cloze aria-label="${t('clozeBtnL')}" title="${t('clozeBtnL')}">{{ }} ${t('clozeBtn')}</button>
+            <p class="small muted" id="clozeHint">${esc(t('clozeHint'))}</p></div>
           <div class="row" style="margin-top:12px">
             <label>${t('deck')}<input name="deck" list="decklist" placeholder="${t('defDeck')}"></label>
             <label>${t('image')}<input name="img" type="file" accept="image/*"></label>
@@ -1719,7 +1838,8 @@ const VIEWS = {
           <button>${icon('plus')} ${t('add')}</button>
         </div>
       </form>
-      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('exam', t('noExams'))}</section>`;
+      <section class="card">${list ? `<ul class="list">${list}</ul>` : empty('exam', t('noExams'))}</section>
+      ${gradesHtml()}`;
   },
 
   plan() {
@@ -1970,7 +2090,7 @@ function cardListHtml() {
   const text = cardFilter.text.trim().toLowerCase();
   const shown = S.cards.filter(c =>
     (!cardFilter.deck || c.deck === cardFilter.deck) &&
-    (!text || (c.q + ' ' + c.a).toLowerCase().includes(text)));
+    (!text || (c.q.replace(/\{\{|\}\}/g, '') + ' ' + c.a).toLowerCase().includes(text))); // Lücken: ohne {{ }} suchen
   if (!shown.length) return `<li class="muted">${t('noMatch')}</li>`;
   return shown.map(c => (c.id === editId ? editRow(c) : cardRow(c))).join('');
 }
@@ -1978,7 +2098,7 @@ function cardListHtml() {
 function cardRow(c) {
   return `<li>
     ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">` : ''}
-    <div class="grow"><div class="item-title">${esc(c.q)}</div><div class="item-sub">${esc(c.a)}</div>
+    <div class="grow"><div class="item-title">${cardQHtml(c, true)}</div><div class="item-sub">${esc(c.a)}</div>
       ${c.expl !== null ? `<div class="item-sub small">${t('lastExpl', { p: Math.round(c.expl * 100) })}</div>` : ''}</div>
     ${c.points.length ? `<button class="ghost" data-a="explStart" data-kind="card" data-id="${c.id}"
        aria-label="${esc(t('explain') + ': ' + c.q)}">${icon('bulb')} ${t('explain')}</button>` : ''}
@@ -1996,9 +2116,10 @@ function editRow(c) {
   return `<li><form class="grow edit" data-f="saveCard" data-id="${c.id}">
     <div class="row">
       <label>${t('question')}<input name="q" id="editQ" value="${esc(c.q)}" required></label>
-      <label>${t('answer')}<input name="a" value="${esc(c.a)}" required></label>
+      <label>${t('answer')}<input name="a" value="${esc(c.a)}" ${hasCloze(c.q) ? 'disabled' : 'required'}></label>
       <label>${t('deck')}<input name="deck" list="decklist" value="${esc(c.deck)}"></label>
     </div>
+    <div class="cloze-row"><button type="button" class="ghost" data-cloze aria-label="${t('clozeBtnL')}" title="${t('clozeBtnL')}">{{ }} ${t('clozeBtn')}</button></div>
     <div class="row">
       <label>${t('image')}<input name="img" type="file" accept="image/*"></label>
       ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">
@@ -2616,7 +2737,7 @@ function explainView() {
   const isCard = explain.kind === 'card';
   const item = (isCard ? S.cards : S.notes).find(x => x.id === explain.id);
   if (!item) { explain = null; return VIEWS[tab](); } // wurde inzwischen gelöscht
-  const question = isCard ? item.q : (item.t || t('untitled'));
+  const question = isCard ? cardFront(item) : (item.t || t('untitled'));
   let bottom = '';
   if (explain.result) {
     // Ergebnis anzeigen
@@ -2675,7 +2796,7 @@ function studyView() {
     <section class="card flash" style="margin-top:16px">
       ${cardImg(card.id)}
       <p class="label">${t('question')}</p>
-      <p class="q">${esc(card.q)}</p>
+      <p class="q">${cardQHtml(card, study.shown)}</p>
       ${study.shown ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}
     </section>
     ${study.shown
@@ -2718,6 +2839,7 @@ function render() {
         </div>
         <nav class="tabs" role="tablist" aria-label="${t('nav')}">${tabs}</nav>
         <div class="tools">
+          <button class="ghost icon-btn" data-a="openSearch" id="searchBtn" aria-label="${t('gsTitle')}" title="${t('gsTitle')} (Ctrl + K)" aria-haspopup="dialog">${icon('search')}</button>
           <button class="ghost icon-btn" data-a="openSync" id="syncBtn" aria-label="${t('sync')}" title="${t('sync')}" aria-pressed="${tab === 'sync'}">${icon('sync')}</button>
           <button class="ghost icon-btn" data-a="snd" id="sndBtn" aria-label="${t('snd')}" title="${t('snd')}" aria-pressed="${S.snd}"><span aria-hidden="true">${S.snd ? '🔊' : '🔇'}</span></button>
           <button class="ghost icon-btn" data-a="theme" id="themeBtn" aria-label="${t('theme')}" title="${t('theme')}">${icon('theme')}</button>
@@ -2744,13 +2866,15 @@ function render() {
                 <label class="btn ghost file-label">${t('importC')}<input type="file" accept=".csv,text/csv,text/plain" data-c="importCSV"></label>
                 <label class="btn ghost file-label">${t('simp')}<input type="file" id="fd" accept=".json,application/json" data-c="importDeck"></label>
               </div>
+              <div class="row"><button class="ghost" data-a="introOpen" id="introAgain">${t('inAgain')}</button></div>
             </details>
             <p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="impressum.html" hreflang="de">${t('impressumLink')}</a> · <a href="datenschutz.html" hreflang="de">${t('privacyLink')}</a> · ${t('version')} ${APP_VERSION}</span></p>
           </footer>
         </div>
       </div>
     </div>
-    ${qrOpen ? qrOverlayHtml() : ''}`;
+    ${qrOpen ? qrOverlayHtml() : ''}${gsOpen ? searchHtml() : ''}${introStep !== null ? introHtml() : ''}`;
+  introMarkTabs();
 
   testBarRender(); // Testphase: Leiste in der richtigen Sprache
   if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
@@ -3282,7 +3406,7 @@ function bossView() {
       </div>
     </section>
     <section class="card flash">
-      ${card ? `<p class="label">${t('question')}</p><p class="q">${esc(card.q)}</p>
+      ${card ? `<p class="label">${t('question')}</p><p class="q">${cardQHtml(card, boss.shown)}</p>
       ${boss.shown ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}` : ''}
     </section>
     ${boss.shown
@@ -3412,7 +3536,7 @@ function sprintView() {
     </div>
     <div class="bar red" aria-hidden="true"><span id="sprintBar" style="width:${left / SPRINT_SEC * 100}%;transition:none"></span></div>
     <section class="card flash" style="margin-top:16px">
-      <p class="label">${t('question')}</p><p class="q">${card ? esc(card.q) : ''}</p>
+      <p class="label">${t('question')}</p><p class="q">${card ? cardQHtml(card, sprint.shown) : ''}</p>
       ${sprint.shown && card ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}
     </section>
     ${sprint.shown
@@ -3570,7 +3694,7 @@ function printHtml(d, mode) {
   if (mode === 'list') {
     return `<div class="pr-list"><h1>${name}</h1><p class="pr-sub">${t('scount', { n: cards.length })} · LernWerk</p><table>
       <thead><tr><th>#</th><th>${t('pq')}</th><th>${t('pa')}</th></tr></thead>
-      <tbody>${cards.map(c => `<tr><td class="n">${c.n}</td><td class="q">${esc(c.q)}</td><td>${esc(c.a)}</td></tr>`).join('')}</tbody></table></div>`;
+      <tbody>${cards.map(c => `<tr><td class="n">${c.n}</td><td class="q">${esc(cardFront(c))}</td><td>${esc(c.a)}</td></tr>`).join('')}</tbody></table></div>`;
   }
   // Eine Karte (Vorder- oder Rückseite). cls: l/t = Schnittlinie links/oben nötig (Nachbar fehlt)
   const cell = (c, side, cls = '') => (c === null ? '<div class="pr-cell empty"></div>'
@@ -3820,6 +3944,24 @@ const A = {
     alert(t('toCardsDone', { n: fresh.length }));
   },
   delNote(el) { S.notes = S.notes.filter(n => n.id !== el.dataset.id); },
+  delGrade(el) { S.grades = S.grades.filter(g => g.id !== el.dataset.id); focusAfter('grN'); },
+  openSearch() { if (!gsOpen) gsReturn = document.activeElement && document.activeElement.id; gsOpen = true; focusAfter('gsInput'); },
+  gsClose() { gsOpen = false; focusAfter(gsReturn || 'searchBtn'); },
+  gsGo(el) { gsOpen = false; searchJump(el.dataset.kind, el.dataset.id); },
+  introOpen() { introStep = 0; focusAfter('introNext'); },
+  introNext() { introStep = Math.min(INTRO_STEPS.length - 1, introStep + 1); focusAfter('introNext'); },
+  introBack() { introStep = Math.max(0, introStep - 1); focusAfter(introStep ? 'introBack' : 'introNext'); },
+  introClose() { introDone(); focusAfter('tab-' + tab); },
+  introSample() {
+    introDone();
+    sampleIdx = 0;
+    const deck = SAMPLE_DECKS[0];
+    onlyNew(S.cards, deck.cards.map(([q, a]) => ({ q, a, deck: deck.name })))
+      .forEach(c => S.cards.push({ id: uid(), ...c, box: 0, due: today(), img: '', points: [], expl: null }));
+    goTab('cards');
+    toast(t('imported', { n: deck.cards.length }));
+    focusAfter('tab-cards');
+  },
   delExam(el) { S.exams = S.exams.filter(e => e.id !== el.dataset.id); },
   delTask(el) { S.tasks = S.tasks.filter(x => x.id !== el.dataset.id); },
   delEpoch(el) { S.epochen = S.epochen.filter(ep => ep.id !== el.dataset.id); },
@@ -4023,7 +4165,8 @@ const FORMS = {
   // async: das Verkleinern des Bildes dauert einen Moment
   async addCard(f) {
     const img = await imageFrom(f);
-    S.cards.push({ id: uid(), q: f.get('q').trim(), a: f.get('a').trim(),
+    const q = f.get('q').trim();
+    S.cards.push({ id: uid(), q, a: hasCloze(q) ? clozeAnswer(q) : (f.get('a') || '').trim(),
       deck: f.get('deck').trim() || t('defDeck'), box: 0, due: today(), img,
       points: parsePoints(f.get('points')), expl: null });
     focusAfter('cardQ'); // gleich die nächste Karte eintippen
@@ -4035,10 +4178,21 @@ const FORMS = {
     const newImg = await imageFrom(f);
     if (newImg) img = newImg;
     S.cards = S.cards.map(c => (c.id === id
-      ? { ...c, q: f.get('q').trim(), a: f.get('a').trim(), deck: f.get('deck').trim() || t('defDeck'), img,
+      ? { ...c, q: f.get('q').trim(), a: hasCloze(f.get('q')) ? clozeAnswer(f.get('q').trim()) : (f.get('a') || '').trim(), deck: f.get('deck').trim() || t('defDeck'), img,
           points: parsePoints(f.get('points')) }
       : c));
     editId = null;
+  },
+  addGrade(f) {
+    gradeDraft = { sub: f.get('sub').trim().slice(0, GRADE_SUB_MAX), n: f.get('n'), w: f.get('w') === '1' ? 1 : 2 };
+    const n = parseGrade(gradeDraft.n);
+    if (!gradeDraft.sub || n === null) { gradeMsg = t('grBad'); focusAfter(gradeDraft.sub ? 'grN' : 'grSub'); return; }
+    S.grades.push({ id: uid(), sub: gradeDraft.sub, n, w: gradeDraft.w });
+    gradeMsg = '';
+    if (!gradeCalc.sub) gradeCalc.sub = gradeDraft.sub;
+    gradeDraft = { sub: gradeDraft.sub, n: '', w: gradeDraft.w }; // Fach bleibt für die nächste Note stehen
+    announce(t('grAvg') + ' ' + gradeDraft.sub + ': ' + gradeNum(gradeAvg(S.grades.filter(g => g.sub === gradeDraft.sub))));
+    focusAfter('grN');
   },
   addExam(f) { S.exams.push({ id: uid(), t: f.get('t').trim(), d: f.get('d'), deck: f.get('deck') }); },
   addEpoch(f) {
@@ -4091,6 +4245,9 @@ const CHANGES = {
   mapSel(el) { mapId = el.value; selNode = null; linking = false; },
   mapTitle(el) { updateMap(m => ({ ...m, title: el.value.trim() })); },
   sampleSel(el) { sampleIdx = Number(el.value); },
+  grCalcSub(el) { gradeCalc.sub = el.value; },
+  grCalcTarget(el) { gradeCalc.target = Number(el.value) || 2; },
+  grCalcW(el) { gradeCalc.w = el.value === '1' ? 1 : 2; },
   tickPoint(el) { explain.ticked[Number(el.dataset.n)] = el.checked; },
   focusMin(el) {
     S.focusMin = Number(el.value);
@@ -4133,6 +4290,18 @@ function after() {
     if (el) el.focus();
     pendingFocus = null;
   }
+  if (pendingEl) {
+    const el = pendingEl();
+    pendingEl = null;
+    if (el) {
+      el.scrollIntoView({ block: 'center' });
+      if (!el.matches('a, button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1'); // Überschrift fokussierbar machen
+      el.focus({ preventScroll: true });
+      const box = el.closest('li, section, .card') || el;
+      box.classList.add('gs-hit');
+      setTimeout(() => box.classList.remove('gs-hit'), 2200);
+    }
+  }
 }
 
 document.addEventListener('click', e => {
@@ -4169,6 +4338,13 @@ document.addEventListener('input', e => {
   }
   // Erklär-Modus: Text nur merken (nicht neu zeichnen, sonst springt der Cursor)
   if (el.id === 'explText') { explain.text = el.value; return; }
+  // Suche über alles: nur die Trefferliste neu zeichnen
+  if (el.id === 'gsInput') { gsQuery = el.value; document.getElementById('gsResults').innerHTML = gsResultsHtml(); return; }
+  // Noten-Formular: Eingaben merken, damit nach einer Fehlermeldung nichts verloren ist
+  if (el.id === 'grSub') { gradeDraft.sub = el.value; return; }
+  if (el.id === 'grN') { gradeDraft.n = el.value; return; }
+  // Lückenkarte? Dann braucht das Antwort-Feld keine Eingabe
+  if (el.name === 'q' && el.form && el.form.elements.a) { clozeAnswerField(el.form); return; }
   // Kartensuche: nur die Liste neu zeichnen, damit das Suchfeld den Fokus behält
   if (el.id === 'cardSearch') {
     cardFilter.text = el.value;
@@ -4183,6 +4359,244 @@ document.addEventListener('input', e => {
   const field = FIELDS[el.dataset.i];
   if (field) note[field] = el.value;
   save();
+});
+
+/* =====================================================================
+   LÜCKENKARTEN, NOTEN, SUCHE, EINFÜHRUNG
+   ===================================================================== */
+// Frage einer Karte als HTML: Lücken als […] oder (aufgedeckt) hervorgehoben. Alles escaped.
+function cardQHtml(c, revealed) {
+  if (!hasCloze(c.q)) return esc(c.q);
+  return clozeParts(c.q).map(p => !p.gap ? esc(p.t)
+    : revealed ? `<mark class="cloze">${esc(p.t)}</mark>`
+    : `<span class="cloze-gap">${esc(CLOZE_GAP)}</span>`).join('');
+}
+// Antwort-Feld an die Frage anpassen: bei Lücken nicht nötig (wird automatisch gefüllt)
+function clozeAnswerField(form) {
+  const a = form.elements.a;
+  const cloze = hasCloze(form.elements.q.value);
+  a.required = !cloze;
+  a.disabled = cloze;
+  a.placeholder = cloze ? clozeAnswer(form.elements.q.value) : '';
+}
+// Knopf „Lücke“: markierten Text in {{ }} setzen (oder leere Lücke an der Schreibmarke)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cloze]');
+  if (!b) return;
+  const q = b.closest('form').elements.q;
+  const s0 = q.selectionStart ?? q.value.length, s1 = q.selectionEnd ?? q.value.length;
+  // Leerzeichen am Rand der Markierung bleiben außerhalb der Lücke („ Paris“ → „ {{Paris}}“)
+  const raw = q.value.slice(s0, s1);
+  const mid = raw.trim();
+  const before = raw.slice(0, raw.length - raw.trimStart().length), after = raw.slice(raw.trimEnd().length);
+  q.value = q.value.slice(0, s0) + before + '{{' + mid + '}}' + after + q.value.slice(s1);
+  q.focus();
+  const pos = mid ? s0 + raw.length + 4 : s0 + 2; // leer → Schreibmarke in die Lücke
+  q.setSelectionRange(pos, pos);
+  clozeAnswerField(q.form);
+});
+
+// Note anzeigen: 1,75 → „2+“, 2,25 → „2-“, 2,5 → „2,5“
+function gradeNum(n) { return n === null ? '–' : S.lang === 'en' ? String(n) : String(n).replace('.', ','); } // Englisch: Punkt, sonst Komma
+function gradeLabel(n) {
+  const r = n % 1;
+  if (Math.abs(r - 0.75) < 1e-9) return Math.round(n) + '+';
+  if (Math.abs(r - 0.25) < 1e-9) return Math.floor(n) + '-';
+  return gradeNum(n);
+}
+function gradeTone(avg) { return avg === null ? '' : avg <= 2.5 ? 't-green' : avg <= 3.5 ? 't-yellow' : 't-red'; }
+
+function gradesHtml() {
+  const st = gradeStats(S.grades);
+  const subs = [...new Set(st.subs.map(x => x.sub).concat(decks()))];
+  if (gradeCalc.sub && !st.subs.some(x => x.sub === gradeCalc.sub)) gradeCalc.sub = '';
+  const calcSub = gradeCalc.sub || (st.subs[0] && st.subs[0].sub) || '';
+  const form = `<form class="card" data-f="addGrade" novalidate>
+      <h2>${t('grTitle')}</h2>
+      <p class="small muted">${t('grHint')}</p>
+      <div class="row">
+        <label>${t('grSubject')}<input name="sub" id="grSub" list="grSubs" maxlength="${GRADE_SUB_MAX}" value="${esc(gradeDraft.sub)}" required autocomplete="off"></label>
+        <label>${t('grGrade')}<input name="n" id="grN" value="${esc(gradeDraft.n)}" placeholder="${t('grPh')}" inputmode="decimal" autocomplete="off" required
+          ${gradeMsg ? 'aria-invalid="true" aria-describedby="grMsg"' : ''}></label>
+        <label>${t('grKind')}<select name="w" id="grW">
+          <option value="2" ${gradeDraft.w === 2 ? 'selected' : ''}>${t('grWritten')}</option>
+          <option value="1" ${gradeDraft.w === 1 ? 'selected' : ''}>${t('grOral')}</option></select></label>
+        <button>${icon('plus')} ${t('grAdd')}</button>
+      </div>
+      ${gradeMsg ? `<p class="feedback bad" id="grMsg" role="alert" style="margin:12px 0 0">${esc(gradeMsg)}</p>` : ''}
+      <datalist id="grSubs">${subs.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    </form>`;
+  if (!st.subs.length) return form + `<section class="card">${empty('exam', t('grNone'))}</section>`;
+  const cards = st.subs.map(x => `
+    <section class="card grade-sub">
+      <div class="card-head"><h3>${esc(x.sub)}</h3>
+        <span class="chip ${gradeTone(x.avg)}" title="${t('grAvg')}"><span class="sr">${t('grAvg')}: </span>Ø ${gradeNum(x.avg)}</span></div>
+      <ul class="grade-list">${x.grades.map(g => `<li>
+        <span class="grade ${g.w === 2 ? 'w2' : ''}">${esc(gradeLabel(g.n))}${g.w === 2 ? `<small aria-hidden="true">×2</small><span class="sr"> (${t('grW')})</span>` : ''}</span>
+        <button class="del" data-a="delGrade" data-id="${esc(g.id)}" aria-label="${esc(t('grDel', { g: gradeLabel(g.n), s: x.sub }))}" title="${t('del')}">${icon('x')}</button></li>`).join('')}</ul>
+      <p class="small muted">${t(x.n === 1 ? 'grCount1' : 'grCount', { n: x.n })}</p>
+    </section>`).join('');
+  // Rechner „Was brauche ich?“
+  const list = S.grades.filter(g => g.sub === calcSub);
+  const r = neededGrade(list, gradeCalc.target, gradeCalc.w);
+  const msg = r.state === 'safe' ? t('grNeedSafe') : r.state === 'no' ? t('grNeedNo') : t('grNeedOk', { n: gradeNum(r.need) });
+  const targets = [];
+  for (let v = 10; v <= 45; v++) targets.push(v / 10);
+  const calc = `<section class="card">
+      <h2>${t('grCalc')}</h2>
+      <p class="small muted">${t('grCalcHint')}</p>
+      <div class="row">
+        <label>${t('grSubject')}<select data-c="grCalcSub" id="grCalcSub">${st.subs.map(x => `<option value="${esc(x.sub)}" ${x.sub === calcSub ? 'selected' : ''}>${esc(x.sub)} (Ø ${gradeNum(x.avg)})</option>`).join('')}</select></label>
+        <label>${t('grTarget')}<select data-c="grCalcTarget" id="grCalcTarget">${targets.map(v => `<option value="${v}" ${v === gradeCalc.target ? 'selected' : ''}>${gradeNum(v.toFixed(1))}</option>`).join('')}</select></label>
+        <label>${t('grNext')}<select data-c="grCalcW" id="grCalcW">
+          <option value="2" ${gradeCalc.w === 2 ? 'selected' : ''}>${t('grWritten')}</option>
+          <option value="1" ${gradeCalc.w === 1 ? 'selected' : ''}>${t('grOral')}</option></select></label>
+      </div>
+      <p class="feedback ${r.state === 'no' ? 'bad' : 'ok'}" role="status" style="margin:12px 0 0"><b>${esc(msg)}</b></p>
+    </section>`;
+  return `${form}
+    <div class="grid cols-2 grade-top">
+      ${stat('trophy', gradeTone(st.all).replace('t-', '') || 'blue', gradeNum(st.all), t('grAll'))}
+      ${calc}
+    </div>
+    <div class="grid cols-3 grade-grid">${cards}</div>`;
+}
+
+/* ----- Suche über alles ----- */
+function searchHtml() {
+  return `<div class="overlay gs-overlay" id="gsOverlay">
+    <div class="card gs" role="dialog" aria-modal="true" aria-labelledby="gsHead">
+      <div class="gs-top">
+        <h2 id="gsHead" class="sr">${t('gsTitle')}</h2>
+        <span class="gs-icon" aria-hidden="true">${icon('search')}</span>
+        <input type="search" id="gsInput" value="${esc(gsQuery)}" placeholder="${t('gsPh')}" aria-label="${t('gsLabel')}"
+          aria-describedby="gsCount" autocomplete="off" spellcheck="false">
+        <button class="ghost icon-btn" data-a="gsClose" id="gsClose" aria-label="${t('fbClose')}" title="${t('fbClose')}">${icon('x')}</button>
+      </div>
+      <div id="gsResults">${gsResultsHtml()}</div>
+      <p class="small muted gs-key">${t('gsKey')}</p>
+    </div></div>`;
+}
+function gsResultsHtml() {
+  if (fold(gsQuery).trim().length < 2) return `<p class="muted gs-msg" id="gsCount" role="status">${t('gsShort')}</p>`;
+  const hits = searchAll(S, gsQuery);
+  const count = `<p class="small muted gs-msg" id="gsCount" role="status">${hits.length ? t(hits.length === 1 ? 'gsCount1' : 'gsCount', { n: hits.length }) : t('gsNone')}</p>`;
+  return count + (hits.length ? `<ul class="gs-list">${hits.map(h => `<li>
+      <button class="gs-item" data-a="gsGo" data-kind="${h.kind}" data-id="${esc(h.id)}">
+        <span class="chip">${t('gsK_' + h.kind)}</span>
+        <span class="grow"><span class="item-title">${esc(h.title || t('untitled'))}</span>
+          ${h.sub ? `<span class="item-sub">${esc(h.sub)}</span>` : ''}</span>
+        ${h.d ? `<span class="small muted">${esc(niceDate(h.d, { day: 'numeric', month: 'short' }))}</span>` : ''}
+      </button></li>`).join('')}</ul>` : '');
+}
+// Tab wechseln wie setTab, aber ohne sofort neu zu zeichnen (das macht after())
+function goTab(k) {
+  tab = k;
+  explain = null;
+  if (sprint) { sprintStop(); sprint = null; }
+  study = null; boss = null; // Lernsitzung und Boss-Kampf enden, damit die Liste zu sehen ist
+  gameMsg = '';
+}
+// Element mit passendem data-id finden (ohne die id in einen CSS-Selektor zu schreiben)
+function byDataId(sel, id) { return [...document.querySelectorAll(sel)].find(x => x.dataset.id === id) || null; }
+function searchJump(kind, id) {
+  if (tab === 'hefte' && ink) { inkFlush(); ink = null; }
+  if (kind === 'card') {
+    goTab('cards');
+    const c = S.cards.find(x => x.id === id);
+    cardFilter = { text: c ? c.q.replace(/\{\{|\}\}/g, '') : '', deck: '' };
+    editId = null;
+    pendingEl = () => byDataId('#cardList [data-a="editCard"]', id) || document.getElementById('cardSearch');
+  } else if (kind === 'note') {
+    goTab('notes');
+    pendingEl = () => byDataId('[data-i="noteT"]', id);
+  } else if (kind === 'map') {
+    goTab('map'); mapId = id; selNode = null; linking = false;
+    pendingEl = () => document.getElementById('mapSel');
+  } else if (kind === 'heft') {
+    goTab('hefte'); heftId = id;
+    pendingEl = () => document.querySelector('main h1');
+  } else if (kind === 'kon') {
+    goTab('hefte');
+    const k = S.konspekte.find(x => x.id === id);
+    if (k) { heftId = k.heft; inkOpen(k.id); }
+  } else if (kind === 'exam') {
+    goTab('exam');
+    pendingEl = () => byDataId('[data-a="delExam"]', id);
+  } else if (kind === 'grade') {
+    goTab('exam');
+    gradeCalc.sub = id;
+    pendingEl = () => [...document.querySelectorAll('.grade-sub h3')].find(h => h.textContent === id) || null;
+  } else { // Aufgabe oder Epoche → Planer
+    goTab('plan');
+    pendingEl = () => byDataId(kind === 'task' ? '[data-c="toggleTask"]' : '[data-a="delEpoch"]', id);
+  }
+}
+// Strg+K / ⌘K öffnet die Suche überall; im Fenster: Esc schließt, Tab bleibt drin, Enter nimmt den ersten Treffer
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (gsOpen) { focusOn('gsInput'); return; }
+    if (zen || ink) return; // im Fokusmodus und beim Zeichnen nicht stören
+    A.openSearch(); after();
+    return;
+  }
+  if (!gsOpen) return;
+  if (e.key === 'Escape') { e.preventDefault(); A.gsClose(); after(); return; }
+  if (e.key === 'Enter' && e.target.id === 'gsInput') {
+    e.preventDefault();
+    const first = document.querySelector('#gsResults .gs-item');
+    if (first) first.click();
+    return;
+  }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { // Pfeiltasten durch die Treffer
+    const items = [document.getElementById('gsInput'), ...document.querySelectorAll('#gsResults .gs-item')];
+    const i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    items[Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const items = [...document.querySelectorAll('#gsOverlay input, #gsOverlay button')];
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+document.addEventListener('click', e => { if (gsOpen && e.target.id === 'gsOverlay') { A.gsClose(); after(); } });
+
+/* ----- Einführung (4 Schritte). Kein Abdunkeln: die passenden Tabs leuchten mit. ----- */
+const INTRO_TABS = { welcome: [], cards: ['cards', 'quiz'], write: ['notes', 'hefte', 'map'], plan: ['exam', 'plan', 'focus'] };
+function introHtml() {
+  const key = INTRO_STEPS[introStep];
+  const n = INTRO_STEPS.length, i = introStep + 1, last = i === n;
+  const art = key === 'welcome' ? petSvg(S.pet.kind, 1, 'happy', 84, '')
+    : `<div class="intro-icons" aria-hidden="true">${INTRO_TABS[key].map(k => `<span class="stat-icon t-red">${icon(k)}</span>`).join('')}</div>`;
+  return `<div class="intro" role="dialog" aria-modal="false" aria-labelledby="introT" aria-describedby="introX">
+    <div class="intro-art">${art}</div>
+    <p class="small muted intro-step">${t('inStep', { i, n })}</p>
+    <h2 id="introT">${t('in' + i + 'T')}</h2>
+    <p id="introX">${t('in' + i + 'X')}</p>
+    <div class="intro-dots" aria-hidden="true">${INTRO_STEPS.map((x, k) => `<i class="${k === introStep ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="intro-btns">
+      ${introStep ? `<button class="ghost" data-a="introBack" id="introBack">${t('inBack')}</button>` : `<button class="ghost" data-a="introClose" id="introSkip">${t('inSkip')}</button>`}
+      ${last ? (S.cards.length ? '' : `<button class="ghost" data-a="introSample" id="introSample">${t('inSample')}</button>`)
+        + `<button data-a="introClose" id="introNext">${t('inStart')}</button>`
+        : `<button data-a="introNext" id="introNext">${t('inNext')} ${icon('arrow')}</button>`}
+    </div>
+  </div>`;
+}
+function introMarkTabs() {
+  const on = introStep === null ? [] : INTRO_TABS[INTRO_STEPS[introStep]];
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('intro-hi', on.includes(b.dataset.t)));
+}
+function introDone() {
+  introStep = null;
+  try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) { /* egal: dann kommt die Einführung nächstes Mal wieder */ }
+}
+document.addEventListener('keydown', e => {
+  if (introStep !== null && e.key === 'Escape' && !gsOpen && !qrOpen) { e.preventDefault(); A.introClose(); after(); }
 });
 
 /* Fokusmodus ein/aus. Vollbild nur, wenn der Browser es kann (sonst geht es auch ohne). */
@@ -4706,6 +5120,10 @@ testLoad();    // … oder über einen Tester-Link („#test=07“)?
 testReceive();
 testBarRender();
 setInterval(testBarRender, 15000); // Restzeit alle 15 Sekunden neu
+// Einführung: nur beim allerersten Start ohne eigene Daten (und nicht, wenn gerade etwas empfangen wird)
+let introSeen = true;
+try { introSeen = !!localStorage.getItem(INTRO_KEY); } catch (e) { /* kein Speicher → keine Einführung */ }
+if (!introSeen && isFreshStart(S) && !syncIn && !deckIn) { introStep = 0; render(); focusOn('introNext'); }
 
 // Service Worker registrieren → App funktioniert offline und ist installierbar.
 // (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)

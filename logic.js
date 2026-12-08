@@ -94,7 +94,7 @@ function makeQuiz(allCards, rnd = Math.random) {
   return shuffle(cards, rnd).slice(0, 10).map(card => {
     const right = card.a.trim();
     const wrong = shuffle(answers.filter(a => a !== right), rnd).slice(0, 3);
-    return { id: card.id, q: card.q, a: right, options: shuffle([right, ...wrong], rnd) };
+    return { id: card.id, q: cardFront(card), a: right, options: shuffle([right, ...wrong], rnd) };
   });
 }
 
@@ -135,7 +135,7 @@ function cardsFromCSV(text, defaultDeck) {
   const head = (rows[0] && rows[0][0] || '').trim().toLowerCase();
   if (['frage', 'question'].includes(head)) rows.shift();
   return rows
-    .map(r => ({ q: (r[0] || '').trim(), a: (r[1] || '').trim(), deck: (r[2] || '').trim() || defaultDeck }))
+    .map(r => ({ q: (r[0] || '').trim(), a: (r[1] || '').trim() || clozeAnswer((r[0] || '').trim()), deck: (r[2] || '').trim() || defaultDeck }))
     .filter(c => c.q && c.a);
 }
 
@@ -505,7 +505,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 8, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel)
+    v: 9, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -560,7 +560,9 @@ function migrate(raw, todayIso) {
     inkFinger: d.inkFinger !== false, // mit dem Finger zeichnen? (aus, wenn ein Stift benutzt wird)
     log: d.log && typeof d.log === 'object' ? d.log : {},
     // Neu in Version 8: Spiel (Maskottchen, Ton, Rekorde, Fokus-Geräusche)
-    ...cleanGame(d)
+    ...cleanGame(d),
+    // Neu in Version 9: Noten für den Notenrechner. Fehlt das Feld (alte Daten), gibt es eine leere Liste.
+    grades: cleanGrades(d.grades)
   };
 }
 
@@ -891,9 +893,144 @@ function mailtoLink(mail) {
   return 'mailto:' + mail.to + '?subject=' + encodeURIComponent(mail.subject) + '&body=' + encodeURIComponent(mail.body);
 }
 
+/* ---------------------------------------------------------------------
+   Lückenkarten: "Die Hauptstadt von Frankreich ist {{Paris}}."
+   Vorne steht die Lücke, hinten der ganze Satz. Die Antwort (a) sind die Wörter in den Lücken.
+   --------------------------------------------------------------------- */
+const CLOZE_RE = /\{\{([^{}]+?)\}\}/g;
+const CLOZE_GAP = '[…]';
+
+function hasCloze(q) { return /\{\{[^{}]+?\}\}/.test(String(q || '')); }
+function clozeWords(q) { return [...String(q || '').matchAll(CLOZE_RE)].map(m => m[1].trim()).filter(Boolean); }
+function clozeAnswer(q) { return clozeWords(q).join(' · '); }
+// Vorderseite: Lücken statt Wörter
+function clozeFront(q) { return String(q || '').replace(CLOZE_RE, CLOZE_GAP); }
+// Satz in Stücke teilen: { t: Text, gap: war es eine Lücke? } – zum Hervorheben auf der Rückseite
+function clozeParts(q) {
+  const parts = [];
+  let last = 0;
+  const s = String(q || '');
+  for (const m of s.matchAll(CLOZE_RE)) {
+    if (m.index > last) parts.push({ t: s.slice(last, m.index), gap: false });
+    parts.push({ t: m[1], gap: true });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) parts.push({ t: s.slice(last), gap: false });
+  return parts;
+}
+// Was auf der Vorderseite einer Karte steht (normale Karte: einfach die Frage)
+function cardFront(c) { return hasCloze(c.q) ? clozeFront(c.q) : c.q; }
+
+/* ---------------------------------------------------------------------
+   Notenrechner (Noten 1–6, 1 = sehr gut). Schriftliche Noten zählen doppelt (w = 2).
+   --------------------------------------------------------------------- */
+const GRADE_SUB_MAX = 40;
+
+// "2", "2+", "2-", "2,5", "2.5", "2-3" → Zahl; Unsinn → null
+function parseGrade(text) {
+  const s = String(text || '').trim().replace(',', '.').replace(/\s+/g, '');
+  let m = /^([1-6])\s*([+-])$/.exec(s);
+  if (m) return clamp(Number(m[1]) + (m[2] === '+' ? -0.25 : 0.25), 1, 6);
+  m = /^([1-5])-([2-6])$/.exec(s); // "2-3" = zwischen 2 und 3
+  if (m && Number(m[2]) === Number(m[1]) + 1) return Number(m[1]) + 0.5;
+  if (!/^\d(\.\d{1,2})?$/.test(s)) return null;
+  const n = Number(s);
+  return n >= 1 && n <= 6 ? n : null;
+}
+
+function cleanGrades(x) {
+  return (Array.isArray(x) ? x : []).filter(g => g && typeof g === 'object').map(g => ({
+    id: typeof g.id === 'string' && g.id ? g.id : uid(),
+    sub: String(g.sub || '').trim().slice(0, GRADE_SUB_MAX),
+    n: Number(g.n),
+    w: g.w === 2 ? 2 : 1
+  })).filter(g => g.sub && Number.isFinite(g.n) && g.n >= 1 && g.n <= 6)
+    .map(g => ({ ...g, n: Math.round(g.n * 100) / 100 }));
+}
+
+// Gewichteter Durchschnitt, auf 2 Stellen gerundet (null, wenn keine Noten)
+function gradeAvg(list) {
+  const w = list.reduce((s, g) => s + g.w, 0);
+  if (!w) return null;
+  return Math.round(list.reduce((s, g) => s + g.n * g.w, 0) / w * 100) / 100;
+}
+
+// Pro Fach: Durchschnitt und Anzahl; dazu der Gesamtschnitt (Mittel der Fächer)
+function gradeStats(grades) {
+  const subs = [...new Set(grades.map(g => g.sub))].sort((a, b) => a.localeCompare(b, 'de'));
+  const list = subs.map(sub => {
+    const gs = grades.filter(g => g.sub === sub);
+    return { sub, avg: gradeAvg(gs), n: gs.length, grades: gs };
+  });
+  const all = list.length ? Math.round(list.reduce((s, x) => s + x.avg, 0) / list.length * 100) / 100 : null;
+  return { subs: list, all };
+}
+
+// Welche Note braucht man in der nächsten Arbeit (Gewicht w), damit der Schnitt höchstens "target" ist?
+// Ergebnis: { need, state }; state 'ok' = machbar, 'safe' = jede Note reicht, 'no' = nicht mehr zu schaffen
+function neededGrade(list, target, w) {
+  const sum = list.reduce((s, g) => s + g.n * g.w, 0);
+  const W = list.reduce((s, g) => s + g.w, 0);
+  const need = (target * (W + w) - sum) / w;
+  if (need >= 6) return { need: 6, state: 'safe' };
+  if (need < 1) return { need: Math.round(need * 100) / 100, state: 'no' };
+  return { need: Math.floor(need * 10 + 1e-9) / 10, state: 'ok' }; // abrunden: lieber etwas strenger
+}
+
+/* ---------------------------------------------------------------------
+   Suche über alles: Karten, Notizen, Mindmaps, Hefte, Prüfungen, Aufgaben, Epochen, Noten
+   --------------------------------------------------------------------- */
+// Klein, ohne Akzente: "Ärger" findet man mit "arger", "élève" mit "eleve"
+function fold(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+
+// Ausschnitt um die Fundstelle (ca. 80 Zeichen)
+function snippet(text, query, len = 80) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  const i = fold(s).indexOf(fold(query));
+  if (i < 0 || s.length <= len) return s.slice(0, len) + (s.length > len ? '…' : '');
+  const start = Math.max(0, i - Math.floor(len / 3));
+  return (start > 0 ? '…' : '') + s.slice(start, start + len) + (start + len < s.length ? '…' : '');
+}
+
+function searchAll(s, query, max = 30) {
+  const q = fold(query).trim();
+  if (q.length < 2) return [];
+  const words = q.split(/\s+/);
+  const hit = text => { const f = fold(text); return words.every(w => f.includes(w)); };
+  const out = [];
+  // text = wird durchsucht; shown = was als zweite Zeile erscheint (Standard: Ausschnitt aus text)
+  const add = (kind, id, title, text, extra = {}, shown = null) => {
+    if (hit(title + ' ' + text)) out.push({ kind, id, title: String(title || ''), sub: shown !== null ? shown : snippet(text, words[0]), ...extra });
+  };
+  s.cards.forEach(c => add('card', c.id, cardFront(c), c.a + ' ' + c.q.replace(CLOZE_RE, '$1'), { deck: c.deck }, snippet(c.a, words[0])));
+  s.notes.forEach(n => add('note', n.id, n.t, [n.x, n.cue, n.body, n.sum].join(' ')));
+  (s.maps || []).forEach(m => add('map', m.id, m.title, (m.nodes || []).map(x => x.text).join(' · ')));
+  (s.hefte || []).forEach(h => add('heft', h.id, h.name, ''));
+  (s.konspekte || []).forEach(k => {
+    const h = (s.hefte || []).find(x => x.id === k.heft);
+    add('kon', k.id, k.title, h ? h.name : '');
+  });
+  s.exams.forEach(e => add('exam', e.id, e.t, e.deck, { d: e.d }));
+  s.tasks.forEach(x => add('task', x.id, x.t, '', { d: x.d }));
+  s.epochen.forEach(ep => add('epoch', ep.id, ep.name, ep.deck, { d: ep.from }));
+  [...new Set((s.grades || []).map(g => g.sub))].forEach(sub => add('grade', sub, sub, ''));
+  return out.slice(0, max);
+}
+
+/* ---------------------------------------------------------------------
+   Einführung beim ersten Start: nur für neue Nutzer (noch keine eigenen Daten)
+   --------------------------------------------------------------------- */
+const INTRO_STEPS = ['welcome', 'cards', 'write', 'plan'];
+function isFreshStart(s) {
+  return !s.cards.length && !s.notes.length && !s.tasks.length && !s.exams.length &&
+    !s.epochen.length && !(s.maps || []).length && !(s.hefte || []).length && !Object.keys(s.log || {}).length;
+}
+
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
+    CLOZE_GAP, hasCloze, clozeWords, clozeAnswer, clozeFront, clozeParts, cardFront,
+    parseGrade, cleanGrades, gradeAvg, gradeStats, neededGrade, fold, snippet, searchAll, INTRO_STEPS, isFreshStart,
     TEST_MIN, FEEDBACK_MAIL, FB_MAX, parseTestHash, cleanTest, testLeft, testUsed, feedbackMail, mailtoLink,
     AMBIENTS, STREAK_MILESTONES, SPRINT_SEC, cleanGame, cleanPetName, levelXp, petLevel, petStage, lastActive, petMood, hashStr, bossLook, weakCards, bossPick, bossHit, bossHeal, sprintLeft, sprintNext, recordKey,
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,

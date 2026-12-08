@@ -22,6 +22,9 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
 
   await p.goto(URL);
   await shot('1-heute');
+  // Einführung beim ersten Start: sichtbar, Fokus darin, „Überspringen“ schließt sie für immer
+  console.log('Einführung:', await p.locator('.intro').isVisible(), '| Fokus:', await p.evaluate(() => document.activeElement.id));
+  await p.click('#introSkip');
 
   // Karten anlegen, eine davon mit HTML-Code (darf nicht ausgeführt werden)
   await p.click('#tab-cards');
@@ -136,7 +139,7 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   await p.fill('#cardQ', 'Was ist Photosynthese?'); await p.fill('input[name=a]', 'Licht → Zucker');
   await p.fill('input[name=deck]', 'Bio');
   await p.fill('form[data-f=addCard] textarea[name=points]', 'Licht\nCO2 und Wasser\nZucker und Sauerstoff');
-  await p.click('form[data-f=addCard] button');
+  await p.click('form[data-f=addCard] button:not([type=button])');
   await p.click('[data-a=explStart]');
   console.log('Fokus im Erklärfeld:', await p.evaluate(() => document.activeElement.id));
   await p.fill('#explText', 'Pflanzen machen aus Licht Energie');
