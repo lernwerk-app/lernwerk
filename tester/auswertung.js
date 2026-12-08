@@ -20,17 +20,24 @@ function awNormalize(text) {
     .join('\n');
 }
 
-// Einen Abschnitt lesen: alles nach "Titel:" bis zum nächsten bekannten Titel
-function awBlock(chunk, title) {
-  const start = chunk.indexOf(title + ':\n');
-  if (start < 0) return '';
-  let rest = chunk.slice(start + title.length + 2);
-  for (const [, other] of BLOCKS) {
-    const i = rest.indexOf('\n' + other + ':\n');
-    if (i >= 0) rest = rest.slice(0, i);
+// Abschnitte der Reihe nach lesen: jeder Titel wird erst NACH dem vorigen gesucht,
+// damit ein Titel im Text des Testers (z. B. bei „Fehler“) nichts durcheinanderbringt.
+function awBlocks(chunk) {
+  const pos = [];
+  let from = 0;
+  for (const [key, title] of BLOCKS) {
+    const i = chunk.indexOf(title + ':\n', from);
+    pos.push({ key, start: i < 0 ? -1 : i + title.length + 2, head: i });
+    if (i >= 0) from = i + title.length + 2;
   }
-  const v = rest.trim();
-  return v === '–' || v === '-' ? '' : v.slice(0, AW_MAX);
+  const out = {};
+  pos.forEach((p, k) => {
+    if (p.start < 0) { out[p.key] = ''; return; }
+    const next = pos.slice(k + 1).find(x => x.head >= 0);
+    const v = chunk.slice(p.start, next ? next.head : undefined).trim();
+    out[p.key] = v === '–' || v === '-' ? '' : v.slice(0, AW_MAX);
+  });
+  return out;
 }
 
 // Ganzen eingefügten Text lesen: Es dürfen mehrere Mails hintereinander stehen.
@@ -54,7 +61,7 @@ function parseFeedback(text) {
       minutes: time ? Number(time[1]) : null,
       version: time && time[2] ? time[2] : ''
     };
-    for (const [key, title] of BLOCKS) item[key] = awBlock(p, title);
+    Object.assign(item, awBlocks(p));
     items.push(item);
   }
   return { items, skipped };

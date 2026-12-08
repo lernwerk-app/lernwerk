@@ -108,6 +108,10 @@ der Feedback-Mails einfügen. Die Seite zeigt Durchschnitt, Verteilung der Stern
 (Verbesserungen und Fehler zum Abhaken) und eine Tabelle. „Zusammenfassung kopieren“ liefert einen Text für die
 Halbjahresarbeit, „Drucken / als PDF“ eine Seite zum Abgeben. Die Daten bleiben lokal (Schlüssel `lernwerk-auswertung`).
 
+## Materialien (Präsentation, Plakat, Qualitätsbericht, Fragebogen)
+
+Siehe `material/README.md`. Die PDFs liegen in `material/`.
+
 ## Datenschutz
 
 - Keine Anfragen an fremde Server (auch die Schrift liegt lokal).

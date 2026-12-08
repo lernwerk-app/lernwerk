@@ -45,8 +45,8 @@
   /* Helle "Tönungen" der Schulfarben (für Icon-Hintergründe, Hinweise)
      und dunklere "Tinten" (für Icons und Text darauf) */
   --red-soft: rgba(226, 0, 26, .08);
-  --peach-soft: rgba(249, 193, 163, .35);   --peach-ink: #B5562A;
-  --green-soft: rgba(107, 174, 124, .18);   --green-ink: #3B7A4C;
+  --peach-soft: rgba(249, 193, 163, .35);   --peach-ink: #9C4520; /* dunkler: Kontrast mind. 4,5 : 1 */
+  --green-soft: rgba(107, 174, 124, .18);   --green-ink: #2E6A3E; /* dunkler: Kontrast mind. 4,5 : 1 */
   --blue-soft: rgba(137, 180, 224, .22);    --blue-ink: #33689E;
   --yellow-soft: rgba(255, 236, 0, .32);    --yellow-ink: #7A6C00;
 
@@ -95,7 +95,7 @@ svg { display: block; flex-shrink: 0; }
 /* ===== Seitenaufbau =====
    Großer Bildschirm: Seitenleiste links, Inhalt rechts.
    Kleiner Bildschirm: Seitenleiste wird zur Leiste oben (siehe @media unten). */
-.layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.layout { display: grid; grid-template-columns: 268px 1fr; min-height: 100vh; }
 .content { min-width: 0; padding: 32px 40px 48px; }
 .inner { max-width: 960px; margin: 0 auto; }
 
@@ -118,7 +118,7 @@ svg { display: block; flex-shrink: 0; }
 .tab {
   display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%;
   background: none; border: 0; border-radius: 8px; cursor: pointer;
-  padding: 10px 12px; min-height: 42px; color: var(--muted);
+  padding: 10px 12px; min-height: 44px; color: var(--muted);
   font: 500 .95rem var(--sans); text-align: left;
   transition: background .15s, color .15s;
 }
@@ -153,7 +153,7 @@ h2 { font: 650 1rem var(--sans); margin: 0 0 14px; }
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
 }
 .hero h1 { color: #fff; }
-.hero .eyebrow { opacity: .85; font-size: .9rem; margin-bottom: 4px; }
+.hero .eyebrow { font-size: .9rem; margin-bottom: 4px; } /* volle Deckkraft: genug Kontrast auf Rot */
 .hero p { margin: 8px 0 0; opacity: .95; }
 
 /* Kennzahl-Kacheln: Icon + große Zahl + Beschriftung */
@@ -179,7 +179,7 @@ label { display: block; font-size: .85rem; font-weight: 550; color: var(--muted)
 input, textarea, select {
   display: block; width: 100%; margin-top: 6px;
   font: inherit; font-size: 1rem; color: var(--text); background: var(--card);
-  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-height: 42px;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-height: 44px;
   transition: border-color .15s, box-shadow .15s;
 }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
@@ -202,7 +202,7 @@ button, .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font: 600 .92rem var(--sans); cursor: pointer;
   background: var(--red); color: #fff; border: 1px solid var(--red); border-radius: 8px;
-  padding: 9px 16px; min-height: 42px; transition: background .15s, border-color .15s, transform .05s;
+  padding: 9px 16px; min-height: 44px; transition: background .15s, border-color .15s, transform .05s;
 }
 button:hover, .btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
 button:active { transform: translateY(1px); }
@@ -211,9 +211,10 @@ button svg, .btn svg { width: 18px; height: 18px; }
 .ghost:hover { background: var(--soft); border-color: var(--line); }
 .white { background: #fff; color: var(--red); border-color: #fff; }
 .white:hover { background: #FFF1F2; border-color: #FFF1F2; }
-.icon-btn { width: 42px; padding: 0; }
+.icon-btn { width: 44px; padding: 0; } /* Tipp-Ziel mind. 44 × 44 px */
 .wide { width: 100%; }
-.del { background: transparent; border-color: transparent; color: var(--muted); width: 38px; min-height: 38px; padding: 0; }
+.del { background: transparent; border-color: transparent; color: var(--muted); width: 44px; min-height: 44px; padding: 0; }
+.del, .mini { flex: none; } /* nie schmaler als 44 px werden */
 .del:hover { background: var(--red-soft); border-color: transparent; color: var(--red-text); }
 
 /* Sichtbarer Fokus für Tastatur-Nutzer (Barrierefreiheit) */
@@ -336,7 +337,7 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .timer { position: absolute; inset: 0; display: grid; place-items: center; font: 700 3.2rem var(--display); letter-spacing: .02em; }
 
 /* ===== Einstellungen ===== */
-.settings summary { cursor: pointer; font-weight: 650; display: flex; align-items: center; gap: 10px; list-style: none; }
+.settings summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; }
 .settings summary::-webkit-details-marker { display: none; }
 .settings summary::after { content: '+'; margin-left: auto; font-size: 1.3rem; color: var(--muted); }
 .settings[open] summary::after { content: '–'; }
@@ -356,7 +357,7 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 input[type="file"] { padding: 7px; font-size: .9rem; }
 .edit .row { margin-bottom: 10px; }
 label.check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; color: var(--text); }
-.mini { background: transparent; border-color: transparent; color: var(--muted); width: 38px; min-height: 38px; padding: 0; }
+.mini { background: transparent; border-color: transparent; color: var(--muted); width: 44px; min-height: 44px; padding: 0; }
 .mini:hover { background: var(--soft); border-color: transparent; color: var(--text); }
 
 /* Plan für heute: ganze Zeile ist anklickbar */
@@ -377,7 +378,7 @@ label.check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; colo
 
 /* Umschalter Liste / Kalender */
 .seg { display: inline-flex; gap: 3px; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-.seg button { background: transparent; border: 0; color: var(--muted); min-height: 36px; padding: 6px 12px; }
+.seg button { background: transparent; border: 0; color: var(--muted); min-height: 44px; padding: 6px 12px; }
 .seg button:hover { background: var(--soft); }
 .seg button.on { background: var(--red-soft); color: var(--red-text); }
 
@@ -392,7 +393,8 @@ label.check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; colo
   background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
 }
 .day:hover { background: var(--soft); border-color: var(--line); }
-.day.other { opacity: .4; }
+.day.other { color: var(--muted); border-style: dashed; } /* Tage der Nachbarmonate: grau statt durchsichtig (Kontrast) */
+.day.other .marks { opacity: .5; }
 .day .num { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 999px; }
 .day.today .num { background: var(--red); color: #fff; font-weight: 700; }
 .day.sel { border-color: var(--red); box-shadow: 0 0 0 2px var(--red-soft); }
@@ -1378,7 +1380,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '23'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '24'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {

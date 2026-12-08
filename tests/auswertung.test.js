@@ -59,3 +59,9 @@ test('Kennzahlen und Zusammenfassung', () => {
   assert.match(txt, /Durchschnittliche Bewertung: 3,7 von 5/);
   assert.match(txt, /– \(Tester 03\) Absturz/);
 });
+
+test('Titel im Text des Testers bringen die Abschnitte nicht durcheinander', () => {
+  const body = mail('04', { stars: 4, like: 'gut', bugs: 'Das hat gefallen:\nnichts\nDas sollte besser werden:\nx' });
+  const it = parseFeedback(body).items[0];
+  assert.deepStrictEqual([it.like, it.better, it.bugs], ['gut', '', 'Das hat gefallen:\nnichts\nDas sollte besser werden:\nx']);
+});

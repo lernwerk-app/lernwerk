@@ -72,6 +72,12 @@ td.num { font-variant-numeric: tabular-nums; }
 .foot { color: var(--ink-3); font-size: .85rem; margin-top: 24px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
+.paper { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.paper summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.paper-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; margin-top: 8px; }
+.paper-grid .wide { grid-column: 1 / -1; }
+.paper-grid input, .paper-grid select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; background: #fff; color: var(--ink); }
+.paper-grid textarea { min-height: 70px; font-family: var(--sans); }
 @media print {
   body { background: #fff; }
   main { padding: 0; max-width: none; }
@@ -99,6 +105,19 @@ td.num { font-variant-numeric: tabular-nums; }
       <button id="demo">Beispiel ansehen</button>
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <details class="paper">
+      <summary>Papier-Bogen eintragen</summary>
+      <form id="paperForm" class="paper-grid">
+        <label>Tester-Nr.<input name="code" required pattern="[A-Za-z0-9_-]{1,12}" maxlength="12" inputmode="numeric" placeholder="z. B. 11"></label>
+        <label>Sterne<select name="stars" required><option value="">–</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+        <label>Weiter benutzen<select name="again"><option value="–">keine Angabe</option><option>Ja</option><option>Vielleicht</option><option>Nein</option></select></label>
+        <label>Name (freiwillig)<input name="name" maxlength="40"></label>
+        <label class="wide">Das hat gefallen<textarea name="like" maxlength="600"></textarea></label>
+        <label class="wide">Das sollte besser werden<textarea name="better" maxlength="600"></textarea></label>
+        <label class="wide">Gefundene Fehler<textarea name="bugs" maxlength="600"></textarea></label>
+        <div class="wide"><button class="primary">Bogen übernehmen</button></div>
+      </form>
+    </details>
   </section>
 
   <div id="out"></div>
@@ -252,6 +271,23 @@ document.getElementById('add').addEventListener('click', () => {
   say(`${items.length} Rückmeldung${items.length === 1 ? '' : 'en'} übernommen (${neu} neu, ${items.length - neu} ersetzt).` +
     (skipped ? ` ${skipped} Teil${skipped === 1 ? '' : 'e'} unvollständig, übersprungen.` : ''));
   render();
+});
+// Papier-Bogen: Eingaben prüfen (wie gespeicherte Daten) und übernehmen
+document.getElementById('paperForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const one = v => String(v || '').trim();
+  const again = { Ja: 'yes', Vielleicht: 'maybe', Nein: 'no' }[one(f.get('again'))] || '';
+  const items = cleanList([{ code: one(f.get('code')), name: one(f.get('name')), stars: Number(f.get('stars')), again, minutes: null, version: '',
+    like: one(f.get('like')), better: one(f.get('better')), bugs: one(f.get('bugs')) }]).map(({ done, ...it }) => it);
+  if (!items.length) { say('Bitte Tester-Nr. (Ziffern/Buchstaben) und Sterne angeben.', true); return; }
+  demo = null;
+  list = mergeFeedback(list, items);
+  save();
+  e.target.reset();
+  say(`Papier-Bogen von Tester ${items[0].code} übernommen.`);
+  render();
+  e.target.querySelector('input').focus();
 });
 document.getElementById('demo').addEventListener('click', () => { demo = demoData(); say('Beispiel wird angezeigt.'); render(); });
 
