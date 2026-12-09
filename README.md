@@ -93,7 +93,7 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
 
 ## Testphase mit Feedback
 
-Für Test-Personen gibt es 10 eigene Links: `https://lernwerk-app.github.io/lernwerk/#test=01` bis `#test=10`.
+Für Test-Personen gibt es 10 eigene Links: `https://lernwerk-fwspf.de/#test=01` bis `#test=10`.
 Beim Öffnen startet eine Testzeit von 60 Minuten. Unten rechts zeigt eine Leiste die Restzeit und den Knopf
 „Jetzt bewerten“. Nach einer Stunde öffnet sich die Bewertung von selbst. Das Formular (Sterne, Lob, Verbesserungen,
 Fehler, „weiter benutzen?“, Name freiwillig) öffnet mit „Per E-Mail senden“ das E-Mail-Programm des Testers mit

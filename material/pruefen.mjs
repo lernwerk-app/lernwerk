@@ -127,7 +127,7 @@ const mf = JSON.parse(readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf
 r.manifest = { name: mf.name, display: mf.display, icons: (mf.icons || []).map(i => i.sizes), start: mf.start_url };
 // Inhalt der App-Datei: keine fremden Adressen für Skripte, Schriften, Stile?
 const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-r.net.srcExternal = [...html.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)/g)].map(m => m[1]).filter(u => !u.includes('lernwerk-app.github.io'));
+r.net.srcExternal = [...html.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)/g)].map(m => m[1]).filter(u => !u.includes('lernwerk-app.github.io') && !u.includes('lernwerk-fwspf.de'));
 r.net.fetchCalls = (html.match(/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket/g) || []).length;
 writeFileSync(path.join(OUT, 'pruefung.json'), JSON.stringify(r, null, 2));
 console.log(JSON.stringify({ tests: r.tests, a11yRuns: r.a11y.runs, violations: Object.values(r.a11y.violations).map(v => [v.id, v.impact, v.n, v.in.length]), small: r.targets.small.length, speed: r.speed, external: r.net.external.length, srcExternal: r.net.srcExternal, fetch: r.net.fetchCalls, storage: r.storage }, null, 1));

@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
 const { qrMatrix, qrSvg } = require('../qr.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'material');
-const APP_URL = 'https://lernwerk-app.github.io/lernwerk/';
+const APP_URL = 'https://lernwerk-fwspf.de/';
 const APP = pathToFileURL(path.join(ROOT, 'index.html')).href;
 
 // Angaben wie im Abspann des Videos
@@ -321,7 +321,7 @@ const FEATURES = [
   <div class="feat">${FEATURES.map(([t, d]) => `<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>
   <div class="bottom">
     <div class="qr">${QR}</div>
-    <div class="try"><b>Jetzt ausprobieren</b>QR-Code scannen oder öffnen:<br><code>lernwerk-app.github.io/lernwerk</code><br>Über „Zum Startbildschirm“ wie eine App installieren.</div>
+    <div class="try"><b>Jetzt ausprobieren</b>QR-Code scannen oder öffnen:<br><code>lernwerk-fwspf.de</code><br>Über „Zum Startbildschirm“ wie eine App installieren.</div>
     <div class="who"><div><b>${esc(WHO.name)}</b>, ${esc(WHO.klasse)}<br>Halbjahresarbeit · Betreuung: ${esc(WHO.teacher)}<br>${esc(WHO.school)}</div><img src="${LOGO}" alt=""></div>
   </div>
   </body></html>`;
@@ -383,7 +383,7 @@ const FEATURES = [
   S('', `<h2>Fazit und Ausblick</h2><div class="cols2">
     <div><b>Gelernt</b><ul><li>eine komplette App planen, bauen und veröffentlichen</li><li>Datenschutz und Barrierefreiheit von Anfang an mitdenken</li><li>mit Tests und echten Nutzern prüfen</li></ul></div>
     <div><b>Nächste Schritte</b><ul><li>Rückmeldungen der Testphase umsetzen</li><li>mehr Beispiel-Stapel für Fächer</li><li>mit der Klasse ausprobieren</li></ul></div></div>`);
-  S('end', `<h2>Danke!</h2><div class="endrow"><div class="qr">${QR}</div><div><p class="lead">Jetzt ausprobieren:</p><code>lernwerk-app.github.io/lernwerk</code>
+  S('end', `<h2>Danke!</h2><div class="endrow"><div class="qr">${QR}</div><div><p class="lead">Jetzt ausprobieren:</p><code>lernwerk-fwspf.de</code>
     <p class="who">${esc(WHO.name)} · ${esc(WHO.school)}</p></div></div>`);
 
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
@@ -635,7 +635,7 @@ const FEATURES = [
     const sl = add('Danke!', null, 'Fragen? Wer möchte, kann die App gleich über den QR-Code ausprobieren.');
     sl.addImage({ data: QR_PNG, x: 0.97, y: 1.8, w: 3.6, h: 3.6, altText: 'QR-Code zur App' });
     T(sl, 'Jetzt ausprobieren:', { x: 5.2, y: 2.3, w: 7, h: 0.6, fontSize: 23 });
-    T(sl, 'lernwerk-app.github.io/lernwerk', { x: 5.2, y: 3.0, w: 7.5, h: 0.7, fontSize: 26, bold: true, color: RED, fontFace: 'Courier New',
+    T(sl, 'lernwerk-fwspf.de', { x: 5.2, y: 3.0, w: 7.5, h: 0.7, fontSize: 26, bold: true, color: RED, fontFace: 'Courier New',
       hyperlink: { url: APP_URL } });
     T(sl, `${WHO.name} · ${WHO.school}`, { x: 5.2, y: 4.4, w: 7.5, h: 0.6, fontSize: 16, color: INK3 });
   }

@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const { qrMatrix, qrSvg } = require('../qr.js');
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-const BASE = 'https://lernwerk-app.github.io/lernwerk/';
+const BASE = 'https://lernwerk-fwspf.de/';
 const ANZAHL = 10;
 
 // Schrift einbetten, damit das PDF ohne Internet gleich aussieht
@@ -35,7 +35,7 @@ function karte(nr) {
     </div>
     <div class="right">
       <div class="qr">${qr}</div>
-      <div class="url">lernwerk-app.github.io<br>/lernwerk/#test=${nr}</div>
+      <div class="url">lernwerk-fwspf.de<br>/#test=${nr}</div>
     </div>
   </div>`;
 }

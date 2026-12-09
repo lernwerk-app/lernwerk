@@ -1380,7 +1380,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '24'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '25'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1413,7 +1413,7 @@ let syncIn = null;    // { id, n, parts: {nr: daten}, ts, data?, summary?, error
 let syncFrom = 'today'; // Tab, zu dem „Zurück“ führt
 const SYNC_KEY = 'lernwerk-transfer';
 // Adresse der App für die Links (beim Öffnen als Datei: die veröffentlichte Adresse)
-const APP_URL = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://lernwerk-app.github.io/lernwerk/';
+const APP_URL = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://lernwerk-fwspf.de/';
 // Hefte: welches Heft ist offen, welcher Konspekt wird bearbeitet (Inhalt kommt aus IndexedDB)
 let heftId = null;
 let pendingScrollPage = null; // nach „Seite hinzufügen“ zur neuen Seite scrollen
