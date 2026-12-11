@@ -477,6 +477,37 @@ const A6_CSS = `
   for (let i = 0; i < keys.length; i += 4) varPages.push(`<div class="page"><h1>Rücken-Motiv: <span>zur Auswahl</span></h1><div class="vars">${
     keys.slice(i, i + 4).map(k => shirt(back(.27, k), `${k}: ${BACKS[k][0]}`, 'b1')).join('')}</div></div>`);
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${varPages.join('')}</body></html>`, 'tshirt-varianten.pdf');
+
+  // Zusatz-Motive zum Rücken-Motiv E: alles einzeln ausschneiden und um das vorhandene Bild herum aufbügeln
+  const spinner = mm => `<svg width="${mm}mm" height="${mm}mm" viewBox="0 0 100 100">${[...Array(8)].map((_, i) => {
+    const a = i / 8 * Math.PI * 2 - Math.PI / 2, x = 50 + 36 * Math.cos(a), y = 50 + 36 * Math.sin(a);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6 + i * 0.9).toFixed(1)}" fill="#E2001A" opacity="${(0.25 + i * 0.1).toFixed(2)}"/>`; }).join('')}</svg>`;
+  const piece = (inner, cap) => `<div class="pc"><div class="art">${inner}</div><div class="cap">${cap}</div></div>`;
+  const XCSS = `${CSS}
+  .pc { border: .3mm dashed #B8B2AA; border-radius: 3mm; padding: 4mm 5mm 2mm; display: flex; flex-direction: column; align-items: center; }
+  .pc .art { flex: 1; display: flex; align-items: center; } .pc .cap { font-size: 2.8mm; color: var(--ink3); margin-top: 2mm; }
+  .mirror .pc .art { transform: scaleX(-1); }
+  .xwrap { display: flex; flex-direction: column; gap: 3.5mm; align-items: center; margin-top: 4mm; }
+  .xrow { display: flex; gap: 5mm; justify-content: center; align-items: stretch; }
+  .xword { font: 700 18mm/1 'Syne'; letter-spacing: 1.8mm; margin-right: -1.8mm; }
+  .xclaim { font: 700 10.5mm/1 'Syne'; }
+  .xlist { list-style: none; } .xlist li { font: 700 6.4mm/1.5 'Syne'; display: flex; gap: 3mm; align-items: center; }
+  .xlist li b { color: var(--red); width: 9mm; text-align: center; } .xlist li.wait { color: var(--ink3); }
+  .xlvl { display: flex; flex-direction: column; align-items: center; gap: 1mm; font: 700 9mm/1 'Syne'; color: var(--red); height: 100%; justify-content: center; }
+  .xlvl small { font-size: 6mm; color: var(--ink); }`;
+  const xpages = `<div class="page"><h1>Zusätze <span>zum Rücken-Motiv</span></h1>
+    <div class="note">Einzeln ausschneiden und um das vorhandene Bild herum aufbügeln. Was oben, unten oder an der Seite hinkommt, steht unter jedem Teil.
+      Abstand zum alten Bild: etwa 2–3 cm. Schon gebügelte Stellen nur kurz mit Backpapier dazwischen nachbügeln.</div>
+    <div class="xwrap">
+      ${piece('<div class="xword">LERNWERK</div>', 'ganz oben, über „Wissen wird geladen …“ (ca. 17 cm)')}
+      ${piece('<ul class="xlist"><li><b>✓</b>Vokabeln geladen</li><li><b>✓</b>Formeln geladen</li><li><b>✓</b>Geschichte geladen</li><li class="wait"><b>…</b>Mathe lädt noch</li></ul>', 'unter dem Ladebalken')}
+      ${piece('<div class="xclaim">Lernen, das bleibt.</div>', 'ganz unten (ca. 16 cm)')}
+
+      <div class="xrow">${piece(spinner(32), 'links neben dem Ladebalken')}${piece('<div class="xlvl">LEVEL UP! <small>+100 Wissen</small></div>', 'oben schräg in eine Ecke')}${piece(spinner(32), 'rechts neben dem Ladebalken')}</div>
+      <div class="xrow">${piece('<div class="xclaim" style="font-size:8mm">Bitte nicht stören – Update läuft.</div>', 'ganz unten, statt „Lernen, das bleibt.“')}${piece(spinner(18), 'klein, frei verteilen')}${piece(spinner(18), 'klein')}</div>
+    </div></div>`;
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${XCSS}</style></head><body class="mirror">${xpages}</body></html>`, 'tshirt-extra.pdf');
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${XCSS}</style></head><body>${xpages}</body></html>`, 'tshirt-extra-dunkel.pdf');
 }
 
 await browser.close();
