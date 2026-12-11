@@ -254,7 +254,7 @@ async function pdf(html, file, opts) {
     <div class="scale">sehr leicht ${[1, 2, 3, 4, 5].map(n => `<span class="n">${n}</span>`).join('')} sehr schwer</div></div>
   <div class="q"><h2><b>4</b>Was hat dir gefallen?</h2>${lines(3)}</div>
   <div class="q"><h2><b>5</b>Was sollte besser werden?</h2>${lines(3)}</div>
-  <div class="q"><h2><b>6</b>Hast du Fehler gefunden? Wo und was ist passiert?</h2>${lines(4)}</div>
+  <div class="q"><h2><b>6</b>Hast du Fehler gefunden? Wo und was ist passiert?</h2>${lines(3)}</div>
   <div class="q"><h2><b>7</b>Würdest du LernWerk weiter benutzen?</h2>
     <div class="opts round">${['Ja', 'Vielleicht', 'Nein'].map(x => `<span>${box(x)}</span>`).join('')}</div></div>
   <div class="q"><h2><b>8</b>Auf welchem Gerät hast du getestet?</h2>
