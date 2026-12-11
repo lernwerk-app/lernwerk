@@ -541,6 +541,78 @@ const A6_CSS = `
     <div class="note">${title}. Vorschau in echten Größenverhältnissen (T-Shirt etwa 50 cm breit). Die neuen Teile liegen auf dem Blatt „tshirt-extra.pdf“.</div>
     <div class="mks">${mock(all, '')}</div></div>`;
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${MCSS}</style></head><body>${mpage(false, 'Variante 1 (empfohlen): LERNWERK oben, Liste unter dem Balken, Spruch unten')}${mpage(true, 'Variante 2 (alles): zusätzlich Lade-Kreise und „Level up!“')}</body></html>`, 'tshirt-vorschau.pdf');
+
+  // Streu-Motive: viele kleine Teile, die über den ganzen Rücken verteilt werden (rund um das vorhandene Bild)
+  const bulb = mm => `<svg width="${mm}mm" height="${mm * 1.3}mm" viewBox="0 0 40 52"><path d="M20 2a16 16 0 0 0-9 29c2 2 3 4 3 7h12c0-3 1-5 3-7A16 16 0 0 0 20 2z" fill="#E2001A"/>
+    <rect x="13" y="40" width="14" height="4" rx="2" fill="#1C1B1A"/><rect x="14" y="46" width="12" height="4" rx="2" fill="#1C1B1A"/>
+    <path d="M14 16a8 8 0 0 1 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  const ST = {
+    logoL: mm => `<span class="st-sq" style="--s:${mm}mm">L</span>`,
+    spin: mm => spinner(mm),
+    lvl: () => `<span class="st-pill">LEVEL UP!</span>`,
+    xp: t => `<span class="st-chip">${t}</span>`,
+    ok: () => `<span class="st-ok"><b>✓</b>geladen</span>`,
+    pct: () => `<span class="st-pct">87 %</span>`,
+    timer: () => `<span class="st-ring">25:00</span>`,
+    q: () => `<span class="st-q">?</span>`,
+    ex: () => `<span class="st-ex">!</span>`,
+    card: () => `<span class="st-card"><small>FRAGE</small>Hauptstadt<br>von Frankreich?</span>`,
+    fach: n => `<span class="st-fach">Fach ${n}</span>`,
+    note: () => `<span class="st-note"><small>Note</small>1,0</span>`,
+    bar: () => `<span class="st-bar"><i></i></span>`,
+    bulb: mm => bulb(mm),
+    word: t => `<span class="st-word">${t}</span>`
+  };
+  // Teile auf dem Druckblatt (Art, Größe/Text)
+  const SHEET = [['logoL', 30], ['spin', 30], ['lvl'], ['timer'], ['card'], ['bulb', 22], ['q'], ['ex'], ['note'],
+    ['pct'], ['ok'], ['bar'], ['xp', '+10 XP'], ['xp', '+25 XP'], ['fach', 3], ['fach', 5], ['logoL', 20], ['spin', 20],
+    ['word', 'offline'], ['word', 'ohne Konto'], ['logoL', 14], ['spin', 14]];
+  const STCSS = `${MCSS}
+  .stsheet { display: flex; flex-wrap: wrap; gap: 2.5mm; justify-content: center; align-items: center; margin-top: 5mm; }
+  .stp { border: .3mm dashed #B8B2AA; border-radius: 2.5mm; padding: 2.5mm; display: grid; place-items: center; }
+  .stp > *, .stm > * { zoom: 1.22; } /* etwas größer, damit die Teile auf dem T-Shirt wirken */
+  .mirror .stp > * { transform: scaleX(-1); }
+  .st-sq { width: var(--s); height: var(--s); border-radius: calc(var(--s) * .25); background: var(--red); color: #fff; display: grid; place-items: center; font: 700 calc(var(--s) * .68) 'Syne'; }
+  .st-pill { background: var(--red); color: #fff; font: 700 8mm/1 'Syne'; padding: 3mm 5mm; border-radius: 8mm; }
+  .st-chip { border: .7mm solid var(--red); color: var(--red); font: 700 6mm/1 'Syne'; padding: 2mm 3.5mm; border-radius: 6mm; }
+  .st-ok { display: flex; align-items: center; gap: 2mm; font: 700 6.5mm 'Syne'; } .st-ok b { color: var(--red); }
+  .st-pct { font: 700 13mm/1 'Syne'; color: var(--red); }
+  .st-ring { width: 34mm; height: 34mm; border-radius: 50%; border: 2.4mm solid var(--red); display: grid; place-items: center; font: 700 8mm 'Syne'; }
+  .st-q { font: 700 30mm/1 'Syne'; color: #9C968F; } .st-ex { font: 700 30mm/1 'Syne'; color: var(--red); }
+  .st-card { width: 48mm; padding: 3mm 4mm; border: .7mm solid var(--red); border-radius: 2mm; font: 700 4.6mm/1.2 'Syne';
+             background-image: repeating-linear-gradient(transparent 0 5.6mm, #F4B6BE 5.6mm 5.9mm); }
+  .st-card small { display: block; font-size: 2.6mm; color: var(--red); letter-spacing: .6mm; margin-bottom: 1mm; }
+  .st-fach { background: var(--ink); color: #fff; font: 700 5.5mm/1 'Syne'; padding: 2mm 3.5mm; border-radius: 1.5mm; }
+  .st-note { width: 26mm; height: 26mm; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-content: center; text-align: center; font: 700 9mm/1 'Syne'; }
+  .st-note small { font-size: 3mm; font-weight: 700; }
+  .st-bar { width: 60mm; height: 8mm; border: .9mm solid var(--ink); border-radius: 4mm; padding: 1.2mm; display: block; }
+  .st-bar i { display: block; height: 100%; width: 60%; border-radius: 3mm; background: repeating-linear-gradient(-45deg, var(--red) 0 2.4mm, #F25A6B 2.4mm 4.8mm); }
+  .st-word { font: 700 7mm 'Syne'; border-bottom: 1mm solid var(--red); }
+  /* Vorschau: Teile frei auf dem T-Shirt */
+  .stm { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); }`;
+  const sheet = `<div class="page"><h1>Streu-Motive <span>für den ganzen Rücken</span></h1>
+    <div class="note">Alle Teile einzeln, knapp an der Linie ausschneiden (Ecken rund schneiden) und frei rund um das vorhandene Bild aufbügeln.
+      Leicht schräg sieht es lebendiger aus. Wo was hinkommt, zeigt die Vorschau.</div>
+    <div class="stsheet">${SHEET.map(([k, a]) => `<div class="stp">${ST[k](a)}</div>`).join('')}</div></div>`;
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${STCSS}</style></head><body class="mirror">${sheet}</body></html>`, 'tshirt-streu.pdf');
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${STCSS}</style></head><body>${sheet}</body></html>`, 'tshirt-streu-dunkel.pdf');
+
+  // Vorschau mit verteilten Teilen: [Art, Größe/Text, x mm, y mm, Drehung] (T-Shirt-Maße wie oben, Rumpf x 240–760)
+  const PLACE = [['logoL', 30, 300, 230, -12], ['lvl', 0, 640, 200, 10], ['spin', 30, 700, 330, 0], ['timer', 0, 300, 420, -6],
+    ['card', 0, 660, 560, 7], ['bulb', 22, 320, 610, -10], ['q', 0, 420, 760, -8], ['ex', 0, 500, 750, 6], ['note', 0, 690, 760, 0],
+    ['pct', 0, 300, 860, 8], ['ok', 0, 600, 880, -4], ['bar', 0, 470, 980, 0], ['xp', '+10 XP', 690, 960, 12], ['xp', '+25 XP', 290, 1010, -10],
+    ['fach', 3, 640, 450, -8], ['fach', 5, 340, 330, 6], ['logoL', 20, 560, 640, 14], ['spin', 20, 390, 520, 0],
+    ['word', 'offline', 560, 1040, -3], ['word', 'ohne Konto', 380, 920, 4], ['logoL', 14, 720, 680, -6], ['spin', 14, 270, 720, 0]];
+  const scattered = `<div class="mk"><div class="mkin">
+    <svg class="mkshirt" viewBox="0 0 200 220"><path d="M62 8 Q100 22 138 8 L192 34 L176 78 L152 68 L152 212 L48 212 L48 68 L24 78 L8 34 Z"
+      fill="#fff" stroke="#9C968F" stroke-width=".8" stroke-linejoin="round"/></svg>
+    <div class="mkcol" style="gap:0"><div class="mkback">${back(1.5, 'E')}</div></div>
+    ${PLACE.map(([k, a, x, y, r]) => `<div class="stm" style="left:${x}mm;top:${y}mm;--r:${r}deg">${ST[k](a)}</div>`).join('')}
+  </div></div>`;
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${STCSS}</style></head><body><div class="page">
+    <h1>Rücken <span>verstreut</span></h1>
+    <div class="note">Dein vorhandenes Bild in der Mitte, die Teile aus „tshirt-streu.pdf“ frei über den ganzen Rücken verteilt. Echte Größenverhältnisse.</div>
+    <div class="mks">${scattered}</div></div></body></html>`, 'tshirt-streu-vorschau.pdf');
 }
 
 await browser.close();
