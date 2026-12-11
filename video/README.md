@@ -10,6 +10,7 @@ ohne KI-Videogenerator, ohne Stock-Material, ohne Online-Dienste.
 | `lernwerk-promo-vertical.mp4` | 1080×1920 fürs Handy (die App in ihrer Handy-Ansicht) |
 | `lernwerk-promo.srt`, `lernwerk-promo-vertical.srt` | deutsche Untertitel = genau der gesprochene Text |
 | `poster.png` | Vorschaubild 1920×1080 |
+| `lernwerk-trailer.mp4`, `lernwerk-trailer-vertical.mp4` | Trailer, ca. 33 s: sechs ganze Sätze aus dem Erklärvideo und ein Schlussbild mit QR-Code (`node video/make_trailer.mjs`) |
 | `make_video.mjs` | das Skript: Sprechertext, Drehbuch, Aufnahme, Zusammensetzen, ffmpeg |
 | `tts.py` | wandelt den Sprechertext lokal mit Piper in WAV-Dateien um |
 | `demo-state.mjs` | erfundene Demo-Daten (Karten, Notizen, Hefte, Mindmap, Prüfungen, Noten …) |

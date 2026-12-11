@@ -9,6 +9,9 @@
 | `fragebogen.pdf` | Feedback-Bogen auf Papier für Tester ohne E-Mail | A4, 1 Seite |
 | `karteikasten.pdf` | 6 Trennkarten „Fach 0–5“ (gleiche Abstände wie in der App), Etikett und Anleitung zum Leitner-System | A4, festes Papier 160–200 g/m², 2 Seiten |
 | `visitenkarten.pdf` | 10 Visitenkarten 85 × 55 mm mit QR-Code und Schnittmarken | A4, Karton 200–300 g/m², Größe 100 % |
+| `aufsteller.pdf` | Tischaufsteller „Probier mich aus!“ mit QR-Code, in der Mitte falten | A4, festes Papier |
+| `startanleitung.pdf` | „In 3 Schritten starten“: öffnen, auf den Startbildschirm holen, erste Karte | A4, 1 Seite |
+| `schablone.pdf` | Logo-Schablone für Stoffmalfarbe (11 cm und 5,5 cm) und spiegelverkehrte Vorlage für Bügelbild-Papier | A4, 2 Seiten, Größe 100 % |
 | `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |
 
 Papier-Bögen lassen sich in `tester/auswertung.html` unter „Papier-Bogen eintragen“ eingeben und
@@ -21,7 +24,7 @@ Nötig: Node.js, Playwright mit Chromium und einmal `npm install` (für `axe-cor
 ```bash
 node material/pruefen.mjs        # prüft die App → material/build/pruefung.json
 node material/make_material.mjs  # baut die vier PDFs und die PPTX (Bildschirmfotos kommen aus der echten App)
-node material/make_zubehoer.mjs  # baut Karteikasten, Visitenkarten und Aufkleber
+node material/make_zubehoer.mjs  # baut Karteikasten, Visitenkarten, Aufkleber, Aufsteller, Startanleitung, Schablone
 ```
 
 `pruefen.mjs` führt `npm test` aus, prüft 13 Ansichten mit axe-core (WCAG 2.2 A/AA) am Computer und am Handy,
