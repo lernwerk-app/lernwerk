@@ -21,7 +21,7 @@ const APP_URL = 'https://lernwerk-fwspf.de/';
 const APP = pathToFileURL(path.join(ROOT, 'index.html')).href;
 
 // Angaben wie im Abspann des Videos
-const WHO = { name: 'Denys Hlahazin', klasse: '9. Klasse', teacher: 'Frau Schwarz', school: 'Goetheschule – Freie Waldorfschule Pforzheim', year: 'Schuljahr 2026/27' };
+const WHO = { name: 'Denys Hlahazin', klasse: '9. Klasse', klasseKurz: '9a', teacher: 'Frau Schwarz', school: 'Goetheschule – Freie Waldorfschule Pforzheim', year: 'Schuljahr 2026/27' };
 
 const pruefFile = path.join(OUT, 'build/pruefung.json');
 if (!existsSync(pruefFile)) { console.error('Zuerst ausführen: node material/pruefen.mjs'); process.exit(1); }
@@ -243,7 +243,8 @@ async function pdf(html, file, opts) {
     <div style="font-size:9pt;color:var(--ink3)">Halbjahresarbeit von ${esc(WHO.name)}, ${esc(WHO.klasse)}</div></div></div>
     <div class="meta"><span>Tester-Nr.</span><i></i><span>Datum</span><i></i></div></header>
   <p class="intro">Danke, dass du LernWerk getestet hast! Das Ausfüllen dauert etwa 5 Minuten. Es gibt keine falschen Antworten –
-    ehrliche Kritik hilft am meisten. Dein Name ist freiwillig.</p>
+    ehrliche Kritik hilft am meisten. Dein Name ist freiwillig.
+    <b>Bitte gib den ausgefüllten Bogen bei ${esc(WHO.name.split(' ')[0])} in der Klasse ${esc(WHO.klasseKurz)} ab.</b></p>
 
   <div class="q"><h2><b>1</b>Wie gefällt dir LernWerk insgesamt? <small>(einen Stern ankreuzen)</small></h2>
     <div class="stars">${[1, 2, 3, 4, 5].map(n => `<span>☆<small>${n}</small></span>`).join('')}</div></div>
@@ -259,7 +260,7 @@ async function pdf(html, file, opts) {
   <div class="q"><h2><b>8</b>Auf welchem Gerät hast du getestet?</h2>
     <div class="opts">${['Handy', 'Tablet', 'Computer'].map(x => `<span>${box(x)}</span>`).join('')}</div></div>
   <div class="name">Name <small>(freiwillig)</small><i></i></div>
-  <footer><span>Die Antworten werden nur für die Halbjahresarbeit ausgewertet und nicht weitergegeben.</span><span>Bitte zurück an ${esc(WHO.name.split(' ')[0])}. Danke! 💛</span></footer>
+  <footer><span>Die Antworten werden nur für die Halbjahresarbeit ausgewertet und nicht weitergegeben.</span><span><b>Bitte zurück an ${esc(WHO.name.split(' ')[0])}, Klasse ${esc(WHO.klasseKurz)}.</b> Danke! 💛</span></footer>
   </body></html>`;
   await pdf(html, 'fragebogen.pdf', { format: 'A4', preview: { width: 794, height: 1123 } });
 }
