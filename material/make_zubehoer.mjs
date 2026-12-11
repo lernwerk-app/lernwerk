@@ -424,7 +424,9 @@ const A6_CSS = `
   .shirt .on.f1 { top: 24mm; justify-content: flex-end; padding-right: 25mm; } .shirt .on.b1 { top: 22mm; }
   .shirt .lbl { text-align: center; font: 700 4mm 'Syne'; color: var(--ink3); margin-top: 2mm; }
   .print { display: flex; justify-content: center; align-items: center; height: 225mm; }
-  .mirror .print > * { transform: scaleX(-1); }
+  .mirror .print > *:not(.cutline) { transform: scaleX(-1); }
+  .print.both { flex-direction: column; justify-content: space-evenly; }
+  .cutline { width: 178mm; border-top: .3mm dashed #B8B2AA; text-align: center; } .cutline span { position: relative; top: -2.2mm; background: #fff; padding: 0 2mm; font-size: 3mm; color: var(--ink3); }
   .size { text-align: center; font-size: 3.2mm; color: var(--ink3); }
   .mini { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font: 700 calc(var(--u) * 8) 'Syne'; margin-top: calc(var(--u) * 9); }
   .mini .sq { width: calc(var(--u) * 11); height: calc(var(--u) * 11); border-radius: calc(var(--u) * 2.8); background: var(--red); color: #fff; display: grid; place-items: center; font-size: calc(var(--u) * 7.5); }
@@ -465,7 +467,9 @@ const A6_CSS = `
       <li>Ohne Dampf und nach der Anleitung auf der Packung bügeln. Danach höchstens 30 °C und auf links waschen.</li></ol>
       Bei hellem Papier wird Weiß nicht gedruckt: Das „L“ hat dann die Farbe des T-Shirts. Am besten passt also ein <b>weißes</b> T-Shirt.</div></div>`;
   const prints = `<div class="page"><h1>Brust-Motiv</h1><div class="print">${front(1.25)}</div><div class="size">ca. 9 cm breit</div></div>
-    <div class="page"><h1>Rücken-Motiv</h1><div class="print">${back(1.5)}</div><div class="size">ca. 17 cm breit</div></div>`;
+    <div class="page"><h1>Rücken-Motiv</h1><div class="print">${back(1.5)}</div><div class="size">ca. 17 cm breit</div></div>
+    <div class="page"><h1>Beide Motive auf einem Blatt <span>(spart Papier)</span></h1>
+      <div class="print both"><div>${back(1.5)}</div><div class="cutline"><span>✂ hier schneiden</span></div><div>${front(1.25)}</div></div><div class="size">oben Rücken, unten Brust – nach dem Drucken auseinanderschneiden</div></div>`;
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="mirror">${preview}${prints}</body></html>`, 'tshirt.pdf');
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${preview}${prints}</body></html>`, 'tshirt-dunkel.pdf');
   // Auswahlblatt mit allen Rücken-Motiven
