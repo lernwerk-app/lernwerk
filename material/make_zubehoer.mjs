@@ -361,7 +361,7 @@ const A6_CSS = `
    9. T-Shirt: Vorschau, Brust-Motiv und Rücken-Motiv
    ===================================================================== */
 {
-  // Vier Rücken-Motive zur Auswahl. BACK bestimmt, welches in tshirt.pdf kommt.
+  // Rücken-Motive zur Auswahl. BACK bestimmt, welches in tshirt.pdf kommt.
   const BACK = 'A';
   const fach = INTERVALS.map((d, i) => `<div class="f"><div class="stack">${'<i></i>'.repeat(i + 1)}</div><span>${i}</span></div>`).join('');
   const mini = `<div class="mini"><span class="sq">L</span>LernWerk</div>`;
@@ -377,7 +377,17 @@ const A6_CSS = `
       <div class="tags">Lern-App · kostenlos · ohne Konto</div>${mini}`],
     // D: Fokus-Timer
     D: ['Fokus', `<div class="fk">FOKUS.</div><div class="ring"><b>25:00</b></div>
-      <div class="claim">Handy weg. Lernen an.</div>${mini}`]
+      <div class="claim">Handy weg. Lernen an.</div>${mini}`],
+    // E: Ladebalken „Wissen wird geladen …“
+    E: ['Wissen lädt', `<div class="load">Wissen wird<br>geladen …</div><div class="pbar"><i></i></div><div class="pct">87 %</div>${mini}`],
+    // F: großer Schriftzug, „LERN“ über „WERK“
+    F: ['Schriftzug', `<div class="stackw"><div><span class="blk">L</span>ERN</div><div>WERK</div></div><div class="bar"></div>
+      <div class="claim">Lernen, das bleibt.</div>`],
+    // G: drei Sätze mit Haken
+    G: ['Kein Konto', `<ul class="checks"><li>Kein Konto.</li><li>Keine Werbung.</li><li>Keine Ausreden.</li></ul>${mini}`],
+    // H: Fragezeichen wird Ausrufezeichen
+    H: ['? → !', `<div class="qa"><span class="q1">?</span><span class="arr">→</span><span class="q2">!</span></div>
+      <div class="claim">Frage rein. Wissen raus.</div>${mini}`]
   };
   const back = (scale, k = BACK) => `<div class="back" style="--u:${scale}mm">${BACKS[k][1]}</div>`;
   const front = scale => `<div class="front" style="--u:${scale}mm"><span class="sq">L</span><span class="nm">LernWerk</span></div>`;
@@ -431,6 +441,17 @@ const A6_CSS = `
   .ring { width: calc(var(--u) * 90); height: calc(var(--u) * 90); border-radius: 50%; border: calc(var(--u) * 6) solid var(--red); display: grid; place-items: center; margin-top: calc(var(--u) * 6);
           background: conic-gradient(transparent 0 72%, rgba(226,0,26,.18) 72% 100%); }
   .ring b { font: 700 calc(var(--u) * 21) 'Syne'; }
+  .load { font: 700 calc(var(--u) * 15) 'Syne'; line-height: 1.1; text-align: center; }
+  .pbar { width: calc(var(--u) * 110); height: calc(var(--u) * 14); border: calc(var(--u) * 1.6) solid var(--ink); border-radius: calc(var(--u) * 7); padding: calc(var(--u) * 2); margin-top: calc(var(--u) * 8); }
+  .pbar i { display: block; height: 100%; width: 87%; border-radius: calc(var(--u) * 4); background: repeating-linear-gradient(-45deg, var(--red) 0 calc(var(--u) * 4), #F25A6B calc(var(--u) * 4) calc(var(--u) * 8)); }
+  .pct { font: 700 calc(var(--u) * 9) 'Syne'; color: var(--red); margin-top: calc(var(--u) * 3); }
+  .stackw { font: 700 calc(var(--u) * 27)/.92 'Syne'; text-align: left; }
+  .stackw .blk { display: inline-block; background: var(--red); color: #fff; border-radius: calc(var(--u) * 5); padding: 0 calc(var(--u) * 2.5); margin-right: calc(var(--u) * 1.5); }
+  .checks { list-style: none; text-align: left; } .checks li { font: 700 calc(var(--u) * 11)/1.5 'Syne'; display: flex; align-items: center; gap: calc(var(--u) * 4); }
+  .checks li::before { content: '✓'; flex: none; width: calc(var(--u) * 11); height: calc(var(--u) * 11); border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: calc(var(--u) * 8); }
+  .checks li:last-child { color: var(--red); }
+  .qa { display: flex; align-items: center; gap: calc(var(--u) * 5); font: 700 calc(var(--u) * 50)/1 'Syne'; }
+  .qa .q1 { color: #B8B2AA; } .qa .arr { font-size: calc(var(--u) * 22); } .qa .q2 { color: var(--red); }
   /* Auswahlblatt */
   .vars { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 6mm; justify-items: center; }
   .vars .shirt { width: 80mm; } .vars .shirt > svg { width: 80mm; }`;
@@ -448,8 +469,10 @@ const A6_CSS = `
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="mirror">${preview}${prints}</body></html>`, 'tshirt.pdf');
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${preview}${prints}</body></html>`, 'tshirt-dunkel.pdf');
   // Auswahlblatt mit allen Rücken-Motiven
-  const vars = Object.keys(BACKS).map(k => shirt(back(.27, k), `${k}: ${BACKS[k][0]}`, 'b1')).join('');
-  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="page"><h1>Rücken-Motiv: <span>zur Auswahl</span></h1><div class="vars">${vars}</div></div></body></html>`, 'tshirt-varianten.pdf');
+  const keys = Object.keys(BACKS), varPages = [];
+  for (let i = 0; i < keys.length; i += 4) varPages.push(`<div class="page"><h1>Rücken-Motiv: <span>zur Auswahl</span></h1><div class="vars">${
+    keys.slice(i, i + 4).map(k => shirt(back(.27, k), `${k}: ${BACKS[k][0]}`, 'b1')).join('')}</div></div>`);
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${varPages.join('')}</body></html>`, 'tshirt-varianten.pdf');
 }
 
 await browser.close();
