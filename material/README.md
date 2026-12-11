@@ -9,7 +9,7 @@
 | `fragebogen.pdf` | Feedback-Bogen auf Papier für Tester ohne E-Mail | A4, 1 Seite |
 | `karteikasten.pdf` | 6 Trennkarten „Fach 0–5“ (gleiche Abstände wie in der App), Etikett und Anleitung zum Leitner-System | A4, festes Papier 160–200 g/m², 2 Seiten |
 | `visitenkarten.pdf` | 10 Visitenkarten 85 × 55 mm mit QR-Code und Schnittmarken | A4, Karton 200–300 g/m², Größe 100 % |
-| `aufkleber.pdf` | runde QR-Aufkleber, „Fokus-Zeit 25:00“, Heft-Etiketten, USB-Stick-Etiketten | A4, ganzseitiges Etikettenpapier, Größe 100 % |
+| `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |
 
 Papier-Bögen lassen sich in `tester/auswertung.html` unter „Papier-Bogen eintragen“ eingeben und
 werden zusammen mit den Mails ausgewertet.

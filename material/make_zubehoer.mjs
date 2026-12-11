@@ -1,7 +1,7 @@
 // Baut Zubehör zum Ausdrucken (alles lokal, ohne Online-Dienste):
 //   material/karteikasten.pdf  – Trennkarten „Fach 0–5“ für einen Karteikasten DIN A7, Etikett und Anleitung (A4)
 //   material/visitenkarten.pdf – 10 Visitenkarten 85 × 55 mm mit QR-Code (A4, Schnittmarken)
-//   material/aufkleber.pdf     – Aufkleber: rund mit QR-Code, Fokus, USB-Stick, Heft (A4, ganzseitiges Etikettenpapier)
+//   material/aufkleber.pdf     – Aufkleber: rund mit QR-Code und Heft-Etiketten (A4, ganzseitiges Etikettenpapier)
 // Aufruf: node material/make_zubehoer.mjs
 import { createRequire } from 'module';
 import { readFileSync } from 'fs';
@@ -140,8 +140,6 @@ const days = n => n === 0 ? 'heute' : n === 1 ? 'nach 1 Tag' : `nach ${n} Tagen`
    ===================================================================== */
 {
   const round = `<div class="rd"><div class="brand"><span class="logo">L</span>LernWerk</div><div class="qr">${QR}</div><div class="u">${SHOW_URL}</div></div>`;
-  const focus = `<div class="rect focus"><b class="d">25:00</b><span>Fokus-Zeit<br><small>Handy weg, los geht's!</small></span></div>`;
-  const usb = `<div class="rect usb"><span class="logo">L</span><span><b class="d">LernWerk</b><small>Video & Material</small></span></div>`;
   const heft = `<div class="rect heft"><span class="logo">L</span><span><b class="d">Lernheft</b><small>Fach: ____________</small></span><div class="qr">${QR}</div></div>`;
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
   .wrap { position: absolute; left: 12mm; top: 12mm; right: 12mm; }
@@ -155,16 +153,11 @@ const days = n => n === 0 ? 'heute' : n === 1 ? 'nach 1 Tag' : `nach ${n} Tagen`
   .rect { border: .3mm dashed #B8B2AA; border-radius: 2.5mm; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; }
   .rect .logo { width: 7mm; height: 7mm; border-radius: 1.8mm; font-size: 4.6mm; }
   .rect b { display: block; font-size: 4.2mm; } .rect small { display: block; font-size: 2.6mm; color: var(--ink2); font-weight: 400; }
-  .focus { width: 58mm; height: 22mm; background: var(--red); color: #fff; border-style: solid; border-color: var(--red); }
-  .focus b { font-size: 8.5mm; } .focus span { font-size: 3.4mm; font-weight: 700; line-height: 1.25; } .focus small { color: #fff; opacity: .9; }
-  .usb { width: 40mm; height: 14mm; } .usb b { font-size: 3.6mm; }
   .heft { width: 88mm; height: 26mm; } .heft span:not(.logo) { flex: 1; } .heft b { font-size: 5mm; } .heft small { font-size: 3.2mm; margin-top: 1.5mm; }
   .heft .qr { width: 19mm; height: 19mm; }
   </style></head><body><div class="page"><div class="wrap">
-    <h2>Rund mit QR-Code (für Laptop, Mappe, Karteikasten)</h2><div class="row">${round.repeat(6)}</div>
-    <h2>Fokus-Zeit (für Sanduhr oder Timer)</h2><div class="row">${focus.repeat(3)}</div>
-    <h2>Heft-Etikett</h2><div class="row">${heft.repeat(4)}</div>
-    <h2>USB-Stick</h2><div class="row">${usb.repeat(4)}</div>
+    <h2>Rund mit QR-Code (für Laptop, Mappe, Karteikasten)</h2><div class="row">${round.repeat(9)}</div>
+    <h2>Heft-Etikett</h2><div class="row">${heft.repeat(6)}</div>
   </div>
   <div class="hint">Auf ganzseitiges A4-Etikettenpapier drucken (Größe 100 %), an der gestrichelten Linie ausschneiden.</div></div></body></html>`;
   await pdf(html, 'aufkleber.pdf');
