@@ -361,15 +361,25 @@ const A6_CSS = `
    9. T-Shirt: Vorschau, Brust-Motiv und Rücken-Motiv
    ===================================================================== */
 {
-  // Rücken-Motiv: großes Logo, Name, Spruch und die sechs Fächer der Lernkartei
-  const fach = INTERVALS.map((d, i) => `<div class="f"><div class="stack" style="--n:${i + 1}">${'<i></i>'.repeat(i + 1)}</div><span>${i}</span></div>`).join('');
-  const back = scale => `<div class="back" style="--u:${scale}mm">
-    <div class="bigL">L</div>
-    <div class="word">LERNWERK</div>
-    <div class="bar"></div>
-    <div class="claim">Lernen, das bleibt.</div>
-    <div class="faecher">${fach}</div>
-    <div class="tags">kostenlos · ohne Konto · offline</div></div>`;
+  // Vier Rücken-Motive zur Auswahl. BACK bestimmt, welches in tshirt.pdf kommt.
+  const BACK = 'A';
+  const fach = INTERVALS.map((d, i) => `<div class="f"><div class="stack">${'<i></i>'.repeat(i + 1)}</div><span>${i}</span></div>`).join('');
+  const mini = `<div class="mini"><span class="sq">L</span>LernWerk</div>`;
+  const BACKS = {
+    // A: großes Logo, Name, Spruch und die sechs Fächer der Lernkartei
+    A: ['Logo und Lernkartei', `<div class="bigL">L</div><div class="word">LERNWERK</div><div class="bar"></div>
+      <div class="claim">Lernen, das bleibt.</div><div class="faecher">${fach}</div><div class="tags">kostenlos · ohne Konto · offline</div>`],
+    // B: zwei Karteikarten – Frage und Antwort
+    B: ['Karteikarte', `<div class="kk q"><small>FRAGE</small><b>Wie lerne ich so,<br>dass es bleibt?</b></div>
+      <div class="kk a"><small>ANTWORT</small><b>Mit Lern<span>Werk</span>.</b></div>${mini}`],
+    // C: großer QR-Code
+    C: ['Scan mich', `<div class="scan">Scan mich.</div><div class="bigqr">${QR}</div>
+      <div class="tags">Lern-App · kostenlos · ohne Konto</div>${mini}`],
+    // D: Fokus-Timer
+    D: ['Fokus', `<div class="fk">FOKUS.</div><div class="ring"><b>25:00</b></div>
+      <div class="claim">Handy weg. Lernen an.</div>${mini}`]
+  };
+  const back = (scale, k = BACK) => `<div class="back" style="--u:${scale}mm">${BACKS[k][1]}</div>`;
   const front = scale => `<div class="front" style="--u:${scale}mm"><span class="sq">L</span><span class="nm">LernWerk</span></div>`;
   // T-Shirt-Umriss für die Vorschau
   const shirt = (inner, label, cls) => `<div class="shirt"><svg viewBox="0 0 200 220"><path d="M62 8 Q100 30 138 8 L192 34 L176 78 L152 68 L152 212 L48 212 L48 68 L24 78 L8 34 Z"
@@ -399,13 +409,31 @@ const A6_CSS = `
   .front .nm { font: 700 calc(var(--u) * 11) 'Syne'; }
   /* Vorschau */
   .shirts { display: flex; gap: 8mm; justify-content: center; margin-top: 8mm; }
-  .shirt { position: relative; width: 84mm; } .shirt svg { width: 84mm; display: block; }
+  .shirt { position: relative; width: 84mm; } .shirt > svg { width: 84mm; display: block; }
   .shirt .on { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
   .shirt .on.f1 { top: 24mm; justify-content: flex-end; padding-right: 25mm; } .shirt .on.b1 { top: 22mm; }
   .shirt .lbl { text-align: center; font: 700 4mm 'Syne'; color: var(--ink3); margin-top: 2mm; }
   .print { display: flex; justify-content: center; align-items: center; height: 225mm; }
   .mirror .print > * { transform: scaleX(-1); }
-  .size { text-align: center; font-size: 3.2mm; color: var(--ink3); }`;
+  .size { text-align: center; font-size: 3.2mm; color: var(--ink3); }
+  .mini { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font: 700 calc(var(--u) * 8) 'Syne'; margin-top: calc(var(--u) * 9); }
+  .mini .sq { width: calc(var(--u) * 11); height: calc(var(--u) * 11); border-radius: calc(var(--u) * 2.8); background: var(--red); color: #fff; display: grid; place-items: center; font-size: calc(var(--u) * 7.5); }
+  .kk { width: calc(var(--u) * 112); padding: calc(var(--u) * 7) calc(var(--u) * 8); border: calc(var(--u) * 1.2) solid var(--red); border-radius: calc(var(--u) * 4); text-align: left; background: #fff;
+        background-image: repeating-linear-gradient(transparent 0 calc(var(--u) * 9.4), #F4B6BE calc(var(--u) * 9.4) calc(var(--u) * 9.8)); }
+  .kk small { display: block; font: 700 calc(var(--u) * 4) 'Syne'; letter-spacing: calc(var(--u) * 1); color: var(--red); }
+  .kk b { display: block; font: 700 calc(var(--u) * 10) 'Syne'; line-height: 1.15; margin-top: calc(var(--u) * 2.5); }
+  .kk.q { transform: rotate(-3deg); } .kk.a { transform: rotate(2deg); margin-top: calc(var(--u) * 7); background-color: var(--red); background-image: none; color: #fff; }
+  .kk.a small { color: #fff; opacity: .8; } .kk.a span { text-decoration: underline; text-decoration-thickness: calc(var(--u) * 1); text-underline-offset: calc(var(--u) * 2); }
+  .scan { font: 700 calc(var(--u) * 19) 'Syne'; color: var(--red); }
+  .bigqr { width: calc(var(--u) * 80); height: calc(var(--u) * 80); padding: calc(var(--u) * 3); border: calc(var(--u) * 1.6) solid var(--red); border-radius: calc(var(--u) * 5); margin-top: calc(var(--u) * 6); background: #fff; }
+  .bigqr svg { width: 100%; height: 100%; display: block; }
+  .fk { font: 700 calc(var(--u) * 22) 'Syne'; letter-spacing: calc(var(--u) * 2); margin-right: calc(var(--u) * -2); }
+  .ring { width: calc(var(--u) * 90); height: calc(var(--u) * 90); border-radius: 50%; border: calc(var(--u) * 6) solid var(--red); display: grid; place-items: center; margin-top: calc(var(--u) * 6);
+          background: conic-gradient(transparent 0 72%, rgba(226,0,26,.18) 72% 100%); }
+  .ring b { font: 700 calc(var(--u) * 21) 'Syne'; }
+  /* Auswahlblatt */
+  .vars { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 6mm; justify-items: center; }
+  .vars .shirt { width: 80mm; } .vars .shirt > svg { width: 80mm; }`;
   const preview = `<div class="page"><h1>T-Shirt <span>LernWerk</span></h1>
     <div class="note">Vorne klein auf der Brust das Logo, hinten groß das Motiv mit den sechs Fächern der Lernkartei.</div>
     <div class="shirts">${shirt(front(.2), 'vorne', 'f1')}${shirt(back(.29), 'hinten', 'b1')}</div>
@@ -419,6 +447,9 @@ const A6_CSS = `
     <div class="page"><h1>Rücken-Motiv</h1><div class="print">${back(1.25)}</div><div class="size">ca. 15 cm breit</div></div>`;
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="mirror">${preview}${prints}</body></html>`, 'tshirt.pdf');
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${preview}${prints}</body></html>`, 'tshirt-dunkel.pdf');
+  // Auswahlblatt mit allen Rücken-Motiven
+  const vars = Object.keys(BACKS).map(k => shirt(back(.27, k), `${k}: ${BACKS[k][0]}`, 'b1')).join('');
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="page"><h1>Rücken-Motiv: <span>zur Auswahl</span></h1><div class="vars">${vars}</div></div></body></html>`, 'tshirt-varianten.pdf');
 }
 
 await browser.close();
