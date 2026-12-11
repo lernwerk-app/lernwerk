@@ -362,7 +362,7 @@ const A6_CSS = `
    ===================================================================== */
 {
   // Rücken-Motive zur Auswahl. BACK bestimmt, welches in tshirt.pdf kommt.
-  const BACK = 'A';
+  const BACK = 'E';
   const fach = INTERVALS.map((d, i) => `<div class="f"><div class="stack">${'<i></i>'.repeat(i + 1)}</div><span>${i}</span></div>`).join('');
   const mini = `<div class="mini"><span class="sq">L</span>LernWerk</div>`;
   const BACKS = {
@@ -456,7 +456,7 @@ const A6_CSS = `
   .vars { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 6mm; justify-items: center; }
   .vars .shirt { width: 80mm; } .vars .shirt > svg { width: 80mm; }`;
   const preview = `<div class="page"><h1>T-Shirt <span>LernWerk</span></h1>
-    <div class="note">Vorne klein auf der Brust das Logo, hinten groß das Motiv mit den sechs Fächern der Lernkartei.</div>
+    <div class="note">Vorne klein auf der Brust das Logo, hinten groß „Wissen wird geladen …“ mit Ladebalken.</div>
     <div class="shirts">${shirt(front(.2), 'vorne', 'f1')}${shirt(back(.29), 'hinten', 'b1')}</div>
     <div class="note" style="margin-top:8mm"><b>So geht's mit Bügelbild-Papier (Transferpapier):</b><ol>
       <li>Papier für <b>helle Stoffe</b>: Datei <b>tshirt.pdf</b> nehmen (Motive sind gespiegelt). Papier für <b>dunkle Stoffe</b>: <b>tshirt-dunkel.pdf</b> (nicht gespiegelt).</li>
@@ -465,7 +465,7 @@ const A6_CSS = `
       <li>Ohne Dampf und nach der Anleitung auf der Packung bügeln. Danach höchstens 30 °C und auf links waschen.</li></ol>
       Bei hellem Papier wird Weiß nicht gedruckt: Das „L“ hat dann die Farbe des T-Shirts. Am besten passt also ein <b>weißes</b> T-Shirt.</div></div>`;
   const prints = `<div class="page"><h1>Brust-Motiv</h1><div class="print">${front(1.25)}</div><div class="size">ca. 9 cm breit</div></div>
-    <div class="page"><h1>Rücken-Motiv</h1><div class="print">${back(1.25)}</div><div class="size">ca. 15 cm breit</div></div>`;
+    <div class="page"><h1>Rücken-Motiv</h1><div class="print">${back(1.5)}</div><div class="size">ca. 17 cm breit</div></div>`;
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="mirror">${preview}${prints}</body></html>`, 'tshirt.pdf');
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${preview}${prints}</body></html>`, 'tshirt-dunkel.pdf');
   // Auswahlblatt mit allen Rücken-Motiven

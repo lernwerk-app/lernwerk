@@ -12,7 +12,7 @@
 | `aufsteller.pdf` | Tischaufsteller „Probier mich aus!“ mit QR-Code, in der Mitte falten | A4, festes Papier |
 | `startanleitung.pdf` | „In 3 Schritten starten“: öffnen, auf den Startbildschirm holen, erste Karte | A4, 1 Seite |
 | `schablone.pdf` | Logo-Schablone für Stoffmalfarbe (11 cm und 5,5 cm) und spiegelverkehrte Vorlage für Bügelbild-Papier | A4, 2 Seiten, Größe 100 % |
-| `tshirt.pdf` | T-Shirt: Vorschau, Brust-Motiv (9 cm) und Rücken-Motiv (15 cm) gespiegelt für Bügelbild-Papier für helle Stoffe; `tshirt-dunkel.pdf` ungespiegelt für Papier für dunkle Stoffe; `tshirt-varianten.pdf` zeigt acht Rücken-Motive zur Auswahl (Wahl über `BACK` im Skript) | A4, 3 Seiten, Größe 100 % |
+| `tshirt.pdf` | T-Shirt: Vorschau, Brust-Motiv (9 cm) und Rücken-Motiv „Wissen wird geladen …“ (17 cm) gespiegelt für Bügelbild-Papier für helle Stoffe; `tshirt-dunkel.pdf` ungespiegelt für Papier für dunkle Stoffe; `tshirt-varianten.pdf` zeigt acht Rücken-Motive zur Auswahl (Wahl über `BACK` im Skript) | A4, 3 Seiten, Größe 100 % |
 | `urkunden.pdf` | Zertifikate „Offizielle Testperson“ Nr. 01–10 (+ 2 leere), A5 quer, 2 pro Seite (`urkunden-ohne-schule.pdf`: dasselbe ohne Schulnamen) | A4, 6 Seiten, festes Papier |
 | `dankeskarten.pdf` | 4 Postkarten „Danke!“ A6: Seite 1 vorne, Seite 2 hinten zum Selberschreiben | A4, beidseitig, „an langer Kante spiegeln“ |
 | `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |
