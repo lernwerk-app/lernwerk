@@ -508,6 +508,39 @@ const A6_CSS = `
     </div></div>`;
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${XCSS}</style></head><body class="mirror">${xpages}</body></html>`, 'tshirt-extra.pdf');
   await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${XCSS}</style></head><body>${xpages}</body></html>`, 'tshirt-extra-dunkel.pdf');
+
+  // Vorschau: so sieht der Rücken mit den Zusätzen aus. Alles in echten Maßen (mm) aufgebaut, dann verkleinert.
+  // T-Shirt-Umriss: 1 Einheit = 5 mm, also 100 cm breit (mit Ärmeln), Rumpf 52 cm.
+  const mock = (all, title) => `<div class="mk"><div class="mkin">
+    <svg class="mkshirt" viewBox="0 0 200 220"><path d="M62 8 Q100 22 138 8 L192 34 L176 78 L152 68 L152 212 L48 212 L48 68 L24 78 L8 34 Z"
+      fill="#fff" stroke="#9C968F" stroke-width=".8" stroke-linejoin="round"/></svg>
+    <div class="mkcol">
+      <div class="xword">LERNWERK</div>
+      <div class="mkback">${back(1.5, 'E')}
+        ${all ? `<div class="sp l">${spinner(32)}</div><div class="sp r">${spinner(32)}</div>` : ''}</div>
+      <ul class="xlist">${['Vokabeln geladen', 'Formeln geladen', 'Geschichte geladen'].map(x => `<li><b>✓</b>${x}</li>`).join('')}<li class="wait"><b>…</b>Mathe lädt noch</li></ul>
+      <div class="xclaim">${all ? 'Bitte nicht stören – Update läuft.' : 'Lernen, das bleibt.'}</div>
+    </div>
+    ${all ? `<div class="mklvl"><div class="xlvl">LEVEL UP! <small>+100 Wissen</small></div></div>
+      <div class="sp s1">${spinner(18)}</div><div class="sp s2">${spinner(18)}</div>` : ''}
+  </div><div class="mkt">${title}</div></div>`;
+  const MCSS = `${XCSS}
+  body { background: #fff; }
+  .mks { display: flex; gap: 6mm; justify-content: center; margin-top: 8mm; }
+  .mk { width: 178mm; } .mkt { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 700 4.2mm 'Syne'; }
+  .mk { height: 196mm; position: relative; }
+  .mkin { position: absolute; left: 0; top: 0; width: 1000mm; height: 1100mm; zoom: .178; }
+  .mkshirt { position: absolute; inset: 0; width: 1000mm; height: 1100mm; }
+  .mkcol { position: absolute; left: 240mm; width: 520mm; top: 170mm; display: flex; flex-direction: column; align-items: center; gap: 28mm; }
+  .mkback { position: relative; }
+  .sp { position: absolute; } .sp.l { left: -58mm; top: 50mm; } .sp.r { right: -58mm; top: 50mm; }
+  .sp.s1 { left: 300mm; top: 500mm; } .sp.s2 { left: 660mm; top: 520mm; }
+  .mklvl { position: absolute; left: 590mm; top: 150mm; transform: rotate(14deg); }
+  .mklvl .xlvl { flex-direction: row; gap: 3mm; }`;
+  const mpage = (all, title) => `<div class="page"><h1>So sieht der <span>Rücken</span> aus</h1>
+    <div class="note">${title}. Vorschau in echten Größenverhältnissen (T-Shirt etwa 50 cm breit). Die neuen Teile liegen auf dem Blatt „tshirt-extra.pdf“.</div>
+    <div class="mks">${mock(all, '')}</div></div>`;
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${MCSS}</style></head><body>${mpage(false, 'Variante 1 (empfohlen): LERNWERK oben, Liste unter dem Balken, Spruch unten')}${mpage(true, 'Variante 2 (alles): zusätzlich Lade-Kreise und „Level up!“')}</body></html>`, 'tshirt-vorschau.pdf');
 }
 
 await browser.close();
