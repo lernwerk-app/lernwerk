@@ -16,6 +16,7 @@
 | `tshirt-extra.pdf` | Zusätze zum Rücken-Motiv E auf einem Blatt: „LERNWERK“, Lade-Liste, Spruch, Lade-Kreise, „Level up!“ (gespiegelt; `tshirt-extra-dunkel.pdf` ungespiegelt) | A4, 1 Seite, Größe 100 % |
 | `tshirt-vorschau.pdf` | Vorschau: so sieht der Rücken mit den Zusätzen aus (zwei Varianten, echte Größenverhältnisse) | – (nur ansehen) |
 | `tshirt-streu.pdf` | 22 kleine Streu-Motive (Logo, Lade-Kreise, „Level up!“, Timer, Karteikarte, Glühbirne, ?, !, Note 1,0, XP …) zum Verteilen über den ganzen Rücken, gespiegelt; `tshirt-streu-dunkel.pdf` ungespiegelt; Vorschau: `tshirt-streu-vorschau.pdf` | A4, 1 Seite, Größe 100 % |
+| `tshirt-vorne.pdf` | Zusätze für vorne und die Ärmel: Handy-Mitteilung, Schalter „Lernmodus AN“, Entwickler-Ausweis, „Fach 5 erreicht“, Logos, Lade-Kreise (gespiegelt; `tshirt-vorne-dunkel.pdf` ungespiegelt); Vorschau: `tshirt-vorne-vorschau.pdf` | A4, 1 Seite, Größe 100 % |
 | `urkunden.pdf` | Zertifikate „Offizielle Testperson“ Nr. 01–10 (+ 2 leere), A5 quer, 2 pro Seite (`urkunden-ohne-schule.pdf`: dasselbe ohne Schulnamen) | A4, 6 Seiten, festes Papier |
 | `dankeskarten.pdf` | 4 Postkarten „Danke!“ A6: Seite 1 vorne, Seite 2 hinten zum Selberschreiben | A4, beidseitig, „an langer Kante spiegeln“ |
 | `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |

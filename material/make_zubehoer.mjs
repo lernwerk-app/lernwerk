@@ -613,6 +613,50 @@ const A6_CSS = `
     <h1>Rücken <span>verstreut</span></h1>
     <div class="note">Dein vorhandenes Bild in der Mitte, die Teile aus „tshirt-streu.pdf“ frei über den ganzen Rücken verteilt. Echte Größenverhältnisse.</div>
     <div class="mks">${scattered}</div></div></body></html>`, 'tshirt-streu-vorschau.pdf');
+
+  // Vorderseite: Zusätze zum kleinen Brust-Logo
+  const FR = {
+    notif: () => `<div class="fr-notif"><span class="st-sq" style="--s:11mm">L</span><div><small>LernWerk · jetzt</small><b>12 Karten sind fällig.</b></div></div>`,
+    toggle: () => `<div class="fr-tog"><span>Lernmodus</span><i><b></b></i><span class="on">AN</span></div>`,
+    badge: () => `<div class="fr-badge"><div class="top"><i></i></div><span class="st-sq" style="--s:14mm">L</span><b>LernWerk</b><span class="role">ENTWICKLER</span><small>Halbjahresarbeit 2026/27</small></div>`,
+    fach5: () => `<span class="st-chip">✓ Fach 5 erreicht</span>`,
+    logoL: mm => ST.logoL(mm), spin: mm => ST.spin(mm)
+  };
+  const FSHEET = [['notif'], ['toggle'], ['badge'], ['fach5'], ['logoL', 22], ['spin', 22], ['logoL', 22], ['spin', 22]];
+  const FCSS = `${STCSS}
+  .fr-notif { display: flex; align-items: center; gap: 3mm; width: 98mm; padding: 3mm 4mm; border: .6mm solid #CFC9C2; border-radius: 4mm; background: #fff; }
+  .fr-notif small { display: block; font: 700 3.2mm 'Syne'; color: var(--ink3); } .fr-notif b { display: block; font: 700 5.6mm/1.2 'Syne'; margin-top: .6mm; }
+  .fr-tog { display: flex; align-items: center; gap: 3mm; font: 700 7mm 'Syne'; }
+  .fr-tog i { width: 22mm; height: 11mm; border-radius: 6mm; background: var(--red); position: relative; display: block; }
+  .fr-tog i b { position: absolute; right: 1.2mm; top: 1.2mm; width: 8.6mm; height: 8.6mm; border-radius: 50%; background: #fff; }
+  .fr-tog .on { color: var(--red); }
+  .fr-badge { width: 56mm; border: .6mm solid var(--ink); border-radius: 4mm; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding-bottom: 4mm; background: #fff; }
+  .fr-badge .top { width: 100%; height: 12mm; background: var(--red); display: grid; place-items: center; margin-bottom: 4mm; }
+  .fr-badge .top i { width: 14mm; height: 3mm; border-radius: 2mm; background: #fff; display: block; }
+  .fr-badge b { font: 700 7mm 'Syne'; margin-top: 2.5mm; } .fr-badge .role { font: 700 4.4mm 'Syne'; letter-spacing: 1.2mm; color: var(--red); margin-top: 1mm; }
+  .fr-badge small { font-size: 2.8mm; color: var(--ink3); margin-top: 1.5mm; }
+  .fbig .stp > *, .fbig .stm > * { zoom: 1.5; } /* vorne größer, das Blatt hat Platz */
+  .fbig .stm.keep > * { zoom: 1; } /* vorhandenes Brust-Logo in echter Größe */`;
+  const fsheet = `<div class="page"><h1>Zusätze <span>für vorne</span></h1>
+    <div class="note">Zum kleinen Brust-Logo dazu. Wo was hinkommt, zeigt die Vorschau. Logo und Lade-Kreis gibt es je zweimal – für die Ärmel.</div>
+    <div class="stsheet">${FSHEET.map(([k, a]) => `<div class="stp">${FR[k](a)}</div>`).join('')}</div></div>`;
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${FCSS}</style></head><body class="mirror fbig">${fsheet}</body></html>`, 'tshirt-vorne.pdf');
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${FCSS}</style></head><body class="fbig">${fsheet}</body></html>`, 'tshirt-vorne-dunkel.pdf');
+
+  // Vorschau der Vorderseite (Ausschnitt vorne tiefer). Brust-Logo sitzt auf der linken Brust des Trägers = rechts im Bild.
+  const FPLACE = [['toggle', 0, 380, 260, 0], ['notif', 0, 500, 460, -3], ['badge', 0, 630, 700, 5], ['fach5', 0, 380, 860, -6],
+    ['logoL', 22, 125, 190, -20], ['spin', 22, 875, 190, 0]];
+  const frontMock = `<div class="mk"><div class="mkin">
+    <svg class="mkshirt" viewBox="0 0 200 220"><path d="M62 8 Q100 44 138 8 L192 34 L176 78 L152 68 L152 212 L48 212 L48 68 L24 78 L8 34 Z"
+      fill="#fff" stroke="#9C968F" stroke-width=".8" stroke-linejoin="round"/></svg>
+    <div class="stm keep" style="left:630mm;top:250mm;--r:0deg">${front(1.25)}</div>
+    ${FPLACE.map(([k, a, x, y, r]) => `<div class="stm" style="left:${x}mm;top:${y}mm;--r:${r}deg">${FR[k](a)}</div>`).join('')}
+  </div></div>`;
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${FCSS}</style></head><body class="fbig"><div class="page">
+    <h1>Vorderseite <span>mit Zusätzen</span></h1>
+    <div class="note">Rechts im Bild (auf deiner linken Brust) das vorhandene Logo. Dazu Schalter „Lernmodus AN“, eine Handy-Mitteilung, ein Entwickler-Ausweis,
+      „Fach 5 erreicht“ und je ein kleines Teil auf den Ärmeln. Echte Größenverhältnisse.</div>
+    <div class="mks">${frontMock}</div></div></body></html>`, 'tshirt-vorne-vorschau.pdf');
 }
 
 await browser.close();
