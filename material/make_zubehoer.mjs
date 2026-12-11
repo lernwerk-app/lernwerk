@@ -268,9 +268,9 @@ const days = n => n === 0 ? 'heute' : n === 1 ? 'nach 1 Tag' : `nach ${n} Tagen`
 }
 
 /* =====================================================================
-   7. Urkunden für die Testpersonen (A6, 4 pro A4, Nummern 01–10 + 2 leere)
+   7. Zertifikate für die Testpersonen (A5 quer, 2 pro A4, Nummern 01–10 + 2 leere)
    ===================================================================== */
-// A6-Raster: 2 × 2 Felder à 105 × 148,5 mm, füllt A4 genau aus
+// A6-Raster für die Dankeskarten: 2 × 2 Felder à 105 × 148,5 mm, füllt A4 genau aus
 const a6Grid = cells => `<div class="a6grid">${cells.join('')}</div>`;
 const A6_CSS = `
   .a6grid { width: 210mm; height: 297mm; display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; }
@@ -278,30 +278,46 @@ const A6_CSS = `
 {
   const NAME = 'Denys Hlahazin';
   const nums = [...Array(10)].map((_, i) => String(i + 1).padStart(2, '0')).concat(['', '']);
-  const cell = n => `<div class="uk"><div class="frame">
-    <div class="brand"><span class="logo">L</span>LernWerk</div>
-    <div class="kind">Urkunde</div>
-    <h1>Offizielle<br>Testperson</h1>
-    <div class="nr">Nr. <b>${n || '____'}</b></div>
-    <div class="line"></div><div class="cap">Name</div>
-    <p>Danke, dass du LernWerk ausprobiert und mir mit deiner Rückmeldung geholfen hast, die App besser zu machen!</p>
-    <div class="sig"><div><div class="line"></div><div class="cap">Datum</div></div><div><div class="line"></div><div class="cap">${NAME}</div></div></div>
-    <div class="foot">Halbjahresarbeit · Goetheschule – Freie Waldorfschule Pforzheim</div></div></div>`;
-  const pages = [0, 4, 8].map(i => `<div class="page">${a6Grid(nums.slice(i, i + 4).map(cell))}</div>`).join('');
-  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}${A6_CSS}
-  .frame { position: absolute; inset: 6mm; border: .6mm solid var(--red); border-radius: 3mm; padding: 6mm 6mm 5mm; text-align: center; display: flex; flex-direction: column; }
-  .frame::after { content: ''; position: absolute; inset: 1.4mm; border: .25mm solid var(--red); border-radius: 2mm; pointer-events: none; }
-  .brand { display: inline-flex; align-items: center; gap: 1.6mm; font: 700 4.4mm 'Syne'; justify-content: center; }
-  .brand .logo { width: 6mm; height: 6mm; border-radius: 1.6mm; font-size: 4mm; }
-  .kind { font-size: 3mm; letter-spacing: 1.2mm; text-transform: uppercase; color: var(--ink3); margin-top: 5mm; }
-  h1 { font: 700 8.6mm/1.05 'Syne'; color: var(--red); margin-top: 2mm; }
-  .nr { font-size: 4mm; margin-top: 3.5mm; } .nr b { font: 700 5mm 'Syne'; }
-  .line { border-bottom: .3mm solid var(--ink); height: 9mm; margin: 0 4mm; }
-  .cap { font-size: 2.6mm; color: var(--ink3); margin-top: .8mm; }
-  .frame p { font-size: 3.3mm; line-height: 1.45; color: var(--ink2); margin: 5mm 1mm 0; }
-  .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: auto; } .sig .line { margin: 0; height: 8mm; }
-  .foot { font-size: 2.3mm; color: var(--ink3); margin-top: 4mm; }
-  </style></head><body>${pages}</body></html>`;
+  // Siegel: Kreis mit Schrift im Bogen und „L“ in der Mitte
+  const seal = `<svg class="seal" viewBox="0 0 100 100"><defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+    <circle cx="50" cy="50" r="48" fill="#E2001A"/><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="1"/>
+    <circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="1"/>
+    <text font-family="Syne" font-weight="700" font-size="8.4" fill="#fff"><textPath href="#ring" textLength="224" lengthAdjust="spacing">LERNWERK · TESTPHASE · 2026 ·</textPath></text>
+    <rect x="37" y="37" width="26" height="26" rx="6" fill="#fff"/><text x="50" y="58.5" text-anchor="middle" font-family="Syne" font-weight="700" font-size="20" fill="#E2001A">L</text></svg>`;
+  const cell = n => `<div class="cert"><div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <div class="school">Goetheschule – Freie Waldorfschule Pforzheim · Halbjahresarbeit · Schuljahr 2026/27</div>
+    <h1>Zertifikat</h1>
+    <div class="sub">Offizielle Testperson der Lern-App LernWerk</div>
+    <p class="pre">Hiermit wird bestätigt, dass</p>
+    <div class="name"></div>
+    <p class="txt">als Testperson <b>Nr. ${n || '_____'}</b> an der Testphase der Lern-App <b>LernWerk</b> teilgenommen,
+      die Anwendung ausprobiert und mit einer Rückmeldung zu ihrer Verbesserung beigetragen hat.</p>
+    <div class="bottom">
+      <div class="sig"><div class="line"></div><span>Ort, Datum</span></div>
+      ${seal}
+      <div class="sig"><div class="line"></div><span>${NAME}, Entwickler von LernWerk</span></div>
+    </div></div></div>`;
+  const pages = [];
+  for (let i = 0; i < nums.length; i += 2) pages.push(`<div class="page">${cell(nums[i])}${cell(nums[i + 1])}<div class="cut"></div></div>`);
+  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
+  .cert { width: 210mm; height: 148.5mm; position: relative; }
+  .cut { position: absolute; left: 0; right: 0; top: 148.5mm; border-top: .2mm dashed #B8B2AA; }
+  .frame { position: absolute; inset: 8mm; border: .9mm solid var(--red); padding: 8mm 14mm 6mm; text-align: center;
+           display: flex; flex-direction: column; align-items: center; font-family: 'Liberation Serif', 'Times New Roman', serif; }
+  .frame::before { content: ''; position: absolute; inset: 1.6mm; border: .3mm solid var(--red); }
+  .c { position: absolute; width: 7mm; height: 7mm; background: var(--red); transform: rotate(45deg); }
+  .c::after { content: ''; position: absolute; inset: 1.6mm; background: #fff; }
+  .tl { left: -4mm; top: -4mm; } .tr { right: -4mm; top: -4mm; } .bl { left: -4mm; bottom: -4mm; } .br { right: -4mm; bottom: -4mm; }
+  .school { font-size: 2.9mm; letter-spacing: .3mm; white-space: nowrap; text-transform: uppercase; color: var(--ink3); }
+  h1 { font: 700 13mm/1 'Syne'; letter-spacing: 1.5mm; text-transform: uppercase; color: var(--red); margin-top: 4mm; }
+  .sub { font-size: 4.4mm; font-style: italic; color: var(--ink2); margin-top: 2mm; }
+  .pre { font-size: 4.2mm; margin-top: 5mm; }
+  .name { width: 120mm; border-bottom: .3mm solid var(--ink); height: 10mm; }
+  .txt { font-size: 4.2mm; line-height: 1.45; margin-top: 4mm; max-width: 164mm; }
+  .bottom { margin-top: auto; width: 100%; display: grid; grid-template-columns: 1fr 26mm 1fr; gap: 10mm; align-items: end; }
+  .sig .line { border-bottom: .3mm solid var(--ink); height: 8mm; } .sig span { display: block; font-size: 3mm; color: var(--ink3); margin-top: 1mm; }
+  .seal { width: 26mm; height: 26mm; display: block; }
+  </style></head><body>${pages.join('')}</body></html>`;
   await pdf(html, 'urkunden.pdf');
 }
 
