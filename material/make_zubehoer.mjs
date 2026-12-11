@@ -267,4 +267,74 @@ const days = n => n === 0 ? 'heute' : n === 1 ? 'nach 1 Tag' : `nach ${n} Tagen`
   await pdf(html, 'schablone.pdf');
 }
 
+/* =====================================================================
+   7. Urkunden für die Testpersonen (A6, 4 pro A4, Nummern 01–10 + 2 leere)
+   ===================================================================== */
+// A6-Raster: 2 × 2 Felder à 105 × 148,5 mm, füllt A4 genau aus
+const a6Grid = cells => `<div class="a6grid">${cells.join('')}</div>`;
+const A6_CSS = `
+  .a6grid { width: 210mm; height: 297mm; display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; }
+  .a6grid > div { outline: .2mm dashed #B8B2AA; outline-offset: -.1mm; position: relative; overflow: hidden; }`;
+{
+  const NAME = 'Denys Hlahazin';
+  const nums = [...Array(10)].map((_, i) => String(i + 1).padStart(2, '0')).concat(['', '']);
+  const cell = n => `<div class="uk"><div class="frame">
+    <div class="brand"><span class="logo">L</span>LernWerk</div>
+    <div class="kind">Urkunde</div>
+    <h1>Offizielle<br>Testperson</h1>
+    <div class="nr">Nr. <b>${n || '____'}</b></div>
+    <div class="line"></div><div class="cap">Name</div>
+    <p>Danke, dass du LernWerk ausprobiert und mir mit deiner Rückmeldung geholfen hast, die App besser zu machen!</p>
+    <div class="sig"><div><div class="line"></div><div class="cap">Datum</div></div><div><div class="line"></div><div class="cap">${NAME}</div></div></div>
+    <div class="foot">Halbjahresarbeit · Goetheschule – Freie Waldorfschule Pforzheim</div></div></div>`;
+  const pages = [0, 4, 8].map(i => `<div class="page">${a6Grid(nums.slice(i, i + 4).map(cell))}</div>`).join('');
+  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}${A6_CSS}
+  .frame { position: absolute; inset: 6mm; border: .6mm solid var(--red); border-radius: 3mm; padding: 6mm 6mm 5mm; text-align: center; display: flex; flex-direction: column; }
+  .frame::after { content: ''; position: absolute; inset: 1.4mm; border: .25mm solid var(--red); border-radius: 2mm; pointer-events: none; }
+  .brand { display: inline-flex; align-items: center; gap: 1.6mm; font: 700 4.4mm 'Syne'; justify-content: center; }
+  .brand .logo { width: 6mm; height: 6mm; border-radius: 1.6mm; font-size: 4mm; }
+  .kind { font-size: 3mm; letter-spacing: 1.2mm; text-transform: uppercase; color: var(--ink3); margin-top: 5mm; }
+  h1 { font: 700 8.6mm/1.05 'Syne'; color: var(--red); margin-top: 2mm; }
+  .nr { font-size: 4mm; margin-top: 3.5mm; } .nr b { font: 700 5mm 'Syne'; }
+  .line { border-bottom: .3mm solid var(--ink); height: 9mm; margin: 0 4mm; }
+  .cap { font-size: 2.6mm; color: var(--ink3); margin-top: .8mm; }
+  .frame p { font-size: 3.3mm; line-height: 1.45; color: var(--ink2); margin: 5mm 1mm 0; }
+  .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: auto; } .sig .line { margin: 0; height: 8mm; }
+  .foot { font-size: 2.3mm; color: var(--ink3); margin-top: 4mm; }
+  </style></head><body>${pages}</body></html>`;
+  await pdf(html, 'urkunden.pdf');
+}
+
+/* =====================================================================
+   8. Dankeskarten (Postkarte A6). Seite 1 = Vorderseite, Seite 2 = Rückseite.
+      Beidseitig drucken, „an der langen Kante spiegeln“: Spalten sind deshalb auf Seite 2 vertauscht.
+   ===================================================================== */
+{
+  const front = `<div class="fr"><div class="dots"></div><div class="brand"><span class="logo">L</span>LernWerk</div>
+    <h1>Danke!</h1><p>für die Hilfe bei meiner Halbjahresarbeit</p></div>`;
+  const back = `<div class="bk"><div class="to">Für</div><div class="w"></div>
+    ${'<div class="w"></div>'.repeat(7)}
+    <div class="from"><span>Dein / Ihr</span><div class="w"></div></div>
+    <div class="mini"><span class="logo">L</span>${SHOW_URL}<div class="qr">${QR}</div></div></div>`;
+  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}${A6_CSS}
+  .fr { position: absolute; inset: 0; background: var(--red); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .fr .dots { position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.14) 1.1mm, transparent 1.2mm) 0 0 / 9mm 9mm; }
+  .fr .brand { position: relative; display: flex; align-items: center; gap: 2mm; font: 700 5.5mm 'Syne'; }
+  .fr .logo { width: 8mm; height: 8mm; border-radius: 2mm; background: #fff; color: var(--red); font-size: 5.4mm; }
+  .fr h1 { position: relative; font: 700 19mm/1 'Syne'; margin-top: 8mm; }
+  .fr p { position: relative; font-size: 4.2mm; font-weight: 600; margin-top: 5mm; max-width: 70mm; line-height: 1.4; }
+  .bk { position: absolute; inset: 0; padding: 10mm 9mm 8mm; display: flex; flex-direction: column; }
+  .to { font: 700 4.5mm 'Syne'; color: var(--red); }
+  .w { border-bottom: .25mm solid #B8B2AA; height: 9mm; }
+  .from { display: flex; align-items: flex-end; gap: 3mm; margin-top: 5mm; font-size: 3.4mm; color: var(--ink2); } .from .w { flex: 1; }
+  .mini { margin-top: auto; display: flex; align-items: center; gap: 2mm; font: 700 3mm 'Syne'; color: var(--ink3); }
+  .mini .logo { width: 5mm; height: 5mm; border-radius: 1.3mm; font-size: 3.4mm; }
+  .mini .qr { width: 13mm; height: 13mm; margin-left: auto; }
+  </style></head><body>
+  <div class="page">${a6Grid([front, front, front, front].map(x => `<div>${x}</div>`))}</div>
+  <div class="page">${a6Grid([back, back, back, back].map(x => `<div>${x}</div>`))}</div>
+  </body></html>`;
+  await pdf(html, 'dankeskarten.pdf');
+}
+
 await browser.close();
