@@ -284,8 +284,8 @@ const A6_CSS = `
     <circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="1"/>
     <text font-family="Syne" font-weight="700" font-size="8.4" fill="#fff"><textPath href="#ring" textLength="224" lengthAdjust="spacing">LERNWERK · TESTPHASE · 2026 ·</textPath></text>
     <rect x="37" y="37" width="26" height="26" rx="6" fill="#fff"/><text x="50" y="58.5" text-anchor="middle" font-family="Syne" font-weight="700" font-size="20" fill="#E2001A">L</text></svg>`;
-  const cell = n => `<div class="cert"><div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-    <div class="school">Goetheschule – Freie Waldorfschule Pforzheim · Halbjahresarbeit · Schuljahr 2026/27</div>
+  const cell = (n, head) => `<div class="cert"><div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <div class="school">${head}</div>
     <h1>Zertifikat</h1>
     <div class="sub">Offizielle Testperson der Lern-App LernWerk</div>
     <p class="pre">Hiermit wird bestätigt, dass</p>
@@ -297,8 +297,11 @@ const A6_CSS = `
       ${seal}
       <div class="sig"><div class="line"></div><span>${NAME}, Entwickler von LernWerk</span></div>
     </div></div></div>`;
+  // Zwei Fassungen: mit Schulname und ohne
+  for (const [head, file] of [['Goetheschule – Freie Waldorfschule Pforzheim · Halbjahresarbeit · Schuljahr 2026/27', 'urkunden.pdf'],
+                              ['Halbjahresarbeit · Schuljahr 2026/27', 'urkunden-ohne-schule.pdf']]) {
   const pages = [];
-  for (let i = 0; i < nums.length; i += 2) pages.push(`<div class="page">${cell(nums[i])}${cell(nums[i + 1])}<div class="cut"></div></div>`);
+  for (let i = 0; i < nums.length; i += 2) pages.push(`<div class="page">${cell(nums[i], head)}${cell(nums[i + 1], head)}<div class="cut"></div></div>`);
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
   .cert { width: 210mm; height: 148.5mm; position: relative; }
   .cut { position: absolute; left: 0; right: 0; top: 148.5mm; border-top: .2mm dashed #B8B2AA; }
@@ -318,7 +321,8 @@ const A6_CSS = `
   .sig .line { border-bottom: .3mm solid var(--ink); height: 8mm; } .sig span { display: block; font-size: 3mm; color: var(--ink3); margin-top: 1mm; }
   .seal { width: 26mm; height: 26mm; display: block; }
   </style></head><body>${pages.join('')}</body></html>`;
-  await pdf(html, 'urkunden.pdf');
+  await pdf(html, file);
+  }
 }
 
 /* =====================================================================
