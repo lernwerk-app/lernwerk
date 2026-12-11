@@ -357,4 +357,68 @@ const A6_CSS = `
   await pdf(html, 'dankeskarten.pdf');
 }
 
+/* =====================================================================
+   9. T-Shirt: Vorschau, Brust-Motiv und Rücken-Motiv
+   ===================================================================== */
+{
+  // Rücken-Motiv: großes Logo, Name, Spruch und die sechs Fächer der Lernkartei
+  const fach = INTERVALS.map((d, i) => `<div class="f"><div class="stack" style="--n:${i + 1}">${'<i></i>'.repeat(i + 1)}</div><span>${i}</span></div>`).join('');
+  const back = scale => `<div class="back" style="--u:${scale}mm">
+    <div class="bigL">L</div>
+    <div class="word">LERNWERK</div>
+    <div class="bar"></div>
+    <div class="claim">Lernen, das bleibt.</div>
+    <div class="faecher">${fach}</div>
+    <div class="tags">kostenlos · ohne Konto · offline</div></div>`;
+  const front = scale => `<div class="front" style="--u:${scale}mm"><span class="sq">L</span><span class="nm">LernWerk</span></div>`;
+  // T-Shirt-Umriss für die Vorschau
+  const shirt = (inner, label, cls) => `<div class="shirt"><svg viewBox="0 0 200 220"><path d="M62 8 Q100 30 138 8 L192 34 L176 78 L152 68 L152 212 L48 212 L48 68 L24 78 L8 34 Z"
+    fill="#fff" stroke="#B8B2AA" stroke-width="1.4" stroke-linejoin="round"/><path d="M62 8 Q100 30 138 8" fill="none" stroke="#B8B2AA" stroke-width="1.4"/></svg>
+    <div class="on ${cls}">${inner}</div><div class="lbl">${label}</div></div>`;
+  const CSS = `${BASE_CSS}
+  .page { padding: 14mm 16mm; }
+  h1 { font: 700 8mm 'Syne'; } h1 span { color: var(--red); }
+  .note { font-size: 3.6mm; color: var(--ink2); line-height: 1.5; margin-top: 2mm; }
+  .note ol { padding-left: 5mm; margin-top: 1.5mm; } .note li { margin-bottom: .8mm; }
+  /* Motive, alle Maße über --u */
+  .back { display: flex; flex-direction: column; align-items: center; color: var(--ink); }
+  .bigL { width: calc(var(--u) * 46); height: calc(var(--u) * 46); border-radius: calc(var(--u) * 11); background: var(--red); color: #fff;
+          display: grid; place-items: center; font: 700 calc(var(--u) * 32) 'Syne'; }
+  .word { font: 700 calc(var(--u) * 15) 'Syne'; letter-spacing: calc(var(--u) * 1.6); margin-top: calc(var(--u) * 6); margin-right: calc(var(--u) * -1.6); }
+  .bar { width: calc(var(--u) * 24); height: calc(var(--u) * 2); background: var(--red); border-radius: calc(var(--u) * 1); margin-top: calc(var(--u) * 4); }
+  .claim { font: 700 calc(var(--u) * 7) 'Syne'; margin-top: calc(var(--u) * 4); }
+  .faecher { display: flex; align-items: flex-end; gap: calc(var(--u) * 3.2); margin-top: calc(var(--u) * 9); }
+  .f { display: flex; flex-direction: column; align-items: center; }
+  .stack { display: flex; flex-direction: column-reverse; gap: calc(var(--u) * .9); }
+  .stack i { display: block; width: calc(var(--u) * 11); height: calc(var(--u) * 2.4); border-radius: calc(var(--u) * .6); background: var(--red); opacity: .35; }
+  .stack i:last-child { opacity: 1; }
+  .f span { font: 700 calc(var(--u) * 4.6) 'Syne'; margin-top: calc(var(--u) * 1.6); }
+  .tags { font: 700 calc(var(--u) * 4.2) 'Syne'; color: var(--red); margin-top: calc(var(--u) * 6); letter-spacing: calc(var(--u) * .3); }
+  .front { display: inline-flex; align-items: center; gap: calc(var(--u) * 3); }
+  .front .sq { width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: calc(var(--u) * 4); background: var(--red); color: #fff; display: grid; place-items: center; font: 700 calc(var(--u) * 11) 'Syne'; }
+  .front .nm { font: 700 calc(var(--u) * 11) 'Syne'; }
+  /* Vorschau */
+  .shirts { display: flex; gap: 8mm; justify-content: center; margin-top: 8mm; }
+  .shirt { position: relative; width: 84mm; } .shirt svg { width: 84mm; display: block; }
+  .shirt .on { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+  .shirt .on.f1 { top: 24mm; justify-content: flex-end; padding-right: 25mm; } .shirt .on.b1 { top: 22mm; }
+  .shirt .lbl { text-align: center; font: 700 4mm 'Syne'; color: var(--ink3); margin-top: 2mm; }
+  .print { display: flex; justify-content: center; align-items: center; height: 225mm; }
+  .mirror .print > * { transform: scaleX(-1); }
+  .size { text-align: center; font-size: 3.2mm; color: var(--ink3); }`;
+  const preview = `<div class="page"><h1>T-Shirt <span>LernWerk</span></h1>
+    <div class="note">Vorne klein auf der Brust das Logo, hinten groß das Motiv mit den sechs Fächern der Lernkartei.</div>
+    <div class="shirts">${shirt(front(.2), 'vorne', 'f1')}${shirt(back(.29), 'hinten', 'b1')}</div>
+    <div class="note" style="margin-top:8mm"><b>So geht's mit Bügelbild-Papier (Transferpapier):</b><ol>
+      <li>Papier für <b>helle Stoffe</b>: Datei <b>tshirt.pdf</b> nehmen (Motive sind gespiegelt). Papier für <b>dunkle Stoffe</b>: <b>tshirt-dunkel.pdf</b> (nicht gespiegelt).</li>
+      <li>Mit einem Tintenstrahldrucker auf die richtige Seite des Papiers drucken, Größe 100 % („tatsächliche Größe“).</li>
+      <li>Motiv mit etwas Rand ausschneiden. Erst auf Normalpapier testen, ob die Größe passt.</li>
+      <li>Ohne Dampf und nach der Anleitung auf der Packung bügeln. Danach höchstens 30 °C und auf links waschen.</li></ol>
+      Bei hellem Papier wird Weiß nicht gedruckt: Das „L“ hat dann die Farbe des T-Shirts. Am besten passt also ein <b>weißes</b> T-Shirt.</div></div>`;
+  const prints = `<div class="page"><h1>Brust-Motiv</h1><div class="print">${front(1.25)}</div><div class="size">ca. 9 cm breit</div></div>
+    <div class="page"><h1>Rücken-Motiv</h1><div class="print">${back(1.25)}</div><div class="size">ca. 15 cm breit</div></div>`;
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="mirror">${preview}${prints}</body></html>`, 'tshirt.pdf');
+  await pdf(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${preview}${prints}</body></html>`, 'tshirt-dunkel.pdf');
+}
+
 await browser.close();

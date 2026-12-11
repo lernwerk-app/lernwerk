@@ -12,6 +12,7 @@
 | `aufsteller.pdf` | Tischaufsteller „Probier mich aus!“ mit QR-Code, in der Mitte falten | A4, festes Papier |
 | `startanleitung.pdf` | „In 3 Schritten starten“: öffnen, auf den Startbildschirm holen, erste Karte | A4, 1 Seite |
 | `schablone.pdf` | Logo-Schablone für Stoffmalfarbe (11 cm und 5,5 cm) und spiegelverkehrte Vorlage für Bügelbild-Papier | A4, 2 Seiten, Größe 100 % |
+| `tshirt.pdf` | T-Shirt: Vorschau, Brust-Motiv (9 cm) und Rücken-Motiv (15 cm) gespiegelt für Bügelbild-Papier für helle Stoffe; `tshirt-dunkel.pdf` ungespiegelt für Papier für dunkle Stoffe | A4, 3 Seiten, Größe 100 % |
 | `urkunden.pdf` | Zertifikate „Offizielle Testperson“ Nr. 01–10 (+ 2 leere), A5 quer, 2 pro Seite (`urkunden-ohne-schule.pdf`: dasselbe ohne Schulnamen) | A4, 6 Seiten, festes Papier |
 | `dankeskarten.pdf` | 4 Postkarten „Danke!“ A6: Seite 1 vorne, Seite 2 hinten zum Selberschreiben | A4, beidseitig, „an langer Kante spiegeln“ |
 | `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |
@@ -26,7 +27,7 @@ Nötig: Node.js, Playwright mit Chromium und einmal `npm install` (für `axe-cor
 ```bash
 node material/pruefen.mjs        # prüft die App → material/build/pruefung.json
 node material/make_material.mjs  # baut die vier PDFs und die PPTX (Bildschirmfotos kommen aus der echten App)
-node material/make_zubehoer.mjs  # baut Karteikasten, Visitenkarten, Aufkleber, Aufsteller, Startanleitung, Schablone, Urkunden, Dankeskarten
+node material/make_zubehoer.mjs  # baut Karteikasten, Visitenkarten, Aufkleber, Aufsteller, Startanleitung, Schablone, Urkunden, Dankeskarten, T-Shirt
 ```
 
 `pruefen.mjs` führt `npm test` aus, prüft 13 Ansichten mit axe-core (WCAG 2.2 A/AA) am Computer und am Handy,
