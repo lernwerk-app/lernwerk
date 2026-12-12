@@ -5,46 +5,294 @@ WEBVTT
 L’atome et le tableau périodique – Leçon 1: La structure d’un atome
 
 2
-00:00:06.489 --> 00:00:10.100
-Un atome est formé d’un minuscule noyau et d’un nuage d’électrons.
+00:00:06.489 --> 00:00:10.765
+Tout ce qui t’entoure est fait d’atomes : l’air, l’eau, ta table et toi-même.
 
 3
-00:00:10.100 --> 00:00:15.024
-Le noyau contient des protons de charge positive et, en général, des neutrons sans charge.
+00:00:10.765 --> 00:00:12.875
+Les atomes sont incroyablement petits.
 
 4
-00:00:15.024 --> 00:00:17.541
-Seul l’hydrogène ordinaire n’a pas de neutron.
+00:00:12.875 --> 00:00:17.929
+Une seule goutte d’eau contient plus d’atomes qu’il n’y a d’étoiles dans notre Voie lactée.
 
 5
-00:00:18.841 --> 00:00:20.895
-Les électrons se déplacent autour du noyau.
+00:00:17.929 --> 00:00:26.481
+Dans ce cours, tu apprends comment un atome est construit, comment le tableau périodique est organisé et comment les électrons sont répartis dans l’atome.
 
 6
-00:00:20.895 --> 00:00:25.145
-Ils ont une charge négative et sont beaucoup plus légers que les protons et les neutrons.
+00:00:27.781 --> 00:00:29.699
+L’idée des atomes est très ancienne.
 
 7
-00:00:26.445 --> 00:00:31.519
-Un atome est électriquement neutre : il a exactement autant d’électrons que de protons.
+00:00:29.699 --> 00:00:37.903
+Il y a environ 2400 ans, le philosophe grec Démocrite supposait déjà que toutes les substances sont faites de minuscules particules impossibles à diviser.
 
 8
-00:00:32.819 --> 00:00:34.117
-L’essentiel :
+00:00:37.903 --> 00:00:40.620
+Il les appela átomos, ce qui veut dire indivisible.
 
 9
-00:00:34.117 --> 00:00:38.608
-Noyau : protons (+) et neutrons (sans charge)
+00:00:40.620 --> 00:00:46.694
+Aujourd’hui, on sait que les atomes sont eux-mêmes faits de particules encore plus petites. Mais le nom est resté.
 
 10
-00:00:38.608 --> 00:00:40.803
-Autour : électrons (−)
+00:00:47.994 --> 00:00:51.605
+Un atome est formé d’un minuscule noyau et d’un nuage d’électrons.
 
 11
-00:00:40.803 --> 00:00:44.197
-Atome neutre : électrons = protons
+00:00:51.605 --> 00:00:56.529
+Le noyau contient des protons de charge positive et, en général, des neutrons sans charge.
 
 12
-00:00:45.497 --> 00:00:47.947
+00:00:56.529 --> 00:00:59.046
+Seul l’hydrogène ordinaire n’a pas de neutron.
+
+13
+00:01:00.346 --> 00:01:01.973
+Retenons les trois particules.
+
+14
+00:01:01.973 --> 00:01:05.172
+Le proton a une charge positive et se trouve dans le noyau.
+
+15
+00:01:05.172 --> 00:01:08.534
+Le neutron n’a pas de charge et se trouve aussi dans le noyau.
+
+16
+00:01:08.534 --> 00:01:12.710
+L’électron a une charge négative et se déplace dans le nuage autour du noyau.
+
+17
+00:01:12.710 --> 00:01:15.800
+Les protons et les neutrons ont à peu près la même masse.
+
+18
+00:01:15.800 --> 00:01:18.945
+Un électron est presque 2000 fois plus léger qu’un proton.
+
+19
+00:01:20.245 --> 00:01:23.101
+Le noyau est minuscule par rapport à l’atome entier.
+
+20
+00:01:23.101 --> 00:01:26.450
+Imagine qu’un atome soit aussi grand qu’un stade de football.
+
+21
+00:01:26.450 --> 00:01:30.074
+Le noyau au centre ne serait alors pas plus gros qu’un petit pois.
+
+22
+00:01:30.074 --> 00:01:37.048
+Pourtant, presque toute la masse de l’atome se trouve dans le noyau, car c’est là que sont les protons et les neutrons, lourds.
+
+23
+00:01:37.048 --> 00:01:40.946
+Le reste de l’atome est l’espace où se déplacent les électrons, légers.
+
+24
+00:01:42.246 --> 00:01:52.895
+Comment le sait-on ? Vers 1910, Hans Geiger et Ernest Marsden, dans le laboratoire d’Ernest Rutherford, bombardèrent une feuille d’or extrêmement fine avec de minuscules particules.
+
+25
+00:01:52.895 --> 00:01:56.425
+Presque toutes la traversèrent comme si elle n’existait pas.
+
+26
+00:01:56.425 --> 00:01:59.602
+Très peu furent fortement déviées ou rebondirent même.
+
+27
+00:01:59.602 --> 00:02:07.486
+Rutherford en conclut en 1911 : l’atome est surtout vide, et sa masse et sa charge positive sont concentrées dans un tout petit noyau.
+
+28
+00:02:08.786 --> 00:02:10.840
+Les électrons se déplacent autour du noyau.
+
+29
+00:02:10.840 --> 00:02:15.090
+Ils ont une charge négative et sont beaucoup plus légers que les protons et les neutrons.
+
+30
+00:02:16.390 --> 00:02:18.906
+Pourquoi les électrons restent-ils près du noyau ?
+
+31
+00:02:18.906 --> 00:02:20.668
+À cause de l’attraction électrique.
+
+32
+00:02:20.668 --> 00:02:24.341
+Les charges opposées s’attirent, les charges de même signe se repoussent.
+
+33
+00:02:24.341 --> 00:02:29.675
+Le noyau, chargé positivement, attire les électrons, chargés négativement, et les garde ainsi près de lui.
+
+34
+00:02:29.675 --> 00:02:32.946
+C’est un peu comme un aimant, même s’il s’agit d’une autre force.
+
+35
+00:02:34.246 --> 00:02:39.320
+Un atome est électriquement neutre : il a exactement autant d’électrons que de protons.
+
+36
+00:02:40.620 --> 00:02:44.156
+Que se passe-t-il quand un atome cède ou gagne des électrons ?
+
+37
+00:02:44.156 --> 00:02:46.723
+Il n’est plus neutre, et on l’appelle un ion.
+
+38
+00:02:46.723 --> 00:02:52.370
+Si un atome cède un électron, il a un proton de plus que d’électrons et il est chargé positivement.
+
+39
+00:02:52.370 --> 00:02:55.279
+S’il gagne un électron, il est chargé négativement.
+
+40
+00:02:55.279 --> 00:03:00.926
+Dans le sel de cuisine, par exemple, il y a des ions sodium positifs et des ions chlorure négatifs.
+
+41
+00:03:02.226 --> 00:03:04.967
+L’atome le plus simple est l’atome d’hydrogène.
+
+42
+00:03:04.967 --> 00:03:10.157
+Sous sa forme la plus courante, son noyau n’est formé que d’un seul proton, sans neutron.
+
+43
+00:03:10.157 --> 00:03:11.907
+Un électron se déplace autour.
+
+44
+00:03:11.907 --> 00:03:15.406
+L’hydrogène est l’élément le plus répandu de tout l’univers.
+
+45
+00:03:15.406 --> 00:03:17.331
+Le soleil en est surtout composé.
+
+46
+00:03:17.331 --> 00:03:22.230
+Il existe aussi des formes rares d’hydrogène avec un ou deux neutrons dans le noyau.
+
+47
+00:03:23.530 --> 00:03:29.124
+Une erreur typique est de mal placer les particules, par exemple de mettre les électrons dans le noyau.
+
+48
+00:03:29.124 --> 00:03:33.414
+Retiens : les protons et les neutrons sont dans le noyau, les électrons autour.
+
+49
+00:03:33.414 --> 00:03:37.976
+Un moyen mnémotechnique : les protons sont positifs, les deux mots commencent par P.
+
+50
+00:03:37.976 --> 00:03:40.855
+Les neutrons sont neutres, les deux commencent par N.
+
+51
+00:03:40.855 --> 00:03:44.277
+Et les électrons, ce sont ceux qui restent ; ils sont négatifs.
+
+52
+00:03:45.577 --> 00:03:48.525
+Les protons et les neutrons ont à peu près la même masse.
+
+53
+00:03:48.525 --> 00:03:52.145
+Un électron est en revanche environ 1800 fois plus léger qu’un proton.
+
+54
+00:03:52.145 --> 00:03:59.593
+Cela signifie que presque toute la masse d’un atome se trouve dans son minuscule noyau, alors que les électrons occupent beaucoup plus de place.
+
+55
+00:03:59.593 --> 00:04:05.592
+Ce sont en revanche les électrons qui déterminent la taille d’un atome et la façon dont il se lie à d’autres atomes.
+
+56
+00:04:06.892 --> 00:04:12.274
+Les atomes sont si petits qu’une seule goutte d’eau en contient déjà plusieurs trilliards.
+
+57
+00:04:12.274 --> 00:04:14.666
+Un trilliard est un 1 suivi de 21 zéros.
+
+58
+00:04:14.666 --> 00:04:20.287
+Si l’on comptait un atome par seconde, il faudrait bien plus longtemps que l’âge de l’Univers.
+
+59
+00:04:20.287 --> 00:04:25.967
+C’est pourquoi on ne peut pas voir des atomes isolés, même avec le meilleur microscope optique.
+
+60
+00:04:27.267 --> 00:04:31.788
+Un exercice pour toi. Une particule a 11 protons et 10 électrons.
+
+61
+00:04:31.788 --> 00:04:35.126
+Est-elle neutre ou chargée, et si oui, comment ?
+
+62
+00:04:35.126 --> 00:04:44.863
+Mets la vidéo en pause. … La solution : elle a un proton de plus que d’électrons, donc une charge positive de plus que de charges négatives.
+
+63
+00:04:44.863 --> 00:04:47.715
+C’est un ion portant une charge positive.
+
+64
+00:04:47.715 --> 00:04:51.888
+D’ailleurs, c’est exactement l’ion sodium du sel de cuisine.
+
+65
+00:04:53.188 --> 00:04:57.870
+En résumé : un atome se compose d’un minuscule noyau et d’un nuage d’électrons.
+
+66
+00:04:57.870 --> 00:05:04.687
+Le noyau contient les protons, positifs, et les neutrons, sans charge ; autour se trouvent les électrons, négatifs.
+
+67
+00:05:04.687 --> 00:05:07.770
+Un atome neutre a autant d’électrons que de protons.
+
+68
+00:05:07.770 --> 00:05:10.378
+S’il en cède ou en gagne, il devient un ion.
+
+69
+00:05:10.378 --> 00:05:13.935
+Dans la prochaine leçon, tu découvres le tableau périodique.
+
+70
+00:05:15.235 --> 00:05:16.532
+L’essentiel :
+
+71
+00:05:16.532 --> 00:05:21.023
+Noyau : protons (+) et neutrons (sans charge)
+
+72
+00:05:21.023 --> 00:05:23.219
+Autour : électrons (−)
+
+73
+00:05:23.219 --> 00:05:26.612
+Atome neutre : électrons = protons
+
+74
+00:05:27.912 --> 00:05:30.362
 À toi de jouer : teste-toi avec le mini-quiz.
 

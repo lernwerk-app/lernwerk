@@ -5,46 +5,282 @@ WEBVTT
 L’atome et le tableau périodique – Leçon 3: Les électrons sur des couches
 
 2
-00:00:06.489 --> 00:00:11.072
-Dans le modèle en couches, les électrons sont répartis sur des couches autour du noyau.
+00:00:06.489 --> 00:00:12.054
+Dans la dernière leçon, tu as vu que les éléments d’un même groupe principal ont des propriétés semblables.
 
 3
-00:00:11.072 --> 00:00:14.813
-La première couche contient au plus 2 électrons, la deuxième au plus 8.
+00:00:12.054 --> 00:00:18.088
+Mais pourquoi ? La réponse se trouve dans le nuage électronique, plus précisément dans la répartition des électrons.
 
 4
-00:00:16.113 --> 00:00:19.455
-Les électrons de la couche externe s’appellent électrons de valence.
+00:00:18.088 --> 00:00:22.406
+Pour cela, nous utilisons dans cette leçon un modèle simple : le modèle en couches.
 
 5
-00:00:19.455 --> 00:00:25.157
-Pour les éléments des groupes principaux, leur nombre correspond au numéro du groupe – seul l’hélium fait exception.
+00:00:23.706 --> 00:00:25.261
+D’abord un mot sur les modèles.
 
 6
-00:00:26.457 --> 00:00:34.447
-Exemple : le sodium, numéro atomique 11 : 2 électrons sur la première couche, 8 sur la deuxième et 1 sur la troisième.
+00:00:25.261 --> 00:00:28.021
+Personne ne peut voir un atome comme on voit un ballon.
 
 7
-00:00:34.447 --> 00:00:36.546
-Le sodium est dans le groupe I.
+00:00:28.021 --> 00:00:33.290
+C’est pourquoi on utilise des modèles, des images simplifiées qui expliquent bien certaines observations.
 
 8
-00:00:37.846 --> 00:00:38.780
-L’essentiel :
+00:00:33.290 --> 00:00:35.247
+Le modèle en couches est un tel modèle.
 
 9
-00:00:38.780 --> 00:00:41.583
-1re couche : max. 2, 2e couche : max. 8
+00:00:35.247 --> 00:00:39.362
+Ce n’est pas toute la réalité, et plus tard tu apprendras des modèles plus précis.
 
 10
-00:00:41.583 --> 00:00:45.392
-Électrons de valence = électrons de la couche externe
+00:00:39.362 --> 00:00:43.176
+Mais il est très utile pour comprendre l’organisation du tableau périodique.
 
 11
-00:00:45.392 --> 00:00:48.841
-Numéro du groupe = nombre d’électrons de valence
+00:00:44.476 --> 00:00:49.059
+Dans le modèle en couches, les électrons sont répartis sur des couches autour du noyau.
 
 12
-00:00:50.141 --> 00:00:52.591
+00:00:49.059 --> 00:00:52.800
+La première couche contient au plus 2 électrons, la deuxième au plus 8.
+
+13
+00:00:54.100 --> 00:00:57.241
+Les couches se remplissent de l’intérieur vers l’extérieur.
+
+14
+00:00:57.241 --> 00:01:01.607
+Ce n’est que lorsqu’une couche est pleine que les électrons passent à la suivante.
+
+15
+00:01:01.607 --> 00:01:12.096
+La première couche contient au maximum 2 électrons, la deuxième au maximum 8. Pour les 20 premiers éléments, la troisième couche reçoit aussi d’abord 8 électrons avant que la quatrième ne commence.
+
+16
+00:01:12.096 --> 00:01:15.822
+À l’école, cette règle suffit jusqu’au calcium, de numéro atomique 20.
+
+17
+00:01:17.122 --> 00:01:18.717
+Essayons quelques exemples.
+
+18
+00:01:18.717 --> 00:01:23.088
+L’hélium a 2 électrons, qui tiennent tous les deux sur la première couche.
+
+19
+00:01:23.088 --> 00:01:26.868
+Le carbone en a 6 : 2 sur la première, 4 sur la deuxième couche.
+
+20
+00:01:26.868 --> 00:01:30.471
+Le néon en a 10 : 2 et 8, les deux couches sont donc pleines.
+
+21
+00:01:30.471 --> 00:01:36.081
+Et le chlore en a 17 : 2 sur la première, 8 sur la deuxième et les 7 restants sur la troisième.
+
+22
+00:01:37.381 --> 00:01:40.724
+Les électrons de la couche externe s’appellent électrons de valence.
+
+23
+00:01:40.724 --> 00:01:46.426
+Pour les éléments des groupes principaux, leur nombre correspond au numéro du groupe – seul l’hélium fait exception.
+
+24
+00:01:47.726 --> 00:01:50.889
+La période a aussi un sens dans le modèle en couches.
+
+25
+00:01:50.889 --> 00:01:54.947
+Le numéro de la période indique combien de couches possède un atome.
+
+26
+00:01:54.947 --> 00:01:58.885
+L’hydrogène et l’hélium, dans la première période, ont une couche.
+
+27
+00:01:58.885 --> 00:02:03.003
+Les éléments de la deuxième période, du lithium au néon, en ont deux.
+
+28
+00:02:03.003 --> 00:02:07.061
+Et du sodium à l’argon, dans la troisième période, ils en ont trois.
+
+29
+00:02:07.061 --> 00:02:09.866
+À chaque période, une nouvelle couche s’ajoute.
+
+30
+00:02:11.166 --> 00:02:16.168
+Tu comprends maintenant pourquoi les éléments d’un même groupe principal se ressemblent.
+
+31
+00:02:16.168 --> 00:02:17.760
+Regarde les métaux alcalins.
+
+32
+00:02:17.760 --> 00:02:22.137
+Le lithium a 2 et 1, le sodium 2, 8 et 1, le potassium 2, 8, 8 et 1 électron.
+
+33
+00:02:22.137 --> 00:02:25.206
+Tous ont exactement un électron sur la couche externe.
+
+34
+00:02:25.206 --> 00:02:30.720
+Or ce sont justement ces électrons externes qui déterminent comment un atome réagit chimiquement.
+
+35
+00:02:30.720 --> 00:02:35.779
+C’est pourquoi le lithium, le sodium et le potassium se comportent de façon si semblable.
+
+36
+00:02:37.079 --> 00:02:45.069
+Exemple : le sodium, numéro atomique 11 : 2 électrons sur la première couche, 8 sur la deuxième et 1 sur la troisième.
+
+37
+00:02:45.069 --> 00:02:47.168
+Le sodium est dans le groupe I.
+
+38
+00:02:48.468 --> 00:02:52.401
+Les gaz nobles ont une particularité : leur couche externe est complète.
+
+39
+00:02:52.401 --> 00:02:57.644
+L’hélium a 2 électrons sur son unique couche, le néon et l’argon en ont 8 sur la couche externe.
+
+40
+00:02:57.644 --> 00:03:02.779
+Cet état est particulièrement stable, c’est pourquoi les gaz nobles ne réagissent presque pas.
+
+41
+00:03:02.779 --> 00:03:04.909
+On parle de configuration de gaz noble.
+
+42
+00:03:04.909 --> 00:03:09.552
+Beaucoup d’autres atomes cherchent justement à atteindre cet état lors des réactions.
+
+43
+00:03:10.852 --> 00:03:12.993
+Un bel exemple est le sel de cuisine.
+
+44
+00:03:12.993 --> 00:03:15.944
+Le sodium a un seul électron sur sa couche externe.
+
+45
+00:03:15.944 --> 00:03:20.457
+S’il le cède, la couche pleine en dessous devient externe, comme pour le néon.
+
+46
+00:03:20.457 --> 00:03:23.119
+Le chlore a 7 électrons sur sa couche externe.
+
+47
+00:03:23.119 --> 00:03:25.607
+S’il en gagne un, il en a 8, comme l’argon.
+
+48
+00:03:25.607 --> 00:03:28.095
+Le sodium cède donc son électron au chlore.
+
+49
+00:03:28.095 --> 00:03:36.138
+Il se forme des ions sodium positifs et des ions chlorure négatifs, qui s’attirent : le chlorure de sodium, c’est-à-dire le sel de cuisine.
+
+50
+00:03:37.438 --> 00:03:42.070
+Une erreur typique lors de la répartition est d’oublier les limites des couches.
+
+51
+00:03:42.070 --> 00:03:48.901
+Pour le sodium et ses 11 électrons, certains écrivent 2 et 9. Mais la deuxième couche contient au maximum 8 électrons.
+
+52
+00:03:48.901 --> 00:03:56.137
+Le onzième électron doit donc aller sur la troisième couche : 2, 8, 1. Pour vérifier, additionne à la fin tous les électrons.
+
+53
+00:03:56.137 --> 00:03:58.685
+La somme doit être égale au numéro atomique.
+
+54
+00:03:59.985 --> 00:04:02.819
+Le modèle en couches est très utile, mais très simplifié.
+
+55
+00:04:02.819 --> 00:04:08.039
+En réalité, les électrons ne tournent pas sur des trajectoires fixes comme des planètes autour du Soleil.
+
+56
+00:04:08.039 --> 00:04:12.713
+On peut seulement dire dans quelles régions autour du noyau ils se trouvent très probablement.
+
+57
+00:04:12.713 --> 00:04:17.933
+Cette image plus précise s’appelle le modèle des orbitales ; tu l’étudieras dans les classes supérieures.
+
+58
+00:04:17.933 --> 00:04:22.160
+Pour comprendre l’ordre du tableau périodique, le modèle en couches suffit toutefois.
+
+59
+00:04:23.460 --> 00:04:34.038
+Pour finir, un exercice. Le magnésium a le numéro atomique 12. Comment ses électrons sont-ils répartis sur les couches, et dans quel groupe principal se trouve-t-il ?
+
+60
+00:04:34.038 --> 00:04:42.003
+Mets la vidéo en pause. … La solution : 12 électrons, donc 2 sur la première, 8 sur la deuxième et 2 sur la troisième couche.
+
+61
+00:04:42.003 --> 00:04:47.101
+Il a 2 électrons de valence et se trouve donc dans le deuxième groupe principal.
+
+62
+00:04:47.101 --> 00:04:51.052
+Et comme il a trois couches, il est dans la troisième période.
+
+63
+00:04:52.352 --> 00:04:54.525
+C’était le cours sur la structure de l’atome.
+
+64
+00:04:54.525 --> 00:05:01.818
+Dans le modèle en couches, la première couche contient 2 électrons, la deuxième 8. Les électrons de la couche externe s’appellent électrons de valence.
+
+65
+00:05:01.818 --> 00:05:09.643
+Pour les éléments des groupes principaux, leur nombre correspond au numéro du groupe, seul l’hélium faisant exception, et la période indique le nombre de couches.
+
+66
+00:05:09.643 --> 00:05:11.961
+Bonne chance pour le mini-quiz et le test final.
+
+67
+00:05:13.261 --> 00:05:14.195
+L’essentiel :
+
+68
+00:05:14.195 --> 00:05:16.998
+1re couche : max. 2, 2e couche : max. 8
+
+69
+00:05:16.998 --> 00:05:20.807
+Électrons de valence = électrons de la couche externe
+
+70
+00:05:20.807 --> 00:05:24.256
+Numéro du groupe = nombre d’électrons de valence
+
+71
+00:05:25.556 --> 00:05:28.006
 À toi de jouer : teste-toi avec le mini-quiz.
 
