@@ -104,3 +104,12 @@ test('Formelsammlung: alle Texte in drei Sprachen, Suche', () => {
   assert.ok(W.formelSuche('volumique', 'p', 'fr').some(f => f.id === 'rho'));
   assert.equal(W.wissenNum('a, b = 2,5', 'en'), 'a, b = 2.5');
 });
+
+test('Feedback-Formular: nur Google-Forms-Adressen', () => {
+  assert.equal(L.feedbackFormUrl('https://forms.gle/AbC123'), 'https://forms.gle/AbC123');
+  assert.equal(L.feedbackFormUrl('https://docs.google.com/forms/d/e/1FAIpQ/viewform?usp=sf_link'), 'https://docs.google.com/forms/d/e/1FAIpQ/viewform?usp=sf_link');
+  assert.equal(L.feedbackFormUrl('javascript:alert(1)'), '');
+  assert.equal(L.feedbackFormUrl('https://evil.example/forms'), '');
+  assert.equal(L.feedbackFormUrl('https://forms.gle/a"><script>'), '');
+  assert.equal(L.feedbackFormUrl(''), '');
+});

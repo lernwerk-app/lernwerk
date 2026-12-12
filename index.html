@@ -3060,8 +3060,10 @@ function render() {
                 <label class="btn ghost file-label">${t('simp')}<input type="file" id="fd" accept=".json,application/json" data-c="importDeck"></label>
               </div>
               <div class="row"><button class="ghost" data-a="introOpen" id="introAgain">${t('inAgain')}</button></div>
+              ${feedbackFormUrl() ? `<div class="row"><a class="btn ghost" href="${esc(feedbackFormUrl())}" target="_blank" rel="noopener noreferrer" id="fbForm">${icon('edit')} ${t('fbForm')}</a>
+                <span class="small muted">${t('fbFormHint')}</span></div>` : ''}
             </details>
-            <p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="impressum.html" hreflang="de">${t('impressumLink')}</a> · <a href="datenschutz.html" hreflang="de">${t('privacyLink')}</a> · ${t('version')} ${APP_VERSION}</span></p>
+            <p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="impressum.html" hreflang="de">${t('impressumLink')}</a> · <a href="datenschutz.html" hreflang="de">${t('privacyLink')}</a>${feedbackFormUrl() ? ` · <a href="${esc(feedbackFormUrl())}" target="_blank" rel="noopener noreferrer">${t('fbFormShort')}</a>` : ''} · ${t('version')} ${APP_VERSION}</span></p>
           </footer>
         </div>
       </div>
@@ -5311,6 +5313,7 @@ document.getElementById('fbRoot').addEventListener('keydown', e => {
    NEU: Countdown, Nachschlagen (Formeln + Periodensystem), Skizzen, Duell
    ===================================================================== */
 Object.assign(T.de, {
+  fbForm: 'Feedback geben', fbFormShort: 'Feedback', fbFormHint: 'Öffnet ein Google-Formular in einem neuen Tab. Dort gelten die Datenschutzbestimmungen von Google.',
   tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung und Periodensystem zum Nachschlagen',
   wFormeln: 'Formeln', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
   wPrint: 'Drucken (A4)', wNone: 'Keine Formel gefunden.', wEx: 'Beispiel', wCount: '{n} Formeln', wFach: 'Fach',
@@ -5342,6 +5345,7 @@ Object.assign(T.de, {
   duClose: 'Schließen', duQr: 'QR-Code für das Duell', duTag: 'Duell', duMix: 'Gemischt', duVs: 'gegen', duAgain: 'Neues Duell', duDone: 'Fertig!'
 });
 Object.assign(T.en, {
+  fbForm: 'Give feedback', fbFormShort: 'Feedback', fbFormHint: 'Opens a Google form in a new tab. Google’s privacy policy applies there.',
   tab_wissen: 'Reference', sub_wissen: 'Formulas and periodic table to look things up',
   wFormeln: 'Formulas', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
   wPrint: 'Print (A4)', wNone: 'No formula found.', wEx: 'Example', wCount: '{n} formulas', wFach: 'Subject',
@@ -5373,6 +5377,7 @@ Object.assign(T.en, {
   duClose: 'Close', duQr: 'QR code for the duel', duTag: 'Duel', duMix: 'Mixed', duVs: 'vs', duAgain: 'New duel', duDone: 'Done!'
 });
 Object.assign(T.fr, {
+  fbForm: 'Donner mon avis', fbFormShort: 'Avis', fbFormHint: 'Ouvre un formulaire Google dans un nouvel onglet. La politique de confidentialité de Google s’y applique.',
   tab_wissen: 'Mémo', sub_wissen: 'Formulaire et tableau périodique à consulter',
   wFormeln: 'Formules', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
   wPrint: 'Imprimer (A4)', wNone: 'Aucune formule trouvée.', wEx: 'Exemple', wCount: '{n} formules', wFach: 'Matière',
