@@ -13,6 +13,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 | `datenschutz.html` | Datenschutzerklärung (eigene Seite ohne JavaScript, im Fuß der App verlinkt) |
 | `impressum.html` | Impressum (eigene Seite, im Fuß der App verlinkt) |
 | `hefte.js` | Hefte: Zeichnen (Stift, Marker, Radierer, Text, Emoji, Foto), Speicher in IndexedDB |
+| `kurse.js` | Kurse: Inhalte (DE/EN/FR), Abschlusstest, Prüfnummer für das Zertifikat |
 | `qr.js` | QR-Code-Erzeuger ohne Bibliothek (für „Gerät wechseln“) |
 | `samples.js` | Fertige Beispiel-Stapel (Englisch, Französisch, Hauptstädte, Chemie, Mathe) |
 | `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
@@ -72,6 +73,7 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
 - **Lückenkarten:** In die Frage `{{Wort}}` schreiben (oder Wort markieren und „Lücke“ tippen), z. B.
   „Die Hauptstadt von Frankreich ist {{Paris}}.“ Vorne steht „[…]“, hinten ist das Wort markiert.
   Die Antwort füllt sich selbst aus; Quiz, Boss-Kampf, Zeitrunde, Drucken und CSV funktionieren damit.
+- **Kurse** (Tab „Kurse“): Prozentrechnung und Photosynthese – je 4 Lektionen mit Merke-Kasten und Mini-Test, dann ein Abschlusstest (10 Fragen, ab 80 % bestanden). Danach kann man ein Zertifikat drucken oder als PDF speichern. Die Prüfnummer zeigt, ob Name, Kurs, Datum und Ergebnis zusammenpassen; sie ist kein Fälschungsschutz und das Zertifikat kein amtliches Zeugnis. Die Fragen lassen sich als Karteikarten übernehmen.
 - **Notenrechner** (im Tab „Prüfung“): Noten 1–6 je Fach, auch „2+“, „2-“, „2,5“. Schriftliche Noten zählen doppelt.
   Zeigt den Schnitt je Fach, den Gesamtschnitt und „Was brauche ich?“ für einen Wunsch-Schnitt.
   Gespeichert in `S.grades` (Datenformat Version 9, alte Daten werden automatisch übernommen).

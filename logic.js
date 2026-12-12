@@ -505,7 +505,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 9, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten)
+    v: 10, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -562,8 +562,29 @@ function migrate(raw, todayIso) {
     // Neu in Version 8: Spiel (Maskottchen, Ton, Rekorde, Fokus-Geräusche)
     ...cleanGame(d),
     // Neu in Version 9: Noten für den Notenrechner. Fehlt das Feld (alte Daten), gibt es eine leere Liste.
-    grades: cleanGrades(d.grades)
+    grades: cleanGrades(d.grades),
+    // Neu in Version 10: Fortschritt in den Kursen (kurse.js). Fehlt das Feld, gibt es ein leeres Objekt.
+    kurse: cleanKurse(d.kurse)
   };
+}
+
+/* Kurse: { kursId: { l: [erledigte Lektionen], best: bestes Ergebnis in %, cert: Zertifikat oder null } }
+   Importierte Daten sind nicht vertrauenswürdig – darum wird jedes Feld geprüft. */
+function cleanKurse(x) {
+  const out = {};
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return out;
+  const pct = n => clamp(Math.round(Number(n) || 0), 0, 100);
+  for (const id of Object.keys(x).slice(0, 50)) {
+    const k = x[id];
+    if (!/^[a-z0-9-]{1,30}$/.test(id) || !k || typeof k !== 'object') continue;
+    const l = Array.isArray(k.l) ? [...new Set(k.l.filter(i => Number.isInteger(i) && i >= 0 && i < 50))].sort((a, b) => a - b) : [];
+    const c = k.cert;
+    const cert = c && typeof c === 'object' && typeof c.name === 'string' && c.name.trim() &&
+      typeof c.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.date) && typeof c.code === 'string'
+      ? { name: c.name.trim().slice(0, 60), date: c.date, pct: pct(c.pct), code: c.code.slice(0, 20) } : null;
+    out[id] = { l, best: pct(k.best), cert };
+  }
+  return out;
 }
 
 /* ---------------------------------------------------------------------
@@ -1029,6 +1050,7 @@ function isFreshStart(s) {
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
+    cleanKurse,
     CLOZE_GAP, hasCloze, clozeWords, clozeAnswer, clozeFront, clozeParts, cardFront,
     parseGrade, cleanGrades, gradeAvg, gradeStats, neededGrade, fold, snippet, searchAll, INTRO_STEPS, isFreshStart,
     TEST_MIN, FEEDBACK_MAIL, FB_MAX, parseTestHash, cleanTest, testLeft, testUsed, feedbackMail, mailtoLink,
