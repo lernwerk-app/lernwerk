@@ -315,9 +315,17 @@ for (const k of kurse) k.lessons.forEach((_, li) => jobs.push({ k, li, segs: scr
 
 if (process.env.NARR_ONLY) {
   for (const j of jobs) {
-    // Schätzung: ca. 16 Zeichen pro Sekunde plus Pausen zwischen den Folien
-    const est = j.segs.reduce((a, s) => a + 1.3 + s.parts.reduce((b, p) => b + (p.pause || p.text.length / 16) + 0.25, 0), 0);
-    console.log(`\n### ${j.k.id}-${j.li + 1}  (ca. ${Math.round(est)} s)`);
+    // Dauer wie beim Schnitt: vorhandene Sprachclips exakt, fehlende geschätzt (ca. 17,5 Zeichen pro Sekunde)
+    let neu = 0;
+    const clipSec = p => {
+      if (p.pause) return p.pause;
+      const f = clipFile(p);
+      if (fs.existsSync(f)) return (fs.statSync(f).size - 44) / 2 / RATE;
+      neu++; return p.text.length / 17.5;
+    };
+    const est = j.segs.reduce((a, s, si) => a + (si ? 0.5 : 0.8) + 0.8 +
+      s.parts.reduce((b, p, i) => b + clipSec(p) + (i ? 0.25 : 0), 0), 0);
+    console.log(`\n### ${j.k.id}-${j.li + 1}  (ca. ${Math.round(est)} s${neu ? `, ${neu} neue Teile geschätzt` : ''})`);
     if (process.env.NARR_ONLY !== 'len')
       for (const s of j.segs) console.log('  ' + s.parts.map(p => p.pause ? '[PAUSE]' : p.voice === 'en' ? `[EN: ${p.text}]` : p.text).join(' '));
   }
