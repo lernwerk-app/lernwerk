@@ -5,46 +5,242 @@ WEBVTT
 Pythagorean theorem – Lesson 2: The theorem
 
 2
-00:00:06.175 --> 00:00:09.882
-In every right-angled triangle: a² + b² = c².
+00:00:06.175 --> 00:00:11.095
+In this lesson you will get to know one of the best-known theorems in all of mathematics.
 
 3
-00:00:09.882 --> 00:00:16.473
-The squares on the two legs together are as big as the square on the hypotenuse.
+00:00:11.095 --> 00:00:15.075
+It tells you how the three sides of a right-angled triangle are related.
 
 4
-00:00:17.773 --> 00:00:22.692
-Example: a = 3 cm and b = 4 cm.
+00:00:15.075 --> 00:00:18.447
+If you know two sides, you can use it to calculate the third.
 
 5
-00:00:22.692 --> 00:00:28.245
-Then c² = 9 + 16 = 25, so c = 5 cm.
+00:00:18.447 --> 00:00:23.091
+We look at what the theorem means, why it is true and which triangles it applies to.
 
 6
-00:00:29.545 --> 00:00:32.984
-The theorem only works for right-angled triangles.
+00:00:24.391 --> 00:00:28.098
+In every right-angled triangle: a² + b² = c².
 
 7
-00:00:32.984 --> 00:00:38.624
-It is named after the Greek mathematician Pythagoras of Samos, born around 570 BC.
+00:00:28.098 --> 00:00:34.689
+The squares on the two legs together are as big as the square on the hypotenuse.
 
 8
-00:00:39.924 --> 00:00:41.294
-The key points:
+00:00:35.989 --> 00:00:38.028
+What does the square on a side mean?
 
 9
-00:00:41.294 --> 00:00:42.389
-a² + b² = c²
+00:00:38.028 --> 00:00:44.769
+Imagine drawing a square on each side of the triangle, with a side length exactly as long as that side of the triangle.
 
 10
-00:00:42.389 --> 00:00:45.585
-Only true in right-angled triangles
+00:00:44.769 --> 00:00:50.037
+If a leg is 3 centimetres long, its square has an area of 3 times 3, so 9 square centimetres.
 
 11
-00:00:45.585 --> 00:00:47.958
-c is always the hypotenuse
+00:00:50.037 --> 00:00:52.530
+So a squared really is the area of a square.
 
 12
-00:00:49.258 --> 00:00:51.708
+00:00:52.530 --> 00:00:54.739
+That is also where the name comes from.
+
+13
+00:00:56.039 --> 00:01:01.756
+With the triangle with sides of 3, 4 and 5 centimetres you can see the theorem very nicely.
+
+14
+00:01:01.756 --> 00:01:07.096
+The square on leg a has 9 square centimetres, the one on b has 16 square centimetres.
+
+15
+00:01:07.096 --> 00:01:15.012
+Together that is 25. And the square on the hypotenuse, with a side length of 5 centimetres, has exactly 25 square centimetres.
+
+16
+00:01:15.012 --> 00:01:19.410
+The two small squares fit exactly into the large one in terms of area.
+
+17
+00:01:20.710 --> 00:01:25.629
+Example: a = 3 cm and b = 4 cm.
+
+18
+00:01:25.629 --> 00:01:31.182
+Then c² = 9 + 16 = 25, so c = 5 cm.
+
+19
+00:01:32.482 --> 00:01:34.452
+Remember the three steps.
+
+20
+00:01:34.452 --> 00:01:36.579
+First: square the two legs.
+
+21
+00:01:36.579 --> 00:01:46.506
+3 squared is 9, 4 squared is 16. Second: add the results; that gives 25. But that is not yet the hypotenuse, it is its square.
+
+22
+00:01:46.506 --> 00:01:48.712
+Third: take the square root.
+
+23
+00:01:48.712 --> 00:01:54.936
+The square root of 25 is 5, because 5 times 5 is 25. So c equals 5 centimetres.
+
+24
+00:01:56.236 --> 00:02:00.524
+Why is the theorem true? There are many proofs; one is easy to picture.
+
+25
+00:02:00.524 --> 00:02:07.048
+You take a large square with side length a plus b and place four identical right-angled triangles inside it.
+
+26
+00:02:07.048 --> 00:02:12.183
+If you arrange them one way, a square with area c squared remains free in the middle.
+
+27
+00:02:12.183 --> 00:02:17.136
+If you arrange them differently, two squares remain free: a squared and b squared.
+
+28
+00:02:17.136 --> 00:02:22.149
+The free area is the same both times, so a squared plus b squared equals c squared.
+
+29
+00:02:23.449 --> 00:02:26.888
+The theorem only works for right-angled triangles.
+
+30
+00:02:26.888 --> 00:02:32.528
+It is named after the Greek mathematician Pythagoras of Samos, born around 570 BC.
+
+31
+00:02:33.828 --> 00:02:37.851
+By the way, people knew this relationship long before Pythagoras.
+
+32
+00:02:37.851 --> 00:02:44.411
+On a Babylonian clay tablet that is about 3,700 years old there are numbers that fit this theorem exactly.
+
+33
+00:02:44.411 --> 00:02:47.258
+It was also known early on in China and India.
+
+34
+00:02:47.258 --> 00:02:53.819
+However, Pythagoras and his students, the Pythagoreans, are regarded as the ones who proved it in general.
+
+35
+00:02:53.819 --> 00:02:57.965
+What exactly Pythagoras himself did is not known for certain today.
+
+36
+00:02:59.265 --> 00:03:10.694
+A very common mistake is simply to calculate a plus b, so 3 plus 4 equals 7. That can’t be right, because the direct route is always shorter than the detour along two sides.
+
+37
+00:03:10.694 --> 00:03:13.865
+Another mistake: adding first and then squaring.
+
+38
+00:03:13.865 --> 00:03:20.802
+That would give 7 squared equals 49 instead of 25. The correct order is: first square each leg, then add.
+
+39
+00:03:22.102 --> 00:03:26.059
+Some triangles have only whole numbers as side lengths.
+
+40
+00:03:26.059 --> 00:03:29.224
+Such numbers are called Pythagorean triples.
+
+41
+00:03:29.224 --> 00:03:43.685
+The best known is 3, 4, 5. Others are 5, 12, 13 and 8, 15, 17. And if you double a triple, you get another one, for example 6, 8, 10. If you know these triples, you will recognise many problems faster.
+
+42
+00:03:44.985 --> 00:03:50.065
+You can also use the theorem to check whether a triangle is right-angled.
+
+43
+00:03:50.065 --> 00:03:53.057
+This is called the converse of the theorem.
+
+44
+00:03:53.057 --> 00:03:56.049
+Let’s take sides of 5, 6 and 8 centimetres.
+
+45
+00:03:56.049 --> 00:03:58.903
+The longest side would be the hypotenuse.
+
+46
+00:03:58.903 --> 00:04:07.740
+5 squared plus 6 squared is 25 plus 36 equals 61. But 8 squared is 64. That is not equal, so this triangle is not right-angled.
+
+47
+00:04:09.040 --> 00:04:16.467
+Your turn. A right-angled triangle has legs of 9 centimetres and 12 centimetres.
+
+48
+00:04:16.467 --> 00:04:18.974
+How long is the hypotenuse?
+
+49
+00:04:18.974 --> 00:04:23.523
+Pause the video and calculate in the three steps.
+
+50
+00:04:23.523 --> 00:04:28.257
+… The solution: 9 squared is 81, 12 squared is 144.
+
+51
+00:04:28.257 --> 00:04:36.891
+Together that is 225. The square root of 225 is 15. So the hypotenuse is 15 centimetres long.
+
+52
+00:04:36.891 --> 00:04:42.554
+By the way, this is the triple 3, 4, 5, just multiplied by 3.
+
+53
+00:04:43.854 --> 00:04:50.515
+In summary: in every right-angled triangle, a squared plus b squared equals c squared, where c is the hypotenuse.
+
+54
+00:04:50.515 --> 00:04:55.113
+The squares on the legs together are as large as the square on the hypotenuse.
+
+55
+00:04:55.113 --> 00:05:02.364
+The theorem only applies to right-angled triangles, and with its converse you can check whether a triangle is right-angled.
+
+56
+00:05:02.364 --> 00:05:05.901
+In the next lesson we also use it to calculate missing legs.
+
+57
+00:05:07.201 --> 00:05:08.571
+The key points:
+
+58
+00:05:08.571 --> 00:05:09.666
+a² + b² = c²
+
+59
+00:05:09.666 --> 00:05:12.861
+Only true in right-angled triangles
+
+60
+00:05:12.861 --> 00:05:15.235
+c is always the hypotenuse
+
+61
+00:05:16.535 --> 00:05:18.985
 Now it’s your turn: test yourself in the mini quiz.
 

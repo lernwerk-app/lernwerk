@@ -5,46 +5,282 @@ WEBVTT
 Le théorème de Pythagore – Leçon 3: Calculer avec le théorème
 
 2
-00:00:05.699 --> 00:00:14.755
-Pour trouver l’hypoténuse, on calcule c = √(a² + b²) : on élève les cathètes au carré, on les additionne, puis on prend la racine carrée.
+00:00:05.699 --> 00:00:07.421
+Dans cette leçon, on calcule.
 
 3
-00:00:16.055 --> 00:00:23.674
-Pour trouver une cathète, on calcule a = √(c² − b²).
+00:00:07.421 --> 00:00:13.060
+Tu apprends à utiliser le théorème de Pythagore pour calculer l’hypoténuse ou un côté manquant.
 
 4
-00:00:23.674 --> 00:00:28.070
-Exemple : c = 13 cm, b = 5 cm.
+00:00:13.060 --> 00:00:18.284
+Puis nous l’appliquons à des problèmes de la vie courante : échelles, écrans et chemins.
 
 5
-00:00:28.070 --> 00:00:34.224
-Alors a² = 169 − 25 = 144, donc a = 12 cm.
+00:00:18.284 --> 00:00:21.965
+Prépare de préférence un stylo, du papier et une calculatrice.
 
 6
-00:00:35.524 --> 00:00:41.638
-Une application : une échelle de 5 m est posée à 3 m du mur.
+00:00:23.265 --> 00:00:32.320
+Pour trouver l’hypoténuse, on calcule c = √(a² + b²) : on élève les cathètes au carré, on les additionne, puis on prend la racine carrée.
 
 7
-00:00:41.638 --> 00:00:46.020
-Elle atteint √(25 − 9) = √16 = 4 m de haut.
+00:00:33.620 --> 00:00:39.448
+Un premier exemple. Les côtés de l’angle droit mesurent 6 centimètres et 8 centimètres.
 
 8
-00:00:47.320 --> 00:00:48.976
-L’essentiel :
+00:00:39.448 --> 00:00:43.736
+6 au carré font 36, 8 au carré font 64. Ensemble, cela fait 100.
 
 9
-00:00:48.976 --> 00:00:50.760
-c = √(a² + b²)
+00:00:43.736 --> 00:00:48.090
+La racine de 100 est 10. L’hypoténuse mesure donc 10 centimètres.
 
 10
-00:00:50.760 --> 00:00:52.543
-a = √(c² − b²)
+00:00:48.090 --> 00:00:55.459
+Vérification : 10 est plus long que chacun des deux côtés, mais plus court que leur somme, 14. C’est cohérent.
 
 11
-00:00:52.543 --> 00:00:56.875
-À la fin, prendre la racine carrée
+00:00:56.759 --> 00:00:59.208
+Souvent, la racine ne tombe pas juste.
 
 12
-00:00:58.175 --> 00:01:00.625
+00:00:59.208 --> 00:01:07.393
+Si les côtés mesurent 2 et 3 centimètres, alors c au carré égale 4 plus 9, soit 13. La racine de 13 n’est pas un nombre entier.
+
+13
+00:01:07.393 --> 00:01:10.422
+Avec la calculatrice, tu obtiens environ 3,605.
+
+14
+00:01:10.422 --> 00:01:15.384
+Arrondi à deux chiffres après la virgule, cela fait environ 3,61 centimètres.
+
+15
+00:01:15.384 --> 00:01:17.576
+Écris alors le signe environ égal.
+
+16
+00:01:18.876 --> 00:01:26.495
+Pour trouver une cathète, on calcule a = √(c² − b²).
+
+17
+00:01:26.495 --> 00:01:30.891
+Exemple : c = 13 cm, b = 5 cm.
+
+18
+00:01:30.891 --> 00:01:37.045
+Alors a² = 169 − 25 = 144, donc a = 12 cm.
+
+19
+00:01:38.345 --> 00:01:41.913
+Pourquoi soustrait-on pour calculer un côté de l’angle droit ?
+
+20
+00:01:41.913 --> 00:01:45.078
+On part de a au carré plus b au carré égale c au carré.
+
+21
+00:01:45.078 --> 00:01:48.243
+Si l’on cherche a, a au carré doit être seul d’un côté.
+
+22
+00:01:48.243 --> 00:01:50.775
+On soustrait donc b au carré des deux côtés.
+
+23
+00:01:50.775 --> 00:01:54.112
+On obtient : a au carré égale c au carré moins b au carré.
+
+24
+00:01:54.112 --> 00:01:56.875
+Pour finir, on prend à nouveau la racine carrée.
+
+25
+00:01:58.175 --> 00:02:04.198
+L’erreur la plus fréquente ici : additionner même quand on cherche un côté de l’angle droit.
+
+26
+00:02:04.198 --> 00:02:15.002
+Avec c égale 13 et b égale 5, on obtiendrait 169 plus 25 égale 194, dont la racine vaut presque 14. Ce côté serait plus long que l’hypoténuse, ce qui est impossible.
+
+27
+00:02:15.002 --> 00:02:17.752
+Retiens : hypoténuse cherchée, alors plus.
+
+28
+00:02:17.752 --> 00:02:20.567
+Côté de l’angle droit cherché, alors moins.
+
+29
+00:02:20.567 --> 00:02:23.972
+Et ce côté est toujours plus court que l’hypoténuse.
+
+30
+00:02:25.272 --> 00:02:31.386
+Une application : une échelle de 5 m est posée à 3 m du mur.
+
+31
+00:02:31.386 --> 00:02:35.767
+Elle atteint √(25 − 9) = √16 = 4 m de haut.
+
+32
+00:02:37.067 --> 00:02:39.128
+Regardons l’échelle de plus près.
+
+33
+00:02:39.128 --> 00:02:45.185
+Le mur, le sol et l’échelle forment un triangle rectangle, car le mur est perpendiculaire au sol.
+
+34
+00:02:45.185 --> 00:02:49.743
+L’échelle est en face de l’angle droit : c’est l’hypoténuse, de 5 mètres.
+
+35
+00:02:49.743 --> 00:02:53.552
+La distance au sol est un côté de l’angle droit, de 3 mètres.
+
+36
+00:02:53.552 --> 00:02:55.800
+On cherche la hauteur, l’autre côté.
+
+37
+00:02:55.800 --> 00:03:00.671
+C’est pourquoi on soustrait : 25 moins 9 égale 16, et la racine vaut 4 mètres.
+
+38
+00:03:01.971 --> 00:03:04.377
+Un autre exemple de la vie courante.
+
+39
+00:03:04.377 --> 00:03:09.391
+La taille des écrans est en général donnée par la longueur de la diagonale.
+
+40
+00:03:09.391 --> 00:03:13.802
+Un écran mesure 80 centimètres de large et 60 centimètres de haut.
+
+41
+00:03:13.802 --> 00:03:19.685
+La largeur et la hauteur sont les côtés de l’angle droit, la diagonale est l’hypoténuse.
+
+42
+00:03:19.685 --> 00:03:23.830
+80 au carré font 6400, 60 au carré font 3600, ensemble 10 000.
+
+43
+00:03:23.830 --> 00:03:27.907
+La racine vaut 100. La diagonale mesure donc 100 centimètres.
+
+44
+00:03:29.207 --> 00:03:31.706
+Et le raccourci à travers la pelouse.
+
+45
+00:03:31.706 --> 00:03:36.636
+Une pelouse rectangulaire mesure 40 mètres de long et 30 mètres de large.
+
+46
+00:03:36.636 --> 00:03:40.958
+En faisant le tour, le long de deux côtés, tu marches 70 mètres.
+
+47
+00:03:40.958 --> 00:03:44.335
+En traversant, tu marches le long de la diagonale.
+
+48
+00:03:44.335 --> 00:03:48.319
+40 au carré font 1600, 30 au carré font 900, ensemble 2500.
+
+49
+00:03:48.319 --> 00:03:50.007
+La racine vaut 50 mètres.
+
+50
+00:03:50.007 --> 00:03:51.696
+Tu gagnes donc 20 mètres.
+
+51
+00:03:52.996 --> 00:03:55.857
+Pour les problèmes, une méthode fixe aide.
+
+52
+00:03:55.857 --> 00:03:59.262
+Un : fais un croquis. Deux : marque l’angle droit.
+
+53
+00:03:59.262 --> 00:04:02.259
+Trois : repère l’hypoténuse, le côté opposé.
+
+54
+00:04:02.259 --> 00:04:09.003
+Quatre : décide si l’on cherche l’hypoténuse ou un côté de l’angle droit, et choisis plus ou moins.
+
+55
+00:04:09.003 --> 00:04:13.975
+Calcule, et vérifie à la fin que l’hypoténuse est bien le plus long côté.
+
+56
+00:04:15.275 --> 00:04:18.027
+Pour finir, un exercice pour toi.
+
+57
+00:04:18.027 --> 00:04:23.699
+Une rampe mesure 10 mètres le long de la pente et monte de 6 mètres.
+
+58
+00:04:23.699 --> 00:04:26.284
+Quelle est la longueur au sol ?
+
+59
+00:04:26.284 --> 00:04:29.871
+Mets la vidéo en pause et pense au croquis.
+
+60
+00:04:29.871 --> 00:04:34.958
+… La solution : la pente est l’hypoténuse, donc on soustrait.
+
+61
+00:04:34.958 --> 00:04:44.133
+10 au carré moins 6 au carré font 100 moins 36 égale 64. La racine vaut 8. La longueur au sol est de 8 mètres.
+
+62
+00:04:45.433 --> 00:04:47.933
+C’était le cours sur le théorème de Pythagore.
+
+63
+00:04:47.933 --> 00:04:53.097
+Si l’on cherche l’hypoténuse, on élève les côtés au carré, on additionne et on prend la racine.
+
+64
+00:04:53.097 --> 00:05:00.054
+Si l’on cherche un côté de l’angle droit, on soustrait le carré du côté connu du carré de l’hypoténuse, puis on prend la racine.
+
+65
+00:05:00.054 --> 00:05:04.349
+Avec un croquis et une vérification à la fin, tu évites la plupart des erreurs.
+
+66
+00:05:04.349 --> 00:05:06.958
+Bonne chance pour le mini-quiz et le test final.
+
+67
+00:05:08.258 --> 00:05:09.914
+L’essentiel :
+
+68
+00:05:09.914 --> 00:05:11.697
+c = √(a² + b²)
+
+69
+00:05:11.697 --> 00:05:13.481
+a = √(c² − b²)
+
+70
+00:05:13.481 --> 00:05:17.813
+À la fin, prendre la racine carrée
+
+71
+00:05:19.113 --> 00:05:21.562
 À toi de jouer : teste-toi avec le mini-quiz.
 

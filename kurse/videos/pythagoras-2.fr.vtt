@@ -5,46 +5,242 @@ WEBVTT
 Le théorème de Pythagore – Leçon 2: Le théorème
 
 2
-00:00:06.175 --> 00:00:09.117
-Dans tout triangle rectangle : a² + b² = c².
+00:00:06.175 --> 00:00:11.298
+Dans cette leçon, tu découvres l’un des théorèmes les plus célèbres de toutes les mathématiques.
 
 3
-00:00:09.117 --> 00:00:16.473
-Les carrés construits sur les deux cathètes ont ensemble la même aire que le carré construit sur l’hypoténuse.
+00:00:11.298 --> 00:00:14.766
+Il dit comment les trois côtés d’un triangle rectangle sont liés.
 
 4
-00:00:17.773 --> 00:00:22.478
-Exemple : a = 3 cm et b = 4 cm.
+00:00:14.766 --> 00:00:17.755
+Si tu connais deux côtés, tu peux calculer le troisième.
 
 5
-00:00:22.478 --> 00:00:28.245
-Alors c² = 9 + 16 = 25, donc c = 5 cm.
+00:00:17.755 --> 00:00:23.091
+Nous regardons ce que signifie le théorème, pourquoi il est vrai et à quels triangles il s’applique.
 
 6
-00:00:29.545 --> 00:00:33.232
-Le théorème ne vaut que pour les triangles rectangles.
+00:00:24.391 --> 00:00:27.333
+Dans tout triangle rectangle : a² + b² = c².
 
 7
-00:00:33.232 --> 00:00:38.624
-Il porte le nom du mathématicien grec Pythagore de Samos, né vers 570 av. J.-C.
+00:00:27.333 --> 00:00:34.689
+Les carrés construits sur les deux cathètes ont ensemble la même aire que le carré construit sur l’hypoténuse.
 
 8
-00:00:39.924 --> 00:00:41.047
-L’essentiel :
+00:00:35.989 --> 00:00:38.627
+Que veut dire le carré construit sur un côté ?
 
 9
-00:00:41.047 --> 00:00:42.084
-a² + b² = c²
+00:00:38.627 --> 00:00:45.966
+Imagine que tu dessines sur chaque côté du triangle un carré dont le côté a exactement la même longueur que ce côté du triangle.
 
 10
-00:00:42.084 --> 00:00:45.626
-Vrai seulement dans un triangle rectangle
+00:00:45.966 --> 00:00:51.299
+Si un côté mesure 3 centimètres, son carré a une aire de 3 fois 3, soit 9 centimètres carrés.
 
 11
-00:00:45.626 --> 00:00:47.958
-c est toujours l’hypoténuse
+00:00:51.299 --> 00:00:54.739
+a au carré est donc vraiment l’aire d’un carré. D’où le nom.
 
 12
-00:00:49.258 --> 00:00:51.708
+00:00:56.039 --> 00:01:01.314
+Avec le triangle de côtés 3, 4 et 5 centimètres, on voit très bien le théorème.
+
+13
+00:01:01.314 --> 00:01:07.257
+Le carré sur le côté a fait 9 centimètres carrés, celui sur b fait 16 centimètres carrés.
+
+14
+00:01:07.257 --> 00:01:15.136
+Ensemble, cela fait 25. Et le carré sur l’hypoténuse, de 5 centimètres de côté, fait exactement 25 centimètres carrés.
+
+15
+00:01:15.136 --> 00:01:19.410
+Les deux petits carrés ont exactement la même aire que le grand.
+
+16
+00:01:20.710 --> 00:01:25.415
+Exemple : a = 3 cm et b = 4 cm.
+
+17
+00:01:25.415 --> 00:01:31.182
+Alors c² = 9 + 16 = 25, donc c = 5 cm.
+
+18
+00:01:32.482 --> 00:01:34.317
+Retiens les trois étapes.
+
+19
+00:01:34.317 --> 00:01:36.885
+Un : élève les deux côtés au carré.
+
+20
+00:01:36.885 --> 00:01:47.304
+3 au carré font 9, 4 au carré font 16. Deux : additionne les résultats, cela donne 25. Mais ce n’est pas encore l’hypoténuse, c’est son carré.
+
+21
+00:01:47.304 --> 00:01:49.653
+Trois : prends la racine carrée.
+
+22
+00:01:49.653 --> 00:01:54.936
+La racine de 25 est 5, car 5 fois 5 font 25. Donc c égale 5 centimètres.
+
+23
+00:01:56.236 --> 00:01:58.176
+Pourquoi le théorème est-il vrai ?
+
+24
+00:01:58.176 --> 00:02:02.229
+Il existe de nombreuses démonstrations ; l’une se visualise facilement.
+
+25
+00:02:02.229 --> 00:02:07.594
+On prend un grand carré de côté a plus b et on y place quatre triangles rectangles identiques.
+
+26
+00:02:07.594 --> 00:02:12.560
+Disposés d’une certaine façon, ils laissent libre au centre un carré d’aire c au carré.
+
+27
+00:02:12.560 --> 00:02:17.069
+Disposés autrement, ils laissent libres deux carrés : a au carré et b au carré.
+
+28
+00:02:17.069 --> 00:02:22.149
+L’aire libre est la même les deux fois, donc a au carré plus b au carré égale c au carré.
+
+29
+00:02:23.449 --> 00:02:27.135
+Le théorème ne vaut que pour les triangles rectangles.
+
+30
+00:02:27.135 --> 00:02:32.528
+Il porte le nom du mathématicien grec Pythagore de Samos, né vers 570 av. J.-C.
+
+31
+00:02:33.828 --> 00:02:37.606
+Les hommes connaissaient d’ailleurs cette relation bien avant Pythagore.
+
+32
+00:02:37.606 --> 00:02:44.533
+Sur une tablette d’argile babylonienne vieille d’environ 3700 ans, on trouve des nombres qui correspondent exactement à ce théorème.
+
+33
+00:02:44.533 --> 00:02:47.051
+Elle était aussi connue tôt en Chine et en Inde.
+
+34
+00:02:47.051 --> 00:02:53.243
+Mais Pythagore et ses disciples, les pythagoriciens, sont considérés comme ceux qui l’ont démontrée de façon générale.
+
+35
+00:02:53.243 --> 00:02:57.965
+Ce que Pythagore a fait lui-même exactement, on ne le sait pas avec certitude aujourd’hui.
+
+36
+00:02:59.265 --> 00:03:10.094
+Une erreur très fréquente est de calculer simplement a plus b, donc 3 plus 4 égale 7. C’est impossible, car le chemin direct est toujours plus court que le détour par deux côtés.
+
+37
+00:03:10.094 --> 00:03:13.562
+Autre erreur : additionner d’abord, puis élever au carré.
+
+38
+00:03:13.562 --> 00:03:20.802
+Cela donnerait 7 au carré égale 49 au lieu de 25. Le bon ordre : d’abord élever chaque côté au carré, puis additionner.
+
+39
+00:03:22.102 --> 00:03:26.841
+Certains triangles n’ont que des nombres entiers comme longueurs de côtés.
+
+40
+00:03:26.841 --> 00:03:30.107
+On appelle ces nombres des triplets pythagoriciens.
+
+41
+00:03:30.107 --> 00:03:43.685
+Le plus connu est 3, 4, 5. D’autres sont 5, 12, 13 et 8, 15, 17. Et si tu doubles un triplet, tu en obtiens un autre, par exemple 6, 8, 10. Si tu connais ces triplets, tu reconnais plus vite beaucoup d’exercices.
+
+42
+00:03:44.985 --> 00:03:49.536
+Le théorème permet aussi de vérifier si un triangle est rectangle.
+
+43
+00:03:49.536 --> 00:03:52.915
+C’est ce qu’on appelle la réciproque du théorème.
+
+44
+00:03:52.915 --> 00:03:55.880
+Prenons des côtés de 5, 6 et 8 centimètres.
+
+45
+00:03:55.880 --> 00:03:58.500
+Le plus long côté serait l’hypoténuse.
+
+46
+00:03:58.500 --> 00:04:07.740
+5 au carré plus 6 au carré font 25 plus 36 égale 61. Mais 8 au carré font 64. Ce n’est pas égal, donc ce triangle n’est pas rectangle.
+
+47
+00:04:09.040 --> 00:04:17.157
+À toi. Un triangle rectangle a des côtés de l’angle droit de 9 centimètres et 12 centimètres.
+
+48
+00:04:17.157 --> 00:04:20.648
+Quelle est la longueur de l’hypoténuse ?
+
+49
+00:04:20.648 --> 00:04:25.012
+Mets la vidéo en pause et calcule en trois étapes.
+
+50
+00:04:25.012 --> 00:04:29.986
+… La solution : 9 au carré font 81, 12 au carré font 144.
+
+51
+00:04:29.986 --> 00:04:37.841
+Ensemble, cela fait 225. La racine de 225 est 15. L’hypoténuse mesure donc 15 centimètres.
+
+52
+00:04:37.841 --> 00:04:42.554
+D’ailleurs, c’est le triplet 3, 4, 5, multiplié par 3.
+
+53
+00:04:43.854 --> 00:04:49.404
+En résumé : dans tout triangle rectangle, a au carré plus b au carré égale c au carré, c étant l’hypoténuse.
+
+54
+00:04:49.404 --> 00:04:55.520
+Les carrés construits sur les côtés de l’angle droit ont ensemble la même aire que le carré construit sur l’hypoténuse.
+
+55
+00:04:55.520 --> 00:05:01.687
+Le théorème ne s’applique qu’aux triangles rectangles, et sa réciproque permet de vérifier si un triangle est rectangle.
+
+56
+00:05:01.687 --> 00:05:05.901
+Dans la prochaine leçon, nous l’utilisons aussi pour calculer des côtés manquants.
+
+57
+00:05:07.201 --> 00:05:08.324
+L’essentiel :
+
+58
+00:05:08.324 --> 00:05:09.361
+a² + b² = c²
+
+59
+00:05:09.361 --> 00:05:12.903
+Vrai seulement dans un triangle rectangle
+
+60
+00:05:12.903 --> 00:05:15.235
+c est toujours l’hypoténuse
+
+61
+00:05:16.535 --> 00:05:18.985
 À toi de jouer : teste-toi avec le mini-quiz.
 

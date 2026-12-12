@@ -5,46 +5,274 @@ WEBVTT
 Pythagorean theorem – Lesson 3: Calculating with the theorem
 
 2
-00:00:05.699 --> 00:00:14.755
-To find the hypotenuse, calculate c = √(a² + b²): square the legs, add them, then take the square root.
+00:00:05.699 --> 00:00:07.521
+In this lesson we calculate.
 
 3
-00:00:16.055 --> 00:00:22.784
-To find a leg, calculate a = √(c² − b²).
+00:00:07.521 --> 00:00:14.092
+You will learn how to use the Pythagorean theorem to calculate both the hypotenuse and a missing leg.
 
 4
-00:00:22.784 --> 00:00:27.663
-Example: c = 13 cm, b = 5 cm.
+00:00:14.092 --> 00:00:18.516
+Then we apply this to everyday problems: ladders, screens and paths.
 
 5
-00:00:27.663 --> 00:00:34.224
-Then a² = 169 − 25 = 144, so a = 12 cm.
+00:00:18.516 --> 00:00:21.965
+It is best to have a pen, paper and calculator ready.
 
 6
-00:00:35.524 --> 00:00:42.427
-An application: a 5 m ladder stands 3 m away from the wall at the bottom.
+00:00:23.265 --> 00:00:32.320
+To find the hypotenuse, calculate c = √(a² + b²): square the legs, add them, then take the square root.
 
 7
-00:00:42.427 --> 00:00:46.020
-It reaches √(25 − 9) = √16 = 4 m high.
+00:00:33.620 --> 00:00:38.791
+A first example. The legs are 6 centimetres and 8 centimetres long.
 
 8
-00:00:47.320 --> 00:00:49.257
-The key points:
+00:00:38.791 --> 00:00:43.035
+6 squared is 36, 8 squared is 64. Together that is 100.
 
 9
-00:00:49.257 --> 00:00:51.064
-c = √(a² + b²)
+00:00:43.035 --> 00:00:48.514
+The square root of 100 is 10. So the hypotenuse is 10 centimetres long.
 
 10
-00:00:51.064 --> 00:00:52.872
-a = √(c² − b²)
+00:00:48.514 --> 00:00:55.459
+Check: 10 is longer than each of the two legs but shorter than their sum of 14. That fits.
 
 11
-00:00:52.872 --> 00:00:56.875
-Take the square root at the end
+00:00:56.759 --> 00:00:59.905
+Often the square root does not come out evenly.
 
 12
-00:00:58.175 --> 00:01:00.625
+00:00:59.905 --> 00:01:08.272
+If the legs are 2 and 3 centimetres long, then c squared equals 4 plus 9, so 13. The square root of 13 is not a whole number.
+
+13
+00:01:08.272 --> 00:01:10.815
+With a calculator you get about 3.605.
+
+14
+00:01:10.815 --> 00:01:14.965
+Rounded to two decimal places, that is about 3.61 centimetres.
+
+15
+00:01:14.965 --> 00:01:17.576
+Then write an approximately-equal sign.
+
+16
+00:01:18.876 --> 00:01:25.605
+To find a leg, calculate a = √(c² − b²).
+
+17
+00:01:25.605 --> 00:01:30.484
+Example: c = 13 cm, b = 5 cm.
+
+18
+00:01:30.484 --> 00:01:37.045
+Then a² = 169 − 25 = 144, so a = 12 cm.
+
+19
+00:01:38.345 --> 00:01:40.983
+Why do we subtract when calculating a leg?
+
+20
+00:01:40.983 --> 00:01:44.501
+We start with a squared plus b squared equals c squared.
+
+21
+00:01:44.501 --> 00:01:48.332
+If we are looking for a, a squared must be alone on one side.
+
+22
+00:01:48.332 --> 00:01:50.908
+So we subtract b squared from both sides.
+
+23
+00:01:50.908 --> 00:01:54.488
+Then we have: a squared equals c squared minus b squared.
+
+24
+00:01:54.488 --> 00:01:56.875
+Finally we take the square root again.
+
+25
+00:01:58.175 --> 00:02:02.898
+The most common mistake here: adding even when looking for a leg.
+
+26
+00:02:02.898 --> 00:02:15.397
+With c equals 13 and b equals 5 you would get 169 plus 25 equals 194, and its square root is almost 14. The leg would be longer than the hypotenuse, and that is impossible.
+
+27
+00:02:15.397 --> 00:02:18.231
+Remember: hypotenuse wanted, then plus.
+
+28
+00:02:18.231 --> 00:02:23.972
+Leg wanted, then minus. And the leg must always be shorter than the hypotenuse.
+
+29
+00:02:25.272 --> 00:02:32.174
+An application: a 5 m ladder stands 3 m away from the wall at the bottom.
+
+30
+00:02:32.174 --> 00:02:35.767
+It reaches √(25 − 9) = √16 = 4 m high.
+
+31
+00:02:37.067 --> 00:02:39.361
+Let’s look at the ladder more closely.
+
+32
+00:02:39.361 --> 00:02:45.519
+Wall, ground and ladder form a right-angled triangle, because the wall is perpendicular to the ground.
+
+33
+00:02:45.519 --> 00:02:50.288
+The ladder is opposite the right angle, so it is the hypotenuse, 5 metres long.
+
+34
+00:02:50.288 --> 00:02:53.185
+The distance on the ground is a leg of 3 metres.
+
+35
+00:02:53.185 --> 00:02:55.902
+We are looking for the height, the other leg.
+
+36
+00:02:55.902 --> 00:03:00.671
+That is why we subtract: 25 minus 9 equals 16, and the square root is 4 metres.
+
+37
+00:03:01.971 --> 00:03:03.935
+Another everyday example.
+
+38
+00:03:03.935 --> 00:03:09.201
+The size of screens is usually given as the length of the diagonal.
+
+39
+00:03:09.201 --> 00:03:13.603
+A screen is 80 centimetres wide and 60 centimetres high.
+
+40
+00:03:13.603 --> 00:03:18.476
+Width and height are the legs, the diagonal is the hypotenuse.
+
+41
+00:03:18.476 --> 00:03:22.877
+80 squared is 6400, 60 squared is 3600, together 10,000.
+
+42
+00:03:22.877 --> 00:03:27.907
+Its square root is 100. So the diagonal is 100 centimetres long.
+
+43
+00:03:29.207 --> 00:03:31.617
+And the shortcut across the lawn.
+
+44
+00:03:31.617 --> 00:03:35.706
+A rectangular lawn is 40 metres long and 30 metres wide.
+
+45
+00:03:35.706 --> 00:03:40.159
+Going round the outside, along two sides, you walk 70 metres.
+
+46
+00:03:40.159 --> 00:03:44.029
+Straight across the lawn you walk along the diagonal.
+
+47
+00:03:44.029 --> 00:03:47.899
+40 squared is 1600, 30 squared is 900, together 2500.
+
+48
+00:03:47.899 --> 00:03:51.696
+Its square root is 50 metres. So you save 20 metres.
+
+49
+00:03:52.996 --> 00:03:55.829
+For word problems a fixed procedure helps.
+
+50
+00:03:55.829 --> 00:03:59.269
+First: draw a sketch. Second: mark the right angle.
+
+51
+00:03:59.269 --> 00:04:02.845
+Third: identify the hypotenuse, the side opposite it.
+
+52
+00:04:02.845 --> 00:04:08.443
+Fourth: decide whether the hypotenuse or a leg is wanted, and choose plus or minus.
+
+53
+00:04:08.443 --> 00:04:13.975
+Calculate, and check at the end whether the hypotenuse really is the longest side.
+
+54
+00:04:15.275 --> 00:04:17.520
+Finally, a problem for you.
+
+55
+00:04:17.520 --> 00:04:22.510
+A ramp is 10 metres long along the slope and rises 6 metres.
+
+56
+00:04:22.510 --> 00:04:26.003
+How long is the distance along the ground?
+
+57
+00:04:26.003 --> 00:04:29.330
+Pause the video and think of the sketch.
+
+58
+00:04:29.330 --> 00:04:34.319
+… The solution: the slope is the hypotenuse, so we subtract.
+
+59
+00:04:34.319 --> 00:04:44.133
+10 squared minus 6 squared is 100 minus 36 equals 64. Its square root is 8. The distance along the ground is 8 metres.
+
+60
+00:04:45.433 --> 00:04:48.235
+That was the course on the Pythagorean theorem.
+
+61
+00:04:48.235 --> 00:04:53.005
+If the hypotenuse is wanted, you square the legs, add, and take the square root.
+
+62
+00:04:53.005 --> 00:05:00.458
+If a leg is wanted, you subtract the square of the known leg from the square of the hypotenuse and then take the square root.
+
+63
+00:05:00.458 --> 00:05:04.096
+With a sketch and a check at the end you avoid most mistakes.
+
+64
+00:05:04.096 --> 00:05:06.958
+Good luck with the mini quiz and the final test.
+
+65
+00:05:08.258 --> 00:05:10.194
+The key points:
+
+66
+00:05:10.194 --> 00:05:12.002
+c = √(a² + b²)
+
+67
+00:05:12.002 --> 00:05:13.810
+a = √(c² − b²)
+
+68
+00:05:13.810 --> 00:05:17.813
+Take the square root at the end
+
+69
+00:05:19.113 --> 00:05:21.562
 Now it’s your turn: test yourself in the mini quiz.
 

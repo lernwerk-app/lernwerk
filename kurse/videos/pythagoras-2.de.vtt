@@ -5,46 +5,242 @@ WEBVTT
 Satz des Pythagoras – Lektion 2: Der Satz des Pythagoras
 
 2
-00:00:06.175 --> 00:00:09.630
-In jedem rechtwinkligen Dreieck gilt: a² + b² = c².
+00:00:06.175 --> 00:00:10.764
+In dieser Lektion lernst du einen der bekanntesten Sätze der ganzen Mathematik kennen.
 
 3
-00:00:09.630 --> 00:00:16.473
-Die Quadrate über den beiden Katheten sind zusammen genauso groß wie das Quadrat über der Hypotenuse.
+00:00:10.764 --> 00:00:14.713
+Er sagt, wie die drei Seiten eines rechtwinkligen Dreiecks zusammenhängen.
 
 4
-00:00:17.773 --> 00:00:22.125
-Beispiel: a = 3 cm und b = 4 cm.
+00:00:14.713 --> 00:00:18.235
+Wenn du zwei Seiten kennst, kannst du damit die dritte ausrechnen.
 
 5
-00:00:22.125 --> 00:00:28.245
-Dann ist c² = 9 + 16 = 25 und damit c = 5 cm.
+00:00:18.235 --> 00:00:23.091
+Wir schauen uns an, was der Satz bedeutet, warum er stimmt und für welche Dreiecke er gilt.
 
 6
-00:00:29.545 --> 00:00:32.269
-Der Satz gilt nur für rechtwinklige Dreiecke.
+00:00:24.391 --> 00:00:27.846
+In jedem rechtwinkligen Dreieck gilt: a² + b² = c².
 
 7
-00:00:32.269 --> 00:00:38.624
-Er ist nach dem griechischen Mathematiker Pythagoras von Samos benannt, der um 570 v. Chr. geboren wurde.
+00:00:27.846 --> 00:00:34.689
+Die Quadrate über den beiden Katheten sind zusammen genauso groß wie das Quadrat über der Hypotenuse.
 
 8
-00:00:39.924 --> 00:00:41.933
-Das Wichtigste in Kürze:
+00:00:35.989 --> 00:00:38.592
+Was ist mit dem Quadrat über einer Seite gemeint?
 
 9
-00:00:41.933 --> 00:00:42.937
-a² + b² = c²
+00:00:38.592 --> 00:00:45.337
+Stell dir vor, du zeichnest an jede Seite des Dreiecks ein Quadrat, dessen Seitenlänge genau so lang ist wie die Dreiecksseite.
 
 10
-00:00:42.937 --> 00:00:45.783
-Gilt nur im rechtwinkligen Dreieck
+00:00:45.337 --> 00:00:50.490
+Ist eine Kathete 3 Zentimeter lang, hat ihr Quadrat die Fläche 3 mal 3, also 9 Quadratzentimeter.
 
 11
-00:00:45.783 --> 00:00:47.958
-c ist immer die Hypotenuse
+00:00:50.490 --> 00:00:53.358
+a Quadrat ist also wirklich die Fläche eines Quadrats.
 
 12
-00:00:49.258 --> 00:00:51.708
+00:00:53.358 --> 00:00:54.739
+Daher kommt auch der Name.
+
+13
+00:00:56.039 --> 00:01:01.462
+Mit dem Dreieck mit den Seiten 3, 4 und 5 Zentimetern sieht man den Satz sehr schön.
+
+14
+00:01:01.462 --> 00:01:07.402
+Das Quadrat über der Kathete a hat 9 Quadratzentimeter, das über b hat 16 Quadratzentimeter.
+
+15
+00:01:07.402 --> 00:01:15.084
+Zusammen sind das 25. Und das Quadrat über der Hypotenuse mit 5 Zentimetern Seitenlänge hat genau 25 Quadratzentimeter.
+
+16
+00:01:15.084 --> 00:01:19.410
+Die beiden kleinen Quadrate passen flächenmäßig genau in das große.
+
+17
+00:01:20.710 --> 00:01:25.062
+Beispiel: a = 3 cm und b = 4 cm.
+
+18
+00:01:25.062 --> 00:01:31.182
+Dann ist c² = 9 + 16 = 25 und damit c = 5 cm.
+
+19
+00:01:32.482 --> 00:01:34.459
+Merke dir die drei Schritte.
+
+20
+00:01:34.459 --> 00:01:37.213
+Erstens: Quadriere die beiden Katheten.
+
+21
+00:01:37.213 --> 00:01:47.381
+3 Quadrat ist 9, 4 Quadrat ist 16. Zweitens: Addiere die Ergebnisse, das ergibt 25. Das ist aber noch nicht die Hypotenuse, sondern ihr Quadrat.
+
+22
+00:01:47.381 --> 00:01:49.287
+Drittens: Ziehe die Wurzel.
+
+23
+00:01:49.287 --> 00:01:54.936
+Die Wurzel aus 25 ist 5, denn 5 mal 5 ergibt 25. Also ist c gleich 5 Zentimeter.
+
+24
+00:01:56.236 --> 00:02:00.768
+Warum stimmt der Satz? Es gibt viele Beweise, einer lässt sich gut vorstellen.
+
+25
+00:02:00.768 --> 00:02:07.159
+Man nimmt ein großes Quadrat mit der Seitenlänge a plus b und legt vier gleiche rechtwinklige Dreiecke hinein.
+
+26
+00:02:07.159 --> 00:02:12.330
+Legt man sie auf eine Art, bleibt in der Mitte ein Quadrat mit der Fläche c Quadrat frei.
+
+27
+00:02:12.330 --> 00:02:16.571
+Legt man sie anders, bleiben zwei Quadrate frei: a Quadrat und b Quadrat.
+
+28
+00:02:16.571 --> 00:02:22.149
+Die freie Fläche ist beide Male gleich groß, also ist a Quadrat plus b Quadrat gleich c Quadrat.
+
+29
+00:02:23.449 --> 00:02:26.173
+Der Satz gilt nur für rechtwinklige Dreiecke.
+
+30
+00:02:26.173 --> 00:02:32.528
+Er ist nach dem griechischen Mathematiker Pythagoras von Samos benannt, der um 570 v. Chr. geboren wurde.
+
+31
+00:02:33.828 --> 00:02:37.880
+Den Zusammenhang kannten Menschen übrigens schon lange vor Pythagoras.
+
+32
+00:02:37.880 --> 00:02:44.479
+Auf einer babylonischen Tontafel, die rund 3700 Jahre alt ist, findet man Zahlen, die genau zu diesem Satz passen.
+
+33
+00:02:44.479 --> 00:02:47.083
+Auch in China und Indien war er früh bekannt.
+
+34
+00:02:47.083 --> 00:02:53.335
+Pythagoras und seine Schüler, die Pythagoreer, gelten aber als diejenigen, die ihn allgemein bewiesen haben.
+
+35
+00:02:53.335 --> 00:02:57.965
+Was Pythagoras selbst genau gemacht hat, weiß man heute allerdings nicht sicher.
+
+36
+00:02:59.265 --> 00:03:10.252
+Ein sehr häufiger Fehler ist, einfach a plus b zu rechnen, also 3 plus 4 gleich 7. Das kann nicht stimmen, denn der direkte Weg ist immer kürzer als der Umweg über zwei Seiten.
+
+37
+00:03:10.252 --> 00:03:13.623
+Ein anderer Fehler: erst addieren und dann quadrieren.
+
+38
+00:03:13.623 --> 00:03:20.802
+Das ergäbe 7 Quadrat gleich 49 statt 25. Die richtige Reihenfolge ist: erst jede Kathete quadrieren, dann addieren.
+
+39
+00:03:22.102 --> 00:03:25.821
+Manche Dreiecke haben nur ganze Zahlen als Seitenlängen.
+
+40
+00:03:25.821 --> 00:03:29.274
+Solche Zahlen nennt man pythagoreische Zahlentripel.
+
+41
+00:03:29.274 --> 00:03:43.685
+Das bekannteste ist 3, 4, 5. Weitere sind 5, 12, 13 und 8, 15, 17. Und wenn du ein Tripel verdoppelst, erhältst du wieder eins, zum Beispiel 6, 8, 10. Wenn du diese Tripel kennst, erkennst du viele Aufgaben schneller.
+
+42
+00:03:44.985 --> 00:03:49.688
+Mit dem Satz kannst du auch prüfen, ob ein Dreieck rechtwinklig ist.
+
+43
+00:03:49.688 --> 00:03:52.386
+Das nennt man die Umkehrung des Satzes.
+
+44
+00:03:52.386 --> 00:03:55.429
+Nehmen wir die Seiten 5, 6 und 8 Zentimeter.
+
+45
+00:03:55.429 --> 00:03:58.057
+Die längste Seite wäre die Hypotenuse.
+
+46
+00:03:58.057 --> 00:04:07.740
+5 Quadrat plus 6 Quadrat sind 25 plus 36 gleich 61. 8 Quadrat ist aber 64. Das ist nicht gleich, also ist dieses Dreieck nicht rechtwinklig.
+
+47
+00:04:09.040 --> 00:04:16.845
+Jetzt du. Ein rechtwinkliges Dreieck hat die Katheten 9 Zentimeter und 12 Zentimeter.
+
+48
+00:04:16.845 --> 00:04:19.416
+Wie lang ist die Hypotenuse?
+
+49
+00:04:19.416 --> 00:04:24.190
+Halte das Video an und rechne in den drei Schritten.
+
+50
+00:04:24.190 --> 00:04:28.873
+… Die Lösung: 9 Quadrat ist 81, 12 Quadrat ist 144.
+
+51
+00:04:28.873 --> 00:04:37.412
+Zusammen sind das 225. Die Wurzel aus 225 ist 15. Die Hypotenuse ist also 15 Zentimeter lang.
+
+52
+00:04:37.412 --> 00:04:42.554
+Übrigens ist das das Tripel 3, 4, 5, nur mal 3 genommen.
+
+53
+00:04:43.854 --> 00:04:50.638
+Zusammengefasst: In jedem rechtwinkligen Dreieck gilt a Quadrat plus b Quadrat gleich c Quadrat, wobei c die Hypotenuse ist.
+
+54
+00:04:50.638 --> 00:04:55.507
+Die Quadrate über den Katheten sind zusammen so groß wie das Quadrat über der Hypotenuse.
+
+55
+00:04:55.507 --> 00:05:02.126
+Der Satz gilt nur für rechtwinklige Dreiecke, und mit seiner Umkehrung kannst du prüfen, ob ein Dreieck rechtwinklig ist.
+
+56
+00:05:02.126 --> 00:05:05.901
+In der nächsten Lektion rechnen wir damit auch fehlende Katheten aus.
+
+57
+00:05:07.201 --> 00:05:09.210
+Das Wichtigste in Kürze:
+
+58
+00:05:09.210 --> 00:05:10.214
+a² + b² = c²
+
+59
+00:05:10.214 --> 00:05:13.059
+Gilt nur im rechtwinkligen Dreieck
+
+60
+00:05:13.059 --> 00:05:15.235
+c ist immer die Hypotenuse
+
+61
+00:05:16.535 --> 00:05:18.985
 Jetzt bist du dran: Teste dich im Mini-Test.
 

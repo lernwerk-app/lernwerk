@@ -5,46 +5,302 @@ WEBVTT
 Le théorème de Pythagore – Leçon 1: Le triangle rectangle
 
 2
-00:00:06.338 --> 00:00:09.757
-Un triangle rectangle a un angle de exactement 90°.
+00:00:06.338 --> 00:00:09.984
+Quelle longueur doit avoir une échelle pour atteindre la fenêtre ?
 
 3
-00:00:09.757 --> 00:00:14.383
-Le côté opposé à l’angle droit est le plus long : c’est l’hypoténuse.
+00:00:09.984 --> 00:00:11.973
+Quelle est la diagonale d’un écran ?
 
 4
-00:00:15.683 --> 00:00:17.665
-Les deux autres côtés forment l’angle droit.
+00:00:11.973 --> 00:00:15.951
+Et combien de chemin gagne-t-on en traversant une pelouse en diagonale ?
 
 5
-00:00:17.665 --> 00:00:20.188
-On les appelle les côtés de l’angle droit (ou cathètes).
+00:00:15.951 --> 00:00:20.039
+Toutes ces questions trouvent leur réponse grâce au théorème de Pythagore.
 
 6
-00:00:21.488 --> 00:00:25.008
-En général, on note les cathètes a et b et l’hypoténuse c.
+00:00:20.039 --> 00:00:26.945
+Avant de découvrir le théorème lui-même, regardons dans cette leçon le triangle auquel il s’applique : le triangle rectangle.
 
 7
-00:00:25.008 --> 00:00:28.408
-L’hypoténuse est donc toujours en face de l’angle droit.
+00:00:28.245 --> 00:00:32.538
+Un angle droit mesure exactement 90 degrés, soit un quart de tour complet.
 
 8
-00:00:29.708 --> 00:00:30.659
-L’essentiel :
+00:00:32.538 --> 00:00:38.340
+On en trouve partout : au coin d’un livre, sur un cadre de fenêtre ou là où un mur rencontre le sol.
 
 9
-00:00:30.659 --> 00:00:31.904
-Angle droit = 90°
+00:00:38.340 --> 00:00:43.271
+Sur les dessins, on marque un angle droit par un petit quart de cercle avec un point.
 
 10
-00:00:31.904 --> 00:00:36.003
-Hypoténuse : en face de l’angle droit, côté le plus long
+00:00:43.271 --> 00:00:47.506
+Avec une équerre, tu peux vérifier si un angle mesure vraiment 90 degrés.
 
 11
-00:00:36.003 --> 00:00:38.345
-Cathètes : forment l’angle droit
+00:00:48.806 --> 00:00:51.812
+On peut classer les triangles selon leurs angles.
 
 12
-00:00:39.645 --> 00:00:42.095
+00:00:51.812 --> 00:00:56.595
+Si les trois angles sont plus petits que 90 degrés, le triangle est acutangle.
+
+13
+00:00:56.595 --> 00:01:00.153
+S’il a exactement un angle de 90 degrés, il est rectangle.
+
+14
+00:01:00.153 --> 00:01:03.342
+Et si un angle dépasse 90 degrés, il est obtusangle.
+
+15
+00:01:03.342 --> 00:01:10.088
+Un triangle ne peut pas avoir plus d’un angle droit ou obtus, car les angles feraient déjà 180 degrés ou plus.
+
+16
+00:01:10.088 --> 00:01:14.197
+Le théorème de Pythagore ne s’applique qu’aux triangles rectangles.
+
+17
+00:01:15.497 --> 00:01:18.917
+Un triangle rectangle a un angle de exactement 90°.
+
+18
+00:01:18.917 --> 00:01:23.543
+Le côté opposé à l’angle droit est le plus long : c’est l’hypoténuse.
+
+19
+00:01:24.843 --> 00:01:28.144
+Pourquoi l’hypoténuse est-elle toujours le plus long côté ?
+
+20
+00:01:28.144 --> 00:01:31.277
+Les trois angles d’un triangle font ensemble 180 degrés.
+
+21
+00:01:31.277 --> 00:01:36.368
+Si un angle mesure déjà 90 degrés, il ne reste que 90 degrés pour les deux autres ensemble.
+
+22
+00:01:36.368 --> 00:01:39.221
+Chacun d’eux est donc plus petit que l’angle droit.
+
+23
+00:01:39.221 --> 00:01:43.250
+Or, dans un triangle, le plus long côté est en face du plus grand angle.
+
+24
+00:01:43.250 --> 00:01:46.774
+C’est pourquoi le côté opposé à l’angle droit est le plus long.
+
+25
+00:01:48.074 --> 00:01:50.056
+Les deux autres côtés forment l’angle droit.
+
+26
+00:01:50.056 --> 00:01:52.579
+On les appelle les côtés de l’angle droit (ou cathètes).
+
+27
+00:01:53.879 --> 00:01:58.344
+Une astuce simple pour distinguer les côtés : pose ton doigt sur l’angle droit.
+
+28
+00:01:58.344 --> 00:02:03.544
+Les deux côtés qui touchent l’angle droit et s’y rejoignent sont les côtés de l’angle droit.
+
+29
+00:02:03.544 --> 00:02:07.162
+Le troisième côté ne touche pas l’angle droit, il lui fait face.
+
+30
+00:02:07.162 --> 00:02:12.362
+C’est l’hypoténuse. Cette astuce marche toujours, quelle que soit l’orientation du triangle.
+
+31
+00:02:13.662 --> 00:02:17.285
+Attention : dans les exercices, les triangles sont souvent tournés.
+
+32
+00:02:17.285 --> 00:02:21.827
+L’angle droit n’est alors pas en bas à gauche, mais par exemple en haut ou à droite.
+
+33
+00:02:21.827 --> 00:02:24.422
+Et l’hypoténuse n’est pas forcément horizontale.
+
+34
+00:02:24.422 --> 00:02:25.828
+Ne te laisse pas troubler.
+
+35
+00:02:25.828 --> 00:02:27.937
+Cherche toujours d’abord l’angle droit.
+
+36
+00:02:27.937 --> 00:02:32.749
+L’hypoténuse se trouve en face, et les deux autres côtés sont les côtés de l’angle droit.
+
+37
+00:02:34.049 --> 00:02:37.569
+En général, on note les cathètes a et b et l’hypoténuse c.
+
+38
+00:02:37.569 --> 00:02:40.968
+L’hypoténuse est donc toujours en face de l’angle droit.
+
+39
+00:02:42.268 --> 00:02:45.067
+Parfois, les côtés ne s’appellent pas a, b et c.
+
+40
+00:02:45.067 --> 00:02:48.916
+Prenons un triangle de sommets P, Q et R, avec l’angle droit en R.
+
+41
+00:02:48.916 --> 00:02:51.132
+Comment s’appelle alors l’hypoténuse ?
+
+42
+00:02:51.132 --> 00:02:55.622
+La règle : chaque côté porte la lettre minuscule du sommet qui lui fait face.
+
+43
+00:02:55.622 --> 00:03:00.287
+L’hypoténuse est en face de l’angle droit en R, elle s’appelle donc r minuscule.
+
+44
+00:03:00.287 --> 00:03:02.969
+Les côtés de l’angle droit s’appellent p et q.
+
+45
+00:03:04.269 --> 00:03:09.745
+Les triangles rectangles se cachent dans beaucoup de situations quotidiennes, il suffit de les voir.
+
+46
+00:03:09.745 --> 00:03:13.851
+Une rampe forme un triangle rectangle avec le sol et une hauteur verticale.
+
+47
+00:03:13.851 --> 00:03:16.534
+La surface inclinée de la rampe est l’hypoténuse.
+
+48
+00:03:16.534 --> 00:03:23.379
+Sur une carte, un chemin vers le nord et un chemin vers l’est forment un angle droit, et la liaison directe est l’hypoténuse.
+
+49
+00:03:24.679 --> 00:03:34.065
+Une erreur typique est de prendre automatiquement le côté du bas ou le côté horizontal pour l’hypoténuse, simplement parce qu’il est en bas sur beaucoup d’images de manuels.
+
+50
+00:03:34.065 --> 00:03:37.320
+Ce qui compte, ce n’est pas la position, mais l’angle droit.
+
+51
+00:03:37.320 --> 00:03:41.931
+Si tu te trompes de côtés, le calcul avec le théorème de Pythagore sera faux ensuite.
+
+52
+00:03:43.231 --> 00:03:45.769
+Comment vérifier qu’un angle est vraiment droit ?
+
+53
+00:03:45.769 --> 00:03:47.943
+Le plus simple est d’utiliser une équerre.
+
+54
+00:03:47.943 --> 00:03:50.377
+Elle a un coin qui mesure exactement 90 degrés.
+
+55
+00:03:50.377 --> 00:03:55.555
+Si l’on place ce coin dans l’angle et que les deux côtés s’ajustent parfaitement, l’angle est droit.
+
+56
+00:03:55.555 --> 00:04:00.681
+Sur les dessins, on marque un angle droit par un petit quart de cercle avec un point à l’intérieur.
+
+57
+00:04:01.981 --> 00:04:05.627
+Dans tout triangle, les trois angles font ensemble 180 degrés.
+
+58
+00:04:05.627 --> 00:04:09.919
+Si l’un est droit, il ne reste que 90 degrés pour les deux autres réunis.
+
+59
+00:04:09.919 --> 00:04:12.623
+L’angle droit est donc toujours le plus grand.
+
+60
+00:04:12.623 --> 00:04:16.916
+Et dans tout triangle, le plus grand côté est opposé au plus grand angle.
+
+61
+00:04:16.916 --> 00:04:22.090
+C’est pourquoi l’hypoténuse, opposée à l’angle droit, est toujours le côté le plus long.
+
+62
+00:04:23.390 --> 00:04:28.487
+À toi. Un triangle a pour sommets X, Y et Z, avec l’angle droit en X.
+
+63
+00:04:28.487 --> 00:04:33.658
+Quel côté est l’hypoténuse, et quels sont les côtés de l’angle droit ?
+
+64
+00:04:33.658 --> 00:04:41.046
+Mets la vidéo en pause. … La solution : l’hypoténuse est en face de l’angle droit, donc du sommet X.
+
+65
+00:04:41.046 --> 00:04:44.222
+Elle s’appelle x minuscule et relie Y et Z.
+
+66
+00:04:44.222 --> 00:04:48.950
+Les côtés de l’angle droit sont y et z ; ils se rejoignent en X.
+
+67
+00:04:50.250 --> 00:04:53.678
+En résumé : un triangle rectangle a un angle de 90 degrés.
+
+68
+00:04:53.678 --> 00:04:57.223
+Le côté opposé est l’hypoténuse, toujours le plus long côté.
+
+69
+00:04:57.223 --> 00:05:01.537
+Les deux côtés qui forment l’angle droit sont les côtés de l’angle droit.
+
+70
+00:05:01.537 --> 00:05:05.201
+Cherche toujours d’abord l’angle droit, et tout devient clair.
+
+71
+00:05:05.201 --> 00:05:10.637
+Dans la prochaine leçon, tu découvriras le théorème de Pythagore, qui relie ces trois côtés.
+
+72
+00:05:11.937 --> 00:05:12.889
+L’essentiel :
+
+73
+00:05:12.889 --> 00:05:14.133
+Angle droit = 90°
+
+74
+00:05:14.133 --> 00:05:18.233
+Hypoténuse : en face de l’angle droit, côté le plus long
+
+75
+00:05:18.233 --> 00:05:20.575
+Cathètes : forment l’angle droit
+
+76
+00:05:21.875 --> 00:05:24.325
 À toi de jouer : teste-toi avec le mini-quiz.
 
