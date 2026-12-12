@@ -5640,7 +5640,7 @@ function duelStartHtml() {
   const opts = `<option value="">${t('allDecks')}</option>` + decks().map(x => `<option value="${esc(x)}" ${x === duelDeck ? 'selected' : ''}>${esc(x)}</option>`).join('');
   const recent = S.duels.slice().reverse().slice(0, 5).map(d => {
     const w = duelWinner(d);
-    const res = w === 'me' ? `<span class="chip t-green">${t('duWin')}</span>` : w === 'them' ? `<span class="chip t-red">${esc(t('duLose', { n: d.them.by || t('duAnon') }))}</span>`
+    const res = w === 'me' ? `<span class="chip t-green">${t('duWin')}</span>` : w === 'them' ? `<span class="chip">${esc(t('duLose', { n: d.them.by || t('duAnon') }))}</span>`
       : w === 'draw' ? `<span class="chip">${t('duDraw')}</span>` : `<span class="chip">${t('duOpen')}</span>`;
     return `<li><div class="grow"><div class="item-title">${esc(d.deck || t('duMix'))}</div>
       <div class="item-sub">${d.me ? `${t('duYou')}: ${d.me.s}/${d.n}` : ''}${d.them ? ` · ${esc(d.them.by || t('duAnon'))}: ${d.them.s}/${d.n}` : ''}</div></div>${res}</li>`;
