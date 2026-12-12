@@ -125,6 +125,11 @@ svg { display: block; flex-shrink: 0; }
 .tab svg { width: 20px; height: 20px; }
 .tab:hover { background: var(--soft); color: var(--text); }
 .tab[aria-selected="true"] { background: var(--red-soft); color: var(--red-text); font-weight: 650; }
+/* Kurse: leicht hervorgehoben (roter Rahmen + „Neu“), damit man die eigene Kurs-Seite findet */
+.tab-kurse { position: relative; color: var(--red-text); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--red-soft), inset 0 0 0 1.5px rgba(226, 0, 26, .35); }
+.tab-kurse:hover { background: var(--red-soft); color: var(--red-text); }
+.tab-new { margin-left: auto; background: var(--red); color: #fff; font: 700 .62rem/1 var(--sans); letter-spacing: .04em;
+  text-transform: uppercase; padding: 3px 6px; border-radius: 999px; }
 
 .tools { grid-area: tools; display: flex; gap: 4px; padding: 0; }
 
@@ -433,6 +438,7 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   /* Tabs als 4 × 2 Raster mit Icon über dem Text */
   .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
   .tab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: .68rem; text-align: center; justify-content: center; }
+  .tab-new { position: absolute; top: 2px; right: 2px; margin: 0; font-size: .55rem; padding: 2px 4px; }
   .content { padding: 20px 14px 40px; }
   h1 { font-size: 1.55rem; }
   .cols-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -832,7 +838,7 @@ const T = {
   de: {
     tagline: 'Deine Lern-App', nav: 'Bereiche',
     tab_kurse: 'Kurse', sub_kurse: 'Lerne ein Schulthema Schritt für Schritt – mit Abschlusstest und Zertifikat',
-    kIntro: 'Kurse mit Lektionen, Mini-Tests, Abschlusstest und Zertifikat haben jetzt eine eigene Seite.', kOpenPage: 'Kurse öffnen',
+    kIntro: 'Kurse mit Lektionen, Mini-Tests, Abschlusstest und Zertifikat haben jetzt eine eigene Seite.', kOpenPage: 'Kurse öffnen', tabNew: 'Neu',
     tab_today: 'Heute', tab_cards: 'Karten', tab_quiz: 'Quiz', tab_notes: 'Notizen',
     tab_exam: 'Prüfung', tab_plan: 'Planer', tab_prog: 'Fortschritt', tab_focus: 'Fokus',
     morning: 'Guten Morgen', day: 'Guten Tag', evening: 'Guten Abend',
@@ -1012,7 +1018,7 @@ const T = {
   en: {
     tagline: 'Your study app', nav: 'Sections',
     tab_kurse: 'Courses', sub_kurse: 'Learn a school topic step by step – with a final test and a certificate',
-    kIntro: 'Courses with lessons, mini tests, a final test and a certificate now have their own page.', kOpenPage: 'Open courses',
+    kIntro: 'Courses with lessons, mini tests, a final test and a certificate now have their own page.', kOpenPage: 'Open courses', tabNew: 'New',
     tab_today: 'Today', tab_cards: 'Cards', tab_quiz: 'Quiz', tab_notes: 'Notes',
     tab_exam: 'Exam', tab_plan: 'Planner', tab_prog: 'Progress', tab_focus: 'Focus',
     morning: 'Good morning', day: 'Good afternoon', evening: 'Good evening',
@@ -1191,7 +1197,7 @@ const T = {
   fr: {
     tagline: 'Ton appli pour apprendre', nav: 'Rubriques',
     tab_kurse: 'Cours', sub_kurse: 'Apprends un thème scolaire pas à pas – avec un test final et un certificat',
-    kIntro: 'Les cours avec leçons, mini-tests, test final et certificat ont maintenant leur propre page.', kOpenPage: 'Ouvrir les cours',
+    kIntro: 'Les cours avec leçons, mini-tests, test final et certificat ont maintenant leur propre page.', kOpenPage: 'Ouvrir les cours', tabNew: 'Nouveau',
     tab_today: 'Aujourd’hui', tab_cards: 'Cartes', tab_quiz: 'Quiz', tab_notes: 'Notes',
     tab_exam: 'Examen', tab_plan: 'Agenda', tab_prog: 'Progrès', tab_focus: 'Focus',
     morning: 'Bonjour', day: 'Bonjour', evening: 'Bonsoir',
@@ -1387,7 +1393,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '27'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '28'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -2848,8 +2854,8 @@ function render() {
   else document.documentElement.dataset.theme = S.theme;
 
   const tabs = TABS.map(k => `
-    <button class="tab" role="tab" id="tab-${k}" data-t="${k}" aria-controls="panel"
-      aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${icon(k)}<span>${t('tab_' + k)}</span></button>`).join('');
+    <button class="tab${k === 'kurse' ? ' tab-kurse' : ''}" role="tab" id="tab-${k}" data-t="${k}" aria-controls="panel"
+      aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${icon(k)}<span>${t('tab_' + k)}</span>${k === 'kurse' ? `<span class="tab-new">${t('tabNew')}</span>` : ''}</button>`).join('');
 
   document.getElementById('app').innerHTML = `
     <div class="layout ${zen ? 'zen' : ''}">
