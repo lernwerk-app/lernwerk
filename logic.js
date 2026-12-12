@@ -177,15 +177,137 @@ function total(log, key) {
 }
 
 // Die 5 Erfolge: Name + erreicht ja/nein
-function achievements(state, todayIso) {
+// Erfolge: ok = geschafft, have/need = Fortschritt (für die Anzeige „3 / 7“).
+// kurse: Kurs-Fortschritt (aus der App und von der Kurs-Seite zusammengeführt)
+function achievements(state, todayIso, kurse = state.kurse || {}) {
   const s = streak(state.log, todayIso);
-  return [
-    { key: 'a1', ok: state.cards.length >= 1 },
-    { key: 'a2', ok: total(state.log, 'c') >= 50 },
-    { key: 'a3', ok: s >= 3 },
-    { key: 'a4', ok: s >= 7 },
-    { key: 'a5', ok: total(state.log, 'm') >= 25 }
+  const reviews = total(state.log, 'c');
+  const safe = state.cards.filter(c => c.box >= 3).length;
+  const passed = Object.values(kurse).filter(k => k && k.cert).length;
+  const sketches = (state.notes || []).filter(n => n.sk && n.sk.length).length;
+  const duelsWon = (state.duels || []).filter(d => duelWinner(d) === 'me').length;
+  const list = [
+    ['a1', state.cards.length, 1], ['a2', reviews, 50], ['a6', reviews, 500],
+    ['a3', s, 3], ['a4', s, 7], ['a7', s, 14], ['a8', s, 30],
+    ['a5', total(state.log, 'm'), 25], ['a9', safe, 25], ['a10', safe, 100],
+    ['a11', passed, 1], ['a12', passed, 3], ['a13', sketches, 1], ['a14', duelsWon, 1]
   ];
+  return list.map(([key, have, need]) => ({ key, ok: have >= need, have: Math.min(have, need), need }));
+}
+
+/* ---------- Countdown ----------
+   Eigene Termine (Ferien, Geburtstag, …): { id, t, d: "JJJJ-MM-TT", y: jährlich wiederholen? } */
+const EVENT_MAX = 50;
+function cleanEvents(x) {
+  return (Array.isArray(x) ? x : []).filter(e => e && typeof e === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(e.d) && String(e.t || '').trim())
+    .slice(0, EVENT_MAX).map(e => ({ id: typeof e.id === 'string' ? e.id.slice(0, 20) : uid(), t: String(e.t).trim().slice(0, 60), d: e.d, y: !!e.y }));
+}
+// Nächster Termin eines Ereignisses ab heute (jährlich: dieses oder nächstes Jahr; 29.2. → 28.2. in Nicht-Schaltjahren)
+function nextOccurrence(ev, todayIso) {
+  if (!ev.y) return ev.d;
+  const [, mm, dd] = ev.d.split('-');
+  const at = year => {
+    const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    return year + '-' + mm + '-' + (mm === '02' && dd === '29' && !leap ? '28' : dd);
+  };
+  const y = Number(todayIso.slice(0, 4));
+  const d = at(y);
+  return d >= todayIso ? d : at(y + 1);
+}
+// Prüfungen + eigene Termine, die noch kommen, sortiert: { id, t, d, n (Tage), kind: 'exam' | 'event', y }
+function countdown(state, todayIso, max = 4) {
+  const items = [
+    ...state.exams.filter(e => e.d >= todayIso).map(e => ({ id: e.id, t: e.t, d: e.d, kind: 'exam', y: false })),
+    ...(state.events || []).map(e => ({ id: e.id, t: e.t, d: nextOccurrence(e, todayIso), kind: 'event', y: e.y })).filter(e => e.d >= todayIso)
+  ];
+  return items.sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t)).slice(0, max)
+    .map(e => ({ ...e, n: daysBetween(todayIso, e.d) }));
+}
+
+/* ---------- Duell ----------
+   Beide spielen dieselben Fragen. Alles steckt im Link – es gibt keinen Server.
+   Herausforderung: { v:1, id, by: Name, s: Punkte, ms: Zeit, deck, q: [[Frage, Antwort, Option, Option, Option, Option]] }
+   Antwort-Code:    { v:1, id, by, s, ms }   */
+const DUEL_N = 10;
+const DUEL_TEXT = 140; // so lang darf eine Frage/Antwort im Duell sein (sonst wird der QR-Code zu groß)
+const DUEL_MAX = 20;   // so viele Duelle merkt sich die App
+const cut = (x, n) => String(x == null ? '' : x).slice(0, n);
+function makeDuel(cards, rnd = Math.random) {
+  const usable = cards.filter(c => c.a.trim() && cardFront(c).length <= DUEL_TEXT && c.a.trim().length <= DUEL_TEXT);
+  const qs = makeQuiz(usable, rnd);
+  if (!qs) return null;
+  return qs.slice(0, DUEL_N).map(q => ({ q: q.q, a: q.a, options: q.options }));
+}
+function duelId(rnd = Math.random) {
+  return Array.from({ length: 8 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(rnd() * 32)]).join('');
+}
+const cleanName = n => cut(n, 24).trim();
+const cleanScore = (s, n) => clamp(Math.floor(Number(s) || 0), 0, n);
+const cleanMs = ms => clamp(Math.floor(Number(ms) || 0), 0, 3600000);
+// Herausforderung aus einem Link prüfen (nicht vertrauenswürdig!) → Objekt oder null
+function cleanDuel(x) {
+  if (!x || typeof x !== 'object' || x.v !== 1 || !/^[a-z0-9]{8}$/.test(x.id) || !Array.isArray(x.q)) return null;
+  const q = x.q.slice(0, DUEL_N).filter(r => Array.isArray(r) && r.length === 6).map(r => {
+    const [qq, a, ...options] = r.map(v => cut(v, DUEL_TEXT));
+    return { q: qq, a, options };
+  }).filter(r => r.q && r.a && r.options.includes(r.a));
+  if (q.length < 4) return null;
+  return { id: x.id, by: cleanName(x.by), s: cleanScore(x.s, q.length), ms: cleanMs(x.ms), deck: cut(x.deck, 60), q };
+}
+function duelPack(duel, by, score, ms) {
+  return { v: 1, id: duel.id, by: cleanName(by), s: score, ms, deck: duel.deck, q: duel.q.map(r => [r.q, r.a, ...r.options]) };
+}
+function cleanDuelReply(x, n = DUEL_N) {
+  if (!x || typeof x !== 'object' || x.v !== 1 || !/^[a-z0-9]{8}$/.test(x.id)) return null;
+  return { id: x.id, by: cleanName(x.by), s: cleanScore(x.s, n), ms: cleanMs(x.ms) };
+}
+// Gespeicherte Duelle: { id, deck, n, d, me: {s, ms} | null, them: {by, s, ms} | null }
+function cleanDuels(x) {
+  const part = (p, n) => p && typeof p === 'object' ? { by: cleanName(p.by), s: cleanScore(p.s, n), ms: cleanMs(p.ms) } : null;
+  return (Array.isArray(x) ? x : []).filter(d => d && typeof d === 'object' && /^[a-z0-9]{8}$/.test(d.id)).slice(-DUEL_MAX).map(d => {
+    const n = clamp(Math.floor(Number(d.n) || DUEL_N), 1, DUEL_N);
+    return { id: d.id, deck: cut(d.deck, 60), n, d: /^\d{4}-\d{2}-\d{2}$/.test(d.d) ? d.d : '', me: part(d.me, n), them: part(d.them, n) };
+  });
+}
+// Wer hat gewonnen? Mehr Punkte; bei Gleichstand die kürzere Zeit. null = noch offen
+function duelWinner(d) {
+  if (!d || !d.me || !d.them) return null;
+  if (d.me.s !== d.them.s) return d.me.s > d.them.s ? 'me' : 'them';
+  if (d.me.ms !== d.them.ms) return d.me.ms < d.them.ms ? 'me' : 'them';
+  return 'draw';
+}
+// Duell merken oder ergänzen (neueste zuletzt, höchstens DUEL_MAX)
+function upsertDuel(list, entry) {
+  const old = list.find(d => d.id === entry.id);
+  const merged = old ? { ...old, ...Object.fromEntries(Object.entries(entry).filter(([, v]) => v != null)) } : entry;
+  return [...list.filter(d => d.id !== entry.id), merged].slice(-DUEL_MAX);
+}
+
+/* ---------- Skizzen in Notizen ----------
+   Striche auf einer Fläche von 600 × 400: { c: Farbe (0–5), w: Breite (1–12), p: [x1, y1, x2, y2, …] (ganze Zahlen) } */
+const SKETCH_W = 600, SKETCH_H = 400, SKETCH_COLORS = ['#1f1f1f', '#e2001a', '#1d5fbf', '#1a7f37', '#b35c00', '#ffffff'];
+const SKETCH_MAX_STROKES = 400, SKETCH_MAX_POINTS = 20000;
+function cleanSketch(x) {
+  if (!Array.isArray(x)) return [];
+  const out = [];
+  let pts = 0;
+  for (const s of x.slice(0, SKETCH_MAX_STROKES)) {
+    if (!s || typeof s !== 'object' || !Array.isArray(s.p)) continue;
+    const p = [];
+    for (let i = 0; i + 1 < s.p.length && pts < SKETCH_MAX_POINTS; i += 2, pts++) {
+      p.push(clamp(Math.round(Number(s.p[i]) || 0), 0, SKETCH_W), clamp(Math.round(Number(s.p[i + 1]) || 0), 0, SKETCH_H));
+    }
+    if (p.length >= 2) out.push({ c: clamp(Math.floor(Number(s.c) || 0), 0, SKETCH_COLORS.length - 1), w: clamp(Math.round(Number(s.w) || 3), 1, 12), p });
+  }
+  return out;
+}
+// Skizze als SVG-Pfade (für Vorschau und Druck) – nur Zahlen, darum sicher
+function sketchSvg(sk, cls = '') {
+  const paths = sk.map(s => {
+    const d = s.p.length === 2 ? `M${s.p[0]} ${s.p[1]}l0.1 0` : 'M' + s.p.join(' ').replace(/(\d+ \d+) /g, '$1L').replace(/L$/, '');
+    return `<path d="${d}" stroke="${SKETCH_COLORS[s.c]}" stroke-width="${s.w}"/>`;
+  }).join('');
+  return `<svg class="${cls}" viewBox="0 0 ${SKETCH_W} ${SKETCH_H}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 
 // Prüfungsplan: Wie viele Karten pro Tag, damit bis zur Prüfung alle
@@ -505,7 +627,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 10, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse)
+    v: 11, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse, 11: Countdown, Duelle, Skizzen)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -540,7 +662,8 @@ function migrate(raw, todayIso) {
       body: String(n.body || ''),
       sum: String(n.sum || ''),
       points: list(n.points).map(String),
-      expl: typeof n.expl === 'number' ? n.expl : null
+      expl: typeof n.expl === 'number' ? n.expl : null,
+      sk: cleanSketch(n.sk) // Version 11: Skizze (leer = keine)
     })),
     exams: list(d.exams).map(e => ({ id: e.id || uid(), t: String(e.t || ''), d: e.d || todayIso, deck: e.deck || '' })),
     // Neu in Version 3: Epochen. Fehlt das Feld (alte Daten), gibt es eine leere Liste.
@@ -564,7 +687,10 @@ function migrate(raw, todayIso) {
     // Neu in Version 9: Noten für den Notenrechner. Fehlt das Feld (alte Daten), gibt es eine leere Liste.
     grades: cleanGrades(d.grades),
     // Neu in Version 10: Fortschritt in den Kursen (kurse.js). Fehlt das Feld, gibt es ein leeres Objekt.
-    kurse: cleanKurse(d.kurse)
+    kurse: cleanKurse(d.kurse),
+    // Neu in Version 11: eigene Termine für den Countdown und Duelle mit Freunden
+    events: cleanEvents(d.events),
+    duels: cleanDuels(d.duels)
   };
 }
 
@@ -1050,7 +1176,9 @@ function isFreshStart(s) {
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
-    cleanKurse,
+    cleanKurse, EVENT_MAX, cleanEvents, nextOccurrence, countdown,
+    DUEL_N, DUEL_TEXT, DUEL_MAX, makeDuel, duelId, cleanDuel, duelPack, cleanDuelReply, cleanDuels, duelWinner, upsertDuel,
+    SKETCH_W, SKETCH_H, SKETCH_COLORS, SKETCH_MAX_STROKES, SKETCH_MAX_POINTS, cleanSketch, sketchSvg,
     CLOZE_GAP, hasCloze, clozeWords, clozeAnswer, clozeFront, clozeParts, cardFront,
     parseGrade, cleanGrades, gradeAvg, gradeStats, neededGrade, fold, snippet, searchAll, INTRO_STEPS, isFreshStart,
     TEST_MIN, FEEDBACK_MAIL, FB_MAX, parseTestHash, cleanTest, testLeft, testUsed, feedbackMail, mailtoLink,

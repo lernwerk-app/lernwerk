@@ -14,6 +14,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 | `impressum.html` | Impressum (eigene Seite, im Fuß der App verlinkt) |
 | `hefte.js` | Hefte: Zeichnen (Stift, Marker, Radierer, Text, Emoji, Foto), Speicher in IndexedDB |
 | `kurse/index.html` | Kurs-Seite (/kurse/): Oberfläche, Speicher, Zertifikat-Druck |
+| `wissen.js` | Nachschlagen: Formelsammlung Klasse 9 (Mathe, Physik, Chemie, DE/EN/FR) und Daten der 118 Elemente (Name, Masse, Elektronegativität, Schalen) |
 | `kurse.js` | Kurse: Inhalte (DE/EN/FR), Abschlusstest, Prüfnummer für das Zertifikat |
 | `kurse/videos/` | Erklärvideos zu jeder Lektion (MP4, Vorschaubild, Untertitel DE/EN/FR), erzeugt mit `video/make_kursvideos.mjs` |
 | `qr.js` | QR-Code-Erzeuger ohne Bibliothek (für „Gerät wechseln“) |
@@ -83,6 +84,14 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
   Aufgaben, Epochen und Noten (auch ohne Akzente) und springt direkt dorthin.
 - **Einführung:** 4 kurze Schritte beim allerersten Start (nur ohne eigene Daten). Später wieder über
   „Einstellungen & Daten → Einführung ansehen“. Gemerkt wird nur „schon gesehen“ (Schlüssel `lernwerk-intro`).
+
+## Countdown, Wissen, Skizzen, Duell
+
+- **Countdown** (Heute): eigene Termine wie Ferien oder Geburtstage (auf Wunsch jährlich) und die nächsten Prüfungen mit den Tagen bis dahin.
+- **Wissen** (eigener Tab): Formelsammlung für Klasse 9 mit Suche, Filter nach Fach und Druckansicht (A4, zweispaltig); interaktives Periodensystem mit Schalenmodell, Atommasse, Gruppe/Periode, Zustand und Elektronegativität. Die Schalenbesetzung wird nach der Aufbau-Regel berechnet, die bekannten Ausnahmen (z. B. Chrom, Kupfer, Palladium) stehen in einer Tabelle.
+- **Skizzen** in Notizen: Zeichenfläche mit sechs Farben (Weiß radiert), drei Strichstärken und Rückgängig. Die Striche werden als ganze Zahlen auf einer 600 × 400-Fläche im localStorage gespeichert.
+- **Duell** (Quiz): 10 Fragen aus einem Stapel. Wer zuerst spielt, zeigt danach einen QR-Code (oder schickt den Link). Das Gegenüber spielt dieselben Fragen und sieht sofort, wer gewonnen hat; der Antwort-Code zeigt das Ergebnis auch beim ersten Gerät. Mehr Punkte gewinnen, bei Gleichstand die kürzere Zeit. Alles steckt im Link nach „#“ – es gibt keinen Server.
+- **Erfolge** (Fortschritt): 14 Abzeichen, u. a. für Serien (bis 30 Tage), sichere Karten, bestandene Kurse, die erste Skizze und das erste gewonnene Duell; noch offene Abzeichen zeigen ihren Fortschritt.
 
 ## Spiel-Elemente
 

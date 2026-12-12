@@ -804,6 +804,98 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
+/* ===== Countdown, Nachschlagen, Skizzen, Duell ===== */
+.cd-list li { gap: 8px 12px; }
+.cd-n { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; min-height: 48px; border-radius: 10px;
+  background: var(--soft); flex: none; line-height: 1; font-size: 1.25rem; }
+.cd-n b { font: 700 1.3rem var(--display); }
+.cd-n span { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+.cd-n.soon { background: var(--red-soft); color: var(--red-text); }
+.cd-n.soon span { color: inherit; }
+.cd-add summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; color: var(--red-text); min-height: 44px; }
+.cd-add summary svg { width: 18px; height: 18px; }
+.badges li { position: relative; }
+.badge-bar { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+.badge-bar .bar { height: 6px; }
+.badge-bar small { font-size: .74rem; }
+.wiss-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.wiss-bar label { margin: 0; }
+.formeln { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.formel { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.formel .card-head { margin-bottom: 0; }
+.formel h2 { margin: 0; font-size: 1rem; }
+.fx { margin: 0; padding: 10px 12px; background: var(--soft); border-radius: 8px; font: 600 1.02rem/1.5 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fvars { margin: 0; display: grid; gap: 2px; font-size: .86rem; }
+.fvars div { display: flex; gap: 8px; }
+.fvars dt { font-weight: 700; min-width: 3.2em; }
+.fvars dd { margin: 0; color: var(--muted); }
+.fex { margin: 0; font-size: .86rem; }
+.chip.f-m { background: var(--blue-soft); color: var(--blue-ink); border-color: transparent; }
+.chip.f-p { background: var(--yellow-soft); color: var(--yellow-ink); border-color: transparent; }
+.chip.f-c { background: var(--green-soft); color: var(--green-ink); border-color: transparent; }
+/* Periodensystem: Farben je Gruppe (hell und dunkel lesbar) */
+.cat-alkali { --cc: #e8590c; } .cat-earth { --cc: #f59f00; } .cat-trans { --cc: #4c6ef5; } .cat-post { --cc: #15aabf; }
+.cat-metalloid { --cc: #2f9e44; } .cat-nonmetal { --cc: #82c91e; } .cat-halogen { --cc: #ae3ec9; } .cat-noble { --cc: #e64980; }
+.cat-lanth { --cc: #a0785a; } .cat-actin { --cc: #868e96; }
+.pse-wrap { overflow-x: auto; padding-bottom: 4px; }
+.pse { display: grid; grid-template-columns: repeat(18, minmax(38px, 1fr)); grid-template-rows: repeat(7, auto) 10px repeat(2, auto); gap: 3px; min-width: 720px; }
+.el { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px 0; min-height: 42px; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--cc) 45%, transparent); background: color-mix(in srgb, var(--cc) 20%, var(--card)); color: var(--text); font-weight: 500; }
+.el:hover { background: color-mix(in srgb, var(--cc) 35%, var(--card)); border-color: var(--cc); }
+.el span { font-size: .6rem; line-height: 1; }
+.el b { font-size: .95rem; line-height: 1.15; }
+.el.on { outline: 3px solid var(--text); outline-offset: 1px; }
+.el-gap { font-size: .62rem; opacity: .8; }
+.el-gap b { font-size: .62rem; }
+.pse-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; padding: 0; margin: 10px 0 0; font-size: .82rem; }
+.pse-legend li { display: flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--cc) 45%, var(--card)); border: 1px solid var(--cc); }
+.el-detail { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+.el-big { width: 76px; height: 76px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none;
+  background: color-mix(in srgb, var(--cc) 25%, var(--card)); border: 2px solid var(--cc); }
+.el-big span { font-size: .8rem; }
+.el-big b { font: 700 1.9rem var(--display); line-height: 1.1; }
+.el-props { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px 14px; margin: 0; }
+.el-props dt { font-size: .76rem; color: var(--muted); }
+.el-props dd { margin: 0; font-weight: 600; }
+.shells { width: 150px; height: 150px; flex: none; }
+.sh-ring { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.sh-e { fill: var(--cc, var(--red)); }
+.sh-core { fill: var(--red-soft); stroke: var(--red); }
+.sh-sym { font: 700 12px var(--sans); fill: var(--red-text); }
+/* Skizzen */
+.sk-prev { display: block; width: 100%; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sk-prev:hover { background: #fff; border-color: var(--muted); }
+.sk-prev svg { display: block; width: 100%; height: auto; max-height: 220px; }
+.sk-box { width: min(760px, 96vw); max-height: 96vh; overflow: auto; }
+.sk-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.sk-col { width: 44px; min-height: 44px; padding: 0; border-radius: 8px !important; background: var(--c) !important; border: 2px solid var(--line) !important; }
+.sk-col.on { outline: 3px solid var(--text); outline-offset: 1px; }
+.sk-w { width: 44px; padding: 0; }
+.sk-w span { display: block; width: 22px; background: currentColor; border-radius: 9px; }
+.sk-w.on { background: var(--red-soft); color: var(--red-text); }
+#skCanvas { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; touch-action: none; cursor: crosshair; }
+/* Duell */
+.du-vs { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.du-side .score { margin: 4px 0; font-size: 2.4rem; }
+.du-side .score small { font-size: 1rem; color: var(--muted); }
+.duel-out { text-align: center; }
+.duel-out .qr-box { display: flex; justify-content: center; }
+.duel-out .qr-box > div { background: #fff; padding: 6px; border-radius: 8px; }
+#duelCard h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+#duelCard h2 svg, .duel-in h2 svg { width: 20px; height: 20px; }
+/* Formelsammlung drucken */
+@media print {
+  body.print-formeln #pr { font-family: system-ui, sans-serif; }
+  .fp h1 { font-size: 16pt; margin: 0 0 3mm; }
+  .fp-sec { columns: 2; column-gap: 8mm; margin-bottom: 4mm; }
+  .fp-sec h2 { column-span: all; font-size: 12pt; margin: 2mm 0; color: #E2001A; border-bottom: .3mm solid #E2001A; }
+  .fp-item { break-inside: avoid; margin: 0 0 2.5mm; font-size: 8.5pt; }
+  .fp-item pre { margin: .5mm 0; font: 600 9.5pt system-ui, sans-serif; white-space: pre-wrap; }
+  .fp-item small { color: #444; font-size: 7.5pt; }
+  .fp-foot { font-size: 7pt; color: #888; margin-top: 4mm; }
+}
+
 /* ===== Kompakte Darstellung: weniger Leerraum, mehr auf einen Blick ===== */
 .content { padding: 22px 28px 36px; }
 .inner { max-width: 1000px; }
@@ -833,6 +925,8 @@ h2 { margin-bottom: 10px; }
 .pet-mood { margin-top: 6px; }
 .pet-actions { margin-top: 6px; }
 @media (max-width: 860px) {
+  .tabs { grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .tab { font-size: .62rem; }
   .side { padding: 10px 12px; gap: 8px; }
   .tab { padding: 6px 2px; gap: 2px; }
   .content { padding: 14px 12px 32px; }
@@ -869,6 +963,7 @@ h2 { margin-bottom: 10px; }
 <script src="samples.js"></script>
 <script src="hefte.js"></script>
 <script src="qr.js"></script>
+<script src="wissen.js"></script>
 <script>
 /* =====================================================================
    LernWerk – Oberfläche
@@ -1441,7 +1536,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '29'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '30'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1580,7 +1675,7 @@ function icon(name) {
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
 // Reihenfolge der Tabs in der Navigation
-const TABS = ['today', 'cards', 'quiz', 'kurse', 'notes', 'hefte', 'map', 'exam', 'plan', 'cal', 'prog', 'focus'];
+const TABS = ['today', 'cards', 'quiz', 'kurse', 'wissen', 'notes', 'hefte', 'map', 'exam', 'plan', 'cal', 'prog', 'focus'];
 
 /* ---------- 3. Ansichten ----------
    Kleine Bausteine, die immer wieder vorkommen: */
@@ -1659,7 +1754,7 @@ const VIEWS = {
           ${bar(pct, t('goal'))}
           <p class="small muted">${pct >= 100 ? t('goalReached') : t('goalLeft', { n: S.goal - log.c })}</p>
         </section>
-        <section class="card"><h2>${t('nextExam')}</h2>${examHtml}</section>
+        ${countdownHtml(d)}
       </div>
       <section class="card">
         <div class="card-head"><h2>${t('upcoming')}</h2>
@@ -1734,12 +1829,16 @@ const VIEWS = {
 
   quiz() {
     const head = pageHead(t('tab_quiz'), t('sub_quiz'));
+    if (quiz && quiz.duel && quiz.i >= quiz.qs.length) duelFinish(); // Duell fertig → Ergebnis + QR-Code
     if (!quiz) {
+      if (duelIn) return head + duelInHtml();
+      if (duelOut) return head + duelOutHtml();
       const possible = !!makeQuiz(S.cards);
       return `${head}<section class="card empty">
         <div class="stat-icon t-blue">${icon('quiz')}</div>
         <p>${possible ? t('quizIntro') : t('quizNeed')}</p>
-        <button data-a="startQuiz">${t('quizStart')} ${icon('arrow')}</button></section>`;
+        <button data-a="startQuiz">${t('quizStart')} ${icon('arrow')}</button></section>
+        ${duelStartHtml()}`;
     }
     if (quiz.i >= quiz.qs.length) { // Quiz ist fertig
       const pct = Math.round(quiz.score / quiz.qs.length * 100);
@@ -1756,7 +1855,7 @@ const VIEWS = {
         if (o === q.a) cls = 'right';
         else if (n === quiz.picked) cls = 'wrong';
       }
-      return `<button class="opt ${cls}" data-a="answer" data-n="${n}" ${quiz.picked !== null ? 'disabled' : ''}>
+      return `<button class="opt ${cls}" data-a="answer" data-n="${n}" id="quiz-opt-${n}" ${quiz.picked !== null ? 'disabled' : ''}>
         <span class="letter">${'ABCD'[n]}</span><span>${esc(o)}</span></button>`;
     }).join('');
     let feedback = '';
@@ -1767,7 +1866,7 @@ const VIEWS = {
         <button data-a="nextQ" id="nextQ">${t('next')} ${icon('arrow')}</button></div>`;
     }
     return `${head}
-      <div class="study-top"><span class="chip">${t('qOf', { i: quiz.i + 1, n: quiz.qs.length })}</span></div>
+      <div class="study-top"><span class="chip">${t('qOf', { i: quiz.i + 1, n: quiz.qs.length })}</span>${quiz.duel ? `<span class="chip">${icon('duel')} ${t('duTag')}</span>` : ''}</div>
       ${bar(Math.round(quiz.i / quiz.qs.length * 100), t('tab_quiz'), 'red')}
       <section class="card" style="margin-top:16px">
         ${cardImg(q.id)}
@@ -1880,6 +1979,7 @@ const VIEWS = {
           ${delBtn('delNote', n.id, n.t || t('untitled'))}
         </div>
         ${fields}
+        ${sketchBtnHtml(n)}
         ${points}
       </section>`;
     }).join('');
@@ -1887,7 +1987,7 @@ const VIEWS = {
       <button class="ghost" data-a="addNote" data-v="cornell">${icon('plus')} ${t('newCornell')}</button>
       <button data-a="addNote">${icon('plus')} ${t('newNote')}</button></div>`;
     return `${pageHead(t('tab_notes'), t('sub_notes'), buttons)}
-      ${list ? `<div class="grid cols-2">${list}</div>` : `<section class="card">${empty('notes', t('noNotes'))}</section>`}`;
+      ${list ? `<div class="grid cols-2">${list}</div>` : `<section class="card">${empty('notes', t('noNotes'))}</section>`}${skOverlayHtml()}`;
   },
 
   exam() {
@@ -1962,9 +2062,11 @@ const VIEWS = {
       <li class="${x.iso === d ? 'now' : ''}"><span>${x.c}</span>
         <span class="col" style="height:${Math.round(x.c / max * 100)}%"></span>
         <span>${niceDate(x.iso, { weekday: 'short' })}</span></li>`).join('');
-    const badges = achievements(S, d).map(b => `
+    const ach = achievements(S, d, allKurse());
+    const badges = ach.map(b => `
       <li class="${b.ok ? '' : 'locked'}">
-        <div class="stat-icon ${b.ok ? 't-yellow' : ''}">${icon(b.ok ? 'trophy' : 'lock')}</div>${t(b.key)}</li>`).join('');
+        <div class="stat-icon ${b.ok ? 't-yellow' : ''}">${icon(b.ok ? 'trophy' : 'lock')}</div>${t(b.key)}
+        ${b.ok || b.need === 1 ? '' : `<span class="badge-bar">${bar(Math.round(b.have / b.need * 100), t(b.key))}<small>${b.have} / ${b.need}</small></span>`}</li>`).join('');
     const stats = deckStats(S.cards).map(s => `
       <li><div class="grow">
         <div class="card-head" style="margin-bottom:8px"><span class="item-title">${esc(s.deck)}</span>
@@ -1986,7 +2088,7 @@ const VIEWS = {
           <p class="small muted">${log.c} / ${S.goal}</p></section>
       </div>
       <section class="card"><h2>${t('perSubject')}</h2>${subjectsHtml()}</section>
-      <section class="card"><h2>${t('badges')}</h2><ul class="badges">${badges}</ul></section>
+      <section class="card"><div class="card-head"><h2>${t('badges')}</h2><span class="chip">${t('badgesN', { h: ach.filter(b => b.ok).length, n: ach.length })}</span></div><ul class="badges">${badges}</ul></section>
       ${stats ? `<section class="card"><h2>${t('perDeck')}</h2><ul class="list">${stats}</ul></section>` : ''}`;
   },
 
@@ -2956,6 +3058,7 @@ function render() {
   testBarRender(); // Testphase: Leiste in der richtigen Sprache
   if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
   if (tab === 'hefte' && ink && !ink.loading) inkMount(); // Seiten der Hefte zeichnen
+  if (sk && tab === 'notes') skMount(); // Zeichenfläche der Skizze
   if (pendingScrollPage !== null) {
     const page = document.querySelector(`.ink-wrap[data-pg="${pendingScrollPage}"]`);
     if (page) page.scrollIntoView({ block: 'start' });
@@ -3942,7 +4045,7 @@ const A = {
     quiz.picked = Number(el.dataset.n);
     const ok = q.options[quiz.picked] === q.a;
     if (ok) { quiz.score++; addXP(2); }
-    else S.cards = S.cards.map(c => (c.id === q.id ? { ...c, box: 0, due: today() } : c)); // falsch → zurück in Fach 0
+    else if (!quiz.duel) S.cards = S.cards.map(c => (c.id === q.id ? { ...c, box: 0, due: today() } : c)); // falsch → zurück in Fach 0 (nicht im Duell)
     sfx(ok ? 'ok' : 'no');
     todayLog().c++;
     checkDaily();
@@ -3951,6 +4054,7 @@ const A = {
   },
   nextQ() {
     quiz.i++; quiz.picked = null;
+    if (quiz.i >= quiz.qs.length && quiz.duel) { focusAfter('duelEnd'); return; } // Duell: Ergebnis kommt in der Ansicht
     if (quiz.i >= quiz.qs.length && quiz.score === quiz.qs.length) celebrate(t('perfect'), 'win'); // alles richtig
   },
   // Ton an/aus (beim Einschalten ein kurzer Bestätigungston)
@@ -3982,7 +4086,7 @@ const A = {
   addNote(el) {
     // data-v="cornell" → Cornell-Notiz, sonst freie Notiz
     S.notes.unshift({ id: uid(), type: el.dataset.v === 'cornell' ? 'cornell' : 'free', t: '', x: '', cue: '', body: '', sum: '',
-      points: [], expl: null });
+      points: [], expl: null, sk: [] });
     focusAfter('firstNote');
   },
   // ----- Erklär-Modus -----
@@ -5189,11 +5293,528 @@ document.getElementById('fbRoot').addEventListener('keydown', e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
+/* =====================================================================
+   NEU: Countdown, Nachschlagen (Formeln + Periodensystem), Skizzen, Duell
+   ===================================================================== */
+Object.assign(T.de, {
+  tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung und Periodensystem zum Nachschlagen',
+  wFormeln: 'Formeln', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
+  wPrint: 'Drucken (A4)', wNone: 'Keine Formel gefunden.', wEx: 'Beispiel', wCount: '{n} Formeln', wFach: 'Fach',
+  wPrintTitle: 'Formelsammlung Klasse 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
+  wElSearch: 'Element suchen', wElSearchPh: 'Name, Symbol oder Ordnungszahl', wElNone: 'Kein Element gefunden.', wPick: 'Tippe auf ein Element, um mehr zu sehen.',
+  eZ: 'Ordnungszahl', eMass: 'Atommasse', eGroup: 'Gruppe', ePeriod: 'Periode', eState: 'Zustand bei 20 °C', eEN: 'Elektronegativität',
+  eShells: 'Schalen', eParticles: '{p} Protonen · {e} Elektronen · ≈ {n} Neutronen', eShellModel: 'Schalenmodell von {n}',
+  eNote: 'Masse in [ ]: Massenzahl des langlebigsten Isotops. Neutronen ≈ gerundete Masse − Protonen. Elektronegativität nach Pauling.',
+  eLegend: 'Farben', eTable: 'Periodensystem der Elemente', eFblock: '57–71 und 89–103: siehe unten',
+  cat_alkali: 'Alkalimetall', cat_earth: 'Erdalkalimetall', cat_trans: 'Übergangsmetall', cat_post: 'Metall', cat_metalloid: 'Halbmetall',
+  cat_nonmetal: 'Nichtmetall', cat_halogen: 'Halogen', cat_noble: 'Edelgas', cat_lanth: 'Lanthanoid', cat_actin: 'Actinoid',
+  st_solid: 'fest', st_liquid: 'flüssig', st_gas: 'gasförmig', st_unknown: 'unbekannt',
+  cdTitle: 'Countdown', cdEmpty: 'Noch keine Termine. Trage Ferien, Geburtstage oder Prüfungen ein.', cdAdd: 'Termin hinzufügen',
+  cdName: 'Was?', cdNamePh: 'z. B. Weihnachtsferien', cdYearly: 'Jedes Jahr (z. B. Geburtstag)', cdDays: 'Tage', cdDays1: 'Tag', cdToday: 'Heute!',
+  cdExam: 'Prüfung', cdEvery: 'jährlich',
+  a6: '500 Wiederholungen', a7: '14 Tage in Folge', a8: '30 Tage in Folge', a9: '25 sichere Karten', a10: '100 sichere Karten',
+  a11: 'Erster Kurs bestanden', a12: '3 Kurse bestanden', a13: 'Erste Skizze', a14: 'Erstes Duell gewonnen',
+  badgesN: '{h} von {n} geschafft',
+  skAdd: 'Skizze', skEdit: 'Skizze bearbeiten', skTitle: 'Skizze', skColor: 'Farbe', skWidth: 'Strichstärke', skUndo: 'Rückgängig',
+  skClear: 'Alles löschen', skDone: 'Fertig', skHint: 'Mit Finger, Stift oder Maus zeichnen. Weiß radiert.', skCanvas: 'Zeichenfläche',
+  skColors: 'Schwarz|Rot|Blau|Grün|Orange|Weiß (radieren)', skThin: 'dünn', skMid: 'mittel', skThick: 'dick',
+  duTitle: 'Duell mit Freund:innen', duIntro: 'Ihr bekommt dieselben Fragen. Du spielst zuerst, dann scannt dein Gegenüber den QR-Code. Mehr Punkte gewinnen, bei Gleichstand die schnellere Zeit.',
+  duStart: 'Duell starten', duNeed: 'Für ein Duell brauchst du mindestens 4 Karten mit verschiedenen Antworten.',
+  duBy: '{n} fordert dich heraus!', duAnon: 'Jemand', duInfo: '{q} Fragen aus „{d}“. Das Ergebnis von {n} siehst du erst nach dem Spielen.',
+  duPlay: 'Los geht’s', duBad: 'Dieser Duell-Link ist ungültig oder beschädigt.', duYou: 'Du', duWin: 'Du hast gewonnen!', duLose: '{n} hat gewonnen.',
+  duDraw: 'Unentschieden!', duWait: 'Noch offen – warte auf das Ergebnis.', duScanHost: 'Lass dein Gegenüber diesen Code scannen – oder schick den Link.',
+  duScanBack: 'Zeig diesen Code zurück, damit {n} das Ergebnis sieht.', duCopy: 'Link kopieren', duCopied: 'Kopiert!', duTooBig: 'Zu viel Text für einen QR-Code – schick den Link.',
+  duRecent: 'Letzte Duelle', duOpen: 'offen', duScore: '{s} von {n} richtig', duUnknown: 'Dieses Ergebnis gehört zu keinem Duell auf diesem Gerät.',
+  duClose: 'Schließen', duQr: 'QR-Code für das Duell', duTag: 'Duell', duMix: 'Gemischt', duVs: 'gegen', duAgain: 'Neues Duell', duDone: 'Fertig!'
+});
+Object.assign(T.en, {
+  tab_wissen: 'Reference', sub_wissen: 'Formulas and periodic table to look things up',
+  wFormeln: 'Formulas', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
+  wPrint: 'Print (A4)', wNone: 'No formula found.', wEx: 'Example', wCount: '{n} formulas', wFach: 'Subject',
+  wPrintTitle: 'Formula sheet, year 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
+  wElSearch: 'Find element', wElSearchPh: 'Name, symbol or atomic number', wElNone: 'No element found.', wPick: 'Tap an element to see more.',
+  eZ: 'Atomic number', eMass: 'Atomic mass', eGroup: 'Group', ePeriod: 'Period', eState: 'State at 20 °C', eEN: 'Electronegativity',
+  eShells: 'Shells', eParticles: '{p} protons · {e} electrons · ≈ {n} neutrons', eShellModel: 'Shell model of {n}',
+  eNote: 'Mass in [ ]: mass number of the longest-lived isotope. Neutrons ≈ rounded mass − protons. Electronegativity on the Pauling scale.',
+  eLegend: 'Colours', eTable: 'Periodic table of the elements', eFblock: '57–71 and 89–103: see below',
+  cat_alkali: 'Alkali metal', cat_earth: 'Alkaline earth metal', cat_trans: 'Transition metal', cat_post: 'Post-transition metal', cat_metalloid: 'Metalloid',
+  cat_nonmetal: 'Nonmetal', cat_halogen: 'Halogen', cat_noble: 'Noble gas', cat_lanth: 'Lanthanide', cat_actin: 'Actinide',
+  st_solid: 'solid', st_liquid: 'liquid', st_gas: 'gas', st_unknown: 'unknown',
+  cdTitle: 'Countdown', cdEmpty: 'No dates yet. Add holidays, birthdays or exams.', cdAdd: 'Add date',
+  cdName: 'What?', cdNamePh: 'e.g. Christmas holidays', cdYearly: 'Every year (e.g. birthday)', cdDays: 'days', cdDays1: 'day', cdToday: 'Today!',
+  cdExam: 'Exam', cdEvery: 'yearly',
+  a6: '500 reviews', a7: '14 days in a row', a8: '30 days in a row', a9: '25 secure cards', a10: '100 secure cards',
+  a11: 'First course passed', a12: '3 courses passed', a13: 'First sketch', a14: 'First duel won',
+  badgesN: '{h} of {n} unlocked',
+  skAdd: 'Sketch', skEdit: 'Edit sketch', skTitle: 'Sketch', skColor: 'Colour', skWidth: 'Line width', skUndo: 'Undo',
+  skClear: 'Clear all', skDone: 'Done', skHint: 'Draw with your finger, a pen or the mouse. White erases.', skCanvas: 'Drawing area',
+  skColors: 'Black|Red|Blue|Green|Orange|White (erase)', skThin: 'thin', skMid: 'medium', skThick: 'thick',
+  duTitle: 'Duel with friends', duIntro: 'You both get the same questions. You play first, then your friend scans the QR code. More points wins; on a tie, the faster time.',
+  duStart: 'Start duel', duNeed: 'For a duel you need at least 4 cards with different answers.',
+  duBy: '{n} challenges you!', duAnon: 'Someone', duInfo: '{q} questions from “{d}”. You will see {n}’s result after playing.',
+  duPlay: 'Let’s go', duBad: 'This duel link is invalid or damaged.', duYou: 'You', duWin: 'You won!', duLose: '{n} won.',
+  duDraw: 'It’s a draw!', duWait: 'Still open – waiting for the result.', duScanHost: 'Let your friend scan this code – or send the link.',
+  duScanBack: 'Show this code back so {n} can see the result.', duCopy: 'Copy link', duCopied: 'Copied!', duTooBig: 'Too much text for a QR code – send the link.',
+  duRecent: 'Recent duels', duOpen: 'open', duScore: '{s} of {n} correct', duUnknown: 'This result does not belong to a duel on this device.',
+  duClose: 'Close', duQr: 'QR code for the duel', duTag: 'Duel', duMix: 'Mixed', duVs: 'vs', duAgain: 'New duel', duDone: 'Done!'
+});
+Object.assign(T.fr, {
+  tab_wissen: 'Mémo', sub_wissen: 'Formulaire et tableau périodique à consulter',
+  wFormeln: 'Formules', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
+  wPrint: 'Imprimer (A4)', wNone: 'Aucune formule trouvée.', wEx: 'Exemple', wCount: '{n} formules', wFach: 'Matière',
+  wPrintTitle: 'Formulaire, 3e', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
+  wElSearch: 'Chercher un élément', wElSearchPh: 'Nom, symbole ou numéro atomique', wElNone: 'Aucun élément trouvé.', wPick: 'Touche un élément pour en savoir plus.',
+  eZ: 'Numéro atomique', eMass: 'Masse atomique', eGroup: 'Groupe', ePeriod: 'Période', eState: 'État à 20 °C', eEN: 'Électronégativité',
+  eShells: 'Couches', eParticles: '{p} protons · {e} électrons · ≈ {n} neutrons', eShellModel: 'Modèle en couches : {n}',
+  eNote: 'Masse entre [ ] : nombre de masse de l’isotope le plus stable. Neutrons ≈ masse arrondie − protons. Électronégativité selon Pauling.',
+  eLegend: 'Couleurs', eTable: 'Tableau périodique des éléments', eFblock: '57–71 et 89–103 : voir en bas',
+  cat_alkali: 'Métal alcalin', cat_earth: 'Métal alcalino-terreux', cat_trans: 'Métal de transition', cat_post: 'Métal pauvre', cat_metalloid: 'Métalloïde',
+  cat_nonmetal: 'Non-métal', cat_halogen: 'Halogène', cat_noble: 'Gaz noble', cat_lanth: 'Lanthanide', cat_actin: 'Actinide',
+  st_solid: 'solide', st_liquid: 'liquide', st_gas: 'gazeux', st_unknown: 'inconnu',
+  cdTitle: 'Compte à rebours', cdEmpty: 'Aucune date. Ajoute vacances, anniversaires ou examens.', cdAdd: 'Ajouter une date',
+  cdName: 'Quoi ?', cdNamePh: 'ex. vacances de Noël', cdYearly: 'Chaque année (ex. anniversaire)', cdDays: 'jours', cdDays1: 'jour', cdToday: 'Aujourd’hui !',
+  cdExam: 'Examen', cdEvery: 'chaque année',
+  a6: '500 révisions', a7: '14 jours d’affilée', a8: '30 jours d’affilée', a9: '25 cartes sûres', a10: '100 cartes sûres',
+  a11: 'Premier cours réussi', a12: '3 cours réussis', a13: 'Premier croquis', a14: 'Premier duel gagné',
+  badgesN: '{h} sur {n} débloqués',
+  skAdd: 'Croquis', skEdit: 'Modifier le croquis', skTitle: 'Croquis', skColor: 'Couleur', skWidth: 'Épaisseur', skUndo: 'Annuler',
+  skClear: 'Tout effacer', skDone: 'Terminé', skHint: 'Dessine avec le doigt, un stylet ou la souris. Le blanc efface.', skCanvas: 'Zone de dessin',
+  skColors: 'Noir|Rouge|Bleu|Vert|Orange|Blanc (effacer)', skThin: 'fin', skMid: 'moyen', skThick: 'épais',
+  duTitle: 'Duel entre amis', duIntro: 'Vous recevez les mêmes questions. Tu joues d’abord, puis ton ami·e scanne le code QR. Le plus de points gagne ; en cas d’égalité, le temps le plus court.',
+  duStart: 'Lancer le duel', duNeed: 'Pour un duel, il faut au moins 4 cartes avec des réponses différentes.',
+  duBy: '{n} te défie !', duAnon: 'Quelqu’un', duInfo: '{q} questions de « {d} ». Tu verras le résultat de {n} après avoir joué.',
+  duPlay: 'C’est parti', duBad: 'Ce lien de duel est invalide ou endommagé.', duYou: 'Toi', duWin: 'Tu as gagné !', duLose: '{n} a gagné.',
+  duDraw: 'Égalité !', duWait: 'En attente du résultat.', duScanHost: 'Fais scanner ce code par ton ami·e – ou envoie le lien.',
+  duScanBack: 'Montre ce code en retour pour que {n} voie le résultat.', duCopy: 'Copier le lien', duCopied: 'Copié !', duTooBig: 'Trop de texte pour un code QR – envoie le lien.',
+  duRecent: 'Derniers duels', duOpen: 'en attente', duScore: '{s} sur {n} justes', duUnknown: 'Ce résultat n’appartient à aucun duel sur cet appareil.',
+  duClose: 'Fermer', duQr: 'Code QR du duel', duTag: 'Duel', duMix: 'Mélangé', duVs: 'contre', duAgain: 'Nouveau duel', duDone: 'Terminé !'
+});
+ICONS.wissen = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>';
+ICONS.duel = '<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/>';
+ICONS.sketch = '<path d="M3 17c3-3 5-1 7-3s1-5 4-6 4 2 7 0"/><path d="M14 21l7-7-3-3-7 7v3z"/>';
+
+/* ---------- Countdown (Heute) ---------- */
+function countdownHtml(d) {
+  const items = countdown(S, d, 4);
+  const list = items.map(e => `<li>
+      <div class="cd-n ${e.n <= 3 ? 'soon' : ''}">${e.n === 0 ? '🎉' : `<b>${e.n}</b><span>${t(e.n === 1 ? 'cdDays1' : 'cdDays')}</span>`}</div>
+      <div class="grow"><div class="item-title">${esc(e.t)}</div>
+        <div class="item-sub">${e.n === 0 ? t('cdToday') + ' · ' : ''}${niceDate(e.d, { weekday: 'short', day: 'numeric', month: 'short' })}${e.kind === 'exam' ? ' · ' + t('cdExam') : e.y ? ' · ' + t('cdEvery') : ''}</div></div>
+      ${e.kind === 'event' ? delBtn('delEvent', e.id, e.t) : ''}</li>`).join('');
+  return `<section class="card" id="countdown">
+    <div class="card-head"><h2>${t('cdTitle')}</h2></div>
+    ${list ? `<ul class="list cd-list">${list}</ul>` : `<p class="small muted" style="margin:0 0 8px">${t('cdEmpty')}</p>`}
+    <details class="cd-add" ${cdOpen ? 'open' : ''}><summary id="cdAddBtn">${icon('plus')} ${t('cdAdd')}</summary>
+      <form data-f="addEvent" class="row" style="margin-top:8px">
+        <label style="flex:2 1 160px">${t('cdName')}<input name="t" id="cdName" maxlength="60" required placeholder="${t('cdNamePh')}"></label>
+        <label style="flex:1 1 130px">${t('date')}<input name="d" type="date" required></label>
+        <label class="check"><input type="checkbox" name="y" value="1"> ${t('cdYearly')}</label>
+        <button>${icon('plus')} ${t('add')}</button>
+      </form></details>
+  </section>`;
+}
+let cdOpen = false;
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('cd-add')) cdOpen = e.target.open; }, true);
+
+/* ---------- Erfolge: Kurs-Fortschritt auch von der Kurs-Seite lesen (nur lesen) ---------- */
+function allKurse() {
+  let page = {};
+  try { const raw = JSON.parse(localStorage.getItem('lernwerk-kurse')); page = cleanKurse(raw && raw.kurse); } catch (e) { /* egal */ }
+  const out = { ...S.kurse };
+  for (const id in page) if (!out[id] || (!out[id].cert && page[id].cert)) out[id] = page[id];
+  return out;
+}
+
+/* ---------- Nachschlagen: Formeln + Periodensystem ---------- */
+let wiss = { sub: 'f', q: '', fach: 'all', el: 0, elq: '' };
+const FACH_KEY = { m: 'wM', p: 'wP', c: 'wC' };
+function formelCard(f) {
+  const ft = formelText(f, S.lang);
+  return `<article class="card formel">
+    <div class="card-head"><h2>${esc(ft.name)}</h2><span class="chip f-${f.f}">${t(FACH_KEY[f.f])}</span></div>
+    <pre class="fx">${esc(ft.x)}</pre>
+    ${ft.v.length ? `<dl class="fvars">${ft.v.map(v => `<div><dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd></div>`).join('')}</dl>` : ''}
+    ${ft.e ? `<p class="fex"><b>${t('wEx')}:</b> ${esc(ft.e)}</p>` : ''}
+  </article>`;
+}
+function formelListHtml() {
+  const list = formelSuche(wiss.q, wiss.fach, S.lang);
+  return `<p class="small muted" style="margin:0 0 8px" aria-live="polite">${t('wCount', { n: list.length })}</p>
+    ${list.length ? `<div class="formeln">${list.map(formelCard).join('')}</div>` : `<section class="card">${empty('search', t('wNone'))}</section>`}`;
+}
+function wissenView() {
+  const seg = `<div class="seg" role="group" aria-label="${t('tab_wissen')}">
+      <button class="${wiss.sub === 'f' ? 'on' : ''}" data-a="wissSub" data-v="f" id="wissF" aria-pressed="${wiss.sub === 'f'}">${t('wFormeln')}</button>
+      <button class="${wiss.sub === 'p' ? 'on' : ''}" data-a="wissSub" data-v="p" id="wissP" aria-pressed="${wiss.sub === 'p'}">${t('wPse')}</button></div>`;
+  const head = pageHead(t('tab_wissen'), t('sub_wissen'), seg);
+  if (wiss.sub === 'p') return head + pseHtml();
+  const fach = ['all', 'm', 'p', 'c'].map(k => `<button class="${wiss.fach === k ? 'on' : ''}" data-a="wissFach" data-v="${k}" id="wf-${k}" aria-pressed="${wiss.fach === k}">${t(k === 'all' ? 'wAll' : FACH_KEY[k])}</button>`).join('');
+  return `${head}
+    <section class="card wiss-bar">
+      <label class="grow">${t('wSearch')}<input type="search" id="wissQ" value="${esc(wiss.q)}" placeholder="${t('wSearchPh')}" autocomplete="off"></label>
+      <div class="seg" role="group" aria-label="${t('wFach')}">${fach}</div>
+      <button class="ghost" data-a="wissPrint" id="wissPrint">${icon('printer')} ${t('wPrint')}</button>
+    </section>
+    <div id="formelList">${formelListHtml()}</div>`;
+}
+// Schalenmodell als SVG: Kern in der Mitte, Elektronen als Punkte auf Kreisen
+function shellSvg(el) {
+  const R0 = 24, STEP = 13, size = 2 * (R0 + STEP * (el.shells.length - 1)) + 24, c = size / 2;
+  const rings = el.shells.map((n, i) => {
+    const r = R0 + STEP * i;
+    const dots = Array.from({ length: n }, (_, k) => {
+      const a = (k / n) * 2 * Math.PI - Math.PI / 2;
+      return `<circle cx="${(c + r * Math.cos(a)).toFixed(1)}" cy="${(c + r * Math.sin(a)).toFixed(1)}" r="${n > 18 ? 1.8 : 2.6}" class="sh-e"/>`;
+    }).join('');
+    return `<circle cx="${c}" cy="${c}" r="${r}" class="sh-ring"/>${dots}`;
+  }).join('');
+  return `<svg class="shells" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(t('eShellModel', { n: el.name }) + ': ' + el.shells.join(', '))}">
+    ${rings}<circle cx="${c}" cy="${c}" r="15" class="sh-core"/><text x="${c}" y="${c + 5}" text-anchor="middle" class="sh-sym">${esc(el.sym)}</text></svg>`;
+}
+function elDetailHtml() {
+  if (!wiss.el) return `<section class="card el-detail"><p class="muted" style="margin:0">${t('wPick')}</p></section>`;
+  const el = element(wiss.el, S.lang);
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<section class="card el-detail cat-${el.cat}" aria-live="polite">
+    <div class="el-big"><span>${el.z}</span><b>${esc(el.sym)}</b></div>
+    <div class="grow">
+      <h2 id="elName" tabindex="-1" style="margin:0">${esc(el.name)}</h2>
+      <p class="small muted" style="margin:2px 0 8px">${t('cat_' + el.cat)}</p>
+      <dl class="el-props">
+        ${row(t('eZ'), el.z)}
+        ${row(t('eMass'), esc(el.massText) + ' u')}
+        ${row(t('eGroup') + ' / ' + t('ePeriod'), (el.group || '–') + ' / ' + el.period)}
+        ${row(t('eState'), t('st_' + el.state))}
+        ${row(t('eEN'), el.en ? wissenNum(String(el.en).replace('.', ','), S.lang) : '–')}
+        ${row(t('eShells'), el.shells.join(' · '))}
+      </dl>
+      <p class="small" style="margin:8px 0 0">${t('eParticles', { p: el.z, e: el.z, n: el.neutrons })}</p>
+    </div>
+    ${shellSvg(el)}
+  </section>`;
+}
+function pseHtml() {
+  const cells = [];
+  for (let z = 1; z <= 118; z++) {
+    const el = element(z, S.lang);
+    cells.push(`<button class="el cat-${el.cat} ${wiss.el === z ? 'on' : ''}" style="grid-row:${el.row};grid-column:${el.col}" data-a="elPick" data-z="${z}" id="el-${z}"
+      aria-label="${z} ${el.sym}, ${esc(el.name)}" aria-pressed="${wiss.el === z}"><span>${z}</span> <b>${el.sym}</b></button>`);
+  }
+  // Platzhalter in Gruppe 3 für die f-Reihen
+  cells.push(`<div class="el el-gap cat-lanth" style="grid-row:6;grid-column:3" title="${t('eFblock')}"><b>57–71</b></div>`,
+    `<div class="el el-gap cat-actin" style="grid-row:7;grid-column:3" title="${t('eFblock')}"><b>89–103</b></div>`);
+  const legend = EL_CATS.map(c => `<li><span class="sw cat-${c}"></span>${t('cat_' + c)}</li>`).join('');
+  return `<section class="card wiss-bar">
+      <form data-f="elFind" class="row grow" style="align-items:flex-end">
+        <label class="grow">${t('wElSearch')}<input type="search" name="q" id="elQ" value="${esc(wiss.elq)}" placeholder="${t('wElSearchPh')}" autocomplete="off"></label>
+        <button aria-label="${t('wElSearch')}">${icon('search')}</button></form>
+    </section>
+    ${elDetailHtml()}
+    <section class="card">
+      <div class="pse-wrap"><div class="pse" role="group" aria-label="${t('eTable')}">${cells.join('')}</div></div>
+      <ul class="pse-legend" aria-label="${t('eLegend')}">${legend}</ul>
+      <p class="small muted" style="margin:8px 0 0">${t('eNote')}</p>
+    </section>`;
+}
+function wissPrintNow() {
+  const pr = document.getElementById('pr');
+  const groups = ['m', 'p', 'c'].map(k => `<section class="fp-sec"><h2>${t(FACH_KEY[k])}</h2>${FORMELN.filter(f => f.f === k).map(f => {
+    const ft = formelText(f, S.lang);
+    return `<div class="fp-item"><b>${esc(ft.name)}</b><pre>${esc(ft.x)}</pre>${ft.v.length ? `<small>${ft.v.map(v => esc(v[0] + ': ' + v[1])).join(' · ')}</small>` : ''}</div>`;
+  }).join('')}</section>`).join('');
+  pr.innerHTML = `<div class="fp"><h1>${t('wPrintTitle')}</h1>${groups}<p class="fp-foot">${t('wPrintFoot')}</p></div>`;
+  document.body.classList.add('print-deck', 'print-formeln');
+  let timer = null;
+  const clean = () => {
+    clearTimeout(timer);
+    window.removeEventListener('afterprint', clean);
+    pr.innerHTML = '';
+    document.body.classList.remove('print-deck', 'print-formeln');
+  };
+  window.addEventListener('afterprint', clean);
+  timer = setTimeout(clean, 60000);
+  window.print();
+}
+// Suche: nur die Liste neu zeichnen (sonst springt der Cursor)
+document.addEventListener('input', e => {
+  if (e.target.id !== 'wissQ') return;
+  wiss.q = e.target.value.slice(0, 80);
+  const box = document.getElementById('formelList');
+  if (box) box.innerHTML = formelListHtml();
+});
+
+/* ---------- Skizzen in Notizen ---------- */
+let sk = null; // offene Skizze: { id, strokes, c, w }
+const SK_WIDTHS = [2, 5, 10];
+function sketchBtnHtml(n) {
+  return n.sk.length
+    ? `<button class="sk-prev" data-a="skOpen" data-id="${n.id}" aria-label="${esc(t('skEdit') + ': ' + (n.t || t('untitled')))}">${sketchSvg(n.sk)}</button>`
+    : `<div><button class="ghost" data-a="skOpen" data-id="${n.id}">${icon('sketch')} ${t('skAdd')}</button></div>`;
+}
+function skOverlayHtml() {
+  if (!sk) return '';
+  const names = t('skColors').split('|');
+  const colors = SKETCH_COLORS.map((c, i) => `<button class="sk-col ${sk.c === i ? 'on' : ''}" data-a="skColor" data-v="${i}" id="skc-${i}" style="--c:${c}"
+      aria-label="${esc(names[i])}" aria-pressed="${sk.c === i}"></button>`).join('');
+  const widths = SK_WIDTHS.map((w, i) => `<button class="ghost sk-w ${sk.w === w ? 'on' : ''}" data-a="skWidth" data-v="${w}" id="skw-${i}"
+      aria-label="${t('skWidth')}: ${t(['skThin', 'skMid', 'skThick'][i])}" aria-pressed="${sk.w === w}"><span style="height:${w}px"></span></button>`).join('');
+  return `<div class="overlay" id="skOverlay">
+    <div class="card sk-box" role="dialog" aria-modal="true" aria-labelledby="skHead">
+      <div class="card-head"><h2 id="skHead" style="margin:0">${t('skTitle')}</h2>
+        <button data-a="skDone" id="skDone">${icon('check')} ${t('skDone')}</button></div>
+      <div class="sk-tools">
+        <div class="seg" role="group" aria-label="${t('skColor')}">${colors}</div>
+        <div class="seg" role="group" aria-label="${t('skWidth')}">${widths}</div>
+        <button class="ghost" data-a="skUndo" id="skUndo" ${sk.strokes.length ? '' : 'disabled'}>${t('skUndo')}</button>
+        <button class="ghost" data-a="skClear" id="skClear" ${sk.strokes.length ? '' : 'disabled'}>${t('skClear')}</button>
+      </div>
+      <canvas id="skCanvas" width="${SKETCH_W * 2}" height="${SKETCH_H * 2}" aria-label="${t('skCanvas')}" role="img"></canvas>
+      <p class="small muted" style="margin:6px 0 0">${t('skHint')}</p>
+    </div></div>`;
+}
+function skDraw() {
+  const cv = document.getElementById('skCanvas');
+  if (!cv || !sk) return;
+  const g = cv.getContext('2d');
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, SKETCH_W, SKETCH_H);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const s of sk.strokes.concat(sk.cur ? [sk.cur] : [])) {
+    g.strokeStyle = SKETCH_COLORS[s.c]; g.lineWidth = s.w;
+    g.beginPath(); g.moveTo(s.p[0], s.p[1]);
+    if (s.p.length === 2) g.lineTo(s.p[0] + 0.1, s.p[1]);
+    for (let i = 2; i < s.p.length; i += 2) g.lineTo(s.p[i], s.p[i + 1]);
+    g.stroke();
+  }
+}
+function skMount() {
+  const cv = document.getElementById('skCanvas');
+  if (!cv || cv.dataset.on) return;
+  cv.dataset.on = '1';
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    return [Math.round((e.clientX - r.left) / r.width * SKETCH_W), Math.round((e.clientY - r.top) / r.height * SKETCH_H)];
+  };
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    cv.setPointerCapture(e.pointerId);
+    sk.cur = { c: sk.c, w: sk.w, p: pos(e) };
+    skDraw();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!sk || !sk.cur) return;
+    const [x, y] = pos(e), p = sk.cur.p;
+    if (Math.abs(x - p[p.length - 2]) + Math.abs(y - p[p.length - 1]) < 2) return; // sehr kleine Bewegung → keinen Punkt speichern
+    p.push(x, y);
+    skDraw();
+  });
+  const end = () => {
+    if (!sk || !sk.cur) return;
+    sk.strokes.push(sk.cur); sk.cur = null;
+    skSave(); render(); // Rückgängig-Button aktivieren
+  };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  skDraw();
+}
+function skSave() {
+  const n = S.notes.find(x => x.id === sk.id);
+  if (n) { n.sk = cleanSketch(sk.strokes); save(); }
+}
+function skClose() {
+  if (!sk) return;
+  const id = sk.id;
+  skSave(); sk = null;
+  if (tab === 'notes') { render(); const b = document.querySelector(`[data-a="skOpen"][data-id="${id}"]`); if (b) b.focus(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sk) { e.preventDefault(); skClose(); } });
+
+/* ---------- Duell ---------- */
+let duelIn = null;   // empfangene Herausforderung: { duel } | { error } | { reply, unknown }
+let duelOut = null;  // nach dem Spiel: { link, role, entry }
+let duelDeck = '';
+const fmtSec = ms => (ms / 1000).toLocaleString(S.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s';
+function duelCardsFor(deck) { return deck ? S.cards.filter(c => c.deck === deck) : S.cards; }
+function duelStartHtml() {
+  const ok = !!makeDuel(duelCardsFor(duelDeck));
+  const opts = `<option value="">${t('allDecks')}</option>` + decks().map(x => `<option value="${esc(x)}" ${x === duelDeck ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  const recent = S.duels.slice().reverse().slice(0, 5).map(d => {
+    const w = duelWinner(d);
+    const res = w === 'me' ? `<span class="chip t-green">${t('duWin')}</span>` : w === 'them' ? `<span class="chip t-red">${esc(t('duLose', { n: d.them.by || t('duAnon') }))}</span>`
+      : w === 'draw' ? `<span class="chip">${t('duDraw')}</span>` : `<span class="chip">${t('duOpen')}</span>`;
+    return `<li><div class="grow"><div class="item-title">${esc(d.deck || t('duMix'))}</div>
+      <div class="item-sub">${d.me ? `${t('duYou')}: ${d.me.s}/${d.n}` : ''}${d.them ? ` · ${esc(d.them.by || t('duAnon'))}: ${d.them.s}/${d.n}` : ''}</div></div>${res}</li>`;
+  }).join('');
+  return `<section class="card" id="duelCard">
+    <div class="card-head"><h2>${icon('duel')} ${t('duTitle')}</h2></div>
+    <p class="small muted" style="margin-top:0">${t('duIntro')}</p>
+    <div class="row">
+      <label style="flex:1 1 180px">${t('examDeck')}<select data-c="duelDeck" id="duelDeck">${opts}</select></label>
+      <button data-a="duelStart" id="duelStart" ${ok ? '' : 'disabled'}>${t('duStart')} ${icon('arrow')}</button>
+    </div>
+    ${ok ? '' : `<p class="small muted">${t('duNeed')}</p>`}
+    ${recent ? `<h3 style="margin:14px 0 4px">${t('duRecent')}</h3><ul class="list">${recent}</ul>` : ''}
+  </section>`;
+}
+function duelInHtml() {
+  if (!duelIn) return '';
+  if (duelIn.error) return `<section class="card"><p class="feedback bad" style="margin-top:0">${t('duBad')}</p>
+    <button class="ghost" data-a="duelNo" id="duelNo">${t('duClose')}</button></section>`;
+  if (duelIn.unknown) return `<section class="card"><p class="feedback bad" style="margin-top:0">${t('duUnknown')}</p>
+    <button class="ghost" data-a="duelNo" id="duelNo">${t('duClose')}</button></section>`;
+  const d = duelIn.duel;
+  const by = esc(d.by || t('duAnon'));
+  return `<section class="card duel-in" aria-labelledby="duelAsk">
+    <h2 id="duelAsk" style="margin:0">${icon('duel')} ${t('duBy', { n: by })}</h2>
+    <p>${t('duInfo', { q: d.q.length, d: esc(d.deck || t('duMix')), n: by })}</p>
+    <div class="row"><button data-a="duelPlay" id="duelPlay">${t('duPlay')} ${icon('arrow')}</button>
+      <button class="ghost" data-a="duelNo" id="duelNo">${t('duClose')}</button></div></section>`;
+}
+function duelResultHtml(entry) {
+  const w = duelWinner(entry);
+  const them = entry.them;
+  const head = w === 'me' ? t('duWin') + ' 🏆' : w === 'them' ? esc(t('duLose', { n: them.by || t('duAnon') })) : w === 'draw' ? t('duDraw') : t('duDone');
+  const side = (name, p) => `<div class="du-side"><div class="small muted">${name}</div>
+    <div class="score">${p ? p.s : '?'}<small>/${entry.n}</small></div><div class="small">${p ? fmtSec(p.ms) : t('duOpen')}</div></div>`;
+  return `<h2 style="margin:0 0 8px">${head}</h2>
+    <div class="du-vs">${side(t('duYou'), entry.me)}<span class="muted">${t('duVs')}</span>${side(esc(them ? them.by || t('duAnon') : '?'), them)}</div>
+    ${w === null ? `<p class="small muted">${t('duWait')}</p>` : ''}`;
+}
+function duelQrHtml(link, label) {
+  const ecl = link ? qrFitEcl(link, 25) : null;
+  if (!link) return '<p class="small muted">…</p>';
+  if (!ecl) return `<p class="small muted">${t('duTooBig')}</p>`;
+  const m = qrMatrix(link, ecl);
+  return `<div class="qr-box"><div role="img" aria-label="${esc(label)}" style="width:min(300px,100%);aspect-ratio:1">
+    ${qrSvg(m, 4).replace('<svg', '<svg aria-hidden="true" width="100%" height="100%"')}</div></div>`;
+}
+function duelOutHtml() {
+  const o = duelOut;
+  const entry = S.duels.find(d => d.id === o.id) || o.entry;
+  const hint = o.role === 'host' ? t('duScanHost') : esc(t('duScanBack', { n: (entry.them && entry.them.by) || t('duAnon') }));
+  const share = o.role === 'result' ? '' : `<p style="margin:12px 0 6px">${hint}</p>
+    ${duelQrHtml(o.link, t('duQr'))}`;
+  return `<section class="card duel-out">
+    ${duelResultHtml(entry)}
+    ${share}
+    <div class="row" style="justify-content:center;margin-top:10px">
+      ${o.role === 'result' ? '' : `<button class="ghost" data-a="duelCopy" id="duelCopy" ${o.link ? '' : 'disabled'}>${o.copied ? t('duCopied') : t('duCopy')}</button>`}
+      <button data-a="duelEnd" id="duelEnd">${t('duClose')}</button></div>
+  </section>`;
+}
+// Spiel beginnen: Fragen kommen in das normale Quiz, mit Duell-Infos
+function duelBegin(duel, role) {
+  quiz = { qs: duel.q.map(q => ({ id: '', q: q.q, a: q.a, options: q.options })), i: 0, score: 0, picked: null,
+    duel: { ...duel, role, t0: Date.now() } };
+  duelOut = null; duelIn = null; tab = 'quiz';
+}
+// Spiel fertig → speichern und Link bauen (Herausforderung bzw. Antwort)
+function duelFinish() {
+  const dq = quiz.duel;
+  if (!dq || dq.done) return;
+  dq.done = true;
+  const ms = Date.now() - dq.t0, n = quiz.qs.length, me = { by: S.name, s: quiz.score, ms };
+  const entry = { id: dq.id, deck: dq.deck, n, d: today(), me, them: dq.role === 'guest' ? { by: dq.by, s: dq.s, ms: dq.ms } : null };
+  S.duels = upsertDuel(S.duels, entry);
+  save();
+  if (duelWinner(entry) === 'me') celebrate(t('duWin'), 'win');
+  duelOut = { id: dq.id, role: dq.role, entry, link: '' };
+  const payload = dq.role === 'host' ? duelPack(dq, S.name, quiz.score, ms) : { v: 1, id: dq.id, by: S.name.slice(0, 24), s: quiz.score, ms };
+  encodeTransfer(payload).then(code => {
+    if (!duelOut || duelOut.id !== dq.id) return;
+    duelOut.link = pageBase(location) + (dq.role === 'host' ? '#duell=' : '#duellr=') + code;
+    if (tab === 'quiz') render();
+  });
+  quiz = null;
+}
+// Link „#duell=…“ (Herausforderung) oder „#duellr=…“ (Antwort) geöffnet
+function duelReceive() {
+  const h = location.hash;
+  const reply = h.startsWith('#duellr='), challenge = h.startsWith('#duell=');
+  if (!reply && !challenge) return false;
+  const code = h.slice(reply ? 8 : 7);
+  history.replaceState(null, '', location.pathname + location.search);
+  const fail = () => { duelIn = { error: true }; tab = 'quiz'; render(); focusOn('duelNo'); };
+  if (code.length > 8000 || !/^[jz][A-Za-z0-9_-]+$/.test(code)) { fail(); return true; }
+  decodeTransfer(code).then(obj => {
+    if (reply) {
+      const r = cleanDuelReply(obj);
+      if (!r) return fail();
+      const old = S.duels.find(d => d.id === r.id);
+      if (!old) { duelIn = { unknown: true }; tab = 'quiz'; render(); focusOn('duelNo'); return; }
+      S.duels = upsertDuel(S.duels, { id: r.id, them: { by: r.by, s: Math.min(r.s, old.n), ms: r.ms } });
+      save();
+      const entry = S.duels.find(d => d.id === r.id);
+      if (duelWinner(entry) === 'me') celebrate(t('duWin'), 'win');
+      duelOut = { id: r.id, role: 'result', entry, link: '' };
+      duelIn = null; quiz = null; tab = 'quiz'; render(); focusOn('duelEnd');
+      return;
+    }
+    const d = cleanDuel(obj);
+    if (!d) return fail();
+    const seen = S.duels.find(x => x.id === d.id && x.me);
+    if (seen) { duelOut = { id: d.id, role: 'result', entry: seen, link: '' }; tab = 'quiz'; render(); focusOn('duelEnd'); return; }
+    duelIn = { duel: d }; quiz = null; duelOut = null; tab = 'quiz'; render(); focusOn('duelPlay');
+  }).catch(fail);
+  return true;
+}
+window.addEventListener('hashchange', duelReceive);
+
+/* ---------- Aktionen, Formulare, Änderungen ---------- */
+Object.assign(A, {
+  delEvent(el) { S.events = S.events.filter(e => e.id !== el.dataset.id); focusAfter('cdAddBtn'); },
+  wissSub(el) { wiss.sub = el.dataset.v; focusAfter(el.id); },
+  wissFach(el) { wiss.fach = el.dataset.v; focusAfter(el.id); },
+  wissPrint() { wissPrintNow(); },
+  elPick(el) { wiss.el = Number(el.dataset.z); focusAfter(el.id); },
+  skOpen(el) {
+    const n = S.notes.find(x => x.id === el.dataset.id);
+    if (!n) return;
+    sk = { id: n.id, strokes: n.sk.map(s => ({ ...s, p: s.p.slice() })), c: 0, w: 5, cur: null };
+    focusAfter('skDone');
+  },
+  skColor(el) { sk.c = Number(el.dataset.v); focusAfter(el.id); },
+  skWidth(el) { sk.w = Number(el.dataset.v); focusAfter(el.id); },
+  skUndo() { sk.strokes.pop(); skSave(); focusAfter(sk.strokes.length ? 'skUndo' : 'skDone'); },
+  skClear() { sk.strokes = []; skSave(); focusAfter('skDone'); },
+  skDone() { skClose(); },
+  duelStart() {
+    const q = makeDuel(duelCardsFor(duelDeck));
+    if (!q) return;
+    duelBegin({ id: duelId(), deck: duelDeck, q, by: S.name }, 'host');
+    focusAfter('quiz-opt-0');
+  },
+  duelPlay() { if (duelIn && duelIn.duel) { duelBegin(duelIn.duel, 'guest'); focusAfter('quiz-opt-0'); } },
+  duelNo() { duelIn = null; focusAfter('duelStart'); },
+  duelEnd() { duelOut = null; focusAfter('duelStart'); },
+  duelCopy() {
+    if (!duelOut || !duelOut.link) return;
+    copyText(duelOut.link).then(() => { if (duelOut) { duelOut.copied = true; render(); focusOn('duelCopy'); } });
+  }
+});
+Object.assign(FORMS, {
+  addEvent(f) {
+    S.events = cleanEvents([...S.events, { id: uid(), t: f.get('t'), d: f.get('d'), y: f.get('y') === '1' }]);
+    cdOpen = false;
+    focusAfter('cdAddBtn');
+  },
+  elFind(f) {
+    wiss.elq = String(f.get('q') || '').slice(0, 30);
+    const hit = elSuche(wiss.elq, S.lang)[0];
+    if (hit) { wiss.el = hit; focusAfter('el-' + hit); } else { announce(t('wElNone')); focusAfter('elQ'); }
+  }
+});
+Object.assign(CHANGES, {
+  duelDeck(el) { duelDeck = el.value; focusAfter('duelDeck'); }
+});
+VIEWS.wissen = wissenView;
+
 /* ---------- Start ---------- */
 syncReceive(); // wurde die App über einen „Gerät wechseln“-Link geöffnet?
 render();
 if (syncIn) focusOn('syncBack');
 deckReceive(); // … oder über einen geteilten Stapel („#stapel=…“)?
+duelReceive(); // … oder über ein Duell („#duell=…“ / „#duellr=…“)?
 testLoad();    // … oder über einen Tester-Link („#test=07“)?
 testReceive();
 testBarRender();
@@ -5201,7 +5822,7 @@ setInterval(testBarRender, 15000); // Restzeit alle 15 Sekunden neu
 // Einführung: nur beim allerersten Start ohne eigene Daten (und nicht, wenn gerade etwas empfangen wird)
 let introSeen = true;
 try { introSeen = !!localStorage.getItem(INTRO_KEY); } catch (e) { /* kein Speicher → keine Einführung */ }
-if (!introSeen && isFreshStart(S) && !syncIn && !deckIn) { introStep = 0; render(); focusOn('introNext'); }
+if (!introSeen && isFreshStart(S) && !syncIn && !deckIn && !duelIn && !duelOut) { introStep = 0; render(); focusOn('introNext'); }
 
 // Service Worker registrieren → App funktioniert offline und ist installierbar.
 // (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)

@@ -51,7 +51,7 @@ test('Noten: Durchschnitt, Fächer, benötigte Note', () => {
 
 test('Migration: Version 9 mit leerer Notenliste', () => {
   const s = L.migrate({ v: 8, cards: [] }, '2026-01-01');
-  assert.equal(s.v, 10);
+  assert.equal(s.v, 11);
   assert.deepEqual(s.grades, []);
   assert.deepEqual(L.migrate({ grades: [{ id: 'g1', sub: 'Mathe', n: 2.5, w: 2 }] }, '2026-01-01').grades, [{ id: 'g1', sub: 'Mathe', n: 2.5, w: 2 }]);
 });
