@@ -100,8 +100,9 @@ function parts(say, kursId) {
     say = say.split(/(\[en:[^\]]*\])/).map(p => p.startsWith('[en:') ? p : p.split(term).join(`[en:${term}]`)).join('');
   }
   const out = [];
-  for (const p of say.split(/(\[en:[^\]]*\])/)) {
+  for (const p of say.split(/(\[en:[^\]]*\]|…)/)) {
     if (!p.trim()) continue;
+    if (p === '…') { out.push({ pause: 4 }); continue; } // Zeit zum Mitrechnen
     if (p.startsWith('[en:')) out.push({ voice: 'en', text: p.slice(4, -1).trim() });
     else { const t = normalize(p, kursId); if (t.replace(/[\s.,:;!?]/g, '')) out.push({ voice: 'de', text: t }); }
   }
@@ -127,20 +128,38 @@ const T = {
 const GENERIC_MERKE = new Set(['tenses']); // Merksätze mit englischen Beispielen nicht vorlesen
 const LANGS = ['de', 'en', 'fr'];
 
+// Ausführliche Drehbücher (mindestens 5 Minuten pro Lektion) liegen in video/kursvideos/<kurs>.mjs.
+// P(i) = Absatz i des Lektionstextes, S(…) = zusätzliche Szene mit Überschrift, Folienzeilen und Sprechtext.
+const DREHBUCH = {};
+for (const k of KURSE) {
+  const f = path.join(HERE, 'kursvideos', `${k.id}.mjs`);
+  if (fs.existsSync(f)) DREHBUCH[k.id] = (await import('file://' + f)).default;
+}
+const MIN_SEC = 300; // jede Lektion mindestens 5 Minuten
+
 function script(k, li) {
   const l = k.lessons[li];
   const n = li + 1;
+  const buch = DREHBUCH[k.id] && DREHBUCH[k.id][n];
   const segs = [];
   segs.push({
     kind: 'title',
     say: `${k.title.de}. ${T.lesson.de} ${n}: ${l.title.de}${/[.?!]$/.test(l.title.de) ? '' : '.'}`,
     sub: Object.fromEntries(LANGS.map(g => [g, [`${k.title[g]} – ${T.lesson[g]} ${n}: ${l.title[g]}`]]))
   });
-  l.text.forEach((x, i) => segs.push({
-    kind: 'text', i,
-    say: x.say || SAY[x.de] || x.de,
-    sub: Object.fromEntries(LANGS.map(g => [g, sentences(x[g])]))
-  }));
+  const absatz = i => {
+    const x = l.text[i];
+    return { kind: 'text', i, say: x.say || SAY[x.de] || x.de, sub: Object.fromEntries(LANGS.map(g => [g, sentences(x[g])])) };
+  };
+  if (buch) {
+    for (const sc of buch) {
+      if (sc.p !== undefined) { segs.push(absatz(sc.p)); continue; }
+      segs.push({
+        kind: 'scene', h: sc.h, lines: sc.lines, say: sc.de,
+        sub: Object.fromEntries(LANGS.map(g => [g, sentences(g === 'de' ? sc.de.replace(/\[en:([^\]]*)\]/g, '$1') : sc[g])]))
+      });
+    }
+  } else l.text.forEach((x, i) => segs.push(absatz(i)));
   const gen = GENERIC_MERKE.has(k.id);
   segs.push({
     kind: 'merke',
@@ -210,8 +229,7 @@ function synthAll(allParts) {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function slideHtml(k, li, seg, total) {
   const l = k.lessons[li];
-  const idx = seg.kind === 'text' ? seg.i + 1 : seg.kind === 'merke' ? total - 1 : seg.kind === 'outro' ? total : 0;
-  const dots = Array.from({ length: total }, (_, i) => `<i class="${i < idx ? 'on' : ''}"></i>`).join('');
+  const dots = `<b class="bar"><b style="width:${(seg.n / (total - 1) * 100).toFixed(1)}%"></b></b>`;
   let body = '';
   if (seg.kind === 'title') {
     body = `<div class="title"><p class="kick">${esc(k.fach.de)} · ${esc(T.lesson.de)} ${li + 1} von ${k.lessons.length}</p>
@@ -219,6 +237,12 @@ function slideHtml(k, li, seg, total) {
   } else if (seg.kind === 'text') {
     const txt = l.text[seg.i].de;
     body = `<div class="text ${txt.length > 190 ? 'long' : ''}"><p>${esc(txt)}</p></div>`;
+  } else if (seg.kind === 'scene') {
+    const len = seg.lines.join('').length + seg.lines.length * 12;
+    const size = len <= 70 ? 54 : len <= 150 ? 44 : len <= 240 ? 36 : 30;
+    const line = x => { const m = /^([✓✗]) (.*)$/.exec(x);
+      return m ? `<li class="${m[1] === '✓' ? 'ok' : 'no'}"><span>${m[1]}</span>${esc(m[2])}</li>` : `<li>${esc(x)}</li>`; };
+    body = `<div class="scene"><p class="kick">${esc(seg.h)}</p><ul style="font-size:${size}px">${seg.lines.map(line).join('')}</ul></div>`;
   } else if (seg.kind === 'merke') {
     body = `<div class="merke"><h2><span>!</span>${esc(T.merke.de)}</h2><ul>${l.points.map(p => `<li>${esc(p.de)}</li>`).join('')}</ul></div>`;
   } else {
@@ -245,8 +269,15 @@ body { width: ${W}px; height: ${H}px; overflow: hidden; background: #F5F4F2; col
 .merke li { font-size: 34px; line-height: 1.35; margin: 14px 0 0 30px; padding-left: 8px; }
 .merke li::marker { color: #E2001A; }
 .foot { position: absolute; left: 56px; right: 56px; bottom: 36px; display: flex; align-items: center; gap: 10px; color: #6B6966; font-size: 18px; }
-.foot i { width: 34px; height: 8px; border-radius: 4px; background: #E7E4E0; }
-.foot i.on { background: #E2001A; }
+.foot .bar { display: block; width: 320px; height: 8px; border-radius: 4px; background: #E7E4E0; overflow: hidden; }
+.foot .bar b { display: block; height: 100%; background: #E2001A; }
+.scene { width: 100%; }
+.scene .kick { color: #D10018; font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 22px; }
+.scene ul { list-style: none; padding: 0; background: #fff; border: 1px solid #E7E4E0; border-radius: 16px; padding: 36px 48px; line-height: 1.35; font-weight: 500; }
+.scene li + li { margin-top: .45em; }
+.scene li span { display: inline-block; width: 1.3em; font-weight: 700; }
+.scene li.ok span { color: #2E6A3E; } .scene li.no span { color: #D10018; }
+.scene li.no { color: #6B6966; }
 .foot span { margin-left: auto; }
 </style></head><body>
 <div class="top"><div class="logo">L</div><div class="brand">LernWerk · Kurse</div><div class="crumb">${esc(k.title.de)} · ${esc(T.lesson.de)} ${li + 1}</div></div>
@@ -281,13 +312,16 @@ for (const k of kurse) k.lessons.forEach((_, li) => jobs.push({ k, li, segs: scr
 
 if (process.env.NARR_ONLY) {
   for (const j of jobs) {
-    console.log(`\n### ${j.k.id}-${j.li + 1}`);
-    for (const s of j.segs) console.log('  ' + s.parts.map(p => p.voice === 'en' ? `[EN: ${p.text}]` : p.text).join(' '));
+    // Schätzung: ca. 16 Zeichen pro Sekunde plus Pausen zwischen den Folien
+    const est = j.segs.reduce((a, s) => a + 1.3 + s.parts.reduce((b, p) => b + (p.pause || p.text.length / 16) + 0.25, 0), 0);
+    console.log(`\n### ${j.k.id}-${j.li + 1}  (ca. ${Math.round(est)} s)`);
+    if (process.env.NARR_ONLY !== 'len')
+      for (const s of j.segs) console.log('  ' + s.parts.map(p => p.pause ? '[PAUSE]' : p.voice === 'en' ? `[EN: ${p.text}]` : p.text).join(' '));
   }
   process.exit(0);
 }
 
-synthAll(jobs.flatMap(j => j.segs.flatMap(s => s.parts)));
+synthAll(jobs.flatMap(j => j.segs.flatMap(s => s.parts.filter(p => !p.pause))));
 fs.mkdirSync(OUT, { recursive: true });
 const { chromium } = require('playwright');
 const browser = await chromium.launch();
@@ -300,9 +334,10 @@ for (const { k, li, segs } of jobs) {
   fs.mkdirSync(dir, { recursive: true });
   const pcm = [], timeline = [], list = [];
   let t = 0;
-  const total = segs.filter(s => s.kind === 'text').length + 2;
+  const total = segs.length;
+  segs.forEach((s, i) => { s.n = i; });
   for (const [si, seg] of segs.entries()) {
-    const clips = seg.parts.map(p => wavData(clipFile(p)));
+    const clips = seg.parts.map(p => p.pause ? silence(p.pause) : wavData(clipFile(p)));
     const speech = clips.reduce((a, c, i) => a + c.length / 2 / RATE + (i ? GAP : 0), 0);
     const lead = si === 0 ? 0.8 : LEAD;
     const dur = lead + speech + TAIL;
@@ -328,9 +363,10 @@ for (const { k, li, segs } of jobs) {
     '-i', path.join(dir, 'audio.wav'),
     '-vf', 'fps=12,scale=out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'stillimage', '-crf', '22', '-g', '240',
     '-force_key_frames', timeline.map(x => x.start.toFixed(3)).join(','),
-    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '64k', '-ac', '1',
+    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '48k', '-ac', '1',
     '-movflags', '+faststart', '-shortest', path.join(OUT, `${name}.mp4`)]);
   for (const g of LANGS) fs.writeFileSync(path.join(OUT, `${name}.${g}.vtt`), vtt(timeline, g));
+  if (t < MIN_SEC && DREHBUCH[k.id]) console.log(`  ACHTUNG: ${name} ist kürzer als ${MIN_SEC} s`);
   const mb = (fs.statSync(path.join(OUT, `${name}.mp4`)).size / 1e6).toFixed(2);
   console.log(`${name}: ${t.toFixed(1)} s, ${mb} MB`);
 }
