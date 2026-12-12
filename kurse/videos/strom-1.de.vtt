@@ -5,46 +5,318 @@ WEBVTT
 Stromkreis und ohmsches Gesetz – Lektion 1: Der Stromkreis
 
 2
-00:00:06.361 --> 00:00:08.949
-Strom fließt nur in einem geschlossenen Stromkreis.
+00:00:06.361 --> 00:00:09.554
+Du drückst auf einen Schalter, und sofort geht das Licht an.
 
 3
-00:00:08.949 --> 00:00:14.279
-Dafür braucht man eine Spannungsquelle wie eine Batterie, Leitungen und einen Verbraucher wie eine Lampe.
+00:00:09.554 --> 00:00:11.949
+Du steckst dein Handy ein, und der Akku lädt.
 
 4
-00:00:15.579 --> 00:00:18.526
-Elektrischer Strom ist bewegte elektrische Ladung.
+00:00:11.949 --> 00:00:15.142
+Elektrischer Strom ist aus unserem Alltag nicht wegzudenken.
 
 5
-00:00:18.526 --> 00:00:20.943
-In Metalldrähten bewegen sich Elektronen.
+00:00:15.142 --> 00:00:17.803
+Aber was ist Strom eigentlich, und wann fließt er?
 
 6
-00:00:22.243 --> 00:00:25.695
-Mit einem Schalter kann man den Stromkreis öffnen und schließen.
+00:00:17.803 --> 00:00:24.403
+In dieser Lektion lernst du den elektrischen Stromkreis kennen und erfährst, was in einem Draht passiert, wenn Strom fließt.
 
 7
-00:00:25.695 --> 00:00:27.421
-Ist er offen, fließt kein Strom.
+00:00:25.703 --> 00:00:28.291
+Strom fließt nur in einem geschlossenen Stromkreis.
 
 8
-00:00:28.721 --> 00:00:30.229
-Das Wichtigste in Kürze:
+00:00:28.291 --> 00:00:33.621
+Dafür braucht man eine Spannungsquelle wie eine Batterie, Leitungen und einen Verbraucher wie eine Lampe.
 
 9
-00:00:30.229 --> 00:00:32.994
-Strom fließt nur im geschlossenen Stromkreis
+00:00:34.921 --> 00:00:37.157
+Schauen wir uns die Bauteile genauer an.
 
 10
-00:00:32.994 --> 00:00:36.010
-Strom = bewegte Ladung (in Metallen: Elektronen)
+00:00:37.157 --> 00:00:42.581
+Die Spannungsquelle treibt den Strom an, das kann eine Batterie, ein Akku oder ein Netzteil sein.
 
 11
-00:00:36.010 --> 00:00:37.707
-Schalter offen → kein Strom
+00:00:42.581 --> 00:00:47.109
+Die Leitungen sind meist Kabel mit einem Kern aus Kupfer, umhüllt von Kunststoff.
 
 12
-00:00:39.007 --> 00:00:41.457
+00:00:47.109 --> 00:00:52.477
+Und der Verbraucher ist das Gerät, das den Strom nutzt: eine Lampe, ein Motor oder eine Klingel.
+
+13
+00:00:52.477 --> 00:00:56.167
+Sie wandeln elektrische Energie in Licht, Bewegung oder Schall um.
+
+14
+00:00:57.467 --> 00:00:59.314
+Wichtig ist das Wort geschlossen.
+
+15
+00:00:59.314 --> 00:01:06.085
+Der Strom braucht einen vollständigen Weg von einem Pol der Spannungsquelle durch den Verbraucher zurück zum anderen Pol.
+
+16
+00:01:06.085 --> 00:01:09.219
+Bei einer Batterie heißen die Pole Pluspol und Minuspol.
+
+17
+00:01:09.219 --> 00:01:14.423
+Gibt es irgendwo eine Lücke, etwa weil ein Kabel lose ist, fließt im ganzen Kreis kein Strom.
+
+18
+00:01:14.423 --> 00:01:16.438
+Deshalb spricht man von einem Kreis.
+
+19
+00:01:17.738 --> 00:01:21.998
+In der Physik zeichnet man Stromkreise mit einfachen Symbolen, den Schaltzeichen.
+
+20
+00:01:21.998 --> 00:01:27.257
+Eine Batterie wird als langer und kurzer Strich dargestellt, wobei der lange Strich der Pluspol ist.
+
+21
+00:01:27.257 --> 00:01:29.729
+Eine Lampe ist ein Kreis mit einem Kreuz darin.
+
+22
+00:01:29.729 --> 00:01:33.042
+Ein Schalter ist eine Linie mit einem schräg abstehenden Stück.
+
+23
+00:01:33.042 --> 00:01:36.460
+Die Leitungen zeichnet man als gerade Linien mit rechten Winkeln.
+
+24
+00:01:36.460 --> 00:01:37.986
+So ein Bild heißt Schaltplan.
+
+25
+00:01:39.286 --> 00:01:42.233
+Elektrischer Strom ist bewegte elektrische Ladung.
+
+26
+00:01:42.233 --> 00:01:44.649
+In Metalldrähten bewegen sich Elektronen.
+
+27
+00:01:45.949 --> 00:01:47.865
+Warum leiten gerade Metalle so gut?
+
+28
+00:01:47.865 --> 00:01:52.408
+In einem Metall gibt es viele Elektronen, die nicht fest an ein Atom gebunden sind.
+
+29
+00:01:52.408 --> 00:01:55.090
+Sie können sich frei zwischen den Atomen bewegen.
+
+30
+00:01:55.090 --> 00:01:58.046
+Ohne Spannung bewegen sie sich ungeordnet hin und her.
+
+31
+00:01:58.046 --> 00:02:04.013
+Liegt eine Spannung an, wandern sie alle zusammen in eine Richtung, vom Minuspol durch den Draht zum Pluspol.
+
+32
+00:02:04.013 --> 00:02:06.859
+Diese gerichtete Bewegung ist der elektrische Strom.
+
+33
+00:02:08.159 --> 00:02:10.870
+Hier gibt es eine Besonderheit, die viele verwirrt.
+
+34
+00:02:10.870 --> 00:02:13.421
+Die Elektronen fließen vom Minuspol zum Pluspol.
+
+35
+00:02:13.421 --> 00:02:18.895
+In Schaltplänen gibt man aber meist die technische Stromrichtung an, und die zeigt von Plus nach Minus.
+
+36
+00:02:18.895 --> 00:02:24.264
+Das liegt daran, dass man diese Richtung festgelegt hat, lange bevor man die Elektronen entdeckt hat.
+
+37
+00:02:24.264 --> 00:02:26.549
+Man hat die Festlegung einfach beibehalten.
+
+38
+00:02:27.849 --> 00:02:29.634
+Nicht jeder Stoff leitet Strom.
+
+39
+00:02:29.634 --> 00:02:32.399
+Stoffe, die den Strom gut leiten, heißen Leiter.
+
+40
+00:02:32.399 --> 00:02:39.079
+Dazu gehören alle Metalle, zum Beispiel Kupfer, Eisen und Aluminium, und auch Graphit, das in Bleistiftminen steckt.
+
+41
+00:02:39.079 --> 00:02:46.047
+Stoffe, die den Strom praktisch nicht leiten, heißen Isolatoren, zum Beispiel Kunststoff, Glas, Gummi und trockenes Holz.
+
+42
+00:02:46.047 --> 00:02:49.618
+Deshalb haben Kabel einen Metallkern und eine Kunststoffhülle.
+
+43
+00:02:50.918 --> 00:02:54.370
+Mit einem Schalter kann man den Stromkreis öffnen und schließen.
+
+44
+00:02:54.370 --> 00:02:56.096
+Ist er offen, fließt kein Strom.
+
+45
+00:02:57.396 --> 00:03:00.841
+Wenn man mehrere Lampen anschließt, gibt es zwei Möglichkeiten.
+
+46
+00:03:00.841 --> 00:03:05.271
+In einer Reihenschaltung liegen die Lampen hintereinander auf einem einzigen Weg.
+
+47
+00:03:05.271 --> 00:03:08.716
+Fällt eine aus, ist der Kreis unterbrochen, und alle gehen aus.
+
+48
+00:03:08.716 --> 00:03:11.997
+In einer Parallelschaltung hat jede Lampe ihren eigenen Weg.
+
+49
+00:03:11.997 --> 00:03:14.403
+Fällt eine aus, leuchten die anderen weiter.
+
+50
+00:03:14.403 --> 00:03:18.340
+In Wohnungen sind die Steckdosen und Lampen deshalb parallel geschaltet.
+
+51
+00:03:19.640 --> 00:03:21.808
+Gefährlich wird es bei einem Kurzschluss.
+
+52
+00:03:21.808 --> 00:03:27.676
+Dabei werden die beiden Pole der Spannungsquelle direkt mit einem Draht verbunden, ohne Verbraucher dazwischen.
+
+53
+00:03:27.676 --> 00:03:33.914
+Dann fließt ein sehr großer Strom, und die Leitung kann so heiß werden, dass sie schmilzt oder einen Brand verursacht.
+
+54
+00:03:33.914 --> 00:03:37.984
+Sicherungen im Haus unterbrechen den Stromkreis in so einem Fall automatisch.
+
+55
+00:03:39.284 --> 00:03:41.338
+Ein wichtiger Hinweis zur Sicherheit.
+
+56
+00:03:41.338 --> 00:03:43.282
+Die Steckdose im Haus hat 230 Volt.
+
+57
+00:03:43.282 --> 00:03:47.834
+Diese Spannung ist lebensgefährlich, denn der Strom kann durch den Körper fließen.
+
+58
+00:03:47.834 --> 00:03:52.498
+Experimentiere deshalb nie an Steckdosen und öffne keine Geräte, die am Netz hängen.
+
+59
+00:03:52.498 --> 00:03:59.938
+Für eigene Versuche nimmt man Batterien oder spezielle Schulnetzgeräte mit kleinen Spannungen, die für den Menschen ungefährlich sind.
+
+60
+00:04:01.238 --> 00:04:03.509
+Man sagt oft, ein Gerät verbraucht Strom.
+
+61
+00:04:03.509 --> 00:04:05.281
+Genau genommen stimmt das nicht.
+
+62
+00:04:05.281 --> 00:04:09.380
+Misst man die Stromstärke vor und hinter einer Lampe, ist sie gleich groß.
+
+63
+00:04:09.380 --> 00:04:11.928
+Die Elektronen kommen also alle wieder heraus.
+
+64
+00:04:11.928 --> 00:04:16.801
+Was die Lampe nutzt, ist Energie: Sie wandelt elektrische Energie in Licht und Wärme um.
+
+65
+00:04:16.801 --> 00:04:21.509
+Und die Batterie ist leer, wenn ihre gespeicherte chemische Energie aufgebraucht ist.
+
+66
+00:04:22.809 --> 00:04:29.246
+Eine Denkaufgabe. Drei Lampen sind in Reihe geschaltet, also hintereinander auf einem einzigen Weg.
+
+67
+00:04:29.246 --> 00:04:31.131
+Eine der Lampen brennt durch.
+
+68
+00:04:31.131 --> 00:04:33.472
+Was passiert mit den anderen beiden?
+
+69
+00:04:33.472 --> 00:04:37.243
+Halte das Video an. … Die Lösung: Sie gehen ebenfalls aus.
+
+70
+00:04:37.243 --> 00:04:42.899
+Durch die kaputte Lampe ist der einzige Weg unterbrochen, und der Stromkreis ist offen.
+
+71
+00:04:42.899 --> 00:04:46.930
+Bei einer Parallelschaltung würden die anderen weiterleuchten.
+
+72
+00:04:48.230 --> 00:04:54.667
+Zusammengefasst: Strom fließt nur in einem geschlossenen Stromkreis aus Spannungsquelle, Leitungen und Verbraucher.
+
+73
+00:04:54.667 --> 00:04:58.585
+Elektrischer Strom ist bewegte Ladung, in Metallen sind es Elektronen.
+
+74
+00:04:58.585 --> 00:05:02.895
+Ist der Schalter offen, ist der Kreis unterbrochen, und es fließt kein Strom.
+
+75
+00:05:02.895 --> 00:05:08.884
+In der nächsten Lektion lernst du die drei wichtigsten Größen kennen: Spannung, Stromstärke und Widerstand.
+
+76
+00:05:10.184 --> 00:05:11.692
+Das Wichtigste in Kürze:
+
+77
+00:05:11.692 --> 00:05:14.457
+Strom fließt nur im geschlossenen Stromkreis
+
+78
+00:05:14.457 --> 00:05:17.474
+Strom = bewegte Ladung (in Metallen: Elektronen)
+
+79
+00:05:17.474 --> 00:05:19.170
+Schalter offen → kein Strom
+
+80
+00:05:20.470 --> 00:05:22.920
 Jetzt bist du dran: Teste dich im Mini-Test.
 

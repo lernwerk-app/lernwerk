@@ -5,38 +5,262 @@ WEBVTT
 Stromkreis und ohmsches Gesetz – Lektion 3: Das ohmsche Gesetz
 
 2
-00:00:06.105 --> 00:00:12.735
-Für viele Leiter gilt bei gleichbleibender Temperatur: U = R · I. Die Spannung ist gleich Widerstand mal Stromstärke.
+00:00:06.105 --> 00:00:13.112
+In dieser letzten Lektion verbinden wir Spannung, Stromstärke und Widerstand in einer einzigen Formel, dem ohmschen Gesetz.
 
 3
-00:00:14.035 --> 00:00:24.472
-Umgestellt gilt: I = U : R und R = U : I. Beispiel: 12 V an einem Widerstand von 4 Ω ergeben I = 12 : 4 = 3 A.
+00:00:13.112 --> 00:00:18.979
+Es ist nach dem deutschen Physiker Georg Simon Ohm benannt, der es um 1826 durch genaue Messungen fand.
 
 4
-00:00:25.772 --> 00:00:29.489
-Doppelte Spannung bei gleichem Widerstand bedeutet doppelte Stromstärke.
+00:00:18.979 --> 00:00:24.391
+Mit diesem Gesetz kannst du jede der drei Größen ausrechnen, wenn du die beiden anderen kennst.
 
 5
-00:00:29.489 --> 00:00:33.052
-Ein größerer Widerstand bei gleicher Spannung bedeutet weniger Strom.
+00:00:25.691 --> 00:00:32.320
+Für viele Leiter gilt bei gleichbleibender Temperatur: U = R · I. Die Spannung ist gleich Widerstand mal Stromstärke.
 
 6
-00:00:34.352 --> 00:00:36.494
-Das Wichtigste in Kürze:
+00:00:33.620 --> 00:00:36.328
+So kann man das Gesetz im Versuch selbst finden.
 
 7
-00:00:36.494 --> 00:00:37.297
-U = R · I
+00:00:36.328 --> 00:00:42.927
+Man schließt einen Draht an ein regelbares Netzgerät an und erhöht die Spannung schrittweise: 2 Volt, 4 Volt, 6 Volt.
 
 8
-00:00:37.297 --> 00:00:39.350
-I = U : R und R = U : I
+00:00:42.927 --> 00:00:44.957
+Jedes Mal misst man die Stromstärke.
 
 9
-00:00:39.350 --> 00:00:42.920
-Doppelte Spannung → doppelte Stromstärke
+00:00:44.957 --> 00:00:50.033
+Dabei stellt man fest: Verdoppelt sich die Spannung, verdoppelt sich auch die Stromstärke.
 
 10
-00:00:44.220 --> 00:00:46.669
+00:00:50.033 --> 00:00:53.079
+Spannung und Stromstärke sind proportional zueinander.
+
+11
+00:00:54.379 --> 00:00:56.583
+Hier ein Beispiel für solche Messwerte.
+
+12
+00:00:56.583 --> 00:01:02.292
+Bei 2 Volt fließen null Komma fünf Ampere, bei 4 Volt 1 Ampere und bei 6 Volt eins Komma fünf Ampere.
+
+13
+00:01:02.292 --> 00:01:06.531
+Teilt man jeweils die Spannung durch die Stromstärke, kommt immer 4 heraus.
+
+14
+00:01:06.531 --> 00:01:09.696
+Dieser feste Wert ist der Widerstand des Drahtes: 4 Ohm.
+
+15
+00:01:09.696 --> 00:01:13.709
+Im Diagramm liegen die Messpunkte auf einer Geraden durch den Ursprung.
+
+16
+00:01:15.009 --> 00:01:25.447
+Umgestellt gilt: I = U : R und R = U : I. Beispiel: 12 V an einem Widerstand von 4 Ω ergeben I = 12 : 4 = 3 A.
+
+17
+00:01:26.747 --> 00:01:32.233
+Eine bekannte Merkhilfe ist das Dreieck mit U oben und R und I unten nebeneinander.
+
+18
+00:01:32.233 --> 00:01:36.793
+Du deckst die gesuchte Größe mit dem Finger ab und liest den Rest ab.
+
+19
+00:01:36.793 --> 00:01:44.527
+Deckst du U ab, bleiben R und I nebeneinander, also R mal I. Deckst du I ab, bleibt U über R, also U geteilt durch R.
+
+20
+00:01:44.527 --> 00:01:48.492
+Und deckst du R ab, bleibt U über I, also U geteilt durch I.
+
+21
+00:01:49.792 --> 00:01:51.277
+Rechnen wir ein Beispiel.
+
+22
+00:01:51.277 --> 00:01:55.910
+Durch einen Widerstand von 50 Ohm fließt ein Strom von null Komma zwei Ampere.
+
+23
+00:01:55.910 --> 00:01:57.395
+Welche Spannung liegt an?
+
+24
+00:01:57.395 --> 00:02:00.127
+U gleich R mal I, also 50 mal null Komma zwei.
+
+25
+00:02:00.127 --> 00:02:04.225
+Das ergibt 10 Volt. Achte darauf, die Einheiten immer mitzuschreiben.
+
+26
+00:02:04.225 --> 00:02:09.808
+So siehst du sofort, ob dein Ergebnis eine Spannung, eine Stromstärke oder ein Widerstand ist.
+
+27
+00:02:11.108 --> 00:02:14.825
+Doppelte Spannung bei gleichem Widerstand bedeutet doppelte Stromstärke.
+
+28
+00:02:14.825 --> 00:02:18.387
+Ein größerer Widerstand bei gleicher Spannung bedeutet weniger Strom.
+
+29
+00:02:19.687 --> 00:02:23.010
+Oft wird die Stromstärke in Milliampere angegeben.
+
+30
+00:02:23.010 --> 00:02:25.204
+Ein Ampere sind 1000 Milliampere.
+
+31
+00:02:25.204 --> 00:02:27.729
+Bevor du rechnest, musst du umrechnen.
+
+32
+00:02:27.729 --> 00:02:30.986
+250 Milliampere sind null Komma zwei fünf Ampere.
+
+33
+00:02:30.986 --> 00:02:40.889
+Liegt an einem Bauteil eine Spannung von 5 Volt, und es fließen 250 Milliampere, dann ist R gleich 5 geteilt durch null Komma zwei fünf, also 20 Ohm.
+
+34
+00:02:40.889 --> 00:02:44.544
+Ohne Umrechnung käme fälschlich 0 Komma 0 2 Ohm heraus.
+
+35
+00:02:45.844 --> 00:02:47.473
+Gilt das ohmsche Gesetz immer?
+
+36
+00:02:47.473 --> 00:02:51.870
+Nicht ganz. Es gilt für viele Metalldrähte, solange die Temperatur gleich bleibt.
+
+37
+00:02:51.870 --> 00:02:54.096
+Solche Bauteile nennt man ohmsche Leiter.
+
+38
+00:02:54.096 --> 00:02:59.253
+Bei einer Glühlampe dagegen wird der Draht beim Leuchten sehr heiß, und sein Widerstand steigt.
+
+39
+00:02:59.253 --> 00:03:02.944
+Dann ist die Stromstärke nicht mehr genau proportional zur Spannung.
+
+40
+00:03:02.944 --> 00:03:05.767
+Bei Leuchtdioden ist das Verhalten noch ganz anders.
+
+41
+00:03:07.067 --> 00:03:15.956
+Eine praktische Anwendung: Eine Leuchtdiode darf man nicht direkt an eine 9-Volt-Batterie anschließen, sonst fließt zu viel Strom, und sie geht kaputt.
+
+42
+00:03:15.956 --> 00:03:18.782
+Man schaltet einen Vorwiderstand in Reihe davor.
+
+43
+00:03:18.782 --> 00:03:22.491
+Braucht die LED etwa 2 Volt, bleiben 7 Volt für den Widerstand.
+
+44
+00:03:22.491 --> 00:03:29.556
+Soll ein Strom von null Komma null zwei Ampere fließen, ist R gleich 7 geteilt durch null Komma null zwei, also 350 Ohm.
+
+45
+00:03:30.856 --> 00:03:37.682
+Ein typischer Fehler ist, beim Umstellen Zähler und Nenner zu vertauschen, zum Beispiel I gleich R geteilt durch U.
+
+46
+00:03:37.682 --> 00:03:43.797
+Eine einfache Kontrolle hilft: Mehr Spannung muss mehr Strom ergeben, also muss U oben im Bruch stehen.
+
+47
+00:03:43.797 --> 00:03:48.249
+Und ein größerer Widerstand muss weniger Strom ergeben, also steht R unten.
+
+48
+00:03:48.249 --> 00:03:50.801
+Damit ist klar: I gleich U geteilt durch R.
+
+49
+00:03:52.101 --> 00:03:59.727
+Trägt man die Messwerte in ein Diagramm ein, mit der Spannung nach rechts und der Stromstärke nach oben, erhält man die Kennlinie des Bauteils.
+
+50
+00:03:59.727 --> 00:04:03.193
+Bei einem ohmschen Leiter ist sie eine Gerade durch den Ursprung.
+
+51
+00:04:03.193 --> 00:04:08.952
+Je steiler die Gerade, desto mehr Strom fließt bei gleicher Spannung, desto kleiner ist also der Widerstand.
+
+52
+00:04:08.952 --> 00:04:11.885
+Bei einer Glühlampe dagegen ist die Kennlinie gekrümmt.
+
+53
+00:04:13.185 --> 00:04:15.324
+Zum Schluss eine Aufgabe.
+
+54
+00:04:15.324 --> 00:04:23.539
+Ein Föhn wird an 230 Volt betrieben, sein Heizdraht hat im Betrieb einen Widerstand von 920 Ohm.
+
+55
+00:04:23.539 --> 00:04:26.020
+Wie groß ist die Stromstärke?
+
+56
+00:04:26.020 --> 00:04:29.700
+Halte das Video an und denk an das Dreieck.
+
+57
+00:04:29.700 --> 00:04:35.604
+… Die Lösung: I gleich U geteilt durch R, also 230 geteilt durch 920.
+
+58
+00:04:35.604 --> 00:04:40.824
+Das ergibt null Komma zwei fünf Ampere, also 250 Milliampere.
+
+59
+00:04:42.124 --> 00:04:45.095
+Das war der Kurs zu Stromkreis und ohmschem Gesetz.
+
+60
+00:04:45.095 --> 00:04:58.669
+Für viele Leiter gilt bei gleichbleibender Temperatur U gleich R mal I. Umgestellt ist I gleich U geteilt durch R und R gleich U geteilt durch I. Rechne Milliampere vorher in Ampere um und prüfe am Ende, ob das Ergebnis sinnvoll ist.
+
+61
+00:04:58.669 --> 00:05:01.582
+Viel Erfolg beim Mini-Test und beim Abschlusstest.
+
+62
+00:05:02.882 --> 00:05:05.024
+Das Wichtigste in Kürze:
+
+63
+00:05:05.024 --> 00:05:05.827
+U = R · I
+
+64
+00:05:05.827 --> 00:05:07.880
+I = U : R und R = U : I
+
+65
+00:05:07.880 --> 00:05:11.450
+Doppelte Spannung → doppelte Stromstärke
+
+66
+00:05:12.750 --> 00:05:15.200
 Jetzt bist du dran: Teste dich im Mini-Test.
 

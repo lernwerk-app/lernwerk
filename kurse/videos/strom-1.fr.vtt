@@ -5,46 +5,314 @@ WEBVTT
 Le circuit électrique et la loi d’Ohm – Leçon 1: Le circuit
 
 2
-00:00:06.361 --> 00:00:09.176
-Le courant ne circule que dans un circuit fermé.
+00:00:06.361 --> 00:00:09.839
+Tu appuies sur un interrupteur, et la lumière s’allume aussitôt.
 
 3
-00:00:09.176 --> 00:00:14.279
-Il faut une source de tension comme une pile, des fils et un récepteur comme une lampe.
+00:00:09.839 --> 00:00:12.665
+Tu branches ton téléphone, et la batterie se charge.
 
 4
-00:00:15.579 --> 00:00:18.220
-Le courant électrique est un déplacement de charges électriques.
+00:00:12.665 --> 00:00:15.545
+Le courant électrique est indispensable au quotidien.
 
 5
-00:00:18.220 --> 00:00:20.943
-Dans les fils métalliques, ce sont des électrons qui se déplacent.
+00:00:15.545 --> 00:00:18.479
+Mais qu’est-ce que le courant, et quand circule-t-il ?
 
 6
-00:00:22.243 --> 00:00:24.742
-Un interrupteur ouvre et ferme le circuit.
+00:00:18.479 --> 00:00:24.403
+Dans cette leçon, tu découvres le circuit électrique et ce qui se passe dans un fil quand le courant circule.
 
 7
-00:00:24.742 --> 00:00:27.421
-Quand il est ouvert, le courant ne passe pas.
+00:00:25.703 --> 00:00:28.518
+Le courant ne circule que dans un circuit fermé.
 
 8
-00:00:28.721 --> 00:00:29.479
-L’essentiel :
+00:00:28.518 --> 00:00:33.621
+Il faut une source de tension comme une pile, des fils et un récepteur comme une lampe.
 
 9
-00:00:29.479 --> 00:00:32.105
-Le courant ne passe que dans un circuit fermé
+00:00:34.921 --> 00:00:37.034
+Regardons les composants de plus près.
 
 10
-00:00:32.105 --> 00:00:35.606
-Courant = charges en mouvement (dans les métaux : électrons)
+00:00:37.034 --> 00:00:42.763
+Le générateur fait circuler le courant ; ce peut être une pile, une batterie ou un bloc d’alimentation.
 
 11
-00:00:35.606 --> 00:00:37.707
-Interrupteur ouvert → pas de courant
+00:00:42.763 --> 00:00:46.934
+Les fils sont en général des câbles à âme de cuivre, entourés de plastique.
 
 12
-00:00:39.007 --> 00:00:41.457
+00:00:46.934 --> 00:00:52.107
+Et le récepteur est l’appareil qui utilise le courant : une lampe, un moteur ou une sonnette.
+
+13
+00:00:52.107 --> 00:00:56.167
+Ils transforment l’énergie électrique en lumière, en mouvement ou en son.
+
+14
+00:00:57.467 --> 00:00:58.894
+Le mot important est fermé.
+
+15
+00:00:58.894 --> 00:01:04.918
+Le courant a besoin d’un chemin complet, d’une borne du générateur, à travers le récepteur, jusqu’à l’autre borne.
+
+16
+00:01:04.918 --> 00:01:08.247
+Sur une pile, les bornes s’appellent borne plus et borne moins.
+
+17
+00:01:08.247 --> 00:01:14.588
+S’il y a une interruption quelque part, par exemple un câble mal branché, aucun courant ne circule dans tout le circuit.
+
+18
+00:01:14.588 --> 00:01:16.438
+C’est pourquoi on parle de circuit.
+
+19
+00:01:17.738 --> 00:01:22.464
+En physique, on dessine les circuits avec des symboles simples, les symboles normalisés.
+
+20
+00:01:22.464 --> 00:01:27.620
+Une pile est représentée par un trait long et un trait court, le trait long étant la borne plus.
+
+21
+00:01:27.620 --> 00:01:29.715
+Une lampe est un cercle avec une croix.
+
+22
+00:01:29.715 --> 00:01:32.615
+Un interrupteur est une ligne avec un morceau incliné.
+
+23
+00:01:32.615 --> 00:01:35.569
+Les fils sont tracés en lignes droites à angles droits.
+
+24
+00:01:35.569 --> 00:01:37.986
+Un tel dessin s’appelle un schéma électrique.
+
+25
+00:01:39.286 --> 00:01:41.926
+Le courant électrique est un déplacement de charges électriques.
+
+26
+00:01:41.926 --> 00:01:44.649
+Dans les fils métalliques, ce sont des électrons qui se déplacent.
+
+27
+00:01:45.949 --> 00:01:48.238
+Pourquoi les métaux conduisent-ils si bien ?
+
+28
+00:01:48.238 --> 00:01:52.087
+Dans un métal, beaucoup d’électrons ne sont pas fermement liés à un atome.
+
+29
+00:01:52.087 --> 00:01:54.740
+Ils peuvent se déplacer librement entre les atomes.
+
+30
+00:01:54.740 --> 00:01:57.080
+Sans tension, ils bougent dans tous les sens.
+
+31
+00:01:57.080 --> 00:02:04.414
+Quand une tension est appliquée, ils se déplacent tous ensemble dans une direction, de la borne moins à travers le fil jusqu’à la borne plus.
+
+32
+00:02:04.414 --> 00:02:06.859
+Ce mouvement ordonné est le courant électrique.
+
+33
+00:02:08.159 --> 00:02:11.234
+Il y a ici une particularité qui en trouble beaucoup.
+
+34
+00:02:11.234 --> 00:02:14.308
+Les électrons vont de la borne moins à la borne plus.
+
+35
+00:02:14.308 --> 00:02:20.168
+Mais les schémas indiquent en général le sens conventionnel du courant, qui va du plus vers le moins.
+
+36
+00:02:20.168 --> 00:02:24.461
+C’est parce que ce sens a été fixé bien avant la découverte des électrons.
+
+37
+00:02:24.461 --> 00:02:26.549
+On a simplement gardé la convention.
+
+38
+00:02:27.849 --> 00:02:30.461
+Toutes les substances ne conduisent pas le courant.
+
+39
+00:02:30.461 --> 00:02:38.913
+Celles qui le conduisent bien s’appellent des conducteurs : tous les métaux, par exemple le cuivre, le fer et l’aluminium, ainsi que le graphite des mines de crayon.
+
+40
+00:02:38.913 --> 00:02:45.879
+Celles qui ne le conduisent pratiquement pas s’appellent des isolants, par exemple le plastique, le verre, le caoutchouc et le bois sec.
+
+41
+00:02:45.879 --> 00:02:49.618
+C’est pourquoi les câbles ont une âme en métal et une gaine en plastique.
+
+42
+00:02:50.918 --> 00:02:53.418
+Un interrupteur ouvre et ferme le circuit.
+
+43
+00:02:53.418 --> 00:02:56.096
+Quand il est ouvert, le courant ne passe pas.
+
+44
+00:02:57.396 --> 00:03:00.524
+Si l’on branche plusieurs lampes, il y a deux possibilités.
+
+45
+00:03:00.524 --> 00:03:05.137
+Dans un montage en série, les lampes sont les unes après les autres sur un seul chemin.
+
+46
+00:03:05.137 --> 00:03:08.372
+Si l’une grille, le circuit est ouvert et toutes s’éteignent.
+
+47
+00:03:08.372 --> 00:03:11.712
+Dans un montage en parallèle, chaque lampe a son propre chemin.
+
+48
+00:03:11.712 --> 00:03:14.098
+Si l’une grille, les autres restent allumées.
+
+49
+00:03:14.098 --> 00:03:18.340
+C’est pourquoi les prises et les lampes des logements sont montées en parallèle.
+
+50
+00:03:19.640 --> 00:03:22.176
+Cela devient dangereux en cas de court-circuit.
+
+51
+00:03:22.176 --> 00:03:27.571
+Les deux bornes du générateur sont alors reliées directement par un fil, sans récepteur entre elles.
+
+52
+00:03:27.571 --> 00:03:32.966
+Un courant très intense circule, et le fil peut devenir si chaud qu’il fond ou provoque un incendie.
+
+53
+00:03:32.966 --> 00:03:37.984
+Les fusibles et disjoncteurs de la maison ouvrent automatiquement le circuit dans un tel cas.
+
+54
+00:03:39.284 --> 00:03:41.464
+Une remarque importante sur la sécurité.
+
+55
+00:03:41.464 --> 00:03:43.753
+Les prises de la maison sont en 230 volts.
+
+56
+00:03:43.753 --> 00:03:47.404
+Cette tension est mortelle, car le courant peut traverser le corps.
+
+57
+00:03:47.404 --> 00:03:52.472
+N’expérimente donc jamais avec les prises et n’ouvre pas d’appareils branchés sur le secteur.
+
+58
+00:03:52.472 --> 00:03:59.938
+Pour tes propres expériences, utilise des piles ou des alimentations scolaires spéciales à basse tension, sans danger pour l’être humain.
+
+59
+00:04:01.238 --> 00:04:03.985
+On dit souvent qu’un appareil consomme du courant.
+
+60
+00:04:03.985 --> 00:04:06.127
+À proprement parler, ce n’est pas vrai.
+
+61
+00:04:06.127 --> 00:04:09.973
+Si l’on mesure l’intensité avant et après une lampe, elle est la même.
+
+62
+00:04:09.973 --> 00:04:11.896
+Tous les électrons ressortent donc.
+
+63
+00:04:11.896 --> 00:04:17.829
+Ce que la lampe utilise, c’est de l’énergie : elle transforme l’énergie électrique en lumière et en chaleur.
+
+64
+00:04:17.829 --> 00:04:21.509
+Et la pile est vide quand son énergie chimique stockée est épuisée.
+
+65
+00:04:22.809 --> 00:04:24.596
+Une question de réflexion.
+
+66
+00:04:24.596 --> 00:04:30.162
+Trois lampes sont montées en série, les unes après les autres sur un seul chemin.
+
+67
+00:04:30.162 --> 00:04:33.873
+L’une grille. Que se passe-t-il pour les deux autres ?
+
+68
+00:04:33.873 --> 00:04:38.271
+Mets la vidéo en pause. … La solution : elles s’éteignent aussi.
+
+69
+00:04:38.271 --> 00:04:42.669
+La lampe grillée coupe le seul chemin, et le circuit est ouvert.
+
+70
+00:04:42.669 --> 00:04:46.930
+Dans un montage en parallèle, les autres resteraient allumées.
+
+71
+00:04:48.230 --> 00:04:54.049
+En résumé : le courant ne circule que dans un circuit fermé composé d’un générateur, de fils et d’un récepteur.
+
+72
+00:04:54.049 --> 00:04:58.819
+Le courant électrique est un mouvement de charges ; dans les métaux, ce sont des électrons.
+
+73
+00:04:58.819 --> 00:05:02.961
+Si l’interrupteur est ouvert, le circuit est coupé et aucun courant ne circule.
+
+74
+00:05:02.961 --> 00:05:08.884
+Dans la prochaine leçon, tu découvres les trois grandeurs principales : la tension, l’intensité et la résistance.
+
+75
+00:05:10.184 --> 00:05:10.943
+L’essentiel :
+
+76
+00:05:10.943 --> 00:05:13.569
+Le courant ne passe que dans un circuit fermé
+
+77
+00:05:13.569 --> 00:05:17.070
+Courant = charges en mouvement (dans les métaux : électrons)
+
+78
+00:05:17.070 --> 00:05:19.170
+Interrupteur ouvert → pas de courant
+
+79
+00:05:20.470 --> 00:05:22.920
 À toi de jouer : teste-toi avec le mini-quiz.
 

@@ -5,38 +5,246 @@ WEBVTT
 Circuits and Ohm’s law – Lesson 3: Ohm’s law
 
 2
-00:00:06.105 --> 00:00:12.735
-For many conductors at constant temperature: U = R · I. Voltage equals resistance times current.
+00:00:06.105 --> 00:00:12.033
+In this last lesson we connect voltage, current and resistance in a single formula, Ohm’s law.
 
 3
-00:00:14.035 --> 00:00:24.472
-Rearranged: I = U ÷ R and R = U ÷ I. Example: 12 V across a 4 Ω resistor gives I = 12 ÷ 4 = 3 A.
+00:00:12.033 --> 00:00:18.968
+It is named after the German physicist Georg Simon Ohm, who found it around 1826 through careful measurements.
 
 4
-00:00:25.772 --> 00:00:29.636
-Double the voltage with the same resistance means double the current.
+00:00:18.968 --> 00:00:24.391
+With this law you can calculate any of the three quantities if you know the other two.
 
 5
-00:00:29.636 --> 00:00:33.052
-A bigger resistance with the same voltage means less current.
+00:00:25.691 --> 00:00:32.320
+For many conductors at constant temperature: U = R · I. Voltage equals resistance times current.
 
 6
-00:00:34.352 --> 00:00:35.999
-The key points:
+00:00:33.620 --> 00:00:37.186
+This is how you can find the law yourself in an experiment.
 
 7
-00:00:35.999 --> 00:00:36.988
-U = R · I
+00:00:37.186 --> 00:00:44.075
+You connect a wire to an adjustable power supply and increase the voltage step by step: 2 volts, 4 volts, 6 volts.
 
 8
-00:00:36.988 --> 00:00:39.514
-I = U ÷ R and R = U ÷ I
+00:00:44.075 --> 00:00:46.129
+Each time you measure the current.
 
 9
-00:00:39.514 --> 00:00:42.920
-Double voltage → double current
+00:00:46.129 --> 00:00:49.997
+You find that when the voltage doubles, the current doubles too.
 
 10
-00:00:44.220 --> 00:00:46.669
+00:00:49.997 --> 00:00:53.079
+Voltage and current are proportional to each other.
+
+11
+00:00:54.379 --> 00:00:56.810
+Here is an example of such measurements.
+
+12
+00:00:56.810 --> 00:01:01.673
+At 2 volts, 0.5 amperes flow; at 4 volts, 1 ampere; and at 6 volts, 1.5 amperes.
+
+13
+00:01:01.673 --> 00:01:09.272
+If you divide the voltage by the current each time, you always get 4. This fixed value is the resistance of the wire: 4 ohms.
+
+14
+00:01:09.272 --> 00:01:13.709
+In a graph the measured points lie on a straight line through the origin.
+
+15
+00:01:15.009 --> 00:01:25.447
+Rearranged: I = U ÷ R and R = U ÷ I. Example: 12 V across a 4 Ω resistor gives I = 12 ÷ 4 = 3 A.
+
+16
+00:01:26.747 --> 00:01:33.043
+A well-known memory aid is the triangle with U at the top and R and I side by side at the bottom.
+
+17
+00:01:33.043 --> 00:01:37.652
+You cover the quantity you want with your finger and read off the rest.
+
+18
+00:01:37.652 --> 00:01:44.857
+If you cover U, R and I remain side by side, so R times I. If you cover I, U remains over R, so U divided by R.
+
+19
+00:01:44.857 --> 00:01:48.492
+And if you cover R, U remains over I, so U divided by I.
+
+20
+00:01:49.792 --> 00:01:51.787
+Let’s work through an example.
+
+21
+00:01:51.787 --> 00:01:55.976
+A current of 0.2 amperes flows through a resistance of 50 ohms.
+
+22
+00:01:55.976 --> 00:02:01.429
+What voltage is applied? U equals R times I, so 50 times 0.2. That gives 10 volts.
+
+23
+00:02:01.429 --> 00:02:03.890
+Make sure you always write the units.
+
+24
+00:02:03.890 --> 00:02:09.808
+Then you can see immediately whether your result is a voltage, a current or a resistance.
+
+25
+00:02:11.108 --> 00:02:14.972
+Double the voltage with the same resistance means double the current.
+
+26
+00:02:14.972 --> 00:02:18.387
+A bigger resistance with the same voltage means less current.
+
+27
+00:02:19.687 --> 00:02:22.726
+Current is often given in milliamperes.
+
+28
+00:02:22.726 --> 00:02:25.220
+One ampere is 1000 milliamperes.
+
+29
+00:02:25.220 --> 00:02:28.492
+Before you calculate, you have to convert.
+
+30
+00:02:28.492 --> 00:02:31.064
+250 milliamperes is 0.25 amperes.
+
+31
+00:02:31.064 --> 00:02:40.570
+If a component has a voltage of 5 volts and 250 milliamperes flow through it, then R equals 5 divided by 0.25, so 20 ohms.
+
+32
+00:02:40.570 --> 00:02:44.544
+Without converting you would wrongly get 0.02 ohms.
+
+33
+00:02:45.844 --> 00:02:47.336
+Does Ohm’s law always apply?
+
+34
+00:02:47.336 --> 00:02:51.810
+Not quite. It applies to many metal wires as long as the temperature stays the same.
+
+35
+00:02:51.810 --> 00:02:54.154
+Such components are called ohmic conductors.
+
+36
+00:02:54.154 --> 00:03:00.067
+In an incandescent bulb, on the other hand, the filament gets very hot when it glows, and its resistance rises.
+
+37
+00:03:00.067 --> 00:03:03.583
+Then the current is no longer exactly proportional to the voltage.
+
+38
+00:03:03.583 --> 00:03:05.767
+LEDs behave completely differently again.
+
+39
+00:03:07.067 --> 00:03:16.174
+A practical application: you must not connect an LED directly to a 9-volt battery, otherwise too much current flows and it breaks.
+
+40
+00:03:16.174 --> 00:03:19.397
+A series resistor is connected in front of it.
+
+41
+00:03:19.397 --> 00:03:23.881
+If the LED needs about 2 volts, 7 volts remain for the resistor.
+
+42
+00:03:23.881 --> 00:03:29.556
+If a current of 0.02 amperes is to flow, R equals 7 divided by 0.02, so 350 ohms.
+
+43
+00:03:30.856 --> 00:03:37.791
+A typical mistake is to swap the numerator and denominator when rearranging, for example I equals R divided by U.
+
+44
+00:03:37.791 --> 00:03:43.621
+A simple check helps: more voltage must give more current, so U must be on top of the fraction.
+
+45
+00:03:43.621 --> 00:03:48.040
+And a larger resistance must give less current, so R goes at the bottom.
+
+46
+00:03:48.040 --> 00:03:50.801
+That makes it clear: I equals U divided by R.
+
+47
+00:03:52.101 --> 00:03:59.731
+If you plot the measurements in a diagram, with voltage to the right and current upwards, you get the characteristic curve of the component.
+
+48
+00:03:59.731 --> 00:04:03.219
+For an ohmic conductor it is a straight line through the origin.
+
+49
+00:04:03.219 --> 00:04:08.451
+The steeper the line, the more current flows at the same voltage, so the smaller the resistance.
+
+50
+00:04:08.451 --> 00:04:11.885
+For an incandescent bulb, on the other hand, the curve is bent.
+
+51
+00:04:13.185 --> 00:04:23.933
+One last problem. A hair dryer runs on 230 volts, and its heating wire has a resistance of 920 ohms when in use.
+
+52
+00:04:23.933 --> 00:04:29.979
+What is the current? Pause the video and think of the triangle.
+
+53
+00:04:29.979 --> 00:04:36.025
+… The solution: I equals U divided by R, so 230 divided by 920.
+
+54
+00:04:36.025 --> 00:04:40.824
+That gives 0.25 amperes, that is 250 milliamperes.
+
+55
+00:04:42.124 --> 00:04:44.956
+That was the course on circuits and Ohm’s law.
+
+56
+00:04:44.956 --> 00:04:58.626
+For many conductors at constant temperature, U equals R times I. Rearranged, I equals U divided by R and R equals U divided by I. Convert milliamperes into amperes first and check at the end whether the result makes sense.
+
+57
+00:04:58.626 --> 00:05:01.582
+Good luck with the mini quiz and the final test.
+
+58
+00:05:02.882 --> 00:05:04.530
+The key points:
+
+59
+00:05:04.530 --> 00:05:05.518
+U = R · I
+
+60
+00:05:05.518 --> 00:05:08.045
+I = U ÷ R and R = U ÷ I
+
+61
+00:05:08.045 --> 00:05:11.450
+Double voltage → double current
+
+62
+00:05:12.750 --> 00:05:15.200
 Now it’s your turn: test yourself in the mini quiz.
 

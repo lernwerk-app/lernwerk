@@ -5,38 +5,246 @@ WEBVTT
 Le circuit électrique et la loi d’Ohm – Leçon 3: La loi d’Ohm
 
 2
-00:00:06.105 --> 00:00:12.735
-Pour beaucoup de conducteurs, à température constante : U = R · I. La tension est égale à la résistance multipliée par l’intensité.
+00:00:06.105 --> 00:00:12.750
+Dans cette dernière leçon, nous relions la tension, l’intensité et la résistance en une seule formule : la loi d’Ohm.
 
 3
-00:00:14.035 --> 00:00:24.472
-En transformant : I = U : R et R = U : I. Exemple : 12 V aux bornes d’une résistance de 4 Ω donnent I = 12 : 4 = 3 A.
+00:00:12.750 --> 00:00:19.053
+Elle porte le nom du physicien allemand Georg Simon Ohm, qui l’a découverte vers 1826 par des mesures précises.
 
 4
-00:00:25.772 --> 00:00:29.386
-Une tension double avec la même résistance donne une intensité double.
+00:00:19.053 --> 00:00:24.391
+Grâce à cette loi, tu peux calculer chacune des trois grandeurs si tu connais les deux autres.
 
 5
-00:00:29.386 --> 00:00:33.052
-Une résistance plus grande avec la même tension donne moins de courant.
+00:00:25.691 --> 00:00:32.320
+Pour beaucoup de conducteurs, à température constante : U = R · I. La tension est égale à la résistance multipliée par l’intensité.
 
 6
-00:00:34.352 --> 00:00:35.798
-L’essentiel :
+00:00:33.620 --> 00:00:36.690
+Voici comment retrouver la loi par une expérience.
 
 7
-00:00:35.798 --> 00:00:36.800
-U = R · I
+00:00:36.690 --> 00:00:43.687
+On branche un fil sur une alimentation réglable et on augmente la tension par paliers : 2 volts, 4 volts, 6 volts.
 
 8
-00:00:36.800 --> 00:00:39.248
-I = U : R et R = U : I
+00:00:43.687 --> 00:00:45.958
+À chaque fois, on mesure l’intensité.
 
 9
-00:00:39.248 --> 00:00:42.920
-Tension double → intensité double
+00:00:45.958 --> 00:00:50.132
+On constate que lorsque la tension double, l’intensité double aussi.
 
 10
-00:00:44.220 --> 00:00:46.669
+00:00:50.132 --> 00:00:53.079
+La tension et l’intensité sont proportionnelles.
+
+11
+00:00:54.379 --> 00:00:56.004
+Voici un exemple de mesures.
+
+12
+00:00:56.004 --> 00:01:00.880
+Sous 2 volts circulent 0,5 ampère, sous 4 volts 1 ampère et sous 6 volts 1,5 ampère.
+
+13
+00:01:00.880 --> 00:01:08.543
+Si l’on divise à chaque fois la tension par l’intensité, on obtient toujours 4. Cette valeur fixe est la résistance du fil : 4 ohms.
+
+14
+00:01:08.543 --> 00:01:13.709
+Sur un graphique, les points de mesure sont alignés sur une droite passant par l’origine.
+
+15
+00:01:15.009 --> 00:01:25.447
+En transformant : I = U : R et R = U : I. Exemple : 12 V aux bornes d’une résistance de 4 Ω donnent I = 12 : 4 = 3 A.
+
+16
+00:01:26.747 --> 00:01:32.499
+Un moyen mnémotechnique connu est le triangle avec U en haut, et R et I côte à côte en bas.
+
+17
+00:01:32.499 --> 00:01:36.545
+Tu caches avec le doigt la grandeur cherchée et tu lis le reste.
+
+18
+00:01:36.545 --> 00:01:44.320
+Si tu caches U, il reste R et I côte à côte, donc R fois I. Si tu caches I, il reste U au-dessus de R, donc U divisé par R.
+
+19
+00:01:44.320 --> 00:01:48.492
+Et si tu caches R, il reste U au-dessus de I, donc U divisé par I.
+
+20
+00:01:49.792 --> 00:01:55.220
+Faisons un exemple. Un courant de 0,2 ampère traverse une résistance de 50 ohms.
+
+21
+00:01:55.220 --> 00:01:57.256
+Quelle tension est appliquée ?
+
+22
+00:01:57.256 --> 00:02:01.055
+U égale R fois I, donc 50 fois 0,2. Cela donne 10 volts.
+
+23
+00:02:01.055 --> 00:02:03.430
+Pense à toujours écrire les unités.
+
+24
+00:02:03.430 --> 00:02:09.808
+Ainsi, tu vois tout de suite si ton résultat est une tension, une intensité ou une résistance.
+
+25
+00:02:11.108 --> 00:02:14.722
+Une tension double avec la même résistance donne une intensité double.
+
+26
+00:02:14.722 --> 00:02:18.387
+Une résistance plus grande avec la même tension donne moins de courant.
+
+27
+00:02:19.687 --> 00:02:23.384
+L’intensité est souvent donnée en milliampères.
+
+28
+00:02:23.384 --> 00:02:25.980
+Un ampère vaut 1000 milliampères.
+
+29
+00:02:25.980 --> 00:02:28.891
+Avant de calculer, il faut convertir.
+
+30
+00:02:28.891 --> 00:02:31.565
+250 milliampères font 0,25 ampère.
+
+31
+00:02:31.565 --> 00:02:40.769
+Si un composant est soumis à 5 volts et traversé par 250 milliampères, alors R égale 5 divisé par 0,25, soit 20 ohms.
+
+32
+00:02:40.769 --> 00:02:44.544
+Sans conversion, on obtiendrait à tort 0,02 ohm.
+
+33
+00:02:45.844 --> 00:02:47.701
+La loi d’Ohm s’applique-t-elle toujours ?
+
+34
+00:02:47.701 --> 00:02:52.274
+Pas tout à fait. Elle vaut pour beaucoup de fils métalliques tant que la température reste constante.
+
+35
+00:02:52.274 --> 00:02:54.085
+On les appelle des conducteurs ohmiques.
+
+36
+00:02:54.085 --> 00:02:59.564
+Dans une ampoule à incandescence, en revanche, le filament devient très chaud quand il brille, et sa résistance augmente.
+
+37
+00:02:59.564 --> 00:03:02.688
+L’intensité n’est alors plus exactement proportionnelle à la tension.
+
+38
+00:03:02.688 --> 00:03:05.767
+Les diodes électroluminescentes se comportent encore tout autrement.
+
+39
+00:03:07.067 --> 00:03:17.001
+Une application pratique : on ne doit pas brancher une diode électroluminescente directement sur une pile de 9 volts, sinon trop de courant circule et elle grille.
+
+40
+00:03:17.001 --> 00:03:20.597
+On place une résistance de protection en série devant elle.
+
+41
+00:03:20.597 --> 00:03:25.107
+Si la LED a besoin d’environ 2 volts, il reste 7 volts pour la résistance.
+
+42
+00:03:25.107 --> 00:03:29.556
+Pour un courant de 0,02 ampère, R égale 7 divisé par 0,02, soit 350 ohms.
+
+43
+00:03:30.856 --> 00:03:37.942
+Une erreur typique est d’inverser numérateur et dénominateur en transformant la formule, par exemple I égale R divisé par U.
+
+44
+00:03:37.942 --> 00:03:44.286
+Un contrôle simple aide : plus de tension doit donner plus de courant, donc U doit être en haut de la fraction.
+
+45
+00:03:44.286 --> 00:03:48.687
+Et une plus grande résistance doit donner moins de courant, donc R va en bas.
+
+46
+00:03:48.687 --> 00:03:50.801
+C’est clair : I égale U divisé par R.
+
+47
+00:03:52.101 --> 00:03:59.508
+Si l’on reporte les mesures sur un graphique, avec la tension vers la droite et l’intensité vers le haut, on obtient la caractéristique du composant.
+
+48
+00:03:59.508 --> 00:04:02.838
+Pour un conducteur ohmique, c’est une droite passant par l’origine.
+
+49
+00:04:02.838 --> 00:04:08.405
+Plus la droite est raide, plus le courant est intense pour une même tension, donc plus la résistance est faible.
+
+50
+00:04:08.405 --> 00:04:11.885
+Pour une ampoule à incandescence, en revanche, la courbe est incurvée.
+
+51
+00:04:13.185 --> 00:04:24.761
+Pour finir, un exercice. Un sèche-cheveux fonctionne sous 230 volts, et son fil chauffant a une résistance de 920 ohms en marche.
+
+52
+00:04:24.761 --> 00:04:30.953
+Quelle est l’intensité ? Mets la vidéo en pause et pense au triangle.
+
+53
+00:04:30.953 --> 00:04:36.696
+… La solution : I égale U divisé par R, donc 230 divisé par 920.
+
+54
+00:04:36.696 --> 00:04:40.824
+Cela donne 0,25 ampère, soit 250 milliampères.
+
+55
+00:04:42.124 --> 00:04:45.357
+C’était le cours sur le circuit électrique et la loi d’Ohm.
+
+56
+00:04:45.357 --> 00:04:58.951
+Pour beaucoup de conducteurs à température constante, U égale R fois I. Transformée, la formule donne I égale U divisé par R et R égale U divisé par I. Convertis d’abord les milliampères en ampères et vérifie à la fin que le résultat est plausible.
+
+57
+00:04:58.951 --> 00:05:01.582
+Bonne chance pour le mini-quiz et le test final.
+
+58
+00:05:02.882 --> 00:05:04.328
+L’essentiel :
+
+59
+00:05:04.328 --> 00:05:05.330
+U = R · I
+
+60
+00:05:05.330 --> 00:05:07.778
+I = U : R et R = U : I
+
+61
+00:05:07.778 --> 00:05:11.450
+Tension double → intensité double
+
+62
+00:05:12.750 --> 00:05:15.200
 À toi de jouer : teste-toi avec le mini-quiz.
 

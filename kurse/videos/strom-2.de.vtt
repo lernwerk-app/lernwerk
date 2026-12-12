@@ -5,50 +5,314 @@ WEBVTT
 Stromkreis und ohmsches Gesetz – Lektion 2: Spannung, Stromstärke, Widerstand
 
 2
-00:00:07.429 --> 00:00:09.915
-Die Spannung U treibt den Strom an.
+00:00:07.429 --> 00:00:13.618
+Um Stromkreise genauer zu beschreiben, braucht man drei Größen: die Spannung, die Stromstärke und den Widerstand.
 
 3
-00:00:09.915 --> 00:00:11.762
-Man misst sie in Volt (V).
+00:00:13.618 --> 00:00:16.028
+Jede hat ein Formelzeichen und eine Einheit.
 
 4
-00:00:11.762 --> 00:00:14.035
-Eine normale Batterie hat 1,5 V.
+00:00:16.028 --> 00:00:18.493
+In dieser Lektion lernst du alle drei kennen.
 
 5
-00:00:15.335 --> 00:00:19.398
-Die Stromstärke I gibt an, wie viel Ladung pro Sekunde fließt.
+00:00:18.493 --> 00:00:21.779
+Ein Vergleich mit Wasser hilft dabei, sie sich vorzustellen.
 
 6
-00:00:19.398 --> 00:00:21.233
-Man misst sie in Ampere (A).
+00:00:23.079 --> 00:00:24.982
+Stell dir einen Wasserkreislauf vor.
 
 7
-00:00:22.533 --> 00:00:26.774
-Der Widerstand R gibt an, wie stark ein Bauteil den Strom hemmt.
+00:00:24.982 --> 00:00:26.938
+Eine Pumpe treibt Wasser durch Rohre.
 
 8
-00:00:26.774 --> 00:00:28.431
-Man misst ihn in Ohm (Ω).
+00:00:26.938 --> 00:00:31.483
+Die Pumpe entspricht der Spannungsquelle, das fließende Wasser dem elektrischen Strom.
 
 9
-00:00:29.731 --> 00:00:31.040
-Das Wichtigste in Kürze:
+00:00:31.483 --> 00:00:34.338
+Ist irgendwo ein enges Rohr, wird das Wasser gebremst.
 
 10
-00:00:31.040 --> 00:00:32.240
-Spannung U in Volt (V)
+00:00:34.338 --> 00:00:36.029
+Das entspricht einem Widerstand.
 
 11
-00:00:32.240 --> 00:00:33.712
-Stromstärke I in Ampere (A)
+00:00:36.029 --> 00:00:40.099
+Dieses Modell ist nicht perfekt, aber es hilft, die drei Größen zu verstehen.
 
 12
-00:00:33.712 --> 00:00:34.967
-Widerstand R in Ohm (Ω)
+00:00:41.399 --> 00:00:43.885
+Die Spannung U treibt den Strom an.
 
 13
-00:00:36.267 --> 00:00:38.717
+00:00:43.885 --> 00:00:45.732
+Man misst sie in Volt (V).
+
+14
+00:00:45.732 --> 00:00:48.005
+Eine normale Batterie hat 1,5 V.
+
+15
+00:00:49.305 --> 00:00:52.377
+Hier ein paar typische Spannungen aus dem Alltag.
+
+16
+00:00:52.377 --> 00:00:57.078
+Eine normale Mignon-Batterie hat 1 Komma 5 Volt, eine Blockbatterie 9 Volt.
+
+17
+00:00:57.078 --> 00:00:59.146
+Die Batterie im Auto hat 12 Volt.
+
+18
+00:00:59.146 --> 00:01:02.531
+Die Steckdose im Haus liefert in Deutschland 230 Volt.
+
+19
+00:01:02.531 --> 00:01:06.542
+Je höher die Spannung, desto stärker wird der Strom angetrieben.
+
+20
+00:01:06.542 --> 00:01:10.993
+Ab etwa 50 Volt Wechselspannung kann es für Menschen gefährlich werden.
+
+21
+00:01:12.293 --> 00:01:16.574
+Gemessen wird die Spannung mit einem Voltmeter, heute meist einem Vielfachmessgerät.
+
+22
+00:01:16.574 --> 00:01:24.575
+Wichtig ist, wie man es anschließt: Das Voltmeter wird parallel zu dem Bauteil angeschlossen, also mit seinen beiden Kabeln an die beiden Enden des Bauteils.
+
+23
+00:01:24.575 --> 00:01:28.040
+Es misst dann den Spannungsunterschied zwischen diesen zwei Punkten.
+
+24
+00:01:28.040 --> 00:01:30.996
+Der Stromkreis selbst muss dafür nicht aufgetrennt werden.
+
+25
+00:01:32.296 --> 00:01:36.359
+Die Stromstärke I gibt an, wie viel Ladung pro Sekunde fließt.
+
+26
+00:01:36.359 --> 00:01:38.194
+Man misst sie in Ampere (A).
+
+27
+00:01:39.494 --> 00:01:44.497
+Wie viel ist ein Ampere? Ein Handy-Ladegerät liefert je nach Modell etwa 1 bis 3 Ampere.
+
+28
+00:01:44.497 --> 00:01:46.998
+Ein Wasserkocher braucht ungefähr 10 Ampere.
+
+29
+00:01:46.998 --> 00:01:52.683
+Eine kleine Leuchtdiode kommt dagegen mit wenigen Tausendstel Ampere aus, man sagt dazu Milliampere.
+
+30
+00:01:52.683 --> 00:01:58.198
+Schon kleine Ströme können für den Menschen gefährlich werden, wenn sie durch den Körper fließen.
+
+31
+00:01:59.498 --> 00:02:02.064
+Die Stromstärke misst man mit einem Amperemeter.
+
+32
+00:02:02.064 --> 00:02:06.181
+Anders als beim Voltmeter muss der Strom durch das Messgerät hindurchfließen.
+
+33
+00:02:06.181 --> 00:02:09.710
+Deshalb wird das Amperemeter in Reihe in den Stromkreis eingebaut.
+
+34
+00:02:09.710 --> 00:02:14.201
+Dafür trennt man den Kreis an einer Stelle auf und setzt das Messgerät in die Lücke.
+
+35
+00:02:14.201 --> 00:02:18.585
+In einer Reihenschaltung ist die Stromstärke übrigens an jeder Stelle gleich groß.
+
+36
+00:02:19.885 --> 00:02:24.126
+Der Widerstand R gibt an, wie stark ein Bauteil den Strom hemmt.
+
+37
+00:02:24.126 --> 00:02:25.783
+Man misst ihn in Ohm (Ω).
+
+38
+00:02:27.083 --> 00:02:29.370
+Wovon hängt der Widerstand eines Drahtes ab?
+
+39
+00:02:29.370 --> 00:02:33.529
+Erstens vom Material: Kupfer hat einen kleinen Widerstand, Eisen einen größeren.
+
+40
+00:02:33.529 --> 00:02:37.740
+Zweitens von der Länge: Ein doppelt so langer Draht hat den doppelten Widerstand.
+
+41
+00:02:37.740 --> 00:02:44.342
+Drittens von der Dicke: Ein dickerer Draht hat einen kleineren Widerstand, so wie Wasser durch ein dickes Rohr leichter fließt.
+
+42
+00:02:44.342 --> 00:02:46.994
+Deshalb sind Kabel für große Ströme besonders dick.
+
+43
+00:02:48.294 --> 00:02:53.060
+Wenn Strom durch einen Widerstand fließt, wird elektrische Energie in Wärme umgewandelt.
+
+44
+00:02:53.060 --> 00:02:57.176
+Das nutzt man in vielen Geräten: im Toaster, im Föhn oder in der Herdplatte.
+
+45
+00:02:57.176 --> 00:02:59.396
+Dort sind spezielle Heizdrähte eingebaut.
+
+46
+00:02:59.396 --> 00:03:03.513
+Bei einer alten Glühlampe wird ein dünner Draht so heiß, dass er hell glüht.
+
+47
+00:03:03.513 --> 00:03:09.308
+In Leitungen ist diese Wärme dagegen unerwünscht, deshalb verwendet man dort Kupfer mit kleinem Widerstand.
+
+48
+00:03:10.608 --> 00:03:13.416
+Halten wir die drei Größen mit ihren Zeichen fest.
+
+49
+00:03:13.416 --> 00:03:16.673
+Die Spannung hat das Formelzeichen U und die Einheit Volt.
+
+50
+00:03:16.673 --> 00:03:20.211
+Die Stromstärke hat das Formelzeichen I und die Einheit Ampere.
+
+51
+00:03:20.211 --> 00:03:26.389
+Der Widerstand hat das Formelzeichen R und die Einheit Ohm, geschrieben mit dem griechischen Buchstaben Omega.
+
+52
+00:03:26.389 --> 00:03:32.005
+Die Einheiten sind nach Forschern benannt: Alessandro Volta, André-Marie Ampère und Georg Simon Ohm.
+
+53
+00:03:33.305 --> 00:03:37.573
+Ein typischer Fehler im Praktikum ist, die Messgeräte falsch anzuschließen.
+
+54
+00:03:37.573 --> 00:03:44.061
+Ein Amperemeter, das parallel geschaltet wird, wirkt fast wie ein Kurzschluss, weil es selbst kaum Widerstand hat.
+
+55
+00:03:44.061 --> 00:03:47.817
+Dann fließt ein sehr großer Strom, und das Gerät kann kaputtgehen.
+
+56
+00:03:47.817 --> 00:03:52.995
+Merke dir: Das Amperemeter kommt in Reihe in den Kreis, das Voltmeter parallel zum Bauteil.
+
+57
+00:03:54.295 --> 00:03:55.902
+Was bedeutet ein Ampere genau?
+
+58
+00:03:55.902 --> 00:04:00.400
+Bei einem Ampere fließt jede Sekunde eine Ladung von einem Coulomb durch den Leiter.
+
+59
+00:04:00.400 --> 00:04:03.613
+Das entspricht etwa sechs Trillionen Elektronen pro Sekunde.
+
+60
+00:04:03.613 --> 00:04:10.467
+Erstaunlich ist: Die Elektronen selbst bewegen sich im Draht nur sehr langsam, oft nur Bruchteile eines Millimeters pro Sekunde.
+
+61
+00:04:10.467 --> 00:04:15.983
+Trotzdem leuchtet die Lampe sofort, weil sich alle Elektronen im Kreis gleichzeitig in Bewegung setzen.
+
+62
+00:04:17.283 --> 00:04:21.912
+Schaltet man Batterien hintereinander, also in Reihe, addieren sich ihre Spannungen.
+
+63
+00:04:21.912 --> 00:04:25.274
+Zwei Batterien mit je 1 Komma 5 Volt ergeben zusammen 3 Volt.
+
+64
+00:04:25.274 --> 00:04:30.839
+Deshalb stecken in vielen Taschenlampen oder Fernbedienungen zwei oder mehr Batterien hintereinander.
+
+65
+00:04:30.839 --> 00:04:37.728
+Wichtig ist, dass sie richtig herum eingelegt werden: Der Pluspol der einen Batterie muss den Minuspol der nächsten berühren.
+
+66
+00:04:39.028 --> 00:04:41.005
+Eine kurze Frage zum Schluss.
+
+67
+00:04:41.005 --> 00:04:47.959
+Welches Formelzeichen und welche Einheit gehören zur Stromstärke, und mit welchem Gerät misst man sie?
+
+68
+00:04:47.959 --> 00:04:54.913
+Halte das Video an. … Die Lösung: Die Stromstärke hat das Formelzeichen I und wird in Ampere gemessen.
+
+69
+00:04:54.913 --> 00:05:00.571
+Man misst sie mit einem Amperemeter, das in Reihe in den Stromkreis eingebaut wird.
+
+70
+00:05:01.871 --> 00:05:05.310
+Zusammengefasst: Die Spannung U in Volt treibt den Strom an.
+
+71
+00:05:05.310 --> 00:05:09.436
+Die Stromstärke I in Ampere gibt an, wie viel Ladung pro Sekunde fließt.
+
+72
+00:05:09.436 --> 00:05:13.505
+Der Widerstand R in Ohm gibt an, wie stark ein Bauteil den Strom hemmt.
+
+73
+00:05:13.505 --> 00:05:16.370
+Spannung misst man parallel, Stromstärke in Reihe.
+
+74
+00:05:16.370 --> 00:05:21.585
+In der letzten Lektion lernst du, wie diese drei Größen zusammenhängen: das ohmsche Gesetz.
+
+75
+00:05:22.885 --> 00:05:24.194
+Das Wichtigste in Kürze:
+
+76
+00:05:24.194 --> 00:05:25.394
+Spannung U in Volt (V)
+
+77
+00:05:25.394 --> 00:05:26.867
+Stromstärke I in Ampere (A)
+
+78
+00:05:26.867 --> 00:05:28.121
+Widerstand R in Ohm (Ω)
+
+79
+00:05:29.421 --> 00:05:31.871
 Jetzt bist du dran: Teste dich im Mini-Test.
 

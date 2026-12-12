@@ -5,50 +5,318 @@ WEBVTT
 Le circuit électrique et la loi d’Ohm – Leçon 2: Tension, intensité, résistance
 
 2
-00:00:07.429 --> 00:00:10.310
-La tension U met le courant en mouvement.
+00:00:07.429 --> 00:00:13.700
+Pour décrire plus précisément les circuits, il faut trois grandeurs : la tension, l’intensité et la résistance.
 
 3
-00:00:10.310 --> 00:00:12.138
-On la mesure en volts (V).
+00:00:13.700 --> 00:00:15.621
+Chacune a un symbole et une unité.
 
 4
-00:00:12.138 --> 00:00:14.035
-Une pile ordinaire a 1,5 V.
+00:00:15.621 --> 00:00:18.559
+Dans cette leçon, tu les découvres toutes les trois.
 
 5
-00:00:15.335 --> 00:00:19.476
-L’intensité I indique quelle quantité de charge passe par seconde.
+00:00:18.559 --> 00:00:21.779
+Une comparaison avec l’eau t’aidera à te les représenter.
 
 6
-00:00:19.476 --> 00:00:21.233
-On la mesure en ampères (A).
+00:00:23.079 --> 00:00:24.456
+Imagine un circuit d’eau.
 
 7
-00:00:22.533 --> 00:00:26.845
-La résistance R indique à quel point un composant freine le courant.
+00:00:24.456 --> 00:00:26.990
+Une pompe fait circuler l’eau dans des tuyaux.
 
 8
-00:00:26.845 --> 00:00:28.431
-On la mesure en ohms (Ω).
+00:00:26.990 --> 00:00:31.011
+La pompe correspond au générateur, l’eau qui coule au courant électrique.
 
 9
-00:00:29.731 --> 00:00:30.532
-L’essentiel :
+00:00:31.011 --> 00:00:34.150
+S’il y a un tuyau étroit quelque part, l’eau est freinée.
 
 10
-00:00:30.532 --> 00:00:31.887
-Tension U en volts (V)
+00:00:34.150 --> 00:00:35.968
+Cela correspond à une résistance.
 
 11
-00:00:31.887 --> 00:00:33.488
-Intensité I en ampères (A)
+00:00:35.968 --> 00:00:40.099
+Ce modèle n’est pas parfait, mais il aide à comprendre les trois grandeurs.
 
 12
-00:00:33.488 --> 00:00:34.967
-Résistance R en ohms (Ω)
+00:00:41.399 --> 00:00:44.281
+La tension U met le courant en mouvement.
 
 13
-00:00:36.267 --> 00:00:38.717
+00:00:44.281 --> 00:00:46.108
+On la mesure en volts (V).
+
+14
+00:00:46.108 --> 00:00:48.005
+Une pile ordinaire a 1,5 V.
+
+15
+00:00:49.305 --> 00:00:51.455
+Voici quelques tensions courantes.
+
+16
+00:00:51.455 --> 00:00:55.312
+Une pile AA ordinaire fait 1,5 volt, une pile carrée 9 volts.
+
+17
+00:00:55.312 --> 00:00:57.651
+La batterie de voiture fait 12 volts.
+
+18
+00:00:57.651 --> 00:01:01.003
+La prise de la maison fournit 230 volts en Allemagne.
+
+19
+00:01:01.003 --> 00:01:04.796
+Plus la tension est élevée, plus le courant est poussé fort.
+
+20
+00:01:04.796 --> 00:01:10.993
+À partir d’environ 50 volts en courant alternatif, cela peut devenir dangereux pour l’être humain.
+
+21
+00:01:12.293 --> 00:01:16.443
+La tension se mesure avec un voltmètre, aujourd’hui en général un multimètre.
+
+22
+00:01:16.443 --> 00:01:25.229
+L’important est la façon de le brancher : le voltmètre se branche en dérivation sur le composant, c’est-à-dire avec ses deux fils aux deux extrémités du composant.
+
+23
+00:01:25.229 --> 00:01:28.625
+Il mesure alors la différence de tension entre ces deux points.
+
+24
+00:01:28.625 --> 00:01:30.996
+Il n’est pas nécessaire d’ouvrir le circuit.
+
+25
+00:01:32.296 --> 00:01:36.437
+L’intensité I indique quelle quantité de charge passe par seconde.
+
+26
+00:01:36.437 --> 00:01:38.194
+On la mesure en ampères (A).
+
+27
+00:01:39.494 --> 00:01:41.205
+Combien représente un ampère ?
+
+28
+00:01:41.205 --> 00:01:45.254
+Un chargeur de téléphone fournit environ 1 à 3 ampères selon le modèle.
+
+29
+00:01:45.254 --> 00:01:47.820
+Une bouilloire a besoin d’environ 10 ampères.
+
+30
+00:01:47.820 --> 00:01:53.978
+Une petite diode électroluminescente se contente de quelques millièmes d’ampère, qu’on appelle milliampères.
+
+31
+00:01:53.978 --> 00:01:58.198
+Même de faibles courants peuvent être dangereux s’ils traversent le corps.
+
+32
+00:01:59.498 --> 00:02:01.920
+L’intensité se mesure avec un ampèremètre.
+
+33
+00:02:01.920 --> 00:02:05.668
+Contrairement au voltmètre, le courant doit traverser l’appareil.
+
+34
+00:02:05.668 --> 00:02:09.416
+C’est pourquoi l’ampèremètre se branche en série dans le circuit.
+
+35
+00:02:09.416 --> 00:02:14.260
+Pour cela, on ouvre le circuit à un endroit et on place l’appareil dans l’ouverture.
+
+36
+00:02:14.260 --> 00:02:18.585
+Dans un montage en série, l’intensité est d’ailleurs la même en tout point.
+
+37
+00:02:19.885 --> 00:02:24.197
+La résistance R indique à quel point un composant freine le courant.
+
+38
+00:02:24.197 --> 00:02:25.783
+On la mesure en ohms (Ω).
+
+39
+00:02:27.083 --> 00:02:28.972
+De quoi dépend la résistance d’un fil ?
+
+40
+00:02:28.972 --> 00:02:32.848
+D’abord du matériau : le cuivre a une faible résistance, le fer une plus grande.
+
+41
+00:02:32.848 --> 00:02:37.256
+Ensuite de la longueur : un fil deux fois plus long a une résistance deux fois plus grande.
+
+42
+00:02:37.256 --> 00:02:43.263
+Enfin de l’épaisseur : un fil plus épais a une résistance plus faible, comme l’eau coule plus facilement dans un gros tuyau.
+
+43
+00:02:43.263 --> 00:02:46.994
+C’est pourquoi les câbles pour de forts courants sont particulièrement épais.
+
+44
+00:02:48.294 --> 00:02:52.765
+Quand le courant traverse une résistance, l’énergie électrique est transformée en chaleur.
+
+45
+00:02:52.765 --> 00:02:57.186
+On l’utilise dans beaucoup d’appareils : grille-pain, sèche-cheveux ou plaque de cuisson.
+
+46
+00:02:57.186 --> 00:02:59.422
+Ils contiennent des fils chauffants spéciaux.
+
+47
+00:02:59.422 --> 00:03:03.595
+Dans une vieille ampoule à incandescence, un fil fin chauffe tellement qu’il brille.
+
+48
+00:03:03.595 --> 00:03:09.308
+Dans les fils de connexion, cette chaleur est en revanche indésirable, d’où l’utilisation de cuivre, peu résistant.
+
+49
+00:03:10.608 --> 00:03:13.979
+Retenons les trois grandeurs avec leurs symboles.
+
+50
+00:03:13.979 --> 00:03:16.869
+La tension a le symbole U et l’unité volt.
+
+51
+00:03:16.869 --> 00:03:19.965
+L’intensité a le symbole I et l’unité ampère.
+
+52
+00:03:19.965 --> 00:03:25.469
+La résistance a le symbole R et l’unité ohm, notée avec la lettre grecque oméga.
+
+53
+00:03:25.469 --> 00:03:32.005
+Les unités portent le nom de savants : Alessandro Volta, André-Marie Ampère et Georg Simon Ohm.
+
+54
+00:03:33.305 --> 00:03:37.681
+Une erreur typique en travaux pratiques est de mal brancher les appareils de mesure.
+
+55
+00:03:37.681 --> 00:03:43.932
+Un ampèremètre branché en dérivation agit presque comme un court-circuit, car il n’a lui-même presque pas de résistance.
+
+56
+00:03:43.932 --> 00:03:47.526
+Un courant très intense circule alors, et l’appareil peut être abîmé.
+
+57
+00:03:47.526 --> 00:03:52.995
+Retiens : l’ampèremètre se branche en série dans le circuit, le voltmètre en dérivation sur le composant.
+
+58
+00:03:54.295 --> 00:03:55.997
+Que signifie exactement un ampère ?
+
+59
+00:03:55.997 --> 00:03:59.790
+Avec un ampère, une charge d’un coulomb traverse le conducteur chaque seconde.
+
+60
+00:03:59.790 --> 00:04:03.534
+Cela correspond à environ six milliards de milliards d’électrons par seconde.
+
+61
+00:04:03.534 --> 00:04:10.391
+Ce qui est étonnant, c’est que les électrons eux-mêmes avancent très lentement dans le fil, souvent d’une fraction de millimètre par seconde.
+
+62
+00:04:10.391 --> 00:04:15.983
+Pourtant, la lampe s’allume tout de suite, car tous les électrons du circuit se mettent en mouvement en même temps.
+
+63
+00:04:17.283 --> 00:04:23.016
+Si l’on branche des piles les unes après les autres, c’est-à-dire en série, leurs tensions s’additionnent.
+
+64
+00:04:23.016 --> 00:04:26.045
+Deux piles de 1,5 volt chacune donnent ensemble 3 volts.
+
+65
+00:04:26.045 --> 00:04:31.724
+C’est pourquoi beaucoup de lampes de poche et de télécommandes contiennent deux piles ou plus à la suite.
+
+66
+00:04:31.724 --> 00:04:37.728
+Il faut bien les placer dans le bon sens : la borne plus d’une pile doit toucher la borne moins de la suivante.
+
+67
+00:04:39.028 --> 00:04:41.371
+Une petite question pour finir.
+
+68
+00:04:41.371 --> 00:04:48.628
+Quel symbole et quelle unité correspondent à l’intensité, et avec quel appareil la mesure-t-on ?
+
+69
+00:04:48.628 --> 00:04:55.507
+Mets la vidéo en pause. … La solution : l’intensité a le symbole I et se mesure en ampères.
+
+70
+00:04:55.507 --> 00:05:00.571
+On la mesure avec un ampèremètre, branché en série dans le circuit.
+
+71
+00:05:01.871 --> 00:05:05.111
+En résumé : la tension U en volts fait circuler le courant.
+
+72
+00:05:05.111 --> 00:05:09.340
+L’intensité I en ampères indique la quantité de charge qui passe par seconde.
+
+73
+00:05:09.340 --> 00:05:13.513
+La résistance R en ohms indique à quel point un composant freine le courant.
+
+74
+00:05:13.513 --> 00:05:16.643
+La tension se mesure en dérivation, l’intensité en série.
+
+75
+00:05:16.643 --> 00:05:21.585
+Dans la dernière leçon, tu apprends comment ces trois grandeurs sont liées : la loi d’Ohm.
+
+76
+00:05:22.885 --> 00:05:23.686
+L’essentiel :
+
+77
+00:05:23.686 --> 00:05:25.041
+Tension U en volts (V)
+
+78
+00:05:25.041 --> 00:05:26.643
+Intensité I en ampères (A)
+
+79
+00:05:26.643 --> 00:05:28.121
+Résistance R en ohms (Ω)
+
+80
+00:05:29.421 --> 00:05:31.871
 À toi de jouer : teste-toi avec le mini-quiz.
 
