@@ -73,6 +73,7 @@ function normalize(s, kursId) {
   s = s.replace(/\b(I|II|III|IV|V|VI|VII|VIII)\. Hauptgruppe/g, (m, r) => ORD[ROM[r]] + ' Hauptgruppe');
   s = s.replace(new RegExp(`\\b(Der|der) (\\d{1,2})\\. (${MONATE})`, 'g'), (m, a, d, mo) => `${a} ${ordinal(+d)} ${mo}`);
   s = s.replace(new RegExp(`\\b(\\d{1,2})\\. (${MONATE})`, 'g'), (m, d, mo) => `${ordinal(+d)}n ${mo}`);
+  s = s.replace(/\b(\d{1,2})\. Jahrhundert/g, (m, d) => `${ordinal(+d)}n Jahrhundert`);
   if (kursId !== 'binaer') s = s.replace(/\b(1[1-9]\d\d)\b/g, (m, y) => jahr(+y));
   s = s.replace(/(\d+)⁸/g, '$1 hoch 8');
   s = s.replace(/√\(([^)]*)\)/g, 'die Wurzel aus $1').replace(/√(\d+)/g, 'die Wurzel aus $1');
