@@ -803,6 +803,54 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Kompakte Darstellung: weniger Leerraum, mehr auf einen Blick ===== */
+.content { padding: 22px 28px 36px; }
+.inner { max-width: 1000px; }
+.card { padding: 16px; margin-bottom: 12px; }
+.grid { gap: 12px; margin-bottom: 12px; }
+.page-head { margin-bottom: 14px; }
+h1 { font-size: 1.6rem; }
+.sub { margin-top: 2px; font-size: .92rem; }
+h2 { margin-bottom: 10px; }
+.card-head { margin-bottom: 10px; }
+.hero { padding: 18px 22px; margin-bottom: 12px; }
+.hero p { margin-top: 2px; }
+.stat { gap: 10px; }
+.stat-icon { width: 36px; height: 36px; border-radius: 9px; }
+.stat-icon svg { width: 19px; height: 19px; }
+.stat-num { font-size: 1.4rem; }
+.card.stat { padding: 12px 14px; }
+/* Leere Listen: Symbol und Text in einer Zeile statt großer Fläche */
+.empty { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; padding: 10px 8px; font-size: .92rem; }
+.empty .stat-icon { margin: 0; width: 30px; height: 30px; flex: none; }
+.empty .stat-icon svg { width: 16px; height: 16px; }
+.card.empty { flex-direction: column; text-align: center; padding: 22px 16px; }
+.list li { padding-top: 9px; padding-bottom: 9px; }
+.side { padding: 16px 12px; gap: 14px; }
+.tab { padding: 8px 12px; min-height: 40px; }
+.pet-card { gap: 4px 16px; }
+.pet-mood { margin-top: 6px; }
+.pet-actions { margin-top: 6px; }
+@media (max-width: 860px) {
+  .side { padding: 10px 12px; gap: 8px; }
+  .tab { padding: 6px 2px; gap: 2px; }
+  .content { padding: 14px 12px 32px; }
+  h1 { font-size: 1.4rem; }
+  .hero { padding: 16px 18px; }
+  .hero h1 { font-size: 1.35rem; }
+  /* Kennzahlen: Symbol links neben der Zahl, zwei pro Zeile */
+  .card.stat { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
+  .cols-4 { gap: 8px; }
+  .stat-label { font-size: .8rem; line-height: 1.25; }
+}
+@media (max-width: 520px) {
+  /* Maskottchen: klein neben dem Text statt groß darüber */
+  .pet-card { grid-template-columns: 72px 1fr; text-align: left; }
+  .pet-card .pet-pic svg { width: 72px; height: 72px; }
+  .pet-actions { justify-content: flex-start; }
+  .hero { gap: 12px; }
+}
 </style>
 </head>
 <body>
