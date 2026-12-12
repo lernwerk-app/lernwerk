@@ -5,34 +5,210 @@ WEBVTT
 Das Binärsystem – Lektion 2: Von binär nach dezimal
 
 2
-00:00:05.827 --> 00:00:19.550
-Im Dezimalsystem ist jede Stelle zehnmal so viel wert wie die Stelle rechts davon: 1, 10, 100 … Im Binärsystem ist jede Stelle doppelt so viel wert: 1, 2, 4, 8, 16 …
+00:00:05.827 --> 00:00:09.849
+Wenn du eine Binärzahl wie 1011 siehst, welche Zahl steckt dahinter?
 
 3
-00:00:20.850 --> 00:00:25.784
-Man liest die Stellen von rechts nach links und addiert die Stellenwerte, an denen eine 1 steht.
+00:00:09.849 --> 00:00:13.990
+In dieser Lektion lernst du, Binärzahlen in Dezimalzahlen umzurechnen.
 
 4
-00:00:27.084 --> 00:00:34.480
-Beispiel: 1011 im Binärsystem ist 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+00:00:13.990 --> 00:00:19.077
+Dafür schauen wir uns zuerst genau an, wie unser gewohntes Dezimalsystem funktioniert.
 
 5
-00:00:35.780 --> 00:00:38.969
-Das Wichtigste in Kürze:
+00:00:19.077 --> 00:00:24.519
+Denn das Binärsystem funktioniert nach genau demselben Prinzip, nur mit der Zahl 2 statt 10.
 
 6
-00:00:38.969 --> 00:00:44.417
-Stellenwerte: 1, 2, 4, 8, 16, 32, 64, 128
+00:00:25.819 --> 00:00:32.451
+Nimm die Zahl 345. Die 5 steht für 5 Einer, die 4 für 4 Zehner und die 3 für 3 Hunderter.
 
 7
-00:00:44.417 --> 00:00:47.872
-Werte mit einer 1 addieren
+00:00:32.451 --> 00:00:42.362
+Also ist 345 gleich 3 mal 100 plus 4 mal 10 plus 5 mal 1. Wie viel eine Ziffer wert ist, hängt davon ab, an welcher Stelle sie steht.
 
 8
-00:00:47.872 --> 00:00:49.201
-1011₂ = 11
+00:00:42.362 --> 00:00:45.939
+Man spricht deshalb von einem Stellenwertsystem.
 
 9
-00:00:50.501 --> 00:00:52.950
+00:00:47.239 --> 00:01:08.168
+Im Dezimalsystem ist jede Stelle zehnmal so viel wert wie die Stelle rechts davon: 1, 10, 100 … Im Binärsystem ist jede Stelle doppelt so viel wert: 1, 2, 4, 8, 16 …
+
+10
+00:01:09.468 --> 00:01:13.911
+Die Stellenwerte im Binärsystem sind die Zweierpotenzen.
+
+11
+00:01:13.911 --> 00:01:19.385
+Ganz rechts steht der Einer, dann kommen 2, 4, 8, 16, 32, 64 und 128.
+
+12
+00:01:19.385 --> 00:01:23.035
+Jeder Wert ist doppelt so groß wie der vorige.
+
+13
+00:01:23.035 --> 00:01:32.001
+Mit Hochzahlen geschrieben: 2 hoch 0 ist 1, 2 hoch 1 ist 2, 2 hoch 2 ist 4 und so weiter bis 2 hoch 7 gleich 128.
+
+14
+00:01:32.001 --> 00:01:35.254
+Diese Reihe solltest du auswendig kennen.
+
+15
+00:01:36.554 --> 00:01:41.488
+Man liest die Stellen von rechts nach links und addiert die Stellenwerte, an denen eine 1 steht.
+
+16
+00:01:42.788 --> 00:01:45.902
+Am sichersten gehst du mit einer kleinen Tabelle vor.
+
+17
+00:01:45.902 --> 00:01:50.427
+Schreib die Stellenwerte von rechts nach links auf: 1, 2, 4, 8 und so weiter.
+
+18
+00:01:50.427 --> 00:01:55.834
+Darunter schreibst du die Binärzahl, und zwar so, dass ihre letzte Ziffer unter der 1 steht.
+
+19
+00:01:55.834 --> 00:01:59.418
+Dann addierst du alle Stellenwerte, unter denen eine 1 steht.
+
+20
+00:01:59.418 --> 00:02:01.886
+Die Nullen kannst du einfach überspringen.
+
+21
+00:02:03.186 --> 00:02:10.582
+Beispiel: 1011 im Binärsystem ist 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+
+22
+00:02:11.882 --> 00:02:14.769
+Noch ein Beispiel: die Binärzahl 11010.
+
+23
+00:02:14.769 --> 00:02:31.201
+Sie hat fünf Stellen, die Stellenwerte sind also von links nach rechts 16, 8, 4, 2 und 1. Eine 1 steht bei 16, bei 8 und bei 2. Also rechnen wir 16 plus 8 plus 2, und das ergibt 26. Die Nullen bei 4 und bei 1 zählen nicht.
+
+24
+00:02:32.501 --> 00:02:50.251
+Jetzt ein ganzes Byte. Sind alle acht Bits eine 1, also 11111111, dann addiert man alle Stellenwerte: 128 plus 64 plus 32 plus 16 plus 8 plus 4 plus 2 plus 1. Das ergibt 255, die größte Zahl, die in ein Byte passt.
+
+25
+00:02:50.251 --> 00:02:54.896
+Steht nur ganz links eine 1, also 10000000, ist das 128.
+
+26
+00:02:56.196 --> 00:03:13.023
+Nullen am Anfang ändern den Wert nicht, genau wie im Dezimalsystem 007 dasselbe ist wie 7. Die Binärzahl 00001011 ist also dasselbe wie 1011, nämlich 11. Trotzdem schreibt man ein Byte oft mit allen acht Stellen, damit man sieht, dass es acht Bits sind.
+
+27
+00:03:13.023 --> 00:03:17.013
+Beim Umrechnen kannst du die Nullen vorne einfach weglassen.
+
+28
+00:03:18.313 --> 00:03:22.517
+Du hast sicher bemerkt, dass Binärzahlen viel länger sind als Dezimalzahlen.
+
+29
+00:03:22.517 --> 00:03:26.610
+Die Zahl 100 braucht im Dezimalsystem drei Stellen, im Binärsystem sieben.
+
+30
+00:03:26.610 --> 00:03:29.099
+Für 1000 braucht man schon zehn Binärstellen.
+
+31
+00:03:29.099 --> 00:03:32.142
+Das ist der Preis dafür, dass man nur zwei Ziffern hat.
+
+32
+00:03:32.142 --> 00:03:38.503
+Für Menschen ist das unpraktisch, für Computer aber kein Problem, denn sie verarbeiten Milliarden Bits pro Sekunde.
+
+33
+00:03:39.803 --> 00:03:46.933
+Zwei nützliche Tricks. Erstens: An der letzten Ziffer erkennst du sofort, ob die Zahl gerade oder ungerade ist.
+
+34
+00:03:46.933 --> 00:03:51.237
+Endet sie auf 1, ist sie ungerade, endet sie auf 0, ist sie gerade.
+
+35
+00:03:51.237 --> 00:03:53.999
+Denn alle anderen Stellenwerte sind gerade.
+
+36
+00:03:53.999 --> 00:03:58.046
+Zweitens: Hängt man hinten eine 0 an, verdoppelt sich die Zahl.
+
+37
+00:03:58.046 --> 00:04:01.066
+Im Dezimalsystem verzehnfacht sie sich dadurch.
+
+38
+00:04:01.066 --> 00:04:03.185
+Aus 11, also 3, wird 110, also 6.
+
+39
+00:04:04.485 --> 00:04:09.909
+Ein typischer Fehler ist, die Stellenwerte von links statt von rechts zu verteilen.
+
+40
+00:04:09.909 --> 00:04:15.856
+Wer bei 1011 links mit 1 anfängt, rechnet 1 plus 4 plus 8 und kommt auf 13. Das ist falsch.
+
+41
+00:04:15.856 --> 00:04:18.078
+Der Einer steht immer ganz rechts.
+
+42
+00:04:18.078 --> 00:04:24.547
+Richtig ist 8 plus 2 plus 1, also 11. Schreib dir im Zweifel die Tabelle mit den Stellenwerten auf.
+
+43
+00:04:25.847 --> 00:04:34.654
+Jetzt du. Rechne die Binärzahlen 10101 und 1100100 in Dezimalzahlen um.
+
+44
+00:04:34.654 --> 00:04:57.352
+Halte das Video an. … Die Lösung: 10101 hat Einsen bei 16, 4 und 1, das ergibt 21. Die zweite Zahl hat sieben Stellen, mit Einsen bei 64, 32 und 4. 64 plus 32 plus 4 ergibt genau 100.
+
+45
+00:04:58.652 --> 00:05:05.086
+Zusammengefasst: Im Binärsystem ist jede Stelle doppelt so viel wert wie die rechts daneben.
+
+46
+00:05:05.086 --> 00:05:08.793
+Die Stellenwerte sind 1, 2, 4, 8, 16, 32, 64 und 128.
+
+47
+00:05:08.793 --> 00:05:16.905
+Um eine Binärzahl umzurechnen, addierst du die Stellenwerte, an denen eine 1 steht, und beginnst dabei immer rechts.
+
+48
+00:05:16.905 --> 00:05:22.290
+In der letzten Lektion lernst du den umgekehrten Weg: von dezimal nach binär.
+
+49
+00:05:23.590 --> 00:05:26.779
+Das Wichtigste in Kürze:
+
+50
+00:05:26.779 --> 00:05:32.227
+Stellenwerte: 1, 2, 4, 8, 16, 32, 64, 128
+
+51
+00:05:32.227 --> 00:05:35.682
+Werte mit einer 1 addieren
+
+52
+00:05:35.682 --> 00:05:37.011
+1011₂ = 11
+
+53
+00:05:38.311 --> 00:05:40.761
 Jetzt bist du dran: Teste dich im Mini-Test.
 

@@ -5,38 +5,214 @@ WEBVTT
 Das Binärsystem – Lektion 1: Zahlen mit zwei Ziffern
 
 2
-00:00:05.676 --> 00:00:10.546
-Computer speichern alles mit nur zwei Zuständen, zum Beispiel Strom an oder aus.
+00:00:05.676 --> 00:00:13.839
+Ob Textnachricht, Foto, Lieblingslied oder Video: In einem Computer oder Handy ist alles nur als eine lange Folge von Nullen und Einsen gespeichert.
 
 3
-00:00:10.546 --> 00:00:12.189
-Man schreibt dafür 1 und 0.
+00:00:13.839 --> 00:00:16.432
+In diesem Kurs lernst du, wie das funktioniert.
 
 4
-00:00:13.489 --> 00:00:17.448
-Eine einzelne 0 oder 1 heißt Bit. 8 Bit ergeben ein Byte.
+00:00:16.432 --> 00:00:22.058
+Wir beginnen mit den Grundlagen: warum Computer nur zwei Ziffern benutzen und was Bits und Bytes sind.
 
 5
-00:00:18.748 --> 00:00:28.222
-Mit einem Byte kann man 2⁸ = 256 verschiedene Werte darstellen, zum Beispiel die Zahlen von 0 bis 255.
+00:00:23.358 --> 00:00:28.227
+Computer speichern alles mit nur zwei Zuständen, zum Beispiel Strom an oder aus.
 
 6
-00:00:29.522 --> 00:00:32.344
-Das Wichtigste in Kürze:
+00:00:28.227 --> 00:00:29.871
+Man schreibt dafür 1 und 0.
 
 7
-00:00:32.344 --> 00:00:34.578
-Bit = eine 0 oder 1
+00:00:31.171 --> 00:00:36.959
+Warum nur zwei Zustände? In einem Computerchip arbeiten Milliarden winziger Schalter, die Transistoren.
 
 8
-00:00:34.578 --> 00:00:36.224
-8 Bit = 1 Byte
+00:00:36.959 --> 00:00:38.926
+Ein Schalter kennt nur an oder aus.
 
 9
-00:00:36.224 --> 00:00:39.634
-1 Byte: 256 Werte (0 bis 255)
+00:00:38.926 --> 00:00:44.715
+Zwei Zustände lassen sich sehr zuverlässig unterscheiden, auch wenn die Spannung ein bisschen schwankt.
 
 10
-00:00:40.934 --> 00:00:43.384
+00:00:44.715 --> 00:00:47.693
+Zehn verschiedene Stufen wären viel fehleranfälliger.
+
+11
+00:00:47.693 --> 00:00:54.437
+Auch andere Speicher nutzen zwei Zustände, zum Beispiel magnetisiert oder nicht, oder winzige Vertiefungen auf einer CD.
+
+12
+00:00:55.737 --> 00:00:58.474
+Das Binärsystem ist viel älter als der Computer.
+
+13
+00:00:58.474 --> 00:01:04.859
+Der deutsche Gelehrte Gottfried Wilhelm Leibniz beschrieb es ausführlich in einer Abhandlung, die 1703 erschien.
+
+14
+00:01:04.859 --> 00:01:09.534
+Er war fasziniert davon, dass man mit nur zwei Zeichen alle Zahlen schreiben kann.
+
+15
+00:01:09.534 --> 00:01:15.521
+Erst mehr als zweihundert Jahre später wurde seine Idee zur Grundlage der elektronischen Rechenmaschinen.
+
+16
+00:01:16.821 --> 00:01:20.780
+Eine einzelne 0 oder 1 heißt Bit. 8 Bit ergeben ein Byte.
+
+17
+00:01:22.080 --> 00:01:27.355
+Das Wort Bit ist eine Abkürzung aus dem Englischen: binary digit, auf Deutsch Binärziffer.
+
+18
+00:01:27.355 --> 00:01:29.993
+Ein Bit ist die kleinste Informationseinheit.
+
+19
+00:01:29.993 --> 00:01:35.210
+Man kann es sich als Antwort auf eine einzige Ja-Nein-Frage vorstellen: Ist das Licht an?
+
+20
+00:01:35.210 --> 00:01:42.595
+Ja oder nein, 1 oder 0. Für mehr Information braucht man mehr Bits, zum Beispiel für die Frage, welcher Buchstabe gemeint ist.
+
+21
+00:01:43.895 --> 00:01:46.172
+Wie zählt man mit nur zwei Ziffern?
+
+22
+00:01:46.172 --> 00:01:56.843
+Man beginnt wie gewohnt mit 0 und 1. Dann sind die Ziffern schon aufgebraucht, und man braucht eine neue Stelle, genau wie im Dezimalsystem nach der 9 die 10 kommt.
+
+23
+00:01:56.843 --> 00:02:00.877
+Binär geht es also so: 0, 1, 10, 11, 100, 101, 110, 111, 1000.
+
+24
+00:02:00.877 --> 00:02:02.959
+Das sind die Zahlen von 0 bis 8.
+
+25
+00:02:04.259 --> 00:02:10.114
+Wie viele verschiedene Werte kann man mit einer bestimmten Anzahl von Bits darstellen?
+
+26
+00:02:10.114 --> 00:02:25.772
+Mit einem Bit sind es 2, nämlich 0 und 1. Mit zwei Bits sind es 4: 00, 01, 10 und 11. Mit drei Bits sind es 8. Jedes zusätzliche Bit verdoppelt die Anzahl, denn zu jeder bisherigen Kombination kann vorne eine 0 oder eine 1 stehen.
+
+27
+00:02:27.072 --> 00:02:36.546
+Mit einem Byte kann man 2⁸ = 256 verschiedene Werte darstellen, zum Beispiel die Zahlen von 0 bis 255.
+
+28
+00:02:37.846 --> 00:02:43.439
+Vielleicht wunderst du dich: 256 Werte, aber die größte Zahl ist 255?
+
+29
+00:02:43.439 --> 00:02:46.682
+Das liegt daran, dass die Null mitzählt.
+
+30
+00:02:46.682 --> 00:02:49.843
+Von 0 bis 255 sind es genau 256 Zahlen.
+
+31
+00:02:49.843 --> 00:03:00.868
+Ein ähnliches Beispiel kennst du vom Dezimalsystem: Mit zwei Ziffern kann man 100 verschiedene Zahlen schreiben, aber die größte ist 99.
+
+32
+00:03:02.168 --> 00:03:05.493
+Für große Datenmengen gibt es größere Einheiten.
+
+33
+00:03:05.493 --> 00:03:12.212
+Ein Kilobyte sind 1000 Byte, ein Megabyte sind 1000 Kilobyte und ein Gigabyte sind 1000 Megabyte.
+
+34
+00:03:12.212 --> 00:03:20.317
+Eine Seite reiner Text braucht nur wenige Kilobyte, ein Handyfoto einige Megabyte und ein Spielfilm mehrere Gigabyte.
+
+35
+00:03:20.317 --> 00:03:26.135
+Oft wird ein Kilobyte auch mit 1024 Byte gerechnet, weil 1024 eine Potenz von 2 ist.
+
+36
+00:03:26.135 --> 00:03:28.836
+Genau genommen heißt das dann Kibibyte.
+
+37
+00:03:30.136 --> 00:03:37.444
+Achtung bei der Internetgeschwindigkeit: Sie wird meist in Megabit pro Sekunde angegeben, Dateigrößen dagegen in Megabyte.
+
+38
+00:03:37.444 --> 00:03:40.378
+Weil ein Byte 8 Bit hat, muss man durch 8 teilen.
+
+39
+00:03:40.378 --> 00:03:46.548
+Ein Anschluss mit 100 Megabit pro Sekunde lädt also höchstens 12 Komma 5 Megabyte pro Sekunde herunter.
+
+40
+00:03:46.548 --> 00:03:51.998
+Am Zeichen erkennt man den Unterschied: ein kleines b steht für Bit, ein großes B für Byte.
+
+41
+00:03:53.298 --> 00:04:01.780
+Zwei typische Fehler. Erstens: zu glauben, ein Byte habe 10 Bit, weil wir an das Zehnersystem gewöhnt sind.
+
+42
+00:04:01.780 --> 00:04:07.725
+Ein Byte hat 8 Bit. Zweitens: zu sagen, mit 8 Bit könne man bis 256 zählen.
+
+43
+00:04:07.725 --> 00:04:14.463
+Es sind 256 verschiedene Werte, aber weil die Null mitzählt, ist die größte Zahl 255.
+
+44
+00:04:15.763 --> 00:04:25.111
+Jetzt bist du dran. Wie viele verschiedene Werte kann man mit 4 Bit darstellen, und welche ist die größte Zahl?
+
+45
+00:04:25.111 --> 00:04:31.007
+Halte das Video an. … Die Lösung: 2 mal 2 mal 2 mal 2 ergibt 16 Werte.
+
+46
+00:04:31.007 --> 00:04:38.502
+Weil die Null mitzählt, reichen sie von 0 bis 15. Binär geschrieben ist 15 die Zahl 1111.
+
+47
+00:04:39.802 --> 00:04:49.070
+Zusammengefasst: Computer speichern alles mit zwei Zuständen, geschrieben als 0 und 1. Eine einzelne Stelle heißt Bit, 8 Bit sind ein Byte.
+
+48
+00:04:49.070 --> 00:04:55.670
+Jedes Bit verdoppelt die Anzahl der möglichen Werte, deshalb hat ein Byte 256 Werte, von 0 bis 255.
+
+49
+00:04:55.670 --> 00:05:02.070
+In der nächsten Lektion lernst du, wie man eine Binärzahl in eine normale Dezimalzahl umrechnet.
+
+50
+00:05:03.370 --> 00:05:06.192
+Das Wichtigste in Kürze:
+
+51
+00:05:06.192 --> 00:05:08.426
+Bit = eine 0 oder 1
+
+52
+00:05:08.426 --> 00:05:10.073
+8 Bit = 1 Byte
+
+53
+00:05:10.073 --> 00:05:13.483
+1 Byte: 256 Werte (0 bis 255)
+
+54
+00:05:14.783 --> 00:05:17.232
 Jetzt bist du dran: Teste dich im Mini-Test.
 

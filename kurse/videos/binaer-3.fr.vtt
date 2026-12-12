@@ -5,38 +5,246 @@ WEBVTT
 Le système binaire – Leçon 3: Du décimal au binaire
 
 2
-00:00:05.734 --> 00:00:09.609
-On divise le nombre par 2 encore et encore en notant chaque reste.
+00:00:05.734 --> 00:00:09.990
+Maintenant, on inverse : comment écrire un nombre ordinaire comme 13 en binaire ?
 
 3
-00:00:09.609 --> 00:00:12.955
-Lus de bas en haut, les restes donnent le nombre binaire.
+00:00:09.990 --> 00:00:15.350
+Dans cette leçon, tu apprends deux méthodes : la division par 2 et la méthode des valeurs de position.
 
 4
-00:00:14.255 --> 00:00:30.916
-Exemple 13 : 13 : 2 = 6 reste 1, 6 : 2 = 3 reste 0, 3 : 2 = 1 reste 1, 1 : 2 = 0 reste 1. Lu de bas en haut : 1101.
+00:00:15.350 --> 00:00:20.920
+Tu découvres aussi comment les ordinateurs enregistrent les lettres et les couleurs sous forme de nombres.
 
 5
-00:00:32.216 --> 00:00:44.069
-Vérification : 8 + 4 + 0 + 1 = 13. Les lettres sont aussi enregistrées comme des nombres : en ASCII, le A majuscule vaut 65, en binaire 01000001.
+00:00:22.220 --> 00:00:26.095
+On divise le nombre par 2 encore et encore en notant chaque reste.
 
 6
-00:00:45.369 --> 00:00:46.649
-L’essentiel :
+00:00:26.095 --> 00:00:29.441
+Lus de bas en haut, les restes donnent le nombre binaire.
 
 7
-00:00:46.649 --> 00:00:49.502
-Diviser par 2, noter le reste
+00:00:30.741 --> 00:00:32.706
+Pourquoi cette méthode fonctionne-t-elle ?
 
 8
-00:00:49.502 --> 00:00:52.454
-Lire les restes de bas en haut
+00:00:32.706 --> 00:00:37.570
+Tu sais depuis la dernière leçon que le dernier chiffre binaire indique si un nombre est pair ou impair.
 
 9
-00:00:52.454 --> 00:00:53.438
-13 = 1101₂
+00:00:37.570 --> 00:00:45.755
+C’est exactement ce que révèle le reste de la division par 2. En continuant à diviser, on avance pour ainsi dire d’une position vers la gauche et on trouve le chiffre suivant.
 
 10
-00:00:54.738 --> 00:00:57.188
+00:00:45.755 --> 00:00:48.702
+C’est pourquoi on obtient les chiffres de la fin vers le début.
+
+11
+00:00:50.002 --> 00:01:06.662
+Exemple 13 : 13 : 2 = 6 reste 1, 6 : 2 = 3 reste 0, 3 : 2 = 1 reste 1, 1 : 2 = 0 reste 1. Lu de bas en haut : 1101.
+
+12
+00:01:07.962 --> 00:01:27.641
+Un autre exemple avec le nombre 25. 25 divisé par 2 égale 12, reste 1. 12 divisé par 2 égale 6, reste 0. 6 divisé par 2 égale 3, reste 0. 3 divisé par 2 égale 1, reste 1. Et 1 divisé par 2 égale 0, reste 1. Lu de bas en haut, cela donne 11001.
+
+13
+00:01:27.641 --> 00:01:30.961
+Vérification : 16 plus 8 plus 1 égale 25.
+
+14
+00:01:32.261 --> 00:01:35.134
+Il existe aussi une deuxième méthode.
+
+15
+00:01:35.134 --> 00:01:42.044
+On cherche la plus grande valeur de position qui tient dans le nombre et on la soustrait.
+
+16
+00:01:42.044 --> 00:02:00.834
+Exemple 45 : la plus grande valeur qui convient est 32, il reste 13. Puis 8 convient, il reste 5. Puis 4, il reste 1. Et enfin 1. Donc 45 égale 32 plus 8 plus 4 plus 1. Ces valeurs reçoivent un 1, et 16 et 2 reçoivent un 0. Cela donne 101101.
+
+17
+00:02:02.134 --> 00:02:07.608
+Une jolie observation : les puissances de deux sont très simples en binaire.
+
+18
+00:02:07.608 --> 00:02:12.218
+2 s’écrit 10, 4 s’écrit 100, 8 s’écrit 1000 et 16 s’écrit 10000.
+
+19
+00:02:12.218 --> 00:02:18.916
+C’est toujours un 1 suivi uniquement de zéros, comme 10, 100 et 1000 dans le système décimal.
+
+20
+00:02:18.916 --> 00:02:27.200
+C’est pourquoi 64, 128 ou 1024 sont des nombres si ronds pour les ordinateurs, même s’ils nous paraissent bizarres.
+
+21
+00:02:28.500 --> 00:02:32.193
+Que se passe-t-il si, dans un octet, on ajoute 1 à 255 ?
+
+22
+00:02:32.193 --> 00:02:37.864
+Les huit bits valent déjà 1, et le résultat 256 aurait besoin d’une neuvième position.
+
+23
+00:02:37.864 --> 00:02:41.887
+Or l’octet n’en a pas. C’est ce qu’on appelle un dépassement.
+
+24
+00:02:41.887 --> 00:02:47.295
+Selon le programme, le compteur repart alors de 0 ou un message d’erreur apparaît.
+
+25
+00:02:47.295 --> 00:02:52.637
+C’est pourquoi les programmeurs doivent prévoir assez de bits pour leurs nombres.
+
+26
+00:02:53.937 --> 00:03:05.791
+Vérification : 8 + 4 + 0 + 1 = 13. Les lettres sont aussi enregistrées comme des nombres : en ASCII, le A majuscule vaut 65, en binaire 01000001.
+
+27
+00:03:07.091 --> 00:03:09.196
+Le code ASCII date des années 1960.
+
+28
+00:03:09.196 --> 00:03:14.310
+Il attribue un nombre à chaque lettre, chaque chiffre et chaque signe de ponctuation.
+
+29
+00:03:14.310 --> 00:03:17.981
+Le A majuscule vaut 65, le B majuscule 66, et ainsi de suite.
+
+30
+00:03:17.981 --> 00:03:26.404
+Les minuscules se trouvent exactement 32 places plus loin : le a minuscule vaut 97. L’ASCII ne connaît cependant pas les lettres accentuées.
+
+31
+00:03:26.404 --> 00:03:32.841
+C’est pourquoi on utilise aujourd’hui Unicode, qui couvre toutes les écritures du monde et même les émojis.
+
+32
+00:03:34.141 --> 00:03:38.620
+Les couleurs aussi sont enregistrées sous forme de nombres.
+
+33
+00:03:38.620 --> 00:03:44.464
+Un pixel de l’écran mélange sa couleur à partir du rouge, du vert et du bleu.
+
+34
+00:03:44.464 --> 00:03:51.143
+Pour chacune des trois couleurs, il y a en général un octet, donc une valeur de 0 à 255.
+
+35
+00:03:51.143 --> 00:03:55.469
+Le rouge pur, c’est 255 de rouge, 0 de vert et 0 de bleu.
+
+36
+00:03:55.469 --> 00:04:02.528
+Au total, cela donne 256 fois 256 fois 256, soit environ 16,7 millions de couleurs possibles.
+
+37
+00:04:03.828 --> 00:04:06.846
+Les longs nombres binaires sont difficiles à lire.
+
+38
+00:04:06.846 --> 00:04:11.978
+C’est pourquoi les programmeurs regroupent souvent les bits par 4 en un seul chiffre.
+
+39
+00:04:11.978 --> 00:04:16.506
+Comme 4 bits ont 16 valeurs, il faut 16 chiffres : de 0 à 9, puis de A à F.
+
+40
+00:04:16.506 --> 00:04:18.257
+C’est le système hexadécimal.
+
+41
+00:04:18.257 --> 00:04:20.792
+Un octet s’écrit ainsi avec deux chiffres.
+
+42
+00:04:20.792 --> 00:04:23.449
+Le rouge pur, par exemple, s’écrit FF 00 00.
+
+43
+00:04:24.749 --> 00:04:31.251
+L’erreur la plus fréquente avec la division par 2 est de lire les restes dans le mauvais sens.
+
+44
+00:04:31.251 --> 00:04:37.407
+Pour 13, on obtient les restes 1, 0, 1, 1. Si on les lit de haut en bas, on obtient 1011.
+
+45
+00:04:37.407 --> 00:04:41.695
+Mais cela vaut 11, pas 13. Il faut lire de bas en haut : 1101.
+
+46
+00:04:41.695 --> 00:04:46.053
+Fais donc toujours la vérification à la fin en reconvertissant.
+
+47
+00:04:47.353 --> 00:04:49.734
+Pour finir, deux exercices.
+
+48
+00:04:49.734 --> 00:04:52.996
+Écris les nombres 6 et 20 en binaire.
+
+49
+00:04:52.996 --> 00:04:58.904
+Mets la vidéo en pause. … La solution : 6 égale 4 plus 2, donc 110.
+
+50
+00:04:58.904 --> 00:05:16.893
+Pour 20 : 20 divisé par 2 égale 10, reste 0. 10 divisé par 2 égale 5, reste 0. 5 divisé par 2 égale 2, reste 1. 2 divisé par 2 égale 1, reste 0. 1 divisé par 2 égale 0, reste 1. Lu de bas en haut : 10100.
+
+51
+00:05:16.893 --> 00:05:19.891
+Vérification : 16 plus 4 égale 20.
+
+52
+00:05:21.191 --> 00:05:23.204
+C’était le cours sur le système binaire.
+
+53
+00:05:23.204 --> 00:05:28.234
+Pour convertir un nombre décimal, on le divise sans cesse par 2 et on lit les restes de bas en haut.
+
+54
+00:05:28.234 --> 00:05:30.297
+Ou on le décompose en puissances de deux.
+
+55
+00:05:30.297 --> 00:05:32.259
+Fais toujours la vérification à la fin.
+
+56
+00:05:32.259 --> 00:05:36.586
+C’est ainsi que les ordinateurs enregistrent les nombres, les lettres et les couleurs.
+
+57
+00:05:36.586 --> 00:05:39.001
+Bonne chance pour le mini-quiz et le test final.
+
+58
+00:05:40.301 --> 00:05:41.580
+L’essentiel :
+
+59
+00:05:41.580 --> 00:05:44.434
+Diviser par 2, noter le reste
+
+60
+00:05:44.434 --> 00:05:47.386
+Lire les restes de bas en haut
+
+61
+00:05:47.386 --> 00:05:48.370
+13 = 1101₂
+
+62
+00:05:49.670 --> 00:05:52.119
 À toi de jouer : teste-toi avec le mini-quiz.
 

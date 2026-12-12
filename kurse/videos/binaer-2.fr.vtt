@@ -5,34 +5,210 @@ WEBVTT
 Le système binaire – Leçon 2: Du binaire au décimal
 
 2
-00:00:05.827 --> 00:00:19.550
-Dans le système décimal, chaque position vaut dix fois celle de droite : 1, 10, 100 … Dans le système binaire, chaque position vaut le double : 1, 2, 4, 8, 16 …
+00:00:05.827 --> 00:00:09.721
+Quand tu vois un nombre binaire comme 1011, quel nombre se cache derrière ?
 
 3
-00:00:20.850 --> 00:00:25.784
-On lit les positions de droite à gauche et on additionne les valeurs des positions où se trouve un 1.
+00:00:09.721 --> 00:00:14.031
+Dans cette leçon, tu apprends à convertir des nombres binaires en nombres décimaux.
 
 4
-00:00:27.084 --> 00:00:34.480
-Exemple : 1011 en binaire vaut 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+00:00:14.031 --> 00:00:18.807
+Pour cela, nous regardons d’abord de près comment fonctionne notre système décimal habituel.
 
 5
-00:00:35.780 --> 00:00:37.337
-L’essentiel :
+00:00:18.807 --> 00:00:24.519
+Car le système binaire fonctionne exactement selon le même principe, seulement avec le nombre 2 au lieu de 10.
 
 6
-00:00:37.337 --> 00:00:43.449
-Valeurs des positions : 1, 2, 4, 8, 16, 32, 64, 128
+00:00:25.819 --> 00:00:33.276
+Prends le nombre 345. Le 5 représente 5 unités, le 4 représente 4 dizaines et le 3 représente 3 centaines.
 
 7
-00:00:43.449 --> 00:00:48.002
-Additionner les valeurs où il y a un 1
+00:00:33.276 --> 00:00:41.507
+Donc 345 égale 3 fois 100 plus 4 fois 10 plus 5 fois 1. La valeur d’un chiffre dépend de la position où il se trouve.
 
 8
-00:00:48.002 --> 00:00:49.201
-1011₂ = 11
+00:00:41.507 --> 00:00:45.939
+C’est pourquoi on parle d’un système de numération de position.
 
 9
-00:00:50.501 --> 00:00:52.950
+00:00:47.239 --> 00:01:08.168
+Dans le système décimal, chaque position vaut dix fois celle de droite : 1, 10, 100 … Dans le système binaire, chaque position vaut le double : 1, 2, 4, 8, 16 …
+
+10
+00:01:09.468 --> 00:01:14.652
+Les valeurs des positions dans le système binaire sont les puissances de deux.
+
+11
+00:01:14.652 --> 00:01:19.902
+Tout à droite se trouvent les unités, puis viennent 2, 4, 8, 16, 32, 64 et 128.
+
+12
+00:01:19.902 --> 00:01:22.892
+Chaque valeur est le double de la précédente.
+
+13
+00:01:22.892 --> 00:01:32.462
+Avec des exposants : 2 puissance 0 égale 1, 2 puissance 1 égale 2, 2 puissance 2 égale 4, et ainsi de suite jusqu’à 2 puissance 7, qui vaut 128.
+
+14
+00:01:32.462 --> 00:01:35.254
+Tu devrais connaître cette suite par cœur.
+
+15
+00:01:36.554 --> 00:01:41.488
+On lit les positions de droite à gauche et on additionne les valeurs des positions où se trouve un 1.
+
+16
+00:01:42.788 --> 00:01:45.430
+Le plus sûr est d’utiliser un petit tableau.
+
+17
+00:01:45.430 --> 00:01:50.415
+Écris les valeurs des positions de droite à gauche : 1, 2, 4, 8, et ainsi de suite.
+
+18
+00:01:50.415 --> 00:02:01.886
+En dessous, écris le nombre binaire de façon que son dernier chiffre soit sous le 1. Puis additionne toutes les valeurs au-dessus desquelles il y a un 1. Tu peux simplement ignorer les zéros.
+
+19
+00:02:03.186 --> 00:02:10.582
+Exemple : 1011 en binaire vaut 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+
+20
+00:02:11.882 --> 00:02:15.215
+Encore un exemple : le nombre binaire 11010.
+
+21
+00:02:15.215 --> 00:02:31.201
+Il a cinq positions ; les valeurs, de gauche à droite, sont donc 16, 8, 4, 2 et 1. Il y a un 1 sur 16, sur 8 et sur 2. On calcule donc 16 plus 8 plus 2, ce qui donne 26. Les zéros sur 4 et sur 1 ne comptent pas.
+
+22
+00:02:32.501 --> 00:02:34.510
+Maintenant un octet entier.
+
+23
+00:02:34.510 --> 00:02:49.614
+Si les huit bits valent 1, c’est-à-dire 11111111, on additionne toutes les valeurs : 128 plus 64 plus 32 plus 16 plus 8 plus 4 plus 2 plus 1. Cela donne 255, le plus grand nombre qui tient dans un octet.
+
+24
+00:02:49.614 --> 00:02:54.896
+S’il n’y a qu’un 1 tout à gauche, c’est-à-dire 10000000, cela fait 128.
+
+25
+00:02:56.196 --> 00:03:02.640
+Les zéros au début ne changent pas la valeur, de même que 007 est identique à 7 dans le système décimal.
+
+26
+00:03:02.640 --> 00:03:12.738
+Le nombre binaire 00001011 est donc le même que 1011, c’est-à-dire 11. Pourtant, on écrit souvent un octet avec ses huit positions, pour montrer qu’il a huit bits.
+
+27
+00:03:12.738 --> 00:03:17.013
+Pour convertir, tu peux simplement laisser tomber les zéros du début.
+
+28
+00:03:18.313 --> 00:03:23.310
+Tu as sûrement remarqué que les nombres binaires sont beaucoup plus longs que les nombres décimaux.
+
+29
+00:03:23.310 --> 00:03:27.096
+Le nombre 100 a besoin de trois positions en décimal et de sept en binaire.
+
+30
+00:03:27.096 --> 00:03:28.660
+Pour 1000, il en faut déjà dix.
+
+31
+00:03:28.660 --> 00:03:31.336
+C’est le prix à payer pour n’avoir que deux chiffres.
+
+32
+00:03:31.336 --> 00:03:38.503
+Pour les humains, c’est peu pratique, mais pour les ordinateurs, ce n’est pas un problème, car ils traitent des milliards de bits par seconde.
+
+33
+00:03:39.803 --> 00:03:46.288
+Deux astuces utiles. D’abord : le dernier chiffre indique tout de suite si le nombre est pair ou impair.
+
+34
+00:03:46.288 --> 00:03:50.902
+S’il se termine par 1, il est impair ; s’il se termine par 0, il est pair.
+
+35
+00:03:50.902 --> 00:03:53.521
+Car toutes les autres valeurs sont paires.
+
+36
+00:03:53.521 --> 00:03:57.075
+Ensuite : si l’on ajoute un 0 à la fin, le nombre double.
+
+37
+00:03:57.075 --> 00:04:00.192
+Dans le système décimal, il est multiplié par dix.
+
+38
+00:04:00.192 --> 00:04:03.185
+11, c’est-à-dire 3, devient 110, c’est-à-dire 6.
+
+39
+00:04:04.485 --> 00:04:10.905
+Une erreur typique est de répartir les valeurs des positions à partir de la gauche au lieu de la droite.
+
+40
+00:04:10.905 --> 00:04:16.584
+Celui qui commence par 1 à gauche de 1011 calcule 1 plus 4 plus 8 et obtient 13. C’est faux.
+
+41
+00:04:16.584 --> 00:04:18.992
+Les unités sont toujours tout à droite.
+
+42
+00:04:18.992 --> 00:04:24.547
+Le bon calcul est 8 plus 2 plus 1, soit 11. En cas de doute, écris le tableau des valeurs.
+
+43
+00:04:25.847 --> 00:04:34.664
+À toi. Convertis les nombres binaires 10101 et 1100100 en nombres décimaux.
+
+44
+00:04:34.664 --> 00:04:57.352
+Mets la vidéo en pause. … La solution : 10101 a des 1 sur 16, 4 et 1, ce qui donne 21. Le deuxième nombre a sept positions, avec des 1 sur 64, 32 et 4. 64 plus 32 plus 4 donnent exactement 100.
+
+45
+00:04:58.652 --> 00:05:05.019
+En résumé : dans le système binaire, chaque position vaut le double de celle de droite.
+
+46
+00:05:05.019 --> 00:05:08.459
+Les valeurs sont 1, 2, 4, 8, 16, 32, 64 et 128.
+
+47
+00:05:08.459 --> 00:05:16.582
+Pour convertir un nombre binaire, on additionne les valeurs où se trouve un 1, en commençant toujours à droite.
+
+48
+00:05:16.582 --> 00:05:22.290
+Dans la dernière leçon, tu apprends le chemin inverse : du décimal au binaire.
+
+49
+00:05:23.590 --> 00:05:25.148
+L’essentiel :
+
+50
+00:05:25.148 --> 00:05:31.259
+Valeurs des positions : 1, 2, 4, 8, 16, 32, 64, 128
+
+51
+00:05:31.259 --> 00:05:35.813
+Additionner les valeurs où il y a un 1
+
+52
+00:05:35.813 --> 00:05:37.011
+1011₂ = 11
+
+53
+00:05:38.311 --> 00:05:40.761
 À toi de jouer : teste-toi avec le mini-quiz.
 

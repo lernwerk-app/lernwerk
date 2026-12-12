@@ -5,34 +5,210 @@ WEBVTT
 The binary system – Lesson 2: From binary to decimal
 
 2
-00:00:05.827 --> 00:00:19.550
-In the decimal system each place is worth ten times the place to its right: 1, 10, 100 … In the binary system each place is worth twice as much: 1, 2, 4, 8, 16 …
+00:00:05.827 --> 00:00:09.600
+When you see a binary number like 1011, what number is behind it?
 
 3
-00:00:20.850 --> 00:00:25.784
-Read the places from right to left and add up the place values that have a 1.
+00:00:09.600 --> 00:00:14.070
+In this lesson you will learn to convert binary numbers into decimal numbers.
 
 4
-00:00:27.084 --> 00:00:34.480
-Example: 1011 in binary is 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+00:00:14.070 --> 00:00:18.714
+To do this, we first take a close look at how our familiar decimal system works.
 
 5
-00:00:35.780 --> 00:00:37.921
-The key points:
+00:00:18.714 --> 00:00:24.519
+Because the binary system works on exactly the same principle, only with the number 2 instead of 10.
 
 6
-00:00:37.921 --> 00:00:43.775
-Place values: 1, 2, 4, 8, 16, 32, 64, 128
+00:00:25.819 --> 00:00:32.762
+Take the number 345. The 5 stands for 5 ones, the 4 for 4 tens and the 3 for 3 hundreds.
 
 7
-00:00:43.775 --> 00:00:47.773
-Add the values that have a 1
+00:00:32.762 --> 00:00:42.309
+So 345 equals 3 times 100 plus 4 times 10 plus 5 times 1. How much a digit is worth depends on the place where it stands.
 
 8
-00:00:47.773 --> 00:00:49.201
-1011₂ = 11
+00:00:42.309 --> 00:00:45.939
+That is why it is called a place value system.
 
 9
-00:00:50.501 --> 00:00:52.950
+00:00:47.239 --> 00:01:08.168
+In the decimal system each place is worth ten times the place to its right: 1, 10, 100 … In the binary system each place is worth twice as much: 1, 2, 4, 8, 16 …
+
+10
+00:01:09.468 --> 00:01:13.605
+The place values in the binary system are the powers of two.
+
+11
+00:01:13.605 --> 00:01:18.707
+On the far right is the ones place, then come 2, 4, 8, 16, 32, 64 and 128.
+
+12
+00:01:18.707 --> 00:01:22.085
+Each value is twice as large as the previous one.
+
+13
+00:01:22.085 --> 00:01:32.565
+Written with exponents: 2 to the power of 0 is 1, 2 to the power of 1 is 2, 2 to the power of 2 is 4, and so on up to 2 to the power of 7, which is 128.
+
+14
+00:01:32.565 --> 00:01:35.254
+You should know this sequence by heart.
+
+15
+00:01:36.554 --> 00:01:41.488
+Read the places from right to left and add up the place values that have a 1.
+
+16
+00:01:42.788 --> 00:01:45.536
+The safest way is to use a small table.
+
+17
+00:01:45.536 --> 00:01:50.399
+Write down the place values from right to left: 1, 2, 4, 8 and so on.
+
+18
+00:01:50.399 --> 00:01:59.772
+Underneath, write the binary number so that its last digit is under the 1. Then add up all the place values that have a 1 under them.
+
+19
+00:01:59.772 --> 00:02:01.886
+You can simply skip the zeros.
+
+20
+00:02:03.186 --> 00:02:10.582
+Example: 1011 in binary is 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+
+21
+00:02:11.882 --> 00:02:15.180
+One more example: the binary number 11010.
+
+22
+00:02:15.180 --> 00:02:31.201
+It has five places, so the place values from left to right are 16, 8, 4, 2 and 1. There is a 1 at 16, at 8 and at 2. So we calculate 16 plus 8 plus 2, which gives 26. The zeros at 4 and at 1 do not count.
+
+23
+00:02:32.501 --> 00:02:49.541
+Now a whole byte. If all eight bits are 1, that is 11111111, you add up all the place values: 128 plus 64 plus 32 plus 16 plus 8 plus 4 plus 2 plus 1. That gives 255, the largest number that fits into one byte.
+
+24
+00:02:49.541 --> 00:02:54.896
+If there is only a 1 on the far left, that is 10000000, it is 128.
+
+25
+00:02:56.196 --> 00:03:02.739
+Zeros at the beginning do not change the value, just as 007 is the same as 7 in the decimal system.
+
+26
+00:03:02.739 --> 00:03:13.048
+So the binary number 00001011 is the same as 1011, namely 11. Even so, a byte is often written with all eight places, so that you can see it has eight bits.
+
+27
+00:03:13.048 --> 00:03:17.013
+When converting, you can simply leave out the leading zeros.
+
+28
+00:03:18.313 --> 00:03:22.697
+You have surely noticed that binary numbers are much longer than decimal numbers.
+
+29
+00:03:22.697 --> 00:03:27.407
+The number 100 needs three places in the decimal system and seven in the binary system.
+
+30
+00:03:27.407 --> 00:03:29.788
+For 1000 you already need ten binary places.
+
+31
+00:03:29.788 --> 00:03:32.170
+That is the price of having only two digits.
+
+32
+00:03:32.170 --> 00:03:38.503
+For people this is impractical, but for computers it is no problem, because they process billions of bits per second.
+
+33
+00:03:39.803 --> 00:03:46.339
+Two useful tricks. First: the last digit tells you immediately whether the number is even or odd.
+
+34
+00:03:46.339 --> 00:03:50.113
+If it ends in 1, it is odd; if it ends in 0, it is even.
+
+35
+00:03:50.113 --> 00:03:53.617
+That is because all the other place values are even.
+
+36
+00:03:53.617 --> 00:03:57.256
+Second: if you add a 0 at the end, the number doubles.
+
+37
+00:03:57.256 --> 00:04:00.625
+In the decimal system it becomes ten times larger.
+
+38
+00:04:00.625 --> 00:04:03.185
+11, that is 3, becomes 110, that is 6.
+
+39
+00:04:04.485 --> 00:04:09.516
+A typical mistake is to assign the place values from the left instead of the right.
+
+40
+00:04:09.516 --> 00:04:15.516
+Anyone who starts with 1 on the left of 1011 calculates 1 plus 4 plus 8 and gets 13. That is wrong.
+
+41
+00:04:15.516 --> 00:04:18.062
+The ones place is always on the far right.
+
+42
+00:04:18.062 --> 00:04:24.547
+The correct answer is 8 plus 2 plus 1, that is 11. If in doubt, write down the table with the place values.
+
+43
+00:04:25.847 --> 00:04:35.150
+Now you. Convert the binary numbers 10101 and 1100100 into decimal numbers.
+
+44
+00:04:35.150 --> 00:04:57.352
+Pause the video. … The solution: 10101 has ones at 16, 4 and 1, which gives 21. The second number has seven places, with ones at 64, 32 and 4. 64 plus 32 plus 4 gives exactly 100.
+
+45
+00:04:58.652 --> 00:05:05.353
+In summary: in the binary system each place is worth twice as much as the one to its right.
+
+46
+00:05:05.353 --> 00:05:09.183
+The place values are 1, 2, 4, 8, 16, 32, 64 and 128.
+
+47
+00:05:09.183 --> 00:05:16.325
+To convert a binary number, you add the place values that have a 1, always starting on the right.
+
+48
+00:05:16.325 --> 00:05:22.290
+In the last lesson you will learn the opposite direction: from decimal to binary.
+
+49
+00:05:23.590 --> 00:05:25.732
+The key points:
+
+50
+00:05:25.732 --> 00:05:31.586
+Place values: 1, 2, 4, 8, 16, 32, 64, 128
+
+51
+00:05:31.586 --> 00:05:35.583
+Add the values that have a 1
+
+52
+00:05:35.583 --> 00:05:37.011
+1011₂ = 11
+
+53
+00:05:38.311 --> 00:05:40.761
 Now it’s your turn: test yourself in the mini quiz.
 

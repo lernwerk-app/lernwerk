@@ -5,38 +5,242 @@ WEBVTT
 The binary system – Lesson 3: From decimal to binary
 
 2
-00:00:05.734 --> 00:00:09.729
-Divide the number by 2 again and again and write down the remainder each time.
+00:00:05.734 --> 00:00:11.128
+Now we turn things around: how do you write an ordinary number like 13 in the binary system?
 
 3
-00:00:09.729 --> 00:00:12.955
-Read from bottom to top, the remainders give the binary number.
+00:00:11.128 --> 00:00:16.581
+In this lesson you will learn two methods for this: dividing by 2 and the place value method.
 
 4
-00:00:14.255 --> 00:00:30.916
-Example 13: 13 ÷ 2 = 6 remainder 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Read from bottom to top: 1101.
+00:00:16.581 --> 00:00:20.920
+You will also find out how computers store letters and colours as numbers.
 
 5
-00:00:32.216 --> 00:00:44.069
-Check: 8 + 4 + 0 + 1 = 13. Letters are stored as numbers too: in ASCII, capital A is 65, in binary 01000001.
+00:00:22.220 --> 00:00:26.215
+Divide the number by 2 again and again and write down the remainder each time.
 
 6
-00:00:45.369 --> 00:00:46.568
-The key points:
+00:00:26.215 --> 00:00:29.441
+Read from bottom to top, the remainders give the binary number.
 
 7
-00:00:46.568 --> 00:00:49.604
-Keep dividing by 2, note the remainder
+00:00:30.741 --> 00:00:32.152
+Why does this method work?
 
 8
-00:00:49.604 --> 00:00:52.639
-Read the remainders from bottom to top
+00:00:32.152 --> 00:00:37.307
+You know from the last lesson that the last binary digit shows whether a number is even or odd.
 
 9
-00:00:52.639 --> 00:00:53.438
-13 = 1101₂
+00:00:37.307 --> 00:00:40.780
+That is exactly what the remainder when dividing by 2 tells you.
 
 10
-00:00:54.738 --> 00:00:57.188
+00:00:40.780 --> 00:00:45.989
+If you then keep dividing, you move one place to the left, so to speak, and find the next digit.
+
+11
+00:00:45.989 --> 00:00:48.702
+That is why you get the digits from back to front.
+
+12
+00:00:50.002 --> 00:01:06.662
+Example 13: 13 ÷ 2 = 6 remainder 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Read from bottom to top: 1101.
+
+13
+00:01:07.962 --> 00:01:28.326
+Another example with the number 25. 25 divided by 2 is 12, remainder 1. 12 divided by 2 is 6, remainder 0. 6 divided by 2 is 3, remainder 0. 3 divided by 2 is 1, remainder 1. And 1 divided by 2 is 0, remainder 1. Read from bottom to top, this gives 11001.
+
+14
+00:01:28.326 --> 00:01:30.961
+To check: 16 plus 8 plus 1 is 25.
+
+15
+00:01:32.261 --> 00:01:34.915
+There is also a second method.
+
+16
+00:01:34.915 --> 00:01:41.903
+You look for the largest place value that fits into the number and subtract it.
+
+17
+00:01:41.903 --> 00:02:00.834
+Example 45: the largest value that fits is 32, leaving 13. Then 8 fits, leaving 5. Then 4, leaving 1. And then 1. So 45 equals 32 plus 8 plus 4 plus 1. These values get a 1, and 16 and 2 get a 0. That gives 101101.
+
+18
+00:02:02.134 --> 00:02:08.239
+A nice observation: the powers of two look very simple in the binary system.
+
+19
+00:02:08.239 --> 00:02:11.855
+2 is 10, 4 is 100, 8 is 1000 and 16 is 10000.
+
+20
+00:02:11.855 --> 00:02:19.648
+It is always a 1 followed by nothing but zeros, just like 10, 100 and 1000 in the decimal system.
+
+21
+00:02:19.648 --> 00:02:27.200
+That is why 64, 128 or 1024 are such round numbers for computers, even if they seem odd to us.
+
+22
+00:02:28.500 --> 00:02:31.465
+What happens if you add 1 to 255 in a byte?
+
+23
+00:02:31.465 --> 00:02:36.568
+All eight bits are already 1, and the result 256 would need a ninth place.
+
+24
+00:02:36.568 --> 00:02:38.706
+But the byte does not have one.
+
+25
+00:02:38.706 --> 00:02:40.568
+This is called an overflow.
+
+26
+00:02:40.568 --> 00:02:46.775
+Depending on the program, the counter then starts again at 0 or there is an error message.
+
+27
+00:02:46.775 --> 00:02:52.637
+That is why programmers have to make sure they provide enough bits for their numbers.
+
+28
+00:02:53.937 --> 00:03:05.791
+Check: 8 + 4 + 0 + 1 = 13. Letters are stored as numbers too: in ASCII, capital A is 65, in binary 01000001.
+
+29
+00:03:07.091 --> 00:03:09.841
+The ASCII code dates from the 1960s.
+
+30
+00:03:09.841 --> 00:03:14.732
+It assigns a number to every letter, digit and punctuation mark.
+
+31
+00:03:14.732 --> 00:03:18.017
+Capital A is 65, capital B is 66 and so on.
+
+32
+00:03:18.017 --> 00:03:25.506
+Lower-case letters are exactly 32 places further on: small a is 97. However, ASCII has no umlauts.
+
+33
+00:03:25.506 --> 00:03:32.841
+That is why Unicode is used today, which covers all the world’s writing systems and even emojis.
+
+34
+00:03:34.141 --> 00:03:37.326
+Colours are also stored as numbers.
+
+35
+00:03:37.326 --> 00:03:43.149
+A pixel on the screen mixes its colour from red, green and blue.
+
+36
+00:03:43.149 --> 00:03:51.064
+For each of the three colours there is usually one byte, that is a value from 0 to 255.
+
+37
+00:03:51.064 --> 00:03:54.703
+Pure red is 255 red, 0 green and 0 blue.
+
+38
+00:03:54.703 --> 00:04:02.528
+Altogether that gives 256 times 256 times 256, or about 16.7 million possible colours.
+
+39
+00:04:03.828 --> 00:04:06.256
+Long binary numbers are hard to read.
+
+40
+00:04:06.256 --> 00:04:10.456
+That is why programmers often group every 4 bits into one digit.
+
+41
+00:04:10.456 --> 00:04:15.312
+Because 4 bits have 16 values, you need 16 digits: 0 to 9 and then A to F.
+
+42
+00:04:15.312 --> 00:04:17.805
+This is called the hexadecimal system.
+
+43
+00:04:17.805 --> 00:04:20.627
+A byte can thus be written with two digits.
+
+44
+00:04:20.627 --> 00:04:23.449
+Pure red, for example, is written FF 00 00.
+
+45
+00:04:24.749 --> 00:04:31.438
+The most common mistake when dividing by 2 is reading the remainders in the wrong direction.
+
+46
+00:04:31.438 --> 00:04:38.128
+For 13 you get the remainders 1, 0, 1, 1. If you read them from top to bottom, you get 1011.
+
+47
+00:04:38.128 --> 00:04:42.708
+But that is 11, not 13. The correct way is bottom to top: 1101.
+
+48
+00:04:42.708 --> 00:04:46.053
+So always check at the end by converting back.
+
+49
+00:04:47.353 --> 00:04:52.729
+Finally, two tasks. Write the numbers 6 and 20 in binary.
+
+50
+00:04:52.729 --> 00:04:57.916
+Pause the video. … The solution: 6 is 4 plus 2, so 110.
+
+51
+00:04:57.916 --> 00:05:19.891
+For 20: 20 divided by 2 is 10, remainder 0. 10 divided by 2 is 5, remainder 0. 5 divided by 2 is 2, remainder 1. 2 divided by 2 is 1, remainder 0. 1 divided by 2 is 0, remainder 1. Read from the bottom: 10100. Check: 16 plus 4 is 20.
+
+52
+00:05:21.191 --> 00:05:23.554
+That was the course on the binary system.
+
+53
+00:05:23.554 --> 00:05:29.203
+To convert a decimal number, you keep dividing it by 2 and read the remainders from bottom to top.
+
+54
+00:05:29.203 --> 00:05:31.508
+Or you break it down into powers of two.
+
+55
+00:05:31.508 --> 00:05:36.234
+Always check at the end. This is how computers store numbers, letters and colours.
+
+56
+00:05:36.234 --> 00:05:39.001
+Good luck with the mini quiz and the final test.
+
+57
+00:05:40.301 --> 00:05:41.499
+The key points:
+
+58
+00:05:41.499 --> 00:05:44.535
+Keep dividing by 2, note the remainder
+
+59
+00:05:44.535 --> 00:05:47.571
+Read the remainders from bottom to top
+
+60
+00:05:47.571 --> 00:05:48.370
+13 = 1101₂
+
+61
+00:05:49.670 --> 00:05:52.119
 Now it’s your turn: test yourself in the mini quiz.
 

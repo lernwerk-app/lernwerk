@@ -5,34 +5,206 @@ WEBVTT
 Le système binaire – Leçon 1: Des nombres avec deux chiffres
 
 2
-00:00:05.676 --> 00:00:12.189
-Les ordinateurs enregistrent tout avec seulement deux états, par exemple courant ou pas de courant. On les note 1 et 0.
+00:00:05.676 --> 00:00:13.163
+Message, photo, chanson préférée ou vidéo : dans un ordinateur ou un téléphone, tout est enregistré sous forme d’une longue suite de zéros et de uns.
 
 3
-00:00:13.489 --> 00:00:17.448
-Un seul 0 ou 1 s’appelle un bit. 8 bits forment un octet.
+00:00:13.163 --> 00:00:15.726
+Dans ce cours, tu apprends comment cela fonctionne.
 
 4
-00:00:18.748 --> 00:00:28.222
-Avec un octet, on peut représenter 2⁸ = 256 valeurs différentes, par exemple les nombres de 0 à 255.
+00:00:15.726 --> 00:00:22.058
+Nous commençons par les bases : pourquoi les ordinateurs n’utilisent que deux chiffres, et ce que sont les bits et les octets.
 
 5
-00:00:29.522 --> 00:00:31.207
-L’essentiel :
+00:00:23.358 --> 00:00:29.871
+Les ordinateurs enregistrent tout avec seulement deux états, par exemple courant ou pas de courant. On les note 1 et 0.
 
 6
-00:00:31.207 --> 00:00:33.541
-Bit = un 0 ou un 1
+00:00:31.171 --> 00:00:32.864
+Pourquoi seulement deux états ?
 
 7
-00:00:33.541 --> 00:00:35.615
-8 bits = 1 octet
+00:00:32.864 --> 00:00:38.271
+Dans une puce d’ordinateur travaillent des milliards de minuscules interrupteurs : les transistors.
 
 8
-00:00:35.615 --> 00:00:39.634
-1 octet : 256 valeurs (0 à 255)
+00:00:38.271 --> 00:00:40.838
+Un interrupteur ne connaît que marche ou arrêt.
 
 9
-00:00:40.934 --> 00:00:43.384
+00:00:40.838 --> 00:00:45.207
+Deux états se distinguent de façon très fiable, même si la tension varie un peu.
+
+10
+00:00:45.207 --> 00:00:48.593
+Dix niveaux différents provoqueraient beaucoup plus d’erreurs.
+
+11
+00:00:48.593 --> 00:00:54.437
+D’autres supports utilisent aussi deux états, par exemple aimanté ou non, ou de minuscules creux sur un CD.
+
+12
+00:00:55.737 --> 00:00:58.852
+Le système binaire est bien plus ancien que l’ordinateur.
+
+13
+00:00:58.852 --> 00:01:04.044
+Le savant allemand Gottfried Wilhelm Leibniz l’a décrit en détail dans un mémoire paru en 1703.
+
+14
+00:01:04.044 --> 00:01:09.126
+Il était fasciné par le fait qu’on puisse écrire tous les nombres avec seulement deux signes.
+
+15
+00:01:09.126 --> 00:01:15.521
+Ce n’est que plus de deux cents ans plus tard que son idée est devenue la base des machines à calculer électroniques.
+
+16
+00:01:16.821 --> 00:01:20.780
+Un seul 0 ou 1 s’appelle un bit. 8 bits forment un octet.
+
+17
+00:01:22.080 --> 00:01:26.324
+Le mot bit est une abréviation anglaise : binary digit, chiffre binaire.
+
+18
+00:01:26.324 --> 00:01:29.036
+Un bit est la plus petite unité d’information.
+
+19
+00:01:29.036 --> 00:01:35.521
+On peut se le représenter comme la réponse à une seule question par oui ou non : la lumière est-elle allumée ?
+
+20
+00:01:35.521 --> 00:01:42.595
+Oui ou non, 1 ou 0. Pour plus d’information, il faut plus de bits, par exemple pour indiquer de quelle lettre il s’agit.
+
+21
+00:01:43.895 --> 00:01:46.724
+Comment compter avec seulement deux chiffres ?
+
+22
+00:01:46.724 --> 00:01:57.240
+On commence comme d’habitude par 0 et 1. Les chiffres sont alors déjà épuisés, et il faut une nouvelle position, exactement comme 10 vient après 9 dans le système décimal.
+
+23
+00:01:57.240 --> 00:02:01.175
+En binaire, cela donne : 0, 1, 10, 11, 100, 101, 110, 111, 1000.
+
+24
+00:02:01.175 --> 00:02:02.959
+Ce sont les nombres de 0 à 8.
+
+25
+00:02:04.259 --> 00:02:10.037
+Combien de valeurs différentes peut-on représenter avec un certain nombre de bits ?
+
+26
+00:02:10.037 --> 00:02:25.772
+Avec un bit, il y en a 2 : 0 et 1. Avec deux bits, il y en a 4 : 00, 01, 10 et 11. Avec trois bits, il y en a 8. Chaque bit supplémentaire double le nombre, car devant chaque combinaison existante, on peut mettre un 0 ou un 1.
+
+27
+00:02:27.072 --> 00:02:36.546
+Avec un octet, on peut représenter 2⁸ = 256 valeurs différentes, par exemple les nombres de 0 à 255.
+
+28
+00:02:37.846 --> 00:02:43.660
+Tu te demandes peut-être : 256 valeurs, mais le plus grand nombre est 255 ?
+
+29
+00:02:43.660 --> 00:02:46.528
+C’est parce que le zéro compte aussi.
+
+30
+00:02:46.528 --> 00:02:49.783
+De 0 à 255, il y a exactement 256 nombres.
+
+31
+00:02:49.783 --> 00:03:00.868
+Tu connais un exemple semblable dans le système décimal : avec deux chiffres, on peut écrire 100 nombres différents, mais le plus grand est 99.
+
+32
+00:03:02.168 --> 00:03:06.593
+Pour les grandes quantités de données, il existe des unités plus grandes.
+
+33
+00:03:06.593 --> 00:03:12.169
+Un kilooctet vaut 1000 octets, un mégaoctet 1000 kilooctets et un gigaoctet 1000 mégaoctets.
+
+34
+00:03:12.169 --> 00:03:20.654
+Une page de texte brut ne prend que quelques kilooctets, une photo de téléphone quelques mégaoctets et un long métrage plusieurs gigaoctets.
+
+35
+00:03:20.654 --> 00:03:28.836
+On compte aussi souvent un kilooctet comme 1024 octets, car 1024 est une puissance de 2. En toute rigueur, on parle alors de kibioctet.
+
+36
+00:03:30.136 --> 00:03:38.023
+Attention au débit internet : il est généralement indiqué en mégabits par seconde, alors que la taille des fichiers l’est en mégaoctets.
+
+37
+00:03:38.023 --> 00:03:46.199
+Comme un octet a 8 bits, il faut diviser par 8. Une connexion à 100 mégabits par seconde télécharge donc au plus 12,5 mégaoctets par seconde.
+
+38
+00:03:46.199 --> 00:03:51.998
+On reconnaît la différence au symbole : un petit b pour bit, un grand B pour octet, byte en anglais.
+
+39
+00:03:53.298 --> 00:04:01.645
+Deux erreurs typiques. D’abord : croire qu’un octet a 10 bits parce que nous sommes habitués au système décimal.
+
+40
+00:04:01.645 --> 00:04:07.458
+Un octet a 8 bits. Ensuite : dire qu’avec 8 bits, on peut compter jusqu’à 256.
+
+41
+00:04:07.458 --> 00:04:14.463
+Il y a 256 valeurs différentes, mais comme le zéro compte aussi, le plus grand nombre est 255.
+
+42
+00:04:15.763 --> 00:04:25.320
+À toi maintenant. Combien de valeurs différentes peut-on représenter avec 4 bits, et quel est le plus grand nombre ?
+
+43
+00:04:25.320 --> 00:04:32.076
+Mets la vidéo en pause. … La solution : 2 fois 2 fois 2 fois 2 donnent 16 valeurs.
+
+44
+00:04:32.076 --> 00:04:38.502
+Comme le zéro compte aussi, elles vont de 0 à 15. En binaire, 15 s’écrit 1111.
+
+45
+00:04:39.802 --> 00:04:49.147
+En résumé : les ordinateurs enregistrent tout avec deux états, notés 0 et 1. Une seule position s’appelle un bit, et 8 bits forment un octet.
+
+46
+00:04:49.147 --> 00:04:55.774
+Chaque bit double le nombre de valeurs possibles, c’est pourquoi un octet a 256 valeurs, de 0 à 255.
+
+47
+00:04:55.774 --> 00:05:02.070
+Dans la prochaine leçon, tu apprends à convertir un nombre binaire en nombre décimal ordinaire.
+
+48
+00:05:03.370 --> 00:05:05.056
+L’essentiel :
+
+49
+00:05:05.056 --> 00:05:07.389
+Bit = un 0 ou un 1
+
+50
+00:05:07.389 --> 00:05:09.464
+8 bits = 1 octet
+
+51
+00:05:09.464 --> 00:05:13.483
+1 octet : 256 valeurs (0 à 255)
+
+52
+00:05:14.783 --> 00:05:17.232
 À toi de jouer : teste-toi avec le mini-quiz.
 

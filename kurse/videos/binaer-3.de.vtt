@@ -5,38 +5,246 @@ WEBVTT
 Das Binärsystem – Lektion 3: Von dezimal nach binär
 
 2
-00:00:05.734 --> 00:00:09.722
-Man teilt die Zahl immer wieder durch 2 und schreibt jeweils den Rest auf.
+00:00:05.734 --> 00:00:10.647
+Jetzt drehen wir den Spieß um: Wie schreibt man eine normale Zahl wie 13 im Binärsystem?
 
 3
-00:00:09.722 --> 00:00:12.955
-Die Reste von unten nach oben gelesen ergeben die Binärzahl.
+00:00:10.647 --> 00:00:16.565
+In dieser Lektion lernst du zwei Methoden dafür, das Teilen durch 2 und die Methode mit den Stellenwerten.
 
 4
-00:00:14.255 --> 00:00:30.916
-Beispiel 13: 13 : 2 = 6 Rest 1, 6 : 2 = 3 Rest 0, 3 : 2 = 1 Rest 1, 1 : 2 = 0 Rest 1. Von unten nach oben gelesen: 1101.
+00:00:16.565 --> 00:00:20.920
+Außerdem erfährst du, wie Computer Buchstaben und Farben als Zahlen speichern.
 
 5
-00:00:32.216 --> 00:00:44.069
-Zur Probe: 8 + 4 + 0 + 1 = 13. Auch Buchstaben werden als Zahlen gespeichert: Im ASCII-Code ist das große A die 65, binär 01000001.
+00:00:22.220 --> 00:00:26.208
+Man teilt die Zahl immer wieder durch 2 und schreibt jeweils den Rest auf.
 
 6
-00:00:45.369 --> 00:00:47.306
-Das Wichtigste in Kürze:
+00:00:26.208 --> 00:00:29.441
+Die Reste von unten nach oben gelesen ergeben die Binärzahl.
 
 7
-00:00:47.306 --> 00:00:50.130
-Immer durch 2 teilen, Rest notieren
+00:00:30.741 --> 00:00:32.521
+Warum funktioniert diese Methode?
 
 8
-00:00:50.130 --> 00:00:52.631
-Reste von unten nach oben lesen
+00:00:32.521 --> 00:00:38.023
+Aus der letzten Lektion weißt du: Die letzte Binärziffer zeigt, ob eine Zahl gerade oder ungerade ist.
 
 9
-00:00:52.631 --> 00:00:53.438
-13 = 1101₂
+00:00:38.023 --> 00:00:45.843
+Genau das verrät der Rest beim Teilen durch 2. Teilt man dann weiter, rückt man sozusagen eine Stelle nach links und bestimmt die nächste Ziffer.
 
 10
-00:00:54.738 --> 00:00:57.188
+00:00:45.843 --> 00:00:48.702
+Deshalb erhält man die Ziffern von hinten nach vorne.
+
+11
+00:00:50.002 --> 00:01:06.662
+Beispiel 13: 13 : 2 = 6 Rest 1, 6 : 2 = 3 Rest 0, 3 : 2 = 1 Rest 1, 1 : 2 = 0 Rest 1. Von unten nach oben gelesen: 1101.
+
+12
+00:01:07.962 --> 00:01:27.702
+Noch ein Beispiel mit der Zahl 25. 25 durch 2 ist 12, Rest 1. 12 durch 2 ist 6, Rest 0. 6 durch 2 ist 3, Rest 0. 3 durch 2 ist 1, Rest 1. Und 1 durch 2 ist 0, Rest 1. Von unten nach oben gelesen ergibt das 11001.
+
+13
+00:01:27.702 --> 00:01:30.961
+Zur Probe: 16 plus 8 plus 1 ist 25.
+
+14
+00:01:32.261 --> 00:01:34.994
+Es gibt noch eine zweite Methode.
+
+15
+00:01:34.994 --> 00:01:41.206
+Man sucht den größten Stellenwert, der in die Zahl passt, und zieht ihn ab.
+
+16
+00:01:41.206 --> 00:02:00.834
+Beispiel 45: Der größte passende Wert ist 32, es bleiben 13. Dann passt 8, es bleiben 5. Dann 4, es bleibt 1. Und dann 1. Also ist 45 gleich 32 plus 8 plus 4 plus 1. Bei diesen Werten steht eine 1, bei 16 und 2 eine 0. Das ergibt 101101.
+
+17
+00:02:02.134 --> 00:02:08.597
+Eine schöne Beobachtung: Die Zweierpotenzen sehen im Binärsystem ganz einfach aus.
+
+18
+00:02:08.597 --> 00:02:12.460
+2 ist 10, 4 ist 100, 8 ist 1000 und 16 ist 10000.
+
+19
+00:02:12.460 --> 00:02:19.711
+Es ist immer eine 1 mit lauter Nullen dahinter, genau wie 10, 100 und 1000 im Dezimalsystem.
+
+20
+00:02:19.711 --> 00:02:27.200
+Deshalb sind 64, 128 oder 1024 für Computer so runde Zahlen, auch wenn sie uns krumm vorkommen.
+
+21
+00:02:28.500 --> 00:02:32.380
+Was passiert, wenn man in einem Byte zu 255 noch 1 addiert?
+
+22
+00:02:32.380 --> 00:02:37.641
+Alle acht Bits sind bereits 1, und das Ergebnis 256 bräuchte eine neunte Stelle.
+
+23
+00:02:37.641 --> 00:02:39.680
+Die gibt es im Byte aber nicht.
+
+24
+00:02:39.680 --> 00:02:41.588
+Das nennt man einen Überlauf.
+
+25
+00:02:41.588 --> 00:02:47.244
+Je nach Programm beginnt der Zähler dann wieder bei 0 oder es gibt eine Fehlermeldung.
+
+26
+00:02:47.244 --> 00:02:52.637
+Programmierer müssen deshalb darauf achten, genug Bits für ihre Zahlen vorzusehen.
+
+27
+00:02:53.937 --> 00:03:05.791
+Zur Probe: 8 + 4 + 0 + 1 = 13. Auch Buchstaben werden als Zahlen gespeichert: Im ASCII-Code ist das große A die 65, binär 01000001.
+
+28
+00:03:07.091 --> 00:03:10.212
+Der ASCII-Code stammt aus den 1960er-Jahren.
+
+29
+00:03:10.212 --> 00:03:15.603
+Er ordnet jedem Buchstaben, jeder Ziffer und jedem Satzzeichen eine Zahl zu.
+
+30
+00:03:15.603 --> 00:03:19.079
+Das große A ist 65, das große B 66 und so weiter.
+
+31
+00:03:19.079 --> 00:03:26.599
+Kleinbuchstaben liegen genau 32 Stellen weiter: Das kleine a ist 97. ASCII kennt allerdings keine Umlaute.
+
+32
+00:03:26.599 --> 00:03:32.841
+Heute benutzt man deshalb Unicode, das alle Schriften der Welt und sogar Emojis umfasst.
+
+33
+00:03:34.141 --> 00:03:37.799
+Auch Farben werden als Zahlen gespeichert.
+
+34
+00:03:37.799 --> 00:03:44.329
+Ein Bildpunkt auf dem Bildschirm mischt seine Farbe aus Rot, Grün und Blau.
+
+35
+00:03:44.329 --> 00:03:51.208
+Für jede der drei Farben gibt es meist ein Byte, also einen Wert von 0 bis 255.
+
+36
+00:03:51.208 --> 00:03:54.865
+Reines Rot ist 255 Rot, 0 Grün und 0 Blau.
+
+37
+00:03:54.865 --> 00:04:02.528
+Zusammen ergibt das 256 mal 256 mal 256, also etwa 16 Komma 7 Millionen mögliche Farben.
+
+38
+00:04:03.828 --> 00:04:06.257
+Lange Binärzahlen sind schwer zu lesen.
+
+39
+00:04:06.257 --> 00:04:10.430
+Deshalb fassen Programmierer oft je 4 Bit zu einer Ziffer zusammen.
+
+40
+00:04:10.430 --> 00:04:15.164
+Weil 4 Bit 16 Werte haben, braucht man 16 Ziffern: 0 bis 9 und dann A bis F.
+
+41
+00:04:15.164 --> 00:04:17.158
+Das nennt man Hexadezimalsystem.
+
+42
+00:04:17.158 --> 00:04:20.272
+Ein Byte lässt sich so mit zwei Ziffern schreiben.
+
+43
+00:04:20.272 --> 00:04:23.449
+Reines Rot schreibt man zum Beispiel F F, 0 0, 0 0.
+
+44
+00:04:24.749 --> 00:04:30.954
+Der häufigste Fehler beim Teilen durch 2 ist, die Reste in der falschen Richtung zu lesen.
+
+45
+00:04:30.954 --> 00:04:37.297
+Bei 13 bekommt man die Reste 1, 0, 1, 1. Liest man sie von oben nach unten, erhält man 1011.
+
+46
+00:04:37.297 --> 00:04:41.778
+Das ist aber 11, nicht 13. Richtig ist von unten nach oben: 1101.
+
+47
+00:04:41.778 --> 00:04:46.053
+Mach deshalb am Ende immer die Probe, indem du zurückrechnest.
+
+48
+00:04:47.353 --> 00:04:50.047
+Zum Schluss zwei Aufgaben.
+
+49
+00:04:50.047 --> 00:04:54.503
+Schreib die Zahlen 6 und 20 im Binärsystem.
+
+50
+00:04:54.503 --> 00:05:00.617
+Halte das Video an. … Die Lösung: 6 ist 4 plus 2, also 110.
+
+51
+00:05:00.617 --> 00:05:19.891
+Für 20: 20 durch 2 ist 10, Rest 0. 10 durch 2 ist 5, Rest 0. 5 durch 2 ist 2, Rest 1. 2 durch 2 ist 1, Rest 0. 1 durch 2 ist 0, Rest 1. Von unten gelesen: 10100. Probe: 16 plus 4 ist 20.
+
+52
+00:05:21.191 --> 00:05:23.081
+Das war der Kurs zum Binärsystem.
+
+53
+00:05:23.081 --> 00:05:29.266
+Um eine Dezimalzahl umzurechnen, teilst du sie immer wieder durch 2 und liest die Reste von unten nach oben.
+
+54
+00:05:29.266 --> 00:05:31.499
+Oder du zerlegst sie in Zweierpotenzen.
+
+55
+00:05:31.499 --> 00:05:33.160
+Mach am Ende immer die Probe.
+
+56
+00:05:33.160 --> 00:05:36.138
+So speichern Computer Zahlen, Buchstaben und Farben.
+
+57
+00:05:36.138 --> 00:05:39.001
+Viel Erfolg beim Mini-Test und beim Abschlusstest.
+
+58
+00:05:40.301 --> 00:05:42.237
+Das Wichtigste in Kürze:
+
+59
+00:05:42.237 --> 00:05:45.061
+Immer durch 2 teilen, Rest notieren
+
+60
+00:05:45.061 --> 00:05:47.563
+Reste von unten nach oben lesen
+
+61
+00:05:47.563 --> 00:05:48.370
+13 = 1101₂
+
+62
+00:05:49.670 --> 00:05:52.119
 Jetzt bist du dran: Teste dich im Mini-Test.
 

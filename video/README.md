@@ -89,6 +89,12 @@ node video/make_kursvideos.mjs            # alle Kurse
 node video/make_kursvideos.mjs prozent    # nur ein Kurs
 ```
 
+Jede Lektion ist mindestens 5 Minuten lang (38 Videos, zusammen etwa 110 MB). Die Drehbücher stehen in
+`video/kursvideos/<kurs>.mjs`: `P(i)` liest Absatz i der Lektion vor, `S(…)` ist eine eigene Szene mit
+Überschrift, Folienzeilen, deutschem Sprechtext und englischen und französischen Untertiteln.
+`NARR_ONLY=len node video/make_kursvideos.mjs <kurs>` zeigt die Länge jeder Lektion vorab
+(vorhandene Sprachclips werden genau gemessen, neue geschätzt).
+
 Der Text auf den Folien ist genau der Lektionstext aus `kurse.js`. Was gesprochen wird, steht im Feld
 `say` (wenn vorhanden) oder wird aus dem Text erzeugt (z. B. „%“ → „Prozent“, „1789“ → „siebzehnhundertneunundachtzig“).
 Stellen in `[en:…]` spricht die englische Stimme. Englische Stimme einmal herunterladen:

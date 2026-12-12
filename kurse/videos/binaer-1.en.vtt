@@ -5,38 +5,206 @@ WEBVTT
 The binary system – Lesson 1: Numbers with two digits
 
 2
-00:00:05.676 --> 00:00:10.456
-Computers store everything using just two states, for example current on or off.
+00:00:05.676 --> 00:00:14.591
+Whether it is a text message, a photo, your favourite song or a video: in a computer or phone, everything is stored simply as a long sequence of zeros and ones.
 
 3
-00:00:10.456 --> 00:00:12.189
-These are written as 1 and 0.
+00:00:14.591 --> 00:00:17.098
+In this course you will learn how this works.
 
 4
-00:00:13.489 --> 00:00:17.448
-A single 0 or 1 is called a bit. 8 bits make one byte.
+00:00:17.098 --> 00:00:22.058
+We start with the basics: why computers use only two digits, and what bits and bytes are.
 
 5
-00:00:18.748 --> 00:00:28.222
-With one byte you can represent 2⁸ = 256 different values, for example the numbers from 0 to 255.
+00:00:23.358 --> 00:00:28.138
+Computers store everything using just two states, for example current on or off.
 
 6
-00:00:29.522 --> 00:00:31.544
-The key points:
+00:00:28.138 --> 00:00:29.871
+These are written as 1 and 0.
 
 7
-00:00:31.544 --> 00:00:33.702
-Bit = one 0 or 1
+00:00:31.171 --> 00:00:37.463
+Why only two states? In a computer chip, billions of tiny switches are at work: the transistors.
 
 8
-00:00:33.702 --> 00:00:35.724
-8 bits = 1 byte
+00:00:37.463 --> 00:00:39.429
+A switch knows only on or off.
 
 9
-00:00:35.724 --> 00:00:39.634
-1 byte: 256 values (0 to 255)
+00:00:39.429 --> 00:00:44.934
+Two states can be told apart very reliably, even if the voltage fluctuates a little.
 
 10
-00:00:40.934 --> 00:00:43.384
+00:00:44.934 --> 00:00:48.342
+Ten different levels would be much more error-prone.
+
+11
+00:00:48.342 --> 00:00:54.437
+Other storage media also use two states, for example magnetised or not, or tiny pits on a CD.
+
+12
+00:00:55.737 --> 00:00:58.781
+The binary system is much older than the computer.
+
+13
+00:00:58.781 --> 00:01:04.929
+The German scholar Gottfried Wilhelm Leibniz described it in detail in a paper that appeared in 1703.
+
+14
+00:01:04.929 --> 00:01:09.312
+He was fascinated that all numbers can be written with only two symbols.
+
+15
+00:01:09.312 --> 00:01:15.521
+Only more than two hundred years later did his idea become the basis of electronic computing machines.
+
+16
+00:01:16.821 --> 00:01:20.780
+A single 0 or 1 is called a bit. 8 bits make one byte.
+
+17
+00:01:22.080 --> 00:01:26.342
+The word bit is an abbreviation from English: binary digit.
+
+18
+00:01:26.342 --> 00:01:29.376
+A bit is the smallest unit of information.
+
+19
+00:01:29.376 --> 00:01:35.299
+You can think of it as the answer to a single yes-or-no question: is the light on?
+
+20
+00:01:35.299 --> 00:01:42.595
+Yes or no, 1 or 0. For more information you need more bits, for example to say which letter is meant.
+
+21
+00:01:43.895 --> 00:01:46.464
+How do you count with only two digits?
+
+22
+00:01:46.464 --> 00:01:56.063
+You start as usual with 0 and 1. Then the digits are already used up and you need a new place, just as 10 comes after 9 in the decimal system.
+
+23
+00:01:56.063 --> 00:02:00.660
+In binary it goes like this: 0, 1, 10, 11, 100, 101, 110, 111, 1000.
+
+24
+00:02:00.660 --> 00:02:02.959
+These are the numbers from 0 to 8.
+
+25
+00:02:04.259 --> 00:02:09.619
+How many different values can be represented with a certain number of bits?
+
+26
+00:02:09.619 --> 00:02:25.772
+With one bit there are 2, namely 0 and 1. With two bits there are 4: 00, 01, 10 and 11. With three bits there are 8. Each additional bit doubles the number, because each existing combination can have a 0 or a 1 in front of it.
+
+27
+00:02:27.072 --> 00:02:36.546
+With one byte you can represent 2⁸ = 256 different values, for example the numbers from 0 to 255.
+
+28
+00:02:37.846 --> 00:02:43.364
+You may be wondering: 256 values, but the largest number is 255?
+
+29
+00:02:43.364 --> 00:02:46.124
+That is because zero counts too.
+
+30
+00:02:46.124 --> 00:02:49.918
+From 0 to 255 there are exactly 256 numbers.
+
+31
+00:02:49.918 --> 00:03:00.868
+You know a similar example from the decimal system: with two digits you can write 100 different numbers, but the largest is 99.
+
+32
+00:03:02.168 --> 00:03:05.589
+There are larger units for large amounts of data.
+
+33
+00:03:05.589 --> 00:03:12.151
+One kilobyte is 1000 bytes, one megabyte is 1000 kilobytes and one gigabyte is 1000 megabytes.
+
+34
+00:03:12.151 --> 00:03:20.250
+A page of plain text needs only a few kilobytes, a phone photo a few megabytes and a feature film several gigabytes.
+
+35
+00:03:20.250 --> 00:03:28.836
+A kilobyte is often also counted as 1024 bytes, because 1024 is a power of 2. Strictly speaking, that is called a kibibyte.
+
+36
+00:03:30.136 --> 00:03:37.301
+Watch out with internet speed: it is usually given in megabits per second, whereas file sizes are given in megabytes.
+
+37
+00:03:37.301 --> 00:03:46.487
+Because one byte has 8 bits, you have to divide by 8. A connection with 100 megabits per second therefore downloads at most 12.5 megabytes per second.
+
+38
+00:03:46.487 --> 00:03:51.998
+You can tell the difference by the symbol: a small b stands for bit, a capital B for byte.
+
+39
+00:03:53.298 --> 00:04:01.573
+Two typical mistakes. First: thinking that a byte has 10 bits because we are used to the decimal system.
+
+40
+00:04:01.573 --> 00:04:07.541
+A byte has 8 bits. Second: saying that with 8 bits you can count up to 256.
+
+41
+00:04:07.541 --> 00:04:14.463
+There are 256 different values, but because zero counts too, the largest number is 255.
+
+42
+00:04:15.763 --> 00:04:24.776
+Now it’s your turn. How many different values can be represented with 4 bits, and what is the largest number?
+
+43
+00:04:24.776 --> 00:04:30.978
+Pause the video. … The solution: 2 times 2 times 2 times 2 gives 16 values.
+
+44
+00:04:30.978 --> 00:04:38.502
+Because zero counts too, they range from 0 to 15. Written in binary, 15 is the number 1111.
+
+45
+00:04:39.802 --> 00:04:49.034
+In summary: computers store everything with two states, written as 0 and 1. A single place is called a bit, and 8 bits make a byte.
+
+46
+00:04:49.034 --> 00:04:55.235
+Each bit doubles the number of possible values, so a byte has 256 values, from 0 to 255.
+
+47
+00:04:55.235 --> 00:05:02.070
+In the next lesson you will learn how to convert a binary number into an ordinary decimal number.
+
+48
+00:05:03.370 --> 00:05:05.393
+The key points:
+
+49
+00:05:05.393 --> 00:05:07.550
+Bit = one 0 or 1
+
+50
+00:05:07.550 --> 00:05:09.572
+8 bits = 1 byte
+
+51
+00:05:09.572 --> 00:05:13.483
+1 byte: 256 values (0 to 255)
+
+52
+00:05:14.783 --> 00:05:17.232
 Now it’s your turn: test yourself in the mini quiz.
 
