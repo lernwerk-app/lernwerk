@@ -7,7 +7,7 @@
    So sehen alle sofort die neue Version, sobald sie online sind.
 
    Bei jeder neuen Version die Nummer in CACHE erhöhen (dann werden alte Caches gelöscht). */
-const CACHE = 'lernwerk-v26';
+const CACHE = 'lernwerk-v27';
 const FILES = [
   './',
   'index.html',
@@ -17,6 +17,8 @@ const FILES = [
   'samples.js',
   'hefte.js',
   'kurse.js',
+  'kurse/',
+  'kurse/index.html',
   'qr.js',
   'manifest.webmanifest',
   'fonts/syne-700.woff2',

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LernWerk Kurse</title>
+<meta name="description" content="LernWerk Kurse – ein Schulthema Schritt für Schritt lernen, mit Abschlusstest und Zertifikat. Alle Daten bleiben auf deinem Gerät.">
+<meta name="theme-color" content="#E2001A">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+/* LernWerk Kurse – eigene Seite unter /kurse/.
+   Gleiche Farben und Schrift wie die App (index.html), aber nur das, was diese Seite braucht. */
+@font-face {
+  font-family: 'Syne';
+  src: url('../fonts/syne-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+:root {
+  --red: #E2001A; --red-dark: #B80015; --green: #6BAE7C;
+  --bg: #F5F4F2; --card: #FFFFFF; --soft: #FAF9F7; --text: #1C1B1A; --muted: #6B6966; --line: #E7E4E0;
+  --red-text: #D10018; --red-soft: rgba(226, 0, 26, .08);
+  --green-soft: rgba(107, 174, 124, .18); --green-ink: #2E6A3E;
+  --blue-soft: rgba(137, 180, 224, .22); --blue-ink: #33689E;
+  --radius: 12px; --shadow: 0 1px 2px rgba(28, 27, 26, .05), 0 6px 20px rgba(28, 27, 26, .05); --focus: #1C1B1A;
+  --display: 'Syne', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --card: #1C1C1C; --soft: #232323; --text: #F2F2F2; --muted: #A3A3A3; --line: #2E2E2E;
+    --red-text: #FF6B7D; --red-soft: rgba(255, 80, 100, .16);
+    --green-soft: rgba(107, 174, 124, .2); --green-ink: #94D0A4;
+    --blue-soft: rgba(137, 180, 224, .18); --blue-ink: #AFCDEE;
+    --shadow: none; --focus: #FFEC00;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+svg { display: block; flex-shrink: 0; }
+a { color: inherit; }
+h1, h2 { font-family: var(--display); line-height: 1.15; }
+h1 { font-size: 2rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; }
+.skip:focus { left: 8px; z-index: 10; }
+
+/* Kopfleiste */
+.top { background: var(--card); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.logo { width: 38px; height: 38px; background: var(--red); color: #fff; border-radius: 4px; display: grid; place-items: center; font: 700 1.35rem var(--display); }
+.brand-name { font: 700 1.05rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.brand-sub { font-size: .78rem; color: var(--muted); }
+.top select { width: auto; margin: 0; }
+
+main { max-width: 960px; margin: 0 auto; padding: 28px 20px 12px; }
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.sub { color: var(--muted); margin: 6px 0 0; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 20px; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.card-head h2 { margin: 0; }
+.grid { display: grid; gap: 16px; margin-bottom: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid > .card { margin-bottom: 0; }
+.hero { background: var(--red); color: #fff; border-radius: var(--radius); padding: 26px 28px; margin-bottom: 20px; }
+.hero h1 { color: #fff; }
+.hero p { margin: 8px 0 0; max-width: 640px; }
+.hero :focus-visible { outline-color: #fff; }
+.stat-icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--soft); }
+.stat-icon svg { width: 22px; height: 22px; }
+.t-red { background: var(--red-soft); color: var(--red-text); }
+.t-green { background: var(--green-soft); color: var(--green-ink); }
+.t-blue { background: var(--blue-soft); color: var(--blue-ink); }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.eyebrow { font-size: .82rem; }
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+label { display: block; font-size: .85rem; font-weight: 550; color: var(--muted); }
+input, select {
+  display: block; width: 100%; margin-top: 6px; font: inherit; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-height: 44px;
+}
+input:focus, select:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+button, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 .92rem var(--sans); cursor: pointer;
+  background: var(--red); color: #fff; border: 1px solid var(--red); border-radius: 8px; padding: 9px 16px; min-height: 44px; text-decoration: none;
+}
+button:hover, .btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+button svg, .btn svg { width: 18px; height: 18px; }
+.ghost { background: var(--card); color: var(--text); border-color: var(--line); }
+.ghost:hover { background: var(--soft); border-color: var(--line); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; } /* Überschrift bekommt den Fokus nur für Screenreader */
+
+ul.list { list-style: none; margin: 0; padding: 0; }
+ul.list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+ul.list li:first-child { padding-top: 0; }
+ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.grow { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+.item-title { font-weight: 600; }
+.item-sub { color: var(--muted); font-size: .9rem; }
+.chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.chip svg { width: 14px; height: 14px; }
+.chip.t-green { background: var(--green-soft); color: var(--green-ink); border-color: transparent; }
+.empty { text-align: center; padding: 28px 12px; color: var(--muted); }
+.empty .stat-icon { margin: 0 auto 10px; }
+.bar { height: 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width .3s; }
+.bar.red > span { background: var(--red); }
+.study-top { display: flex; gap: 12px; margin-bottom: 12px; }
+
+/* Lektion */
+.kurs-text p { font-size: 1.05rem; line-height: 1.6; margin: 0 0 12px; }
+.kurs-text p:last-child { margin-bottom: 0; }
+.kurs-merke { border-left: 4px solid var(--red); }
+.kurs-merke h2 { display: flex; align-items: center; gap: 8px; }
+.kurs-merke li { margin: 4px 0; font-weight: 600; }
+.act { margin: 0 0 20px; }
+
+/* Fragen */
+.quiz-q { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.options { display: grid; gap: 10px; margin-top: 20px; }
+.opt { justify-content: flex-start; text-align: left; background: var(--card); color: var(--text); border-color: var(--line); font-weight: 500; padding: 12px 14px; }
+.opt:hover { background: var(--soft); border-color: var(--muted); }
+.opt .letter { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; flex-shrink: 0;
+  background: var(--soft); border: 1px solid var(--line); font-weight: 700; font-size: .8rem; }
+.opt.right { background: var(--green-soft); border-color: var(--green); }
+.opt.wrong { background: var(--red-soft); border-color: var(--red); }
+.opt.picked { border-color: var(--text); background: var(--soft); }
+.opt:disabled { cursor: default; }
+.opt:disabled:not(.right):not(.wrong):not(.picked) { opacity: .6; }
+.feedback { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px 16px; border-radius: 10px; flex-wrap: wrap; background: var(--soft); }
+.feedback.ok { background: var(--green-soft); color: var(--green-ink); }
+.feedback.bad { background: var(--red-soft); color: var(--red-text); }
+.score { font: 700 3.2rem/1 var(--display); margin: 8px 0; color: var(--text); }
+
+footer { max-width: 960px; margin: 0 auto; padding: 0 20px 32px; }
+.privacy { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: .82rem; }
+.privacy svg { width: 16px; height: 16px; margin-top: 2px; }
+.cert { display: none; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.6rem; }
+  main { padding-top: 20px; }
+  .hero { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Druck: nur das Zertifikat (eine A4-Seite mit Doppelrahmen) */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; }
+  body.printing .top, body.printing main, body.printing footer { display: none !important; }
+  #pr { display: block; color: #000; font-family: Georgia, 'Times New Roman', serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cert { display: block; height: 276mm; padding: 4mm; border: 1.2mm solid #E2001A; box-sizing: border-box; break-inside: avoid; }
+  .cert-in { height: 100%; box-sizing: border-box; border: .4mm solid #E2001A; padding: 16mm 18mm 10mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cert-brand { font: 700 13pt 'Syne', system-ui, sans-serif; display: flex; align-items: center; gap: 3mm; }
+  .cert-logo { display: inline-flex; width: 9mm; height: 9mm; border-radius: 2.2mm; background: #E2001A; color: #fff; align-items: center; justify-content: center; font-size: 13pt; }
+  .cert-title { font: 700 40pt 'Syne', system-ui, sans-serif; color: #E2001A; letter-spacing: .04em; text-transform: uppercase; margin: 14mm 0 8mm; }
+  .cert-intro { font-size: 13pt; margin: 0; color: #333; }
+  .cert-name { font-size: 30pt; font-style: italic; margin: 6mm 0 3mm; padding: 0 10mm 2mm; border-bottom: .3mm solid #999; min-width: 110mm; overflow-wrap: anywhere; }
+  .cert-body { font-size: 13pt; line-height: 1.5; max-width: 140mm; margin: 6mm 0; }
+  .cert-topics { font-size: 11pt; text-align: left; margin: 4mm 0 0; }
+  .cert-topics b { font: 700 9pt system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #E2001A; }
+  .cert-topics ol { margin: 2mm 0 0; padding-left: 6mm; line-height: 1.6; }
+  .cert-meta { margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
+  .cert-meta > div:not(.cert-seal) { width: 55mm; border-top: .3mm solid #999; padding-top: 2mm; font-size: 11pt; }
+  .cert-meta span { display: block; font: 8pt system-ui, sans-serif; color: #777; text-transform: uppercase; letter-spacing: .08em; }
+  .cert-meta b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5pt; }
+  .cert-meta > div:first-child b { font-family: Georgia, serif; font-size: 11pt; }
+  .cert-seal { width: 26mm; height: 26mm; border-radius: 50%; background: #E2001A; color: #fff; display: flex; align-items: center; justify-content: center;
+    font: 700 17pt 'Syne', system-ui, sans-serif; box-shadow: 0 0 0 1.2mm #fff, 0 0 0 1.6mm #E2001A; }
+  .cert-seal small { font-size: 10pt; margin-left: .5mm; }
+  .cert-foot { font: 7.5pt/1.4 system-ui, sans-serif; color: #777; margin: 8mm 0 0; max-width: 160mm; }
+}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:20px">LernWerk Kurse braucht JavaScript.</p></noscript></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="pr"></div>
+<script src="../logic.js"></script>
+<script src="../kurse.js"></script>
+<script>
+/* =====================================================================
+   LernWerk Kurse – Seite
+   Inhalt und reine Funktionen: ../kurse.js. Hier: Texte der Oberfläche, Speicher,
+   Ansichten und Klicks. Nichts wird ins Internet geschickt.
+   ===================================================================== */
+
+/* ---------- Texte (DE/EN/FR) ---------- */
+const T = {
+  de: {
+    brandSub: 'Kurse', toApp: 'Zur App', lang: 'Sprache', skip: 'Zum Inhalt springen',
+    heroTitle: 'Kurse', heroSub: 'Lerne ein Schulthema Schritt für Schritt: kurze Lektionen, Mini-Tests und am Ende ein Abschlusstest. Wer besteht, bekommt ein Zertifikat zum Ausdrucken.',
+    kLessons: '{n} Lektionen', kStart: 'Kurs starten', kGo: 'Weiter lernen', kOpen: 'Öffnen', kStartL: 'Starten',
+    kDoneN: '{d} von {n} Lektionen', kBack: 'Alle Kurse', kBackKurs: 'Zurück zum Kurs', kLesson: 'Lektion {n}',
+    kMerke: 'Merke', kToQuiz: 'Zum Mini-Test', kQuizDone: 'Mini-Test geschafft: {s} von {n} richtig.', kNextLesson: 'Nächste Lektion',
+    kFinal: 'Abschlusstest', kFinalInfo: '{n} Fragen. Ab {p} % ist der Test bestanden – dann bekommst du das Zertifikat.',
+    kFinalLocked: 'Schließe zuerst alle Lektionen ab.', kFinalStart: 'Abschlusstest starten', kLocked: 'gesperrt',
+    kPassed: 'Bestanden!', kFailed: 'Noch nicht bestanden. Wiederhole die Lektionen und versuch es noch einmal.',
+    kResult: '{s} von {n} richtig ({p} %)', kReview: 'Diese Antworten waren falsch', kRightIs: 'Richtig: {a}', kAgain: 'Noch einmal',
+    kCertName: 'Name auf dem Zertifikat', kCertMake: 'Zertifikat erstellen', kCertPrint: 'Drucken / als PDF speichern',
+    kCertHave: 'Zertifikat vom {d} · {p} %', kCode: 'Prüfnummer', kBest: 'Bestes Ergebnis: {p} %',
+    kCards: 'Als Karteikarten in LernWerk übernehmen', kCardsHint: 'Öffnet die App mit allen Fragen dieses Kurses als Stapel.',
+    kCheckTitle: 'Zertifikat prüfen', kCheckHint: 'Gib den Namen und die Prüfnummer vom Zertifikat ein. Dann siehst du, ob Name, Kurs, Datum und Ergebnis zusammenpassen.',
+    kCheckBtn: 'Prüfen', kCheckOk: 'Passt: {k}, {p} %, am {d}.', kCheckBad: 'Passt nicht: Name und Prüfnummer gehören nicht zusammen.',
+    kCheckNote: 'Hinweis: Die Prüfnummer zeigt nur, ob die Angaben zusammenpassen. Sie ist kein Schutz vor Fälschungen.',
+    kNoName: 'Bitte gib einen Namen ein.', kName: 'Name', qOf: 'Frage {i} von {n}', right: 'Richtig!', wrong: 'Falsch. Richtig ist: {a}', next: 'Weiter',
+    cTitle: 'Zertifikat', cIntro: 'Hiermit wird bestätigt, dass', cBody: 'den Kurs „{k}“ ({f}) in der Lern-App LernWerk vollständig bearbeitet und den Abschlusstest mit {p} % bestanden hat.',
+    cTopics: 'Inhalte des Kurses', cDate: 'Datum',
+    cFoot: 'Automatisch erstellt mit LernWerk (lernwerk-fwspf.de/kurse). Dies ist eine Bestätigung der App und kein amtliches Zeugnis. Prüfen: lernwerk-fwspf.de/kurse → Zertifikat prüfen.',
+    privacy: 'Dein Fortschritt bleibt auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.', impressum: 'Impressum', datenschutz: 'Datenschutzerklärung',
+    storageFull: 'Der Speicher ist voll. Der Fortschritt konnte nicht gespeichert werden.'
+  },
+  en: {
+    brandSub: 'Courses', toApp: 'Open the app', lang: 'Language', skip: 'Skip to content',
+    heroTitle: 'Courses', heroSub: 'Learn a school topic step by step: short lessons, mini tests and a final test at the end. Pass it and you get a certificate to print.',
+    kLessons: '{n} lessons', kStart: 'Start course', kGo: 'Continue', kOpen: 'Open', kStartL: 'Start',
+    kDoneN: '{d} of {n} lessons', kBack: 'All courses', kBackKurs: 'Back to the course', kLesson: 'Lesson {n}',
+    kMerke: 'Remember', kToQuiz: 'Take the mini test', kQuizDone: 'Mini test done: {s} of {n} correct.', kNextLesson: 'Next lesson',
+    kFinal: 'Final test', kFinalInfo: '{n} questions. You pass with {p} % or more – then you get the certificate.',
+    kFinalLocked: 'Finish all lessons first.', kFinalStart: 'Start the final test', kLocked: 'locked',
+    kPassed: 'Passed!', kFailed: 'Not passed yet. Review the lessons and try again.',
+    kResult: '{s} of {n} correct ({p} %)', kReview: 'These answers were wrong', kRightIs: 'Correct: {a}', kAgain: 'Try again',
+    kCertName: 'Name on the certificate', kCertMake: 'Create certificate', kCertPrint: 'Print / save as PDF',
+    kCertHave: 'Certificate from {d} · {p} %', kCode: 'Check number', kBest: 'Best result: {p} %',
+    kCards: 'Add as flashcards in LernWerk', kCardsHint: 'Opens the app with all questions of this course as a deck.',
+    kCheckTitle: 'Check a certificate', kCheckHint: 'Enter the name and the check number from the certificate. You will see whether name, course, date and result belong together.',
+    kCheckBtn: 'Check', kCheckOk: 'Matches: {k}, {p} %, on {d}.', kCheckBad: 'Does not match: the name and check number do not belong together.',
+    kCheckNote: 'Note: the check number only shows whether the details belong together. It does not protect against forgery.',
+    kNoName: 'Please enter a name.', kName: 'Name', qOf: 'Question {i} of {n}', right: 'Correct!', wrong: 'Wrong. The answer is: {a}', next: 'Next',
+    cTitle: 'Certificate', cIntro: 'This is to confirm that', cBody: 'has completed the course “{k}” ({f}) in the LernWerk learning app and passed the final test with {p} %.',
+    cTopics: 'Course contents', cDate: 'Date',
+    cFoot: 'Created automatically with LernWerk (lernwerk-fwspf.de/kurse). This is a confirmation from the app, not an official school certificate. Check: lernwerk-fwspf.de/kurse → Check a certificate.',
+    privacy: 'Your progress stays on this device. No account, no ads, no tracking.', impressum: 'Legal notice (German)', datenschutz: 'Privacy policy (German)',
+    storageFull: 'Storage is full. Your progress could not be saved.'
+  },
+  fr: {
+    brandSub: 'Cours', toApp: 'Ouvrir l’appli', lang: 'Langue', skip: 'Aller au contenu',
+    heroTitle: 'Cours', heroSub: 'Apprends un thème scolaire pas à pas : des leçons courtes, des mini-tests et un test final. Si tu le réussis, tu obtiens un certificat à imprimer.',
+    kLessons: '{n} leçons', kStart: 'Commencer le cours', kGo: 'Continuer', kOpen: 'Ouvrir', kStartL: 'Commencer',
+    kDoneN: '{d} leçons sur {n}', kBack: 'Tous les cours', kBackKurs: 'Retour au cours', kLesson: 'Leçon {n}',
+    kMerke: 'À retenir', kToQuiz: 'Passer le mini-test', kQuizDone: 'Mini-test terminé : {s} sur {n} justes.', kNextLesson: 'Leçon suivante',
+    kFinal: 'Test final', kFinalInfo: '{n} questions. Le test est réussi à partir de {p} % – tu obtiens alors le certificat.',
+    kFinalLocked: 'Termine d’abord toutes les leçons.', kFinalStart: 'Commencer le test final', kLocked: 'verrouillé',
+    kPassed: 'Réussi !', kFailed: 'Pas encore réussi. Revois les leçons et réessaie.',
+    kResult: '{s} sur {n} justes ({p} %)', kReview: 'Ces réponses étaient fausses', kRightIs: 'Bonne réponse : {a}', kAgain: 'Réessayer',
+    kCertName: 'Nom sur le certificat', kCertMake: 'Créer le certificat', kCertPrint: 'Imprimer / enregistrer en PDF',
+    kCertHave: 'Certificat du {d} · {p} %', kCode: 'Numéro de contrôle', kBest: 'Meilleur résultat : {p} %',
+    kCards: 'Ajouter en cartes dans LernWerk', kCardsHint: 'Ouvre l’appli avec toutes les questions de ce cours comme paquet.',
+    kCheckTitle: 'Vérifier un certificat', kCheckHint: 'Saisis le nom et le numéro de contrôle du certificat. Tu verras si le nom, le cours, la date et le résultat vont ensemble.',
+    kCheckBtn: 'Vérifier', kCheckOk: 'Correspond : {k}, {p} %, le {d}.', kCheckBad: 'Ne correspond pas : le nom et le numéro ne vont pas ensemble.',
+    kCheckNote: 'Remarque : le numéro montre seulement si les données vont ensemble. Il ne protège pas contre les falsifications.',
+    kNoName: 'Merci de saisir un nom.', kName: 'Nom', qOf: 'Question {i} sur {n}', right: 'Correct !', wrong: 'Faux. La bonne réponse : {a}', next: 'Suivant',
+    cTitle: 'Certificat', cIntro: 'Nous confirmons que', cBody: 'a suivi en entier le cours « {k} » ({f}) dans l’application LernWerk et a réussi le test final avec {p} %.',
+    cTopics: 'Contenus du cours', cDate: 'Date',
+    cFoot: 'Créé automatiquement avec LernWerk (lernwerk-fwspf.de/kurse). Il s’agit d’une attestation de l’application, pas d’un diplôme officiel. Vérifier : lernwerk-fwspf.de/kurse → Vérifier un certificat.',
+    privacy: 'Ta progression reste sur cet appareil. Pas de compte, pas de pub, pas de suivi.', impressum: 'Mentions légales (en allemand)', datenschutz: 'Confidentialité (en allemand)',
+    storageFull: 'La mémoire est pleine. La progression n’a pas pu être enregistrée.'
+  }
+};
+function t(key, vars = {}) {
+  let s = T[st.lang][key] || T.de[key] || key;
+  for (const k in vars) s = s.replace('{' + k + '}', () => vars[k]);
+  return s;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+}
+
+/* ---------- Speicher ----------
+   Eigener Schlüssel 'lernwerk-kurse': { lang, name, kurse: { kursId: { l, best, cert } } }.
+   Beim ersten Besuch werden Sprache, Vorname und schon vorhandener Kurs-Fortschritt aus der App übernommen
+   (Schlüssel 'lernapp' – wird nur gelesen, nie geändert). */
+const KKEY = 'lernwerk-kurse';
+function loadState() {
+  let raw = null, app = null;
+  try { raw = JSON.parse(localStorage.getItem(KKEY)); } catch (e) { /* kaputt → neu anfangen */ }
+  if (!raw || typeof raw !== 'object') {
+    try { app = JSON.parse(localStorage.getItem('lernapp')); } catch (e) { /* egal */ }
+    raw = app && typeof app === 'object' ? { lang: app.lang, name: app.name, kurse: app.kurse } : {};
+  }
+  return {
+    lang: ['de', 'en', 'fr'].includes(raw.lang) ? raw.lang : 'de', // wie in der App: Deutsch, bis man etwas anderes wählt
+    name: typeof raw.name === 'string' ? raw.name.slice(0, 60) : '',
+    kurse: cleanKurse(raw.kurse) // aus logic.js: prüft jedes Feld
+  };
+}
+function saveState() {
+  try { localStorage.setItem(KKEY, JSON.stringify(st)); } catch (e) { alert(t('storageFull')); }
+}
+let st = loadState();
+
+/* ---------- Zustand der Seite (wird nicht gespeichert) ----------
+   view: null = Übersicht, sonst { id, mode: 'kurs' | 'lesson' | 'quiz' | 'final' | 'result', li, qs, i, picked, score, picks } */
+let view = null;
+let certRes = null;     // Ergebnis von „Zertifikat prüfen“
+let cardsLink = '';     // Link in die App mit den Karten des offenen Kurses
+let pendingFocus = null;
+
+const ICONS = {
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', left: '<path d="M15 6l-6 6 6 6"/>',
+  check: '<path d="M5 12l5 5 9-10"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  printer: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+  bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+  cards: '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>',
+  kurse: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+  pct: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19l8-8"/>',
+  lockSmall: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+};
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+}
+function bar(pct, label, extra = '') {
+  return `<div class="bar ${extra}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(label)}"><span style="width:${pct}%"></span></div>`;
+}
+function niceDate(iso) { return parseIso(iso).toLocaleDateString(st.lang, { day: 'numeric', month: 'long', year: 'numeric' }); }
+function pageHead(title, sub, action = '') {
+  return `<div class="page-head"><div><h1 id="pageTitle" tabindex="-1">${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${action}</div>`;
+}
+const backBtn = (a, label) => `<button class="ghost" data-a="${a}" id="back">${icon('left')} ${label}</button>`;
+const kst = id => st.kurse[id] || null;
+const L = o => esc(kt(o, st.lang)); // Kurstext in der gewählten Sprache, entschärft
+
+/* ---------- Ansichten ---------- */
+function homeView() {
+  const list = KURSE.map(k => {
+    const s = kst(k.id), pr = kursProgress(k, s);
+    const btn = pr.done === 0 ? t('kStart') : pr.passed ? t('kOpen') : t('kGo');
+    return `<section class="card">
+      <div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap;align-items:center">
+        <div class="stat-icon t-${k.nr % 2 ? 'blue' : 'green'}">${icon(k.icon)}</div>
+        <div><div class="eyebrow muted">${L(k.fach)} · ${t('kLessons', { n: pr.total })}</div><h2 style="margin:0">${L(k.title)}</h2></div></div>
+        ${pr.passed ? `<span class="chip t-green">${icon('trophy')} ${t('cTitle')}</span>` : ''}</div>
+      <p class="small">${L(k.desc)}</p>
+      ${bar(pr.pct, kt(k.title, st.lang))}
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:10px">
+        <span class="small muted">${t('kDoneN', { d: pr.done, n: pr.total })}</span>
+        <a class="btn" href="#${k.id}" id="kurs-${k.id}">${btn} ${icon('arrow')}</a></div>
+    </section>`;
+  }).join('');
+  return `<section class="hero"><h1 id="pageTitle" tabindex="-1">${t('heroTitle')}</h1><p>${t('heroSub')}</p></section>
+    <div class="grid">${list}</div>
+    <section class="card" id="check">
+      <h2>${t('kCheckTitle')}</h2>
+      <p class="small muted">${t('kCheckHint')}</p>
+      <form data-f="certCheck" class="row">
+        <label style="flex:1 1 200px">${t('kName')}<input name="name" id="certCheckName" maxlength="60" autocomplete="off" required value="${esc(certRes ? certRes.name : '')}"></label>
+        <label style="flex:1 1 200px">${t('kCode')}<input name="code" maxlength="20" autocomplete="off" placeholder="LW-XXXXX-XXXXX" required value="${esc(certRes ? certRes.code : '')}"></label>
+        <button type="submit">${t('kCheckBtn')}</button>
+      </form>
+      ${certRes ? `<div class="feedback ${certRes.ok ? 'ok' : 'bad'}" role="status"><b>${esc(certRes.text)}</b></div>` : ''}
+      <p class="small muted">${t('kCheckNote')}</p>
+    </section>`;
+}
+function kursView(k) {
+  const s = kst(k.id), pr = kursProgress(k, s);
+  const lessons = k.lessons.map((l, i) => {
+    const done = !!s && s.l.includes(i);
+    return `<li><div class="stat-icon ${done ? 't-green' : ''}">${icon(done ? 'check' : 'book')}</div>
+      <div class="grow"><div class="item-sub">${t('kLesson', { n: i + 1 })}</div><div class="item-title">${L(l.title)}</div></div>
+      <button class="${done ? 'ghost' : ''}" data-a="lesson" data-n="${i}" id="kl-${i}">${done ? t('kOpen') : t('kStartL')}</button></li>`;
+  }).join('');
+  const cert = s && s.cert;
+  return `${pageHead(L(k.title), L(k.fach) + ' · ' + L(k.desc), `<a class="btn ghost" href="#" id="back">${icon('left')} ${t('kBack')}</a>`)}
+    <section class="card">${bar(pr.pct, kt(k.title, st.lang))}
+      <p class="small muted">${t('kDoneN', { d: pr.done, n: pr.total })}${s && s.best ? ' · ' + t('kBest', { p: s.best }) : ''}</p>
+      <ul class="list">${lessons}</ul></section>
+    <section class="card">
+      <div class="card-head"><h2>${t('kFinal')}</h2>${pr.finalOpen ? '' : `<span class="chip">${icon('lock')} ${t('kLocked')}</span>`}</div>
+      <p class="small">${t('kFinalInfo', { n: KURS_FINAL_N, p: KURS_PASS })}</p>
+      ${pr.finalOpen ? `<button data-a="final" id="finalBtn">${t('kFinalStart')} ${icon('arrow')}</button>` : `<p class="small muted">${t('kFinalLocked')}</p>`}
+    </section>
+    ${cert ? `<section class="card">
+      <div class="card-head"><h2>${t('cTitle')}</h2><span class="chip t-green">${icon('trophy')} ${t('kPassed')}</span></div>
+      <p>${esc(cert.name)} · ${esc(t('kCertHave', { d: niceDate(cert.date), p: cert.pct }))}</p>
+      <p class="small muted">${t('kCode')}: <b>${esc(cert.code)}</b></p>
+      <button data-a="print" id="printBtn">${icon('printer')} ${t('kCertPrint')}</button>
+    </section>` : ''}
+    <div class="act">${cardsLink ? `<a class="btn ghost" href="${esc(cardsLink)}" id="cardsLink">${icon('cards')} ${t('kCards')}</a>
+      <p class="small muted">${t('kCardsHint')}</p>` : ''}</div>`;
+}
+function lessonView(k) {
+  const l = k.lessons[view.li];
+  return `${pageHead(L(l.title), t('kLesson', { n: view.li + 1 }) + ' · ' + L(k.title), backBtn('toKurs', t('kBackKurs')))}
+    <section class="card kurs-text">${l.text.map(x => `<p>${L(x)}</p>`).join('')}</section>
+    <section class="card kurs-merke"><h2>${icon('bulb')} ${t('kMerke')}</h2><ul>${l.points.map(x => `<li>${L(x)}</li>`).join('')}</ul></section>
+    <div class="act"><button data-a="quiz" id="quizBtn">${t('kToQuiz')} ${icon('arrow')}</button></div>`;
+}
+function quizView(k) {
+  const final = view.mode === 'final';
+  const title = final ? t('kFinal') : L(k.lessons[view.li].title);
+  const head = pageHead(title, L(k.title), backBtn('toKurs', t('kBackKurs')));
+  if (view.i >= view.qs.length) { // Mini-Test fertig
+    const last = view.li >= k.lessons.length - 1;
+    return `${head}<section class="card empty">
+      <div class="stat-icon t-green">${icon('check')}</div>
+      <p>${t('kQuizDone', { s: view.score, n: view.qs.length })}</p>
+      ${last ? `<button data-a="toKurs" id="afterQuiz">${t('kBackKurs')} ${icon('arrow')}</button>`
+        : `<button data-a="lesson" data-n="${view.li + 1}" id="afterQuiz">${t('kNextLesson')} ${icon('arrow')}</button>`}</section>`;
+  }
+  const q = view.qs[view.i];
+  const opts = q.ord.map((o, n) => {
+    let cls = '';
+    if (view.picked !== null && !final) { if (o === 0) cls = 'right'; else if (n === view.picked) cls = 'wrong'; }
+    if (view.picked === n && final) cls = 'picked';
+    return `<button class="opt ${cls}" data-a="pick" data-n="${n}" ${view.picked !== null ? 'disabled' : ''} aria-pressed="${view.picked === n}">
+      <span class="letter">${'ABCD'[n]}</span><span>${L(q.o[o])}</span></button>`;
+  }).join('');
+  let feedback = '';
+  if (view.picked !== null) {
+    const ok = q.ord[view.picked] === 0;
+    feedback = `<div class="feedback ${final ? '' : ok ? 'ok' : 'bad'}">
+      ${final ? '<span></span>' : `<span><b>${ok ? t('right') : esc(t('wrong', { a: kt(q.o[0], st.lang) }))}</b><br><span class="small">${L(q.w)}</span></span>`}
+      <button data-a="next" id="next">${t('next')} ${icon('arrow')}</button></div>`;
+  }
+  return `${head}
+    <div class="study-top"><span class="chip">${t('qOf', { i: view.i + 1, n: view.qs.length })}</span></div>
+    ${bar(Math.round(view.i / view.qs.length * 100), title, 'red')}
+    <section class="card" style="margin-top:16px">
+      <p class="quiz-q" id="qText">${L(q.q)}</p>
+      <div class="options" role="group" aria-labelledby="qText">${opts}</div>${feedback}
+    </section>`;
+}
+function resultView(k) {
+  const n = view.qs.length, pct = kursPct(view.score, n), ok = kursPassed(pct), s = kst(k.id);
+  const wrong = view.qs.map((q, i) => ({ q, p: view.picks[i] })).filter(x => x.q.ord[x.p] !== 0);
+  return `${pageHead(t('kFinal'), L(k.title), backBtn('toKurs', t('kBackKurs')))}
+    <section class="card empty">
+      <div class="stat-icon ${ok ? 't-green' : 't-red'}">${icon('trophy')}</div>
+      <div class="score">${pct} %</div>
+      <p>${t('kResult', { s: view.score, n, p: pct })}</p>
+      <p><b>${ok ? t('kPassed') : t('kFailed')}</b></p>
+      ${ok ? '' : `<button data-a="final" id="again">${t('kAgain')}</button>`}
+    </section>
+    ${ok ? `<section class="card"><h2>${t('cTitle')}</h2>
+      <form data-f="cert" class="row">
+        <label style="flex:1 1 240px">${t('kCertName')}<input name="name" id="certName" maxlength="60" autocomplete="name" required value="${esc(s && s.cert ? s.cert.name : st.name)}"></label>
+        <button type="submit" id="certBtn">${icon('trophy')} ${t('kCertMake')}</button>
+      </form>
+      ${s && s.cert ? `<p class="small muted">${t('kCode')}: <b>${esc(s.cert.code)}</b></p>
+        <button data-a="print" id="printBtn">${icon('printer')} ${t('kCertPrint')}</button>` : ''}
+    </section>` : ''}
+    ${wrong.length ? `<section class="card"><h2>${t('kReview')}</h2><ul class="list">${wrong.map(x => `<li><div class="grow">
+      <div class="item-title">${L(x.q.q)}</div>
+      <div class="item-sub">${esc(t('kRightIs', { a: kt(x.q.o[0], st.lang) }))} – ${L(x.q.w)}</div></div></li>`).join('')}</ul></section>` : ''}`;
+}
+function certHtml(k, cert) {
+  return `<div class="cert"><div class="cert-in">
+    <div class="cert-brand"><span class="cert-logo">L</span> LernWerk</div>
+    <div class="cert-title">${t('cTitle')}</div>
+    <p class="cert-intro">${t('cIntro')}</p>
+    <div class="cert-name">${esc(cert.name)}</div>
+    <p class="cert-body">${esc(t('cBody', { k: kt(k.title, st.lang), f: kt(k.fach, st.lang), p: cert.pct }))}</p>
+    <div class="cert-topics"><b>${t('cTopics')}</b><ol>${k.lessons.map(l => `<li>${L(l.title)}</li>`).join('')}</ol></div>
+    <div class="cert-meta">
+      <div><span>${t('cDate')}</span><b>${esc(niceDate(cert.date))}</b></div>
+      <div class="cert-seal" aria-hidden="true">${cert.pct}<small>%</small></div>
+      <div><span>${t('kCode')}</span><b>${esc(cert.code)}</b></div>
+    </div>
+    <p class="cert-foot">${t('cFoot')}</p>
+  </div></div>`;
+}
+
+function render() {
+  document.documentElement.lang = st.lang;
+  const k = view && kursById(view.id);
+  let html;
+  if (!k) html = homeView();
+  else if (view.mode === 'lesson') html = lessonView(k);
+  else if (view.mode === 'quiz' || view.mode === 'final') html = quizView(k);
+  else if (view.mode === 'result') html = resultView(k);
+  else html = kursView(k);
+  document.title = (k ? kt(k.title, st.lang) + ' – ' : '') + 'LernWerk ' + t('brandSub');
+  document.getElementById('app').innerHTML = `
+    <a class="skip btn" href="#main" data-a="skip">${t('skip')}</a>
+    <header class="top"><div class="top-in">
+      <a class="brand" href="#"><div class="logo" aria-hidden="true">L</div>
+        <div><div class="brand-name">LernWerk</div><div class="brand-sub">${t('brandSub')}</div></div></a>
+      <label class="sr" for="langSel">${t('lang')}</label>
+      <select id="langSel" data-c="lang">${['de', 'en', 'fr'].map(l => `<option value="${l}" ${l === st.lang ? 'selected' : ''}>${{ de: 'Deutsch', en: 'English', fr: 'Français' }[l]}</option>`).join('')}</select>
+      <a class="btn ghost" href="../">${t('toApp')}</a>
+    </div></header>
+    <main id="main" tabindex="-1">${html}</main>
+    <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html" hreflang="de">${t('impressum')}</a> · <a href="../datenschutz.html" hreflang="de">${t('datenschutz')}</a></span></p></footer>`;
+  if (pendingFocus) {
+    const el = document.getElementById(pendingFocus) || document.getElementById('pageTitle');
+    if (el) el.focus();
+    pendingFocus = null;
+  }
+}
+function after(focusId) { if (focusId) pendingFocus = focusId; saveState(); render(); }
+function announce(msg) { document.getElementById('live').textContent = msg; }
+
+// Link in die App: alle Fragen des Kurses als Stapel (die App fragt vor dem Übernehmen nach)
+async function prepareCards(k) {
+  cardsLink = '';
+  try {
+    const payload = await encodeDeck({ lernwerk: 1, deck: kt(k.title, st.lang), cards: kursCards(k, st.lang).map(c => ({ q: c.q, a: c.a })) });
+    if (view && view.id === k.id) { cardsLink = '../#stapel=' + payload; if (view.mode === 'kurs') render(); }
+  } catch (e) { /* ohne Link geht es auch */ }
+}
+
+/* ---------- Navigation über die Adresse: #prozent öffnet einen Kurs, # die Übersicht ---------- */
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const k = kursById(id);
+  view = k ? { id: k.id, mode: 'kurs' } : null;
+  if (!k && id === 'check') { render(); document.getElementById('certCheckName').focus(); return; }
+  render();
+  if (k) prepareCards(k);
+  const el = document.getElementById('pageTitle');
+  if (el && document.activeElement !== document.getElementById('langSel')) el.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- Klicks ---------- */
+const A = {
+  skip() { pendingFocus = 'main'; },
+  toKurs() { view = { id: view.id, mode: 'kurs' }; pendingFocus = 'back'; window.scrollTo(0, 0); },
+  lesson(el) { view = { id: view.id, mode: 'lesson', li: Number(el.dataset.n) }; pendingFocus = 'pageTitle'; window.scrollTo(0, 0); },
+  quiz() {
+    view = { ...view, mode: 'quiz', qs: kursLessonQs(kursById(view.id).lessons[view.li]), i: 0, picked: null, score: 0, picks: [] };
+    pendingFocus = 'qText';
+  },
+  final() {
+    view = { id: view.id, mode: 'final', qs: kursFinalQs(kursById(view.id)), i: 0, picked: null, score: 0, picks: [] };
+    pendingFocus = 'qText'; window.scrollTo(0, 0);
+  },
+  pick(el) {
+    if (view.picked !== null) return;
+    view.picked = Number(el.dataset.n);
+    view.picks[view.i] = view.picked;
+    const q = view.qs[view.i], ok = q.ord[view.picked] === 0;
+    if (ok) view.score++;
+    if (view.mode === 'quiz') announce(ok ? t('right') : t('wrong', { a: kt(q.o[0], st.lang) }));
+    pendingFocus = 'next';
+  },
+  next() {
+    view.i++;
+    view.picked = null;
+    if (view.i < view.qs.length) { pendingFocus = 'qText'; return; }
+    const s = st.kurse[view.id] || (st.kurse[view.id] = { l: [], best: 0, cert: null });
+    if (view.mode === 'quiz') { // Lektion geschafft
+      if (!s.l.includes(view.li)) { s.l.push(view.li); s.l.sort((a, b) => a - b); }
+      announce(t('kQuizDone', { s: view.score, n: view.qs.length }));
+      pendingFocus = 'afterQuiz';
+    } else { // Abschlusstest fertig → Ergebnis
+      const pct = kursPct(view.score, view.qs.length);
+      s.best = Math.max(s.best, pct);
+      view.mode = 'result';
+      announce(t('kResult', { s: view.score, n: view.qs.length, p: pct }) + ' ' + (kursPassed(pct) ? t('kPassed') : t('kFailed')));
+      pendingFocus = kursPassed(pct) ? 'certName' : 'again';
+      window.scrollTo(0, 0);
+    }
+  },
+  print() {
+    const k = kursById(view.id), s = kst(view.id);
+    if (!k || !s || !s.cert) return;
+    const pr = document.getElementById('pr');
+    pr.innerHTML = certHtml(k, s.cert);
+    document.body.classList.add('printing');
+    let timer = null;
+    const clean = () => { clearTimeout(timer); window.removeEventListener('afterprint', clean); pr.innerHTML = ''; document.body.classList.remove('printing'); };
+    window.addEventListener('afterprint', clean);
+    timer = setTimeout(clean, 60000); // falls „afterprint“ nie kommt (manche Handy-Browser)
+    window.print();
+    pendingFocus = 'printBtn';
+  }
+};
+const FORMS = {
+  cert(fd) { // Zertifikat erstellen (nur nach bestandenem Abschlusstest)
+    const name = String(fd.get('name') || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    if (!name) { alert(t('kNoName')); return; }
+    const k = view && kursById(view.id), s = k && st.kurse[k.id];
+    if (!k || !s || view.mode !== 'result') return;
+    const pct = kursPct(view.score, view.qs.length);
+    if (!kursPassed(pct)) return;
+    const date = today();
+    s.cert = { name, date, pct, code: certCode(name, k.nr, date, pct) };
+    st.name = name;
+    announce(t('kCode') + ': ' + s.cert.code);
+    pendingFocus = 'printBtn';
+  },
+  certCheck(fd) {
+    const r = certCheck(fd.get('name'), fd.get('code'));
+    const k = r.ok && KURSE.find(x => x.nr === r.nr);
+    certRes = k ? { ok: true, text: t('kCheckOk', { k: kt(k.title, st.lang), p: r.pct, d: niceDate(r.iso) }) } : { ok: false, text: t('kCheckBad') };
+    certRes.name = String(fd.get('name') || '').slice(0, 60);
+    certRes.code = String(fd.get('code') || '').slice(0, 20);
+    announce(certRes.text);
+    pendingFocus = 'certCheckName';
+  }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el || !A[el.dataset.a]) return;
+  if (el.tagName === 'A') e.preventDefault();
+  A[el.dataset.a](el);
+  after();
+});
+document.addEventListener('submit', e => {
+  const f = e.target;
+  if (!FORMS[f.dataset.f]) return;
+  e.preventDefault();
+  FORMS[f.dataset.f](new FormData(f));
+  after();
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.c === 'lang') {
+    st.lang = e.target.value;
+    certRes = null;
+    pendingFocus = 'langSel';
+    const k = view && kursById(view.id);
+    after();
+    if (k) prepareCards(k);
+  }
+});
+
+route();
+
+// Offline: den Service Worker der App benutzen (er speichert auch diese Seite)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('../sw.js');
+</script>
+</body>
+</html>
