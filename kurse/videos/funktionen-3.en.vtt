@@ -5,46 +5,238 @@ WEBVTT
 Linear functions – Lesson 3: Linear functions in everyday life
 
 2
-00:00:06.361 --> 00:00:09.456
-Many everyday calculations are linear.
+00:00:06.361 --> 00:00:10.239
+In this last lesson we apply linear functions to real questions.
 
 3
-00:00:09.456 --> 00:00:16.705
-For example, a phone plan costs €5 per month plus €0.10 per minute. That is y = 0.1x + 5.
+00:00:10.239 --> 00:00:12.117
+Which mobile tariff is cheaper?
 
 4
-00:00:18.005 --> 00:00:24.322
-Here b = 5 is the fixed amount and m = 0.1 is the price per minute.
+00:00:12.117 --> 00:00:13.996
+How much does a taxi ride cost?
 
 5
-00:00:24.322 --> 00:00:28.187
-For 30 minutes you pay 0.1 · 30 + 5 = €8.
+00:00:13.996 --> 00:00:16.298
+And from when on is an offer worth it?
 
 6
-00:00:29.487 --> 00:00:33.537
-You find where two lines cross by setting the two expressions equal.
+00:00:16.298 --> 00:00:23.509
+You will learn how to set up a function equation from a text and how to compare two offers using an intersection point.
 
 7
-00:00:33.537 --> 00:00:37.765
-This shows, for example, from when on one plan is cheaper than another.
+00:00:24.809 --> 00:00:27.904
+Many everyday calculations are linear.
 
 8
-00:00:39.065 --> 00:00:40.072
-The key points:
+00:00:27.904 --> 00:00:35.153
+For example, a phone plan costs €5 per month plus €0.10 per minute. That is y = 0.1x + 5.
 
 9
-00:00:40.072 --> 00:00:42.288
-b = fixed amount (starting value)
+00:00:36.453 --> 00:00:39.349
+How do you get from the text to the equation?
 
 10
-00:00:42.288 --> 00:00:43.564
-m = change per unit
+00:00:39.349 --> 00:00:44.563
+First look for a fixed amount that is always charged, no matter how much you use.
 
 11
-00:00:43.564 --> 00:00:46.182
-Intersection: set the expressions equal
+00:00:44.563 --> 00:00:51.964
+That is b. Then look for the amount that is added for each unit, for example per minute, per kilometre or per item.
 
 12
-00:00:47.482 --> 00:00:49.932
+00:00:51.964 --> 00:00:57.177
+That is m. The number of units is x, and y is the result, usually the total cost.
+
+13
+00:00:58.477 --> 00:01:04.794
+Here b = 5 is the fixed amount and m = 0.1 is the price per minute.
+
+14
+00:01:04.794 --> 00:01:08.659
+For 30 minutes you pay 0.1 · 30 + 5 = €8.
+
+15
+00:01:09.959 --> 00:01:17.599
+An example with a taxi. The ride costs a basic fare of 4 euros and 2 euros 50 per kilometre.
+
+16
+00:01:17.599 --> 00:01:34.375
+The fixed amount is 4, so b equals 4. Per kilometre 2.5 is added, so m equals 2.5. The equation is y equals 2.5x plus 4. For 12 kilometres you pay 2.5 times 12 plus 4, that is 30 plus 4 equals 34 euros.
+
+17
+00:01:35.675 --> 00:01:39.696
+You can also ask backwards: someone paid 24 euros.
+
+18
+00:01:39.696 --> 00:01:46.209
+How far did they travel? Then you set y equal to 24 and solve the equation for x.
+
+19
+00:01:46.209 --> 00:01:58.593
+2.5x plus 4 equals 24. First you subtract 4 from both sides: 2.5x equals 20. Then you divide by 2.5 and get x equals 8. So the ride was 8 kilometres long.
+
+20
+00:01:59.893 --> 00:02:02.259
+Not all everyday functions rise.
+
+21
+00:02:02.259 --> 00:02:07.730
+A candle is 20 centimetres tall and gets 2 centimetres shorter every hour.
+
+22
+00:02:07.730 --> 00:02:16.380
+The starting value is 20, the change per hour minus 2. So y equals minus 2x plus 20. When has the candle burned down?
+
+23
+00:02:16.380 --> 00:02:23.995
+When y equals zero: minus 2x plus 20 equals zero, so x equals 10. After 10 hours the candle is used up.
+
+24
+00:02:25.295 --> 00:02:29.345
+You find where two lines cross by setting the two expressions equal.
+
+25
+00:02:29.345 --> 00:02:33.573
+This shows, for example, from when on one plan is cheaper than another.
+
+26
+00:02:34.873 --> 00:02:37.486
+Let’s compare two mobile tariffs.
+
+27
+00:02:37.486 --> 00:02:41.920
+Tariff A costs 5 euros a month plus 10 cents per minute.
+
+28
+00:02:41.920 --> 00:02:46.750
+Tariff B costs only 2 euros a month, but 20 cents per minute.
+
+29
+00:02:46.750 --> 00:02:56.410
+As equations: A is y equals 0.1x plus 5, B is y equals 0.2x plus 2. Which tariff is cheaper depends on how much you phone.
+
+30
+00:02:57.710 --> 00:03:03.102
+To find the intersection point, we set the two expressions equal.
+
+31
+00:03:03.102 --> 00:03:10.818
+0.1x plus 5 equals 0.2x plus 2. We subtract 0.1x and 2 from both sides and get 3 equals 0.1x.
+
+32
+00:03:10.818 --> 00:03:16.874
+So x equals 30. At 30 minutes both tariffs cost the same, namely 8 euros.
+
+33
+00:03:16.874 --> 00:03:19.529
+If you phone less, B is cheaper.
+
+34
+00:03:19.529 --> 00:03:22.183
+If you phone more, A is cheaper.
+
+35
+00:03:23.483 --> 00:03:25.714
+In the graph you can see this at once.
+
+36
+00:03:25.714 --> 00:03:28.709
+Tariff B’s line starts lower, at 2, but is steeper.
+
+37
+00:03:28.709 --> 00:03:31.761
+Tariff A’s line starts higher, at 5, but is flatter.
+
+38
+00:03:31.761 --> 00:03:35.695
+To the left of the intersection point B is lower, so it is cheaper.
+
+39
+00:03:35.695 --> 00:03:38.630
+To the right of the intersection point A is lower.
+
+40
+00:03:38.630 --> 00:03:43.151
+The intersection point at (30, 8) is exactly the point where the lines cross.
+
+41
+00:03:44.451 --> 00:03:46.715
+A typical mistake is mixed units.
+
+42
+00:03:46.715 --> 00:03:59.409
+If the basic charge is given in euros but the price per minute in cents, you must not simply write m equals 10. You have to convert everything into the same unit: 10 cents is 0.1 euros.
+
+43
+00:03:59.409 --> 00:04:05.035
+Otherwise for 30 minutes you get 305 instead of 8 euros, which is obviously wrong.
+
+44
+00:04:06.335 --> 00:04:08.776
+Finally, a problem for you.
+
+45
+00:04:08.776 --> 00:04:12.030
+Gym A costs a flat 20 euros a month.
+
+46
+00:04:12.030 --> 00:04:16.640
+Gym B costs 8 euros a month plus 3 euros per visit.
+
+47
+00:04:16.640 --> 00:04:20.436
+From how many visits a month is A cheaper?
+
+48
+00:04:20.436 --> 00:04:33.272
+Pause the video. … The solution: setting them equal gives 20 equals 3x plus 8, so 3x equals 12 and x equals 4. At 4 visits both cost 20 euros.
+
+49
+00:04:33.272 --> 00:04:36.435
+From 5 visits on, gym A is cheaper.
+
+50
+00:04:37.735 --> 00:04:40.093
+That was the course on linear functions.
+
+51
+00:04:40.093 --> 00:04:45.280
+In everyday life, b is the fixed amount or starting value, and m is the change per unit.
+
+52
+00:04:45.280 --> 00:04:48.817
+You calculate backwards by substituting y and solving for x.
+
+53
+00:04:48.817 --> 00:04:54.416
+And you compare two offers by setting the expressions equal and finding the intersection point.
+
+54
+00:04:54.416 --> 00:04:56.361
+Always make sure the units match.
+
+55
+00:04:56.361 --> 00:04:59.191
+Good luck with the mini quiz and the final test.
+
+56
+00:05:00.491 --> 00:05:01.498
+The key points:
+
+57
+00:05:01.498 --> 00:05:03.713
+b = fixed amount (starting value)
+
+58
+00:05:03.713 --> 00:05:04.989
+m = change per unit
+
+59
+00:05:04.989 --> 00:05:07.607
+Intersection: set the expressions equal
+
+60
+00:05:08.907 --> 00:05:11.357
 Now it’s your turn: test yourself in the mini quiz.
 

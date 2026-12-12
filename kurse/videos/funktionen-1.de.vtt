@@ -5,42 +5,258 @@ WEBVTT
 Lineare Funktionen – Lektion 1: Was ist eine lineare Funktion?
 
 2
-00:00:06.268 --> 00:00:09.787
-Eine lineare Funktion hat die Form y = m · x + b.
+00:00:06.268 --> 00:00:08.787
+Viele Dinge im Alltag ändern sich gleichmäßig.
 
 3
-00:00:09.787 --> 00:00:12.085
-Ihr Graph ist immer eine Gerade.
+00:00:08.787 --> 00:00:12.841
+Ein Taxi kostet einen Grundpreis und dann für jeden Kilometer gleich viel.
 
 4
-00:00:13.385 --> 00:00:16.572
-m ist die Steigung: Sie sagt, wie steil die Gerade ist.
+00:00:12.841 --> 00:00:15.743
+Eine Kerze wird jede Stunde um dasselbe Stück kürzer.
 
 5
-00:00:16.572 --> 00:00:20.455
-b ist der y-Achsenabschnitt: Dort schneidet die Gerade die y-Achse.
+00:00:15.743 --> 00:00:19.413
+Und eine Badewanne füllt sich jede Minute um dieselbe Menge Wasser.
 
 6
-00:00:21.755 --> 00:00:31.867
-Beispiel: y = 2x + 1. Für x = 0 ist y = 1, für x = 3 ist y = 2 · 3 + 1 = 7.
+00:00:19.413 --> 00:00:23.685
+Solche Zusammenhänge beschreibt man in der Mathematik mit linearen Funktionen.
 
 7
-00:00:33.167 --> 00:00:35.464
-Das Wichtigste in Kürze:
+00:00:23.685 --> 00:00:25.274
+Darum geht es in diesem Kurs.
 
 8
-00:00:35.464 --> 00:00:36.708
-y = m · x + b
+00:00:26.574 --> 00:00:28.828
+Zuerst: Was ist überhaupt eine Funktion?
 
 9
-00:00:36.708 --> 00:00:37.857
-m = Steigung
+00:00:28.828 --> 00:00:30.687
+Eine Funktion ist eine Zuordnung.
 
 10
-00:00:37.857 --> 00:00:39.866
-b = y-Achsenabschnitt
+00:00:30.687 --> 00:00:33.280
+Jedem Wert x wird genau ein Wert y zugeordnet.
 
 11
-00:00:41.166 --> 00:00:43.616
+00:00:33.280 --> 00:00:40.775
+Du kannst dir eine Funktion wie eine Maschine vorstellen: Oben gibst du eine Zahl x hinein, und unten kommt genau eine Zahl y heraus.
+
+12
+00:00:40.775 --> 00:00:44.325
+Die Rechenvorschrift der Maschine nennt man Funktionsgleichung.
+
+13
+00:00:45.625 --> 00:00:49.144
+Eine lineare Funktion hat die Form y = m · x + b.
+
+14
+00:00:49.144 --> 00:00:51.442
+Ihr Graph ist immer eine Gerade.
+
+15
+00:00:52.742 --> 00:00:55.819
+Den Graphen zeichnet man in ein Koordinatensystem.
+
+16
+00:00:55.819 --> 00:00:59.204
+Die x-Achse verläuft waagerecht, die y-Achse senkrecht.
+
+17
+00:00:59.204 --> 00:01:02.466
+Sie schneiden sich im Ursprung, dem Punkt null, null.
+
+18
+00:01:02.466 --> 00:01:07.205
+Ein Punkt wird mit zwei Zahlen angegeben, zuerst der x-Wert, dann der y-Wert.
+
+19
+00:01:07.205 --> 00:01:11.759
+Beim Punkt 2 Strich 5 gehst du vom Ursprung 2 nach rechts und 5 nach oben.
+
+20
+00:01:13.059 --> 00:01:16.246
+m ist die Steigung: Sie sagt, wie steil die Gerade ist.
+
+21
+00:01:16.246 --> 00:01:20.129
+b ist der y-Achsenabschnitt: Dort schneidet die Gerade die y-Achse.
+
+22
+00:01:21.429 --> 00:01:25.868
+Den y-Achsenabschnitt b kannst du direkt aus der Gleichung ablesen.
+
+23
+00:01:25.868 --> 00:01:28.651
+Er ist die Zahl, die allein steht, ohne x.
+
+24
+00:01:28.651 --> 00:01:38.191
+Bei y gleich 2 x plus 1 ist b gleich 1. Bei y gleich minus x plus 4 ist b gleich 4. Und bei y gleich 3 x fehlt die Zahl, also ist b gleich null.
+
+25
+00:01:38.191 --> 00:01:40.842
+Dann geht die Gerade durch den Ursprung.
+
+26
+00:01:40.842 --> 00:01:43.558
+Solche Funktionen nennt man proportional.
+
+27
+00:01:44.858 --> 00:01:54.970
+Beispiel: y = 2x + 1. Für x = 0 ist y = 1, für x = 3 ist y = 2 · 3 + 1 = 7.
+
+28
+00:01:56.270 --> 00:02:00.832
+Um den Graphen zu zeichnen, legt man oft eine Wertetabelle an.
+
+29
+00:02:00.832 --> 00:02:06.203
+Für y gleich 2 x plus 1 setzt du nacheinander x gleich 0, 1, 2 und 3 ein.
+
+30
+00:02:06.203 --> 00:02:10.544
+Du erhältst die y-Werte 1, 3, 5 und 7. Fällt dir etwas auf?
+
+31
+00:02:10.544 --> 00:02:14.591
+Jedes Mal, wenn x um 1 größer wird, wird y um 2 größer.
+
+32
+00:02:14.591 --> 00:02:17.019
+Genau diese 2 ist die Steigung m.
+
+33
+00:02:17.019 --> 00:02:21.139
+Bei linearen Funktionen ändert sich y immer gleichmäßig.
+
+34
+00:02:22.439 --> 00:02:31.875
+Jetzt trägst du die Punkte aus der Tabelle ins Koordinatensystem ein: 0 Strich 1, 1 Strich 3, 2 Strich 5 und 3 Strich 7. Du wirst sehen, dass sie genau auf einer Linie liegen.
+
+35
+00:02:31.875 --> 00:02:36.297
+Mit dem Lineal verbindest du sie und verlängerst die Linie über die Punkte hinaus.
+
+36
+00:02:36.297 --> 00:02:37.968
+Das ist der Graph der Funktion.
+
+37
+00:02:37.968 --> 00:02:42.605
+Eigentlich genügen sogar zwei Punkte für eine Gerade, ein dritter dient als Kontrolle.
+
+38
+00:02:43.905 --> 00:02:47.875
+In die Wertetabelle darfst du auch negative Zahlen einsetzen.
+
+39
+00:02:47.875 --> 00:03:03.038
+Für y gleich 2 x plus 1 und x gleich minus 1 ergibt sich 2 mal minus 1 plus 1, also minus 1. Für x gleich minus 2 ergibt sich minus 4 plus 1, also minus 3. Diese Punkte liegen links von der y-Achse und zum Teil unterhalb der x-Achse.
+
+40
+00:03:03.038 --> 00:03:09.285
+Die Gerade hört also nicht beim Ursprung auf, sondern geht in beide Richtungen unendlich weiter.
+
+41
+00:03:10.585 --> 00:03:21.327
+In Büchern siehst du oft eine andere Schreibweise: f von x gleich 2 x plus 1. Das bedeutet dasselbe wie y gleich 2 x plus 1. Der Buchstabe f ist der Name der Funktion.
+
+42
+00:03:21.327 --> 00:03:26.279
+Schreibt man f von 3, ist der Funktionswert an der Stelle x gleich 3 gemeint.
+
+43
+00:03:26.279 --> 00:03:36.185
+Du setzt also 3 ein: 2 mal 3 plus 1 gleich 7. Diese Schreibweise ist praktisch, wenn man mehrere Funktionen gleichzeitig betrachtet, zum Beispiel f und g.
+
+44
+00:03:37.485 --> 00:03:41.536
+Ob ein Punkt auf einer Geraden liegt, prüfst du durch Einsetzen.
+
+45
+00:03:41.536 --> 00:03:44.764
+Liegt der Punkt 4 Strich 9 auf y gleich 2 x plus 1?
+
+46
+00:03:44.764 --> 00:03:52.232
+Du setzt x gleich 4 ein: 2 mal 4 plus 1 gleich 9. Das ist genau der y-Wert des Punktes, also liegt er auf der Geraden.
+
+47
+00:03:52.232 --> 00:03:59.068
+Beim Punkt 5 Strich 10 erhältst du 2 mal 5 plus 1 gleich 11, nicht 10. Dieser Punkt liegt also nicht darauf.
+
+48
+00:04:00.368 --> 00:04:04.039
+Ein häufiger Fehler beim Zeichnen ist, x und y zu vertauschen.
+
+49
+00:04:04.039 --> 00:04:09.367
+Beim Punkt 3 Strich 2 gehst du zuerst 3 nach rechts und dann 2 nach oben, nicht umgekehrt.
+
+50
+00:04:09.367 --> 00:04:13.157
+Eine Merkhilfe: Erst gehst du in den Flur, dann die Treppe hoch.
+
+51
+00:04:13.157 --> 00:04:16.650
+Also erst waagerecht nach rechts, dann senkrecht nach oben.
+
+52
+00:04:16.650 --> 00:04:19.965
+Bei negativen Zahlen geht es nach links oder nach unten.
+
+53
+00:04:21.265 --> 00:04:28.749
+Jetzt du. Gegeben ist y gleich 3 x minus 2. Erstens: Welchen Wert hat y für x gleich 4?
+
+54
+00:04:28.749 --> 00:04:32.706
+Zweitens: Wo schneidet die Gerade die y-Achse?
+
+55
+00:04:32.706 --> 00:04:46.640
+Halte das Video an. … Die Lösung: Für x gleich 4 ist y gleich 3 mal 4 minus 2, also 10. Und die Gerade schneidet die y-Achse bei minus 2, denn b ist hier minus 2.
+
+56
+00:04:47.940 --> 00:04:52.254
+Zusammengefasst: Eine lineare Funktion hat die Form y gleich m mal x plus b.
+
+57
+00:04:52.254 --> 00:04:53.729
+Ihr Graph ist eine Gerade.
+
+58
+00:04:53.729 --> 00:04:58.610
+b ist der y-Achsenabschnitt, also die Stelle, an der die Gerade die y-Achse schneidet.
+
+59
+00:04:58.610 --> 00:05:04.967
+Mit einer Wertetabelle kannst du den Graphen zeichnen, und durch Einsetzen prüfst du, ob ein Punkt darauf liegt.
+
+60
+00:05:04.967 --> 00:05:07.805
+In der nächsten Lektion geht es um die Steigung m.
+
+61
+00:05:09.105 --> 00:05:11.402
+Das Wichtigste in Kürze:
+
+62
+00:05:11.402 --> 00:05:12.646
+y = m · x + b
+
+63
+00:05:12.646 --> 00:05:13.794
+m = Steigung
+
+64
+00:05:13.794 --> 00:05:15.804
+b = y-Achsenabschnitt
+
+65
+00:05:17.104 --> 00:05:19.553
 Jetzt bist du dran: Teste dich im Mini-Test.
 

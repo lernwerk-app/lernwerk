@@ -5,46 +5,242 @@ WEBVTT
 Les fonctions affines – Leçon 3: Les fonctions affines au quotidien
 
 2
-00:00:06.361 --> 00:00:09.966
-Beaucoup de calculs du quotidien sont affines.
+00:00:06.361 --> 00:00:10.759
+Dans cette dernière leçon, nous appliquons les fonctions linéaires à de vraies questions.
 
 3
-00:00:09.966 --> 00:00:16.705
-Par exemple, un forfait coûte 5 € par mois plus 0,10 € par minute. C’est y = 0,1x + 5.
+00:00:10.759 --> 00:00:12.983
+Quel forfait téléphonique est le moins cher ?
 
 4
-00:00:18.005 --> 00:00:23.921
-Ici, b = 5 est le montant fixe et m = 0,1 le prix par minute.
+00:00:12.983 --> 00:00:14.663
+Combien coûte une course en taxi ?
 
 5
-00:00:23.921 --> 00:00:28.187
-Pour 30 minutes, on paie 0,1 · 30 + 5 = 8 €.
+00:00:14.663 --> 00:00:17.332
+Et à partir de quand une offre est-elle intéressante ?
 
 6
-00:00:29.487 --> 00:00:33.576
-On trouve le point d’intersection de deux droites en égalant les deux expressions.
+00:00:17.332 --> 00:00:23.509
+Tu apprends à établir une équation de fonction à partir d’un texte et à comparer deux offres grâce à un point d’intersection.
 
 7
-00:00:33.576 --> 00:00:37.765
-On voit ainsi, par exemple, à partir de quand un forfait est moins cher qu’un autre.
+00:00:24.809 --> 00:00:28.414
+Beaucoup de calculs du quotidien sont affines.
 
 8
-00:00:39.065 --> 00:00:39.922
-L’essentiel :
+00:00:28.414 --> 00:00:35.153
+Par exemple, un forfait coûte 5 € par mois plus 0,10 € par minute. C’est y = 0,1x + 5.
 
 9
-00:00:39.922 --> 00:00:42.228
-b = montant fixe (valeur de départ)
+00:00:36.453 --> 00:00:39.010
+Comment passer du texte à l’équation ?
 
 10
-00:00:42.228 --> 00:00:43.744
-m = variation par unité
+00:00:39.010 --> 00:00:44.258
+Cherche d’abord un montant fixe, toujours payé, quelle que soit l’utilisation.
 
 11
-00:00:43.744 --> 00:00:46.182
-Intersection : égaler les expressions
+00:00:44.258 --> 00:00:51.660
+C’est b. Puis cherche le montant ajouté pour chaque unité, par exemple par minute, par kilomètre ou par pièce.
 
 12
-00:00:47.482 --> 00:00:49.932
+00:00:51.660 --> 00:00:57.177
+C’est m. Le nombre d’unités est x, et y est le résultat, en général le coût total.
+
+13
+00:00:58.477 --> 00:01:04.392
+Ici, b = 5 est le montant fixe et m = 0,1 le prix par minute.
+
+14
+00:01:04.392 --> 00:01:08.659
+Pour 30 minutes, on paie 0,1 · 30 + 5 = 8 €.
+
+15
+00:01:09.959 --> 00:01:17.825
+Un exemple avec un taxi. La course coûte 4 euros de prise en charge et 2 euros 50 par kilomètre.
+
+16
+00:01:17.825 --> 00:01:34.375
+Le montant fixe est 4, donc b égale 4. Par kilomètre, on ajoute 2,5, donc m égale 2,5. L’équation est y égale 2,5x plus 4. Pour 12 kilomètres, tu paies 2,5 fois 12 plus 4, soit 30 plus 4 égale 34 euros.
+
+17
+00:01:35.675 --> 00:01:40.776
+On peut aussi poser la question à l’envers : quelqu’un a payé 24 euros.
+
+18
+00:01:40.776 --> 00:01:43.218
+Quelle distance a-t-il parcourue ?
+
+19
+00:01:43.218 --> 00:01:46.882
+Tu poses y égale 24 et tu résous l’équation pour x.
+
+20
+00:01:46.882 --> 00:01:58.593
+2,5x plus 4 égale 24. D’abord, tu soustrais 4 des deux côtés : 2,5x égale 20. Puis tu divises par 2,5 et tu obtiens x égale 8. La course faisait donc 8 kilomètres.
+
+21
+00:01:59.893 --> 00:02:03.210
+Toutes les fonctions du quotidien ne montent pas.
+
+22
+00:02:03.210 --> 00:02:08.220
+Une bougie mesure 20 centimètres et raccourcit de 2 centimètres par heure.
+
+23
+00:02:08.220 --> 00:02:16.751
+La valeur de départ est 20, la variation par heure moins 2. Donc y égale moins 2x plus 20. Quand la bougie est-elle consumée ?
+
+24
+00:02:16.751 --> 00:02:23.995
+Quand y égale zéro : moins 2x plus 20 égale zéro, donc x égale 10. Après 10 heures, la bougie est terminée.
+
+25
+00:02:25.295 --> 00:02:29.384
+On trouve le point d’intersection de deux droites en égalant les deux expressions.
+
+26
+00:02:29.384 --> 00:02:33.573
+On voit ainsi, par exemple, à partir de quand un forfait est moins cher qu’un autre.
+
+27
+00:02:34.873 --> 00:02:37.522
+Comparons deux forfaits téléphoniques.
+
+28
+00:02:37.522 --> 00:02:41.982
+Le forfait A coûte 5 euros par mois plus 10 centimes par minute.
+
+29
+00:02:41.982 --> 00:02:47.001
+Le forfait B ne coûte que 2 euros par mois, mais 20 centimes par minute.
+
+30
+00:02:47.001 --> 00:02:56.410
+En équations : A, c’est y égale 0,1x plus 5, B, c’est y égale 0,2x plus 2. Le forfait le moins cher dépend du temps passé au téléphone.
+
+31
+00:02:57.710 --> 00:03:02.839
+Pour trouver le point d’intersection, on égalise les deux expressions.
+
+32
+00:03:02.839 --> 00:03:09.873
+0,1x plus 5 égale 0,2x plus 2. On soustrait 0,1x et 2 des deux côtés et on obtient 3 égale 0,1x.
+
+33
+00:03:09.873 --> 00:03:16.102
+Donc x égale 30. À 30 minutes, les deux forfaits coûtent la même chose, soit 8 euros.
+
+34
+00:03:16.102 --> 00:03:19.179
+Si l’on téléphone moins, B est moins cher.
+
+35
+00:03:19.179 --> 00:03:22.183
+Si l’on téléphone plus, A est moins cher.
+
+36
+00:03:23.483 --> 00:03:25.763
+Sur le graphique, on le voit tout de suite.
+
+37
+00:03:25.763 --> 00:03:29.368
+La droite du forfait B part plus bas, à 2, mais elle est plus raide.
+
+38
+00:03:29.368 --> 00:03:33.079
+La droite du forfait A part plus haut, à 5, mais elle est moins raide.
+
+39
+00:03:33.079 --> 00:03:36.683
+À gauche du point d’intersection, B est en dessous, donc moins cher.
+
+40
+00:03:36.683 --> 00:03:38.645
+À droite, c’est A qui est en dessous.
+
+41
+00:03:38.645 --> 00:03:43.151
+Le point d’intersection (30 ; 8) est exactement l’endroit où les droites se croisent.
+
+42
+00:03:44.451 --> 00:03:47.139
+Une erreur typique : mélanger les unités.
+
+43
+00:03:47.139 --> 00:03:59.201
+Si le prix de base est en euros mais le prix par minute en centimes, tu ne peux pas simplement écrire m égale 10. Il faut tout convertir dans la même unité : 10 centimes font 0,1 euro.
+
+44
+00:03:59.201 --> 00:04:05.035
+Sinon, pour 30 minutes, tu obtiens 305 au lieu de 8 euros, ce qui est manifestement faux.
+
+45
+00:04:06.335 --> 00:04:08.712
+Pour finir, un exercice pour toi.
+
+46
+00:04:08.712 --> 00:04:12.888
+La salle de sport A coûte un forfait de 20 euros par mois.
+
+47
+00:04:12.888 --> 00:04:17.065
+La salle B coûte 8 euros par mois plus 3 euros par visite.
+
+48
+00:04:17.065 --> 00:04:21.673
+À partir de combien de visites par mois A est-elle moins chère ?
+
+49
+00:04:21.673 --> 00:04:32.835
+Mets la vidéo en pause. … La solution : en égalisant, on obtient 20 égale 3x plus 8, donc 3x égale 12 et x égale 4. À 4 visites, les deux coûtent 20 euros.
+
+50
+00:04:32.835 --> 00:04:36.435
+À partir de 5 visites, la salle A est moins chère.
+
+51
+00:04:37.735 --> 00:04:40.256
+C’était le cours sur les fonctions linéaires.
+
+52
+00:04:40.256 --> 00:04:45.186
+Au quotidien, b est le montant fixe ou la valeur de départ, et m la variation par unité.
+
+53
+00:04:45.186 --> 00:04:48.603
+Pour calculer à l’envers, tu remplaces y et tu résous pour x.
+
+54
+00:04:48.603 --> 00:04:54.037
+Et pour comparer deux offres, tu égalises les expressions et tu cherches le point d’intersection.
+
+55
+00:04:54.037 --> 00:04:56.502
+Veille toujours à utiliser les mêmes unités.
+
+56
+00:04:56.502 --> 00:04:59.191
+Bonne chance pour le mini-quiz et le test final.
+
+57
+00:05:00.491 --> 00:05:01.347
+L’essentiel :
+
+58
+00:05:01.347 --> 00:05:03.654
+b = montant fixe (valeur de départ)
+
+59
+00:05:03.654 --> 00:05:05.169
+m = variation par unité
+
+60
+00:05:05.169 --> 00:05:07.607
+Intersection : égaler les expressions
+
+61
+00:05:08.907 --> 00:05:11.357
 À toi de jouer : teste-toi avec le mini-quiz.
 

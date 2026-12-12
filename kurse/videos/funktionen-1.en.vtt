@@ -5,42 +5,254 @@ WEBVTT
 Linear functions – Lesson 1: What is a linear function?
 
 2
-00:00:06.268 --> 00:00:09.499
-A linear function has the form y = m · x + b.
+00:00:06.268 --> 00:00:08.821
+Many things in everyday life change steadily.
 
 3
-00:00:09.499 --> 00:00:12.085
-Its graph is always a straight line.
+00:00:08.821 --> 00:00:12.849
+A taxi costs a basic fare and then the same amount for every kilometre.
 
 4
-00:00:13.385 --> 00:00:16.520
-m is the slope: it tells you how steep the line is.
+00:00:12.849 --> 00:00:15.799
+A candle gets shorter by the same amount every hour.
 
 5
-00:00:16.520 --> 00:00:20.455
-b is the y-intercept: that is where the line crosses the y-axis.
+00:00:15.799 --> 00:00:19.373
+And a bathtub fills with the same amount of water every minute.
 
 6
-00:00:21.755 --> 00:00:31.867
-Example: y = 2x + 1. For x = 0, y = 1; for x = 3, y = 2 · 3 + 1 = 7.
+00:00:19.373 --> 00:00:23.345
+In mathematics such relationships are described with linear functions.
 
 7
-00:00:33.167 --> 00:00:35.100
-The key points:
+00:00:23.345 --> 00:00:25.274
+That is what this course is about.
 
 8
-00:00:35.100 --> 00:00:36.774
-y = m · x + b
+00:00:26.574 --> 00:00:28.566
+First: what is a function anyway?
 
 9
-00:00:36.774 --> 00:00:37.934
-m = slope
+00:00:28.566 --> 00:00:30.257
+A function is an assignment.
 
 10
-00:00:37.934 --> 00:00:39.866
-b = y-intercept
+00:00:30.257 --> 00:00:32.974
+Each value x is assigned exactly one value y.
 
 11
-00:00:41.166 --> 00:00:43.616
+00:00:32.974 --> 00:00:40.521
+You can think of a function as a machine: you put a number x in at the top, and exactly one number y comes out at the bottom.
+
+12
+00:00:40.521 --> 00:00:44.325
+The machine’s calculation rule is called the function equation.
+
+13
+00:00:45.625 --> 00:00:48.857
+A linear function has the form y = m · x + b.
+
+14
+00:00:48.857 --> 00:00:51.442
+Its graph is always a straight line.
+
+15
+00:00:52.742 --> 00:00:55.615
+The graph is drawn in a coordinate system.
+
+16
+00:00:55.615 --> 00:00:59.172
+The x-axis runs horizontally, the y-axis vertically.
+
+17
+00:00:59.172 --> 00:01:02.387
+They cross at the origin, the point zero, zero.
+
+18
+00:01:02.387 --> 00:01:07.107
+A point is given by two numbers, first the x-value, then the y-value.
+
+19
+00:01:07.107 --> 00:01:11.759
+For the point (2, 5) you go 2 to the right from the origin and 5 up.
+
+20
+00:01:13.059 --> 00:01:16.195
+m is the slope: it tells you how steep the line is.
+
+21
+00:01:16.195 --> 00:01:20.129
+b is the y-intercept: that is where the line crosses the y-axis.
+
+22
+00:01:21.429 --> 00:01:25.440
+You can read the y-intercept b directly from the equation.
+
+23
+00:01:25.440 --> 00:01:28.621
+It is the number that stands alone, without x.
+
+24
+00:01:28.621 --> 00:01:38.095
+For y equals 2x plus 1, b equals 1. For y equals minus x plus 4, b equals 4. And for y equals 3x the number is missing, so b equals zero.
+
+25
+00:01:38.095 --> 00:01:40.861
+Then the line passes through the origin.
+
+26
+00:01:40.861 --> 00:01:43.558
+Such functions are called proportional.
+
+27
+00:01:44.858 --> 00:01:54.970
+Example: y = 2x + 1. For x = 0, y = 1; for x = 3, y = 2 · 3 + 1 = 7.
+
+28
+00:01:56.270 --> 00:02:00.350
+To draw the graph, you often make a table of values.
+
+29
+00:02:00.350 --> 00:02:06.704
+For y equals 2x plus 1 you substitute x equals 0, 1, 2 and 3 one after the other.
+
+30
+00:02:06.704 --> 00:02:11.411
+You get the y-values 1, 3, 5 and 7. Do you notice something?
+
+31
+00:02:11.411 --> 00:02:17.452
+Every time x increases by 1, y increases by 2. This 2 is exactly the slope m.
+
+32
+00:02:17.452 --> 00:02:21.139
+With linear functions, y always changes evenly.
+
+33
+00:02:22.439 --> 00:02:28.471
+Now you plot the points from the table in the coordinate system: (0, 1), (1, 3), (2, 5) and (3, 7).
+
+34
+00:02:28.471 --> 00:02:31.334
+You will see that they lie exactly on one line.
+
+35
+00:02:31.334 --> 00:02:35.477
+With a ruler you connect them and extend the line beyond the points.
+
+36
+00:02:35.477 --> 00:02:37.549
+That is the graph of the function.
+
+37
+00:02:37.549 --> 00:02:42.605
+Actually, two points are enough for a straight line; a third one serves as a check.
+
+38
+00:02:43.905 --> 00:02:48.380
+You may also substitute negative numbers in the table of values.
+
+39
+00:02:48.380 --> 00:03:03.482
+For y equals 2x plus 1 and x equals minus 1 you get 2 times minus 1 plus 1, so minus 1. For x equals minus 2 you get minus 4 plus 1, so minus 3. These points lie to the left of the y-axis and partly below the x-axis.
+
+40
+00:03:03.482 --> 00:03:09.285
+So the line does not stop at the origin but continues endlessly in both directions.
+
+41
+00:03:10.585 --> 00:03:21.753
+In books you often see a different notation: f of x equals 2x plus 1. That means the same as y equals 2x plus 1. The letter f is the name of the function.
+
+42
+00:03:21.753 --> 00:03:36.185
+If you write f of 3, you mean the function value at x equals 3. So you substitute 3: 2 times 3 plus 1 equals 7. This notation is handy when you look at several functions at once, for example f and g.
+
+43
+00:03:37.485 --> 00:03:41.294
+You check whether a point lies on a line by substituting.
+
+44
+00:03:41.294 --> 00:03:44.501
+Does the point (4, 9) lie on y equals 2x plus 1?
+
+45
+00:03:44.501 --> 00:03:52.453
+You substitute x equals 4: 2 times 4 plus 1 equals 9. That is exactly the y-value of the point, so it lies on the line.
+
+46
+00:03:52.453 --> 00:03:59.068
+For the point (5, 10) you get 2 times 5 plus 1 equals 11, not 10. So this point does not lie on it.
+
+47
+00:04:00.368 --> 00:04:03.539
+A common mistake when drawing is swapping x and y.
+
+48
+00:04:03.539 --> 00:04:09.120
+For the point (3, 2) you go 3 to the right first and then 2 up, not the other way round.
+
+49
+00:04:09.120 --> 00:04:13.369
+A memory aid: first you walk along the hallway, then up the stairs.
+
+50
+00:04:13.369 --> 00:04:16.858
+So first horizontally to the right, then vertically up.
+
+51
+00:04:16.858 --> 00:04:19.965
+With negative numbers you go to the left or down.
+
+52
+00:04:21.265 --> 00:04:28.860
+Your turn. We have y equals 3x minus 2. First: what is the value of y for x equals 4?
+
+53
+00:04:28.860 --> 00:04:32.881
+Second: where does the line cross the y-axis?
+
+54
+00:04:32.881 --> 00:04:46.640
+Pause the video. … The solution: for x equals 4, y equals 3 times 4 minus 2, so 10. And the line crosses the y-axis at minus 2, because b is minus 2 here.
+
+55
+00:04:47.940 --> 00:04:52.434
+In summary: a linear function has the form y equals m times x plus b.
+
+56
+00:04:52.434 --> 00:04:54.323
+Its graph is a straight line.
+
+57
+00:04:54.323 --> 00:04:58.621
+b is the y-intercept, the place where the line crosses the y-axis.
+
+58
+00:04:58.621 --> 00:05:05.395
+With a table of values you can draw the graph, and by substituting you check whether a point lies on it.
+
+59
+00:05:05.395 --> 00:05:07.805
+The next lesson is about the slope m.
+
+60
+00:05:09.105 --> 00:05:11.037
+The key points:
+
+61
+00:05:11.037 --> 00:05:12.712
+y = m · x + b
+
+62
+00:05:12.712 --> 00:05:13.871
+m = slope
+
+63
+00:05:13.871 --> 00:05:15.804
+b = y-intercept
+
+64
+00:05:17.104 --> 00:05:19.553
 Now it’s your turn: test yourself in the mini quiz.
 

@@ -5,42 +5,250 @@ WEBVTT
 Les fonctions affines – Leçon 1: Qu’est-ce qu’une fonction affine ?
 
 2
-00:00:06.268 --> 00:00:09.482
-Une fonction affine s’écrit y = m · x + b.
+00:00:06.268 --> 00:00:09.593
+Beaucoup de choses au quotidien changent de façon régulière.
 
 3
-00:00:09.482 --> 00:00:12.085
-Sa courbe est toujours une droite.
+00:00:09.593 --> 00:00:13.250
+Un taxi coûte un prix de base, puis le même montant par kilomètre.
 
 4
-00:00:13.385 --> 00:00:16.766
-m est le coefficient directeur : il indique la pente de la droite.
+00:00:13.250 --> 00:00:16.076
+Une bougie raccourcit du même morceau chaque heure.
 
 5
-00:00:16.766 --> 00:00:20.455
-b est l’ordonnée à l’origine : c’est là que la droite coupe l’axe des y.
+00:00:16.076 --> 00:00:19.843
+Et une baignoire se remplit de la même quantité d’eau chaque minute.
 
 6
-00:00:21.755 --> 00:00:31.867
-Exemple : y = 2x + 1. Pour x = 0, y = 1 ; pour x = 3, y = 2 · 3 + 1 = 7.
+00:00:19.843 --> 00:00:23.777
+En mathématiques, on décrit ces relations avec des fonctions linéaires.
 
 7
-00:00:33.167 --> 00:00:34.328
-L’essentiel :
+00:00:23.777 --> 00:00:25.274
+C’est le sujet de ce cours.
 
 8
-00:00:34.328 --> 00:00:35.490
-y = m · x + b
+00:00:26.574 --> 00:00:28.672
+D’abord : qu’est-ce qu’une fonction ?
 
 9
-00:00:35.490 --> 00:00:37.723
-m = coefficient directeur
+00:00:28.672 --> 00:00:30.714
+Une fonction est une correspondance.
 
 10
-00:00:37.723 --> 00:00:39.866
-b = ordonnée à l’origine
+00:00:30.714 --> 00:00:33.720
+À chaque valeur x correspond exactement une valeur y.
 
 11
-00:00:41.166 --> 00:00:43.616
+00:00:33.720 --> 00:00:40.412
+Tu peux imaginer une fonction comme une machine : en haut, tu mets un nombre x, et en bas sort exactement un nombre y.
+
+12
+00:00:40.412 --> 00:00:44.325
+La règle de calcul de la machine s’appelle l’équation de la fonction.
+
+13
+00:00:45.625 --> 00:00:48.840
+Une fonction affine s’écrit y = m · x + b.
+
+14
+00:00:48.840 --> 00:00:51.442
+Sa courbe est toujours une droite.
+
+15
+00:00:52.742 --> 00:00:55.026
+On trace le graphique dans un repère.
+
+16
+00:00:55.026 --> 00:00:58.299
+L’axe des x est horizontal, l’axe des y est vertical.
+
+17
+00:00:58.299 --> 00:01:01.262
+Ils se coupent à l’origine, le point zéro, zéro.
+
+18
+00:01:01.262 --> 00:01:06.017
+Un point est donné par deux nombres, d’abord la valeur de x, puis celle de y.
+
+19
+00:01:06.017 --> 00:01:11.759
+Pour le point (2 ; 5), tu pars de l’origine, tu vas de 2 vers la droite et de 5 vers le haut.
+
+20
+00:01:13.059 --> 00:01:16.440
+m est le coefficient directeur : il indique la pente de la droite.
+
+21
+00:01:16.440 --> 00:01:20.129
+b est l’ordonnée à l’origine : c’est là que la droite coupe l’axe des y.
+
+22
+00:01:21.429 --> 00:01:26.141
+Tu peux lire l’ordonnée à l’origine b directement dans l’équation.
+
+23
+00:01:26.141 --> 00:01:28.211
+C’est le nombre seul, sans x.
+
+24
+00:01:28.211 --> 00:01:37.562
+Pour y égale 2x plus 1, b égale 1. Pour y égale moins x plus 4, b égale 4. Et pour y égale 3x, le nombre manque, donc b égale zéro.
+
+25
+00:01:37.562 --> 00:01:40.132
+La droite passe alors par l’origine.
+
+26
+00:01:40.132 --> 00:01:43.558
+De telles fonctions sont dites proportionnelles.
+
+27
+00:01:44.858 --> 00:01:54.970
+Exemple : y = 2x + 1. Pour x = 0, y = 1 ; pour x = 3, y = 2 · 3 + 1 = 7.
+
+28
+00:01:56.270 --> 00:02:00.729
+Pour tracer le graphique, on fait souvent un tableau de valeurs.
+
+29
+00:02:00.729 --> 00:02:10.620
+Pour y égale 2x plus 1, tu remplaces successivement x par 0, 1, 2 et 3. Tu obtiens les valeurs de y 1, 3, 5 et 7. Tu remarques quelque chose ?
+
+30
+00:02:10.620 --> 00:02:16.472
+Chaque fois que x augmente de 1, y augmente de 2. Ce 2, c’est exactement la pente m.
+
+31
+00:02:16.472 --> 00:02:21.139
+Avec les fonctions linéaires, y change toujours de façon régulière.
+
+32
+00:02:22.439 --> 00:02:28.446
+Maintenant, tu places les points du tableau dans le repère : (0 ; 1), (1 ; 3), (2 ; 5) et (3 ; 7).
+
+33
+00:02:28.446 --> 00:02:30.959
+Tu verras qu’ils sont exactement alignés.
+
+34
+00:02:30.959 --> 00:02:35.434
+Avec la règle, tu les relies et tu prolonges la ligne au-delà des points.
+
+35
+00:02:35.434 --> 00:02:37.518
+C’est le graphique de la fonction.
+
+36
+00:02:37.518 --> 00:02:42.605
+En fait, deux points suffisent pour une droite ; un troisième sert de vérification.
+
+37
+00:02:43.905 --> 00:02:48.502
+Tu peux aussi mettre des nombres négatifs dans le tableau de valeurs.
+
+38
+00:02:48.502 --> 00:03:03.423
+Pour y égale 2x plus 1 et x égale moins 1, on obtient 2 fois moins 1 plus 1, donc moins 1. Pour x égale moins 2, on obtient moins 4 plus 1, donc moins 3. Ces points sont à gauche de l’axe des y et en partie sous l’axe des x.
+
+39
+00:03:03.423 --> 00:03:09.285
+La droite ne s’arrête donc pas à l’origine, elle continue à l’infini dans les deux sens.
+
+40
+00:03:10.585 --> 00:03:21.632
+Dans les livres, on voit souvent une autre notation : f de x égale 2x plus 1. Cela signifie la même chose que y égale 2x plus 1. La lettre f est le nom de la fonction.
+
+41
+00:03:21.632 --> 00:03:36.185
+Quand on écrit f de 3, on désigne la valeur de la fonction pour x égale 3. Tu remplaces donc par 3 : 2 fois 3 plus 1 égale 7. Cette notation est pratique quand on étudie plusieurs fonctions à la fois, par exemple f et g.
+
+42
+00:03:37.485 --> 00:03:41.159
+Pour savoir si un point est sur une droite, on remplace.
+
+43
+00:03:41.159 --> 00:03:44.242
+Le point (4 ; 9) est-il sur y égale 2x plus 1 ?
+
+44
+00:03:44.242 --> 00:03:51.852
+Tu remplaces x par 4 : 2 fois 4 plus 1 égale 9. C’est exactement la valeur de y du point, il est donc sur la droite.
+
+45
+00:03:51.852 --> 00:03:59.068
+Pour le point (5 ; 10), tu obtiens 2 fois 5 plus 1 égale 11, et non 10. Ce point n’est donc pas sur la droite.
+
+46
+00:04:00.368 --> 00:04:03.153
+Une erreur fréquente en traçant est d’inverser x et y.
+
+47
+00:04:03.153 --> 00:04:08.310
+Pour le point (3 ; 2), tu vas d’abord de 3 vers la droite, puis de 2 vers le haut, et non l’inverse.
+
+48
+00:04:08.310 --> 00:04:12.745
+Un moyen mnémotechnique : d’abord on avance dans le couloir, puis on monte l’escalier.
+
+49
+00:04:12.745 --> 00:04:16.716
+Donc d’abord horizontalement vers la droite, puis verticalement vers le haut.
+
+50
+00:04:16.716 --> 00:04:19.965
+Avec des nombres négatifs, on va vers la gauche ou vers le bas.
+
+51
+00:04:21.265 --> 00:04:28.793
+À toi. On a y égale 3x moins 2. Premièrement : quelle est la valeur de y pour x égale 4 ?
+
+52
+00:04:28.793 --> 00:04:33.361
+Deuxièmement : où la droite coupe-t-elle l’axe des y ?
+
+53
+00:04:33.361 --> 00:04:46.640
+Mets la vidéo en pause. … La solution : pour x égale 4, y égale 3 fois 4 moins 2, donc 10. Et la droite coupe l’axe des y en moins 2, car b vaut ici moins 2.
+
+54
+00:04:47.940 --> 00:04:52.237
+En résumé : une fonction linéaire a la forme y égale m fois x plus b.
+
+55
+00:04:52.237 --> 00:04:54.043
+Son graphique est une droite.
+
+56
+00:04:54.043 --> 00:04:58.464
+b est l’ordonnée à l’origine, l’endroit où la droite coupe l’axe des y.
+
+57
+00:04:58.464 --> 00:05:05.314
+Avec un tableau de valeurs, tu peux tracer le graphique, et en remplaçant, tu vérifies si un point est dessus.
+
+58
+00:05:05.314 --> 00:05:07.805
+La prochaine leçon porte sur la pente m.
+
+59
+00:05:09.105 --> 00:05:10.266
+L’essentiel :
+
+60
+00:05:10.266 --> 00:05:11.427
+y = m · x + b
+
+61
+00:05:11.427 --> 00:05:13.660
+m = coefficient directeur
+
+62
+00:05:13.660 --> 00:05:15.804
+b = ordonnée à l’origine
+
+63
+00:05:17.104 --> 00:05:19.553
 À toi de jouer : teste-toi avec le mini-quiz.
 

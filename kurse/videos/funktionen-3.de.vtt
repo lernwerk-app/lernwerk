@@ -5,46 +5,250 @@ WEBVTT
 Lineare Funktionen – Lektion 3: Lineare Funktionen im Alltag
 
 2
-00:00:06.361 --> 00:00:09.372
-Viele Rechnungen im Alltag sind linear.
+00:00:06.361 --> 00:00:10.662
+In dieser letzten Lektion wenden wir lineare Funktionen auf echte Fragen an.
 
 3
-00:00:09.372 --> 00:00:16.705
-Ein Handytarif kostet zum Beispiel 5 € Grundgebühr und 0,10 € pro Minute. Das ist y = 0,1x + 5.
+00:00:10.662 --> 00:00:12.530
+Welcher Handytarif ist günstiger?
 
 4
-00:00:18.005 --> 00:00:24.077
-Hier ist b = 5 der feste Betrag und m = 0,1 der Preis pro Minute.
+00:00:12.530 --> 00:00:14.284
+Wie viel kostet eine Taxifahrt?
 
 5
-00:00:24.077 --> 00:00:28.187
-Für 30 Minuten zahlt man 0,1 · 30 + 5 = 8 €.
+00:00:14.284 --> 00:00:16.265
+Und ab wann lohnt sich ein Angebot?
 
 6
-00:00:29.487 --> 00:00:33.836
-Den Schnittpunkt zweier Geraden findet man, indem man die beiden Terme gleichsetzt.
+00:00:16.265 --> 00:00:23.509
+Du lernst, wie man aus einem Text eine Funktionsgleichung aufstellt und wie man zwei Angebote mit einem Schnittpunkt vergleicht.
 
 7
-00:00:33.836 --> 00:00:37.765
-So sieht man zum Beispiel, ab wann ein Tarif günstiger ist als ein anderer.
+00:00:24.809 --> 00:00:27.820
+Viele Rechnungen im Alltag sind linear.
 
 8
-00:00:39.065 --> 00:00:40.632
-Das Wichtigste in Kürze:
+00:00:27.820 --> 00:00:35.153
+Ein Handytarif kostet zum Beispiel 5 € Grundgebühr und 0,10 € pro Minute. Das ist y = 0,1x + 5.
 
 9
-00:00:40.632 --> 00:00:42.526
-b = fester Betrag (Startwert)
+00:00:36.453 --> 00:00:38.729
+Wie kommt man vom Text zur Gleichung?
 
 10
-00:00:42.526 --> 00:00:44.093
-m = Änderung pro Einheit
+00:00:38.729 --> 00:00:43.771
+Suche zuerst nach einem festen Betrag, der immer anfällt, egal wie viel man nutzt.
 
 11
-00:00:44.093 --> 00:00:46.182
-Schnittpunkt: Terme gleichsetzen
+00:00:43.771 --> 00:00:51.458
+Das ist b. Dann suche nach dem Betrag, der für jede Einheit dazukommt, zum Beispiel pro Minute, pro Kilometer oder pro Stück.
 
 12
-00:00:47.482 --> 00:00:49.932
+00:00:51.458 --> 00:00:57.177
+Das ist m. Die Anzahl der Einheiten ist x, und y ist das Ergebnis, meistens die Gesamtkosten.
+
+13
+00:00:58.477 --> 00:01:04.549
+Hier ist b = 5 der feste Betrag und m = 0,1 der Preis pro Minute.
+
+14
+00:01:04.549 --> 00:01:08.659
+Für 30 Minuten zahlt man 0,1 · 30 + 5 = 8 €.
+
+15
+00:01:09.959 --> 00:01:12.031
+Ein Beispiel mit einem Taxi.
+
+16
+00:01:12.031 --> 00:01:16.692
+Die Fahrt kostet 4 Euro Grundpreis und 2 Euro 50 pro Kilometer.
+
+17
+00:01:16.692 --> 00:01:34.375
+Der feste Betrag ist 4, also b gleich 4. Pro Kilometer kommen 2 Komma 5 dazu, also m gleich 2 Komma 5. Die Gleichung lautet y gleich 2 Komma 5 x plus 4. Für 12 Kilometer zahlst du 2 Komma 5 mal 12 plus 4, das sind 30 plus 4 gleich 34 Euro.
+
+18
+00:01:35.675 --> 00:01:39.772
+Man kann auch rückwärts fragen: Jemand hat 24 Euro bezahlt.
+
+19
+00:01:39.772 --> 00:01:41.509
+Wie weit ist er gefahren?
+
+20
+00:01:41.509 --> 00:01:45.675
+Dann setzt du y gleich 24 und löst die Gleichung nach x auf.
+
+21
+00:01:45.675 --> 00:01:58.593
+2 Komma 5 x plus 4 gleich 24. Zuerst ziehst du auf beiden Seiten 4 ab: 2 Komma 5 x gleich 20. Dann teilst du durch 2 Komma 5 und erhältst x gleich 8. Die Fahrt war also 8 Kilometer lang.
+
+22
+00:01:59.893 --> 00:02:02.426
+Nicht alle Alltagsfunktionen steigen.
+
+23
+00:02:02.426 --> 00:02:07.562
+Eine Kerze ist 20 Zentimeter hoch und wird jede Stunde 2 Zentimeter kürzer.
+
+24
+00:02:07.562 --> 00:02:16.052
+Der Startwert ist 20, die Änderung pro Stunde minus 2. Also y gleich minus 2 x plus 20. Wann ist die Kerze heruntergebrannt?
+
+25
+00:02:16.052 --> 00:02:23.995
+Wenn y gleich null ist: minus 2 x plus 20 gleich null, also x gleich 10. Nach 10 Stunden ist die Kerze aufgebraucht.
+
+26
+00:02:25.295 --> 00:02:29.644
+Den Schnittpunkt zweier Geraden findet man, indem man die beiden Terme gleichsetzt.
+
+27
+00:02:29.644 --> 00:02:33.573
+So sieht man zum Beispiel, ab wann ein Tarif günstiger ist als ein anderer.
+
+28
+00:02:34.873 --> 00:02:37.115
+Vergleichen wir zwei Handytarife.
+
+29
+00:02:37.115 --> 00:02:40.852
+Tarif A kostet 5 Euro im Monat plus 10 Cent pro Minute.
+
+30
+00:02:40.852 --> 00:02:44.928
+Tarif B kostet nur 2 Euro im Monat, aber 20 Cent pro Minute.
+
+31
+00:02:44.928 --> 00:02:56.410
+Als Gleichungen: A ist y gleich null Komma eins x plus 5, B ist y gleich null Komma zwei x plus 2. Welcher Tarif günstiger ist, hängt davon ab, wie viel man telefoniert.
+
+32
+00:02:57.710 --> 00:03:01.916
+Um den Schnittpunkt zu finden, setzen wir die beiden Terme gleich.
+
+33
+00:03:01.916 --> 00:03:11.731
+Null Komma eins x plus 5 gleich null Komma zwei x plus 2. Wir ziehen auf beiden Seiten null Komma eins x und 2 ab und erhalten 3 gleich null Komma eins x.
+
+34
+00:03:11.731 --> 00:03:17.149
+Also ist x gleich 30. Bei 30 Minuten kosten beide Tarife gleich viel, nämlich 8 Euro.
+
+35
+00:03:17.149 --> 00:03:19.762
+Telefoniert man weniger, ist B günstiger.
+
+36
+00:03:19.762 --> 00:03:22.183
+Telefoniert man mehr, ist A günstiger.
+
+37
+00:03:23.483 --> 00:03:25.345
+Im Graphen sieht man das sofort.
+
+38
+00:03:25.345 --> 00:03:29.011
+Die Gerade von Tarif B startet tiefer, bei 2, ist aber steiler.
+
+39
+00:03:29.011 --> 00:03:32.619
+Die Gerade von Tarif A startet höher, bei 5, ist aber flacher.
+
+40
+00:03:32.619 --> 00:03:35.936
+Links vom Schnittpunkt liegt B unten, ist also günstiger.
+
+41
+00:03:35.936 --> 00:03:38.147
+Rechts vom Schnittpunkt liegt A unten.
+
+42
+00:03:38.147 --> 00:03:43.151
+Der Schnittpunkt bei 30 Strich 8 ist genau der Punkt, an dem sich die Geraden kreuzen.
+
+43
+00:03:44.451 --> 00:03:47.261
+Ein typischer Fehler sind gemischte Einheiten.
+
+44
+00:03:47.261 --> 00:03:54.896
+Wenn der Grundpreis in Euro angegeben ist, der Minutenpreis aber in Cent, dann darfst du nicht einfach m gleich 10 schreiben.
+
+45
+00:03:54.896 --> 00:03:59.782
+Du musst alles in dieselbe Einheit umrechnen: 10 Cent sind null Komma eins Euro.
+
+46
+00:03:59.782 --> 00:04:05.035
+Sonst kommt bei 30 Minuten 305 statt 8 Euro heraus, und das ist offensichtlich falsch.
+
+47
+00:04:06.335 --> 00:04:09.101
+Zum Schluss eine Aufgabe für dich.
+
+48
+00:04:09.101 --> 00:04:13.087
+Fitnessstudio A kostet pauschal 20 Euro im Monat.
+
+49
+00:04:13.087 --> 00:04:17.562
+Studio B kostet 8 Euro im Monat plus 3 Euro pro Besuch.
+
+50
+00:04:17.562 --> 00:04:21.467
+Ab wie vielen Besuchen im Monat ist A günstiger?
+
+51
+00:04:21.467 --> 00:04:33.425
+Halte das Video an. … Die Lösung: Gleichsetzen ergibt 20 gleich 3 x plus 8, also 3 x gleich 12 und x gleich 4. Bei 4 Besuchen kosten beide 20 Euro.
+
+52
+00:04:33.425 --> 00:04:36.435
+Ab 5 Besuchen ist Studio A günstiger.
+
+53
+00:04:37.735 --> 00:04:40.049
+Das war der Kurs zu linearen Funktionen.
+
+54
+00:04:40.049 --> 00:04:44.906
+Im Alltag ist b der feste Betrag oder Startwert, und m ist die Änderung pro Einheit.
+
+55
+00:04:44.906 --> 00:04:48.492
+Rückwärts rechnest du, indem du y einsetzt und nach x auflöst.
+
+56
+00:04:48.492 --> 00:04:54.044
+Und zwei Angebote vergleichst du, indem du die Terme gleichsetzt und den Schnittpunkt bestimmst.
+
+57
+00:04:54.044 --> 00:04:56.299
+Achte immer auf einheitliche Einheiten.
+
+58
+00:04:56.299 --> 00:04:59.191
+Viel Erfolg beim Mini-Test und beim Abschlusstest.
+
+59
+00:05:00.491 --> 00:05:02.058
+Das Wichtigste in Kürze:
+
+60
+00:05:02.058 --> 00:05:03.951
+b = fester Betrag (Startwert)
+
+61
+00:05:03.951 --> 00:05:05.518
+m = Änderung pro Einheit
+
+62
+00:05:05.518 --> 00:05:07.607
+Schnittpunkt: Terme gleichsetzen
+
+63
+00:05:08.907 --> 00:05:11.357
 Jetzt bist du dran: Teste dich im Mini-Test.
 
