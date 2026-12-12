@@ -5,50 +5,234 @@ WEBVTT
 Les pourcentages – Leçon 4: Les pourcentages au quotidien
 
 2
-00:00:05.629 --> 00:00:13.635
-Remise : le prix baisse. Nouveau prix = ancien prix · (1 − t : 100).
+00:00:05.629 --> 00:00:09.673
+Dans cette dernière leçon, nous utilisons les pourcentages au quotidien.
 
 3
-00:00:13.635 --> 00:00:20.699
-Une veste à 60 € avec 25 % de remise coûte 60 · 0,75 = 45 €.
+00:00:09.673 --> 00:00:16.019
+Il s’agit des remises, de la TVA et d’un piège dans lequel beaucoup tombent : quand un prix monte puis redescend.
 
 4
-00:00:21.999 --> 00:00:24.761
-Hausse : la valeur augmente.
+00:00:16.019 --> 00:00:22.197
+La nouveauté du jour est un coefficient multiplicateur qui permet de résoudre ces problèmes en un seul calcul.
 
 5
-00:00:24.761 --> 00:00:29.694
-Nouvelle valeur = ancienne valeur · (1 + t : 100).
+00:00:23.497 --> 00:00:31.503
+Remise : le prix baisse. Nouveau prix = ancien prix · (1 − t : 100).
 
 6
-00:00:29.694 --> 00:00:37.487
-En Allemagne, beaucoup de prix comprennent 19 % de TVA : 50 € · 1,19 = 59,50 €.
+00:00:31.503 --> 00:00:38.567
+Une veste à 60 € avec 25 % de remise coûte 60 · 0,75 = 45 €.
 
 7
-00:00:38.787 --> 00:00:45.744
-Attention : +10 % puis −10 % ne redonne pas la valeur de départ.
+00:00:39.867 --> 00:00:42.954
+Pour une remise, il y a deux méthodes.
 
 8
-00:00:45.744 --> 00:00:53.137
-100 € → 110 € → 99 €, car les 10 % suivants sont calculés sur 110 €.
+00:00:42.954 --> 00:00:52.946
+Méthode 1 : tu calcules la remise, 25 pour cent de 60 euros font 15 euros, et tu la soustrais : 60 moins 15 égale 45 euros.
 
 9
-00:00:54.437 --> 00:00:56.319
-L’essentiel :
+00:00:52.946 --> 00:00:57.820
+Méthode 2 : tu te demandes quel pourcentage tu paies encore.
 
 10
-00:00:56.319 --> 00:00:59.795
-Remise : · (1 − t : 100)
+00:00:57.820 --> 00:01:03.588
+100 moins 25 font 75 pour cent, soit 0,75. 60 fois 0,75 égale 45 euros.
 
 11
-00:00:59.795 --> 00:01:03.270
-Hausse : · (1 + t : 100)
+00:01:03.588 --> 00:01:08.462
+La méthode 2 est plus courte, surtout avec une calculatrice.
 
 12
-00:01:03.270 --> 00:01:07.904
-+10 % et −10 % ne s’annulent pas
+00:01:09.762 --> 00:01:12.524
+Hausse : la valeur augmente.
 
 13
-00:01:09.204 --> 00:01:11.654
+00:01:12.524 --> 00:01:17.457
+Nouvelle valeur = ancienne valeur · (1 + t : 100).
+
+14
+00:01:17.457 --> 00:01:25.250
+En Allemagne, beaucoup de prix comprennent 19 % de TVA : 50 € · 1,19 = 59,50 €.
+
+15
+00:01:26.550 --> 00:01:31.351
+Le nombre par lequel tu multiplies s’appelle le coefficient multiplicateur.
+
+16
+00:01:31.351 --> 00:01:37.240
+Pour une hausse de 19 pour cent, il vaut 1,19, car tu paies 100 pour cent plus 19 pour cent.
+
+17
+00:01:37.240 --> 00:01:43.898
+Pour plus 5 pour cent, il vaut 1,05. Et pour moins 30 pour cent, il vaut 0,7, car il reste 70 pour cent.
+
+18
+00:01:43.898 --> 00:01:47.482
+Si le coefficient est supérieur à 1, la valeur augmente.
+
+19
+00:01:47.482 --> 00:01:49.851
+S’il est inférieur à 1, elle diminue.
+
+20
+00:01:51.151 --> 00:01:57.908
+Un exemple avec la TVA. Un appareil coûte 200 euros hors taxes ; on appelle cela le prix net.
+
+21
+00:01:57.908 --> 00:02:03.429
+Avec 19 pour cent de TVA, tu calcules 200 fois 1,19 et tu obtiens 238 euros.
+
+22
+00:02:03.429 --> 00:02:06.481
+La taxe elle-même s’élève donc à 38 euros.
+
+23
+00:02:06.481 --> 00:02:14.545
+Pour certains produits, par exemple beaucoup d’aliments, un taux réduit de 7 pour cent s’applique en Allemagne.
+
+24
+00:02:15.845 --> 00:02:20.093
+Avec le coefficient, tu peux aussi calculer à l’envers.
+
+25
+00:02:20.093 --> 00:02:24.805
+Après une remise de 20 pour cent, un pantalon coûte 48 euros.
+
+26
+00:02:24.805 --> 00:02:26.813
+Combien coûtait-il avant ?
+
+27
+00:02:26.813 --> 00:02:36.160
+Le coefficient vaut 0,8, donc : ancien prix fois 0,8 égale 48. À l’envers, tu divises : 48 divisé par 0,8 égale 60 euros.
+
+28
+00:02:36.160 --> 00:02:42.339
+Attention : 48 plus 20 pour cent serait faux, cela ne donnerait que 57 euros 60.
+
+29
+00:02:43.639 --> 00:02:50.597
+Attention : +10 % puis −10 % ne redonne pas la valeur de départ.
+
+30
+00:02:50.597 --> 00:02:57.989
+100 € → 110 € → 99 €, car les 10 % suivants sont calculés sur 110 €.
+
+31
+00:02:59.289 --> 00:03:02.714
+Avec les coefficients, on voit tout de suite pourquoi.
+
+32
+00:03:02.714 --> 00:03:15.210
+Plus 10 pour cent veut dire fois 1,1, moins 10 pour cent veut dire fois 0,9. Ensemble : 1,1 fois 0,9 égale 0,99. À la fin, tu as donc 99 pour cent de la valeur de départ, soit 1 pour cent de moins.
+
+33
+00:03:15.210 --> 00:03:20.094
+Plusieurs variations successives se multiplient, elles ne s’additionnent pas.
+
+34
+00:03:21.394 --> 00:03:23.788
+Trois exercices pour finir.
+
+35
+00:03:23.788 --> 00:03:29.550
+a : des chaussures coûtent 80 euros, avec 15 pour cent de remise.
+
+36
+00:03:29.550 --> 00:03:34.337
+b : un prix net de 50 euros, plus 19 pour cent de TVA.
+
+37
+00:03:34.337 --> 00:03:40.011
+c : après une remise de 25 pour cent, un article coûte 30 euros.
+
+38
+00:03:40.011 --> 00:03:42.316
+Combien coûtait-il avant ?
+
+39
+00:03:42.316 --> 00:03:48.521
+Mets la vidéo en pause. … Solutions : a : 80 fois 0,85 égale 68 euros.
+
+40
+00:03:48.521 --> 00:03:55.081
+b : 50 fois 1,19 égale 59 euros 50. c : 30 divisé par 0,75 égale 40 euros.
+
+41
+00:03:56.381 --> 00:03:59.397
+Les intérêts aussi, c’est du calcul de pourcentage.
+
+42
+00:03:59.397 --> 00:04:05.843
+Si tu places 500 euros sur un compte épargne à 2 pour cent par an, tu reçois 2 pour cent de plus après un an.
+
+43
+00:04:05.843 --> 00:04:08.918
+Avec le coefficient : 500 fois 1,02 égale 510 euros.
+
+44
+00:04:08.918 --> 00:04:11.224
+Les intérêts s’élèvent donc à 10 euros.
+
+45
+00:04:11.224 --> 00:04:17.788
+Si tu laisses l’argent, la deuxième année, tu reçois des intérêts sur 510 euros, donc sur un peu plus d’argent.
+
+46
+00:04:17.788 --> 00:04:20.449
+C’est ce qu’on appelle les intérêts composés.
+
+47
+00:04:21.749 --> 00:04:24.648
+Les pourcentages sont très utilisés dans la publicité.
+
+48
+00:04:24.648 --> 00:04:33.400
+« Jusqu’à moins 70 pour cent » veut seulement dire que quelques articles sont autant réduits, alors que beaucoup d’autres ne le sont peut-être que de 10 pour cent.
+
+49
+00:04:33.400 --> 00:04:36.782
+Et « 30 pour cent de contenu en plus » ne dit rien sur le prix.
+
+50
+00:04:36.782 --> 00:04:43.761
+Avec ce que tu as appris dans ce cours, tu peux vérifier et comparer ces offres toi-même, par exemple grâce au prix au kilogramme.
+
+51
+00:04:45.061 --> 00:04:47.407
+C’était tout le cours sur les pourcentages.
+
+52
+00:04:47.407 --> 00:04:57.882
+Pour conclure : pour une remise, tu multiplies par un coefficient inférieur à 1, pour une hausse, par un coefficient supérieur à 1. Pour retrouver l’ancien prix, tu divises par le coefficient.
+
+53
+00:04:57.882 --> 00:05:00.664
+Et plusieurs variations successives se multiplient.
+
+54
+00:05:00.664 --> 00:05:03.719
+Bonne chance pour le mini-quiz, puis pour le test final.
+
+55
+00:05:05.019 --> 00:05:06.901
+L’essentiel :
+
+56
+00:05:06.901 --> 00:05:10.377
+Remise : · (1 − t : 100)
+
+57
+00:05:10.377 --> 00:05:13.852
+Hausse : · (1 + t : 100)
+
+58
+00:05:13.852 --> 00:05:18.486
++10 % et −10 % ne s’annulent pas
+
+59
+00:05:19.786 --> 00:05:22.236
 À toi de jouer : teste-toi avec le mini-quiz.
 

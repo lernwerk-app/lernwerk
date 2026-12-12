@@ -5,46 +5,250 @@ WEBVTT
 Les pourcentages – Leçon 3: Calculer le taux et la valeur de base
 
 2
-00:00:05.908 --> 00:00:10.247
-Taux cherché : t = V : B · 100.
+00:00:05.908 --> 00:00:08.169
+Dans la dernière leçon, tu as calculé la partie.
 
 3
-00:00:10.247 --> 00:00:18.505
-Exemple : 9 exercices justes sur 36 → 9 : 36 = 0,25 → 25 %.
+00:00:08.169 --> 00:00:09.865
+Aujourd’hui, on inverse le problème.
 
 4
-00:00:19.805 --> 00:00:24.011
-Valeur de base cherchée : B = V · 100 : t.
+00:00:09.865 --> 00:00:14.575
+Premièrement : tu connais la partie et le tout, et tu cherches combien de pour cent cela représente.
 
 5
-00:00:24.011 --> 00:00:30.219
-Exemple : 30 % font 12 élèves → B = 12 · 100 : 30 = 40 élèves.
+00:00:14.575 --> 00:00:17.919
+Deuxièmement : tu connais la partie et le taux, et tu cherches le tout.
 
 6
-00:00:31.519 --> 00:00:34.923
-Astuce : vérifie à la fin si le résultat a du sens.
+00:00:17.919 --> 00:00:21.593
+Les deux formules viennent de la même formule de base, simplement transformée.
 
 7
-00:00:34.923 --> 00:00:39.994
-En dessous de 100 %, la partie (V) est toujours plus petite que le tout (B).
+00:00:22.893 --> 00:00:27.232
+Taux cherché : t = V : B · 100.
 
 8
-00:00:41.294 --> 00:00:42.532
-L’essentiel :
+00:00:27.232 --> 00:00:35.490
+Exemple : 9 exercices justes sur 36 → 9 : 36 = 0,25 → 25 %.
 
 9
-00:00:42.532 --> 00:00:43.959
-t = V : B · 100
+00:00:36.790 --> 00:00:38.969
+Reprenons l’exemple lentement.
 
 10
-00:00:43.959 --> 00:00:45.387
-B = V · 100 : t
+00:00:38.969 --> 00:00:49.067
+Tu as réussi 9 exercices sur 36. D’abord, tu divises la partie par le tout : 9 divisé par 36 donne 0,25. C’est la part sous forme décimale.
 
 11
-00:00:45.387 --> 00:00:49.479
-Toujours vérifier que le résultat a du sens
+00:00:49.067 --> 00:00:53.281
+Ensuite, tu multiplies par 100 et tu obtiens 25 pour cent.
 
 12
-00:00:50.779 --> 00:00:53.229
+00:00:53.281 --> 00:00:56.840
+En bref : partie divisée par tout, puis fois 100.
+
+13
+00:00:58.140 --> 00:01:00.025
+Un exemple tiré de l’école.
+
+14
+00:01:00.025 --> 00:01:07.077
+À un contrôle, tu as 34 points sur 40. 34 divisé par 40 donne 0,85. Fois 100, cela fait 85 pour cent.
+
+15
+00:01:07.077 --> 00:01:13.639
+Beaucoup d’enseignants convertissent ainsi les points en pourcentage avant de donner une note.
+
+16
+00:01:13.639 --> 00:01:19.085
+La façon de traduire ensuite les pourcentages en notes dépend de chaque école.
+
+17
+00:01:20.385 --> 00:01:24.591
+Valeur de base cherchée : B = V · 100 : t.
+
+18
+00:01:24.591 --> 00:01:30.799
+Exemple : 30 % font 12 élèves → B = 12 · 100 : 30 = 40 élèves.
+
+19
+00:01:32.099 --> 00:01:35.657
+Tu peux aussi trouver la valeur de base avec la règle de trois.
+
+20
+00:01:35.657 --> 00:01:37.860
+30 pour cent correspondent à 12 élèves.
+
+21
+00:01:37.860 --> 00:01:40.966
+En divisant par 30, 1 pour cent correspond à 0,4 élève.
+
+22
+00:01:40.966 --> 00:01:45.992
+Bien sûr, il n’existe pas de morceaux d’élèves, mais ce n’est qu’une étape intermédiaire.
+
+23
+00:01:45.992 --> 00:01:50.849
+En multipliant par 100, 100 pour cent correspondent à 40 élèves. Le tout vaut donc 40.
+
+24
+00:01:52.149 --> 00:01:59.184
+Un exemple : tu as économisé 45 euros, soit 60 pour cent du prix d’une veste.
+
+25
+00:01:59.184 --> 00:02:11.517
+Combien coûte la veste ? G égale 45 fois 100 divisé par 60. 45 fois 100 font 4500, divisé par 60 font 75. La veste coûte donc 75 euros.
+
+26
+00:02:11.517 --> 00:02:16.542
+Vérification : 60 pour cent de 75 font 45. C’est juste.
+
+27
+00:02:17.842 --> 00:02:20.530
+Voici les trois formules les unes sous les autres.
+
+28
+00:02:20.530 --> 00:02:25.207
+En réalité, c’est une seule formule, simplement transformée pour différentes grandeurs.
+
+29
+00:02:25.207 --> 00:02:31.819
+Si tu retiens seulement la première, W égale G fois p divisé par 100, tu peux retrouver les deux autres en la transformant.
+
+30
+00:02:31.819 --> 00:02:34.723
+Et en cas de doute, la règle de trois t’aide toujours.
+
+31
+00:02:36.023 --> 00:02:39.426
+Astuce : vérifie à la fin si le résultat a du sens.
+
+32
+00:02:39.426 --> 00:02:44.498
+En dessous de 100 %, la partie (V) est toujours plus petite que le tout (B).
+
+33
+00:02:45.798 --> 00:02:52.320
+L’erreur la plus fréquente avec le taux est d’inverser les nombres : le tout divisé par la partie.
+
+34
+00:02:52.320 --> 00:02:57.244
+Pour 9 sur 36, on obtiendrait 36 divisé par 9 égale 4, donc 400 pour cent.
+
+35
+00:02:57.244 --> 00:03:00.838
+Impossible, car la partie est plus petite que le tout.
+
+36
+00:03:00.838 --> 00:03:04.432
+Retiens donc : toujours la partie divisée par le tout.
+
+37
+00:03:05.732 --> 00:03:11.046
+Deux exercices pour toi. a : sur 48 billets de tombola, 12 gagnent.
+
+38
+00:03:11.046 --> 00:03:13.822
+Combien de pour cent cela fait-il ?
+
+39
+00:03:13.822 --> 00:03:18.105
+b : 20 pour cent d’un chargement pèsent 8 kilogrammes.
+
+40
+00:03:18.105 --> 00:03:20.881
+Combien pèse le chargement entier ?
+
+41
+00:03:20.881 --> 00:03:27.622
+Mets la vidéo en pause. … Solution a : 12 divisé par 48 font 0,25, donc 25 pour cent.
+
+42
+00:03:27.622 --> 00:03:32.302
+Solution b : 8 fois 100 divisé par 20 donne 40 kilogrammes.
+
+43
+00:03:32.302 --> 00:03:37.457
+Ou : 20 pour cent, c’est un cinquième, donc cinq fois 8 égale 40.
+
+44
+00:03:38.757 --> 00:03:41.487
+Le taux peut aussi dépasser 100 pour cent.
+
+45
+00:03:41.487 --> 00:03:45.322
+Pour une fête, 50 invités étaient prévus, et 60 sont venus.
+
+46
+00:03:45.322 --> 00:03:49.092
+Quel pourcentage des invités prévus cela représente-t-il ?
+
+47
+00:03:49.092 --> 00:03:53.056
+60 divisé par 50 donne 1,2, fois 100 cela fait 120 pour cent.
+
+48
+00:03:53.056 --> 00:03:56.371
+Il est donc venu 20 pour cent de personnes en plus.
+
+49
+00:03:56.371 --> 00:04:02.221
+Plus de 100 pour cent signifie toujours : la partie est plus grande que la valeur de base.
+
+50
+00:04:03.521 --> 00:04:05.778
+Souvent, le calcul ne tombe pas juste.
+
+51
+00:04:05.778 --> 00:04:17.655
+Pour 7 exercices sur 9, 7 divisé par 9 donne 0,777 et ainsi de suite, avec une infinité de 7. Tu arrondis alors de façon raisonnable, en général à un chiffre après la virgule : environ 77,8 pour cent.
+
+52
+00:04:17.655 --> 00:04:22.109
+Important : n’arrondis qu’à la fin, pas pendant les calculs intermédiaires.
+
+53
+00:04:22.109 --> 00:04:24.247
+Sinon, le résultat devient imprécis.
+
+54
+00:04:24.247 --> 00:04:30.363
+Et écris le signe environ égal devant le résultat arrondi, pour montrer que la valeur n’est pas exacte.
+
+55
+00:04:31.663 --> 00:04:36.995
+En résumé : tu obtiens le taux en divisant la partie par le tout et en multipliant par 100.
+
+56
+00:04:36.995 --> 00:04:42.210
+Tu obtiens la valeur de base en multipliant la partie par 100 et en divisant par le taux.
+
+57
+00:04:42.210 --> 00:04:45.549
+Et à la fin, tu vérifies : le résultat est-il plausible ?
+
+58
+00:04:45.549 --> 00:04:50.529
+Dans la dernière leçon, nous appliquons tout cela aux remises et aux hausses de prix.
+
+59
+00:04:51.829 --> 00:04:53.067
+L’essentiel :
+
+60
+00:04:53.067 --> 00:04:54.494
+t = V : B · 100
+
+61
+00:04:54.494 --> 00:04:55.922
+B = V · 100 : t
+
+62
+00:04:55.922 --> 00:05:00.015
+Toujours vérifier que le résultat a du sens
+
+63
+00:05:01.315 --> 00:05:03.764
 À toi de jouer : teste-toi avec le mini-quiz.
 

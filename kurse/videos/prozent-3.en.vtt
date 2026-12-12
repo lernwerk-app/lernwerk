@@ -5,46 +5,258 @@ WEBVTT
 Percentages – Lesson 3: Finding the rate and the base value
 
 2
-00:00:05.908 --> 00:00:10.107
-Rate wanted: r = P ÷ B · 100.
+00:00:05.908 --> 00:00:08.266
+In the last lesson you calculated the part.
 
 3
-00:00:10.107 --> 00:00:18.505
-Example: 9 out of 36 tasks correct → 9 ÷ 36 = 0.25 → 25 %.
+00:00:08.266 --> 00:00:10.076
+Today we turn the problem around.
 
 4
-00:00:19.805 --> 00:00:23.487
-Base value wanted: B = P · 100 ÷ r.
+00:00:10.076 --> 00:00:14.464
+First: you know the part and the whole and want to find what percentage that is.
 
 5
-00:00:23.487 --> 00:00:30.219
-Example: 30 % are 12 students → B = 12 · 100 ÷ 30 = 40 students.
+00:00:14.464 --> 00:00:18.083
+Second: you know the part and the rate and want to find the whole.
 
 6
-00:00:31.519 --> 00:00:35.391
-Tip: Check at the end whether the result makes sense.
+00:00:18.083 --> 00:00:21.593
+Both formulas come from the same basic formula, just rearranged.
 
 7
-00:00:35.391 --> 00:00:39.994
-Below 100 %, the part (P) is always smaller than the whole (B).
+00:00:22.893 --> 00:00:27.092
+Rate wanted: r = P ÷ B · 100.
 
 8
-00:00:41.294 --> 00:00:42.739
-The key points:
+00:00:27.092 --> 00:00:35.490
+Example: 9 out of 36 tasks correct → 9 ÷ 36 = 0.25 → 25 %.
 
 9
-00:00:42.739 --> 00:00:44.183
-r = P ÷ B · 100
+00:00:36.790 --> 00:00:39.577
+Let’s go through the example slowly.
 
 10
-00:00:44.183 --> 00:00:45.628
-B = P · 100 ÷ r
+00:00:39.577 --> 00:00:42.054
+You got 9 out of 36 tasks right.
 
 11
-00:00:45.628 --> 00:00:49.479
-Always check that the result makes sense
+00:00:42.054 --> 00:00:49.718
+First you divide the part by the whole: 9 divided by 36 gives 0.25. That is the share as a decimal.
 
 12
-00:00:50.779 --> 00:00:53.229
+00:00:49.718 --> 00:00:53.124
+Then you multiply by 100 and get 25 percent.
+
+13
+00:00:53.124 --> 00:00:56.840
+In short: part divided by whole, then times 100.
+
+14
+00:00:58.140 --> 00:01:02.762
+An example from school. In a test you got 34 out of 40 points.
+
+15
+00:01:02.762 --> 00:01:07.159
+34 divided by 40 gives 0.85. Times 100, that is 85 percent.
+
+16
+00:01:07.159 --> 00:01:13.569
+Many teachers convert points into percentages exactly like this before giving a grade.
+
+17
+00:01:13.569 --> 00:01:19.085
+How the percentages are then turned into grades is decided by each school.
+
+18
+00:01:20.385 --> 00:01:24.067
+Base value wanted: B = P · 100 ÷ r.
+
+19
+00:01:24.067 --> 00:01:30.799
+Example: 30 % are 12 students → B = 12 · 100 ÷ 30 = 40 students.
+
+20
+00:01:32.099 --> 00:01:35.380
+You can also find the base value with the rule of three.
+
+21
+00:01:35.380 --> 00:01:37.607
+30 percent corresponds to 12 students.
+
+22
+00:01:37.607 --> 00:01:41.064
+If you divide by 30, 1 percent corresponds to 0.4 students.
+
+23
+00:01:41.064 --> 00:01:45.986
+Of course there are no fractions of students, but this is only an intermediate step.
+
+24
+00:01:45.986 --> 00:01:50.849
+If you multiply by 100, 100 percent corresponds to 40 students. So the whole is 40.
+
+25
+00:01:52.149 --> 00:01:59.902
+An example: you have saved 45 euros, which is 60 percent of the price of a jacket.
+
+26
+00:01:59.902 --> 00:02:02.549
+How expensive is the jacket?
+
+27
+00:02:02.549 --> 00:02:12.854
+G equals 45 times 100 divided by 60. 45 times 100 is 4500, divided by 60 is 75. So the jacket costs 75 euros.
+
+28
+00:02:12.854 --> 00:02:16.542
+Check: 60 percent of 75 is 45. Correct.
+
+29
+00:02:17.842 --> 00:02:20.993
+Here you can see all three formulas one below the other.
+
+30
+00:02:20.993 --> 00:02:25.213
+They are really a single formula, just rearranged for different quantities.
+
+31
+00:02:25.213 --> 00:02:31.684
+If you only remember the first one, W equals G times p divided by 100, you can derive the other two by rearranging.
+
+32
+00:02:31.684 --> 00:02:34.723
+And if you are unsure, the rule of three always helps.
+
+33
+00:02:36.023 --> 00:02:39.895
+Tip: Check at the end whether the result makes sense.
+
+34
+00:02:39.895 --> 00:02:44.498
+Below 100 %, the part (P) is always smaller than the whole (B).
+
+35
+00:02:45.798 --> 00:02:51.921
+The most common mistake with the rate is swapping the numbers: the whole divided by the part.
+
+36
+00:02:51.921 --> 00:02:56.926
+For 9 out of 36 you would then get 36 divided by 9 equals 4, so 400 percent.
+
+37
+00:02:56.926 --> 00:03:01.140
+That can’t be right, because the part is smaller than the whole.
+
+38
+00:03:01.140 --> 00:03:04.432
+So remember: always the part divided by the whole.
+
+39
+00:03:05.732 --> 00:03:11.291
+Two problems for you. a: out of 48 raffle tickets, 12 win.
+
+40
+00:03:11.291 --> 00:03:17.425
+What percentage is that? b: 20 percent of a load is 8 kilograms.
+
+41
+00:03:17.425 --> 00:03:20.109
+How heavy is the whole load?
+
+42
+00:03:20.109 --> 00:03:26.914
+Pause the video. … Solution a: 12 divided by 48 is 0.25, so 25 percent.
+
+43
+00:03:26.914 --> 00:03:32.377
+Solution b: 8 times 100 divided by 20 gives 40 kilograms.
+
+44
+00:03:32.377 --> 00:03:37.457
+Or: 20 percent is a fifth, so five times 8 equals 40.
+
+45
+00:03:38.757 --> 00:03:42.239
+The rate can also be greater than 100 percent.
+
+46
+00:03:42.239 --> 00:03:45.872
+50 guests were planned for a party, and 60 came.
+
+47
+00:03:45.872 --> 00:03:49.354
+What percentage of the planned guests is that?
+
+48
+00:03:49.354 --> 00:03:53.744
+60 divided by 50 gives 1.2, times 100 that is 120 percent.
+
+49
+00:03:53.744 --> 00:03:56.544
+So 20 percent more came than planned.
+
+50
+00:03:56.544 --> 00:04:02.221
+More than 100 percent always means: the part is bigger than the base value.
+
+51
+00:04:03.521 --> 00:04:06.518
+Often the calculation does not come out evenly.
+
+52
+00:04:06.518 --> 00:04:12.128
+For 7 out of 9 tasks, 7 divided by 9 gives 0.777 and so on, with infinitely many sevens.
+
+53
+00:04:12.128 --> 00:04:16.846
+Then you round sensibly, usually to one decimal place: about 77.8 percent.
+
+54
+00:04:16.846 --> 00:04:21.055
+Important: only round at the end, not in the intermediate results.
+
+55
+00:04:21.055 --> 00:04:23.605
+Otherwise the result becomes inaccurate.
+
+56
+00:04:23.605 --> 00:04:30.363
+And write an approximately-equal sign with the rounded result, so it is clear that the value is not exact.
+
+57
+00:04:31.663 --> 00:04:37.258
+In summary: you get the rate by dividing the part by the whole and multiplying by 100.
+
+58
+00:04:37.258 --> 00:04:42.397
+You get the base value by multiplying the part by 100 and dividing by the rate.
+
+59
+00:04:42.397 --> 00:04:45.845
+And at the end you check: does the result make sense?
+
+60
+00:04:45.845 --> 00:04:50.529
+In the last lesson we apply everything to discounts and price increases.
+
+61
+00:04:51.829 --> 00:04:53.274
+The key points:
+
+62
+00:04:53.274 --> 00:04:54.718
+r = P ÷ B · 100
+
+63
+00:04:54.718 --> 00:04:56.163
+B = P · 100 ÷ r
+
+64
+00:04:56.163 --> 00:05:00.015
+Always check that the result makes sense
+
+65
+00:05:01.315 --> 00:05:03.764
 Now it’s your turn: test yourself in the mini quiz.
 

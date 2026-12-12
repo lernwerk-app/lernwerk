@@ -5,38 +5,254 @@ WEBVTT
 Prozentrechnung – Lektion 2: Den Prozentwert berechnen
 
 2
-00:00:05.780 --> 00:00:11.107
-Gesucht ist der Teil, z. B. „Wie viel sind 15 % von 80 €?“.
+00:00:05.780 --> 00:00:12.559
+In dieser Lektion geht es um die häufigste Prozentaufgabe: Du kennst das Ganze und den Prozentsatz und suchst den Teil.
 
 3
-00:00:11.107 --> 00:00:14.267
-Die Formel lautet: W = G · p : 100.
+00:00:12.559 --> 00:00:15.465
+Zum Beispiel: Wie viel sind 15 Prozent von 80 Euro?
 
 4
-00:00:15.567 --> 00:00:23.079
-Rechnung: 80 · 15 : 100 = 12. Also sind 15 % von 80 € genau 12 €.
+00:00:15.465 --> 00:00:18.484
+Ich zeige dir zwei Wege: die Formel und den Dreisatz.
 
 5
-00:00:24.379 --> 00:00:34.979
-Ohne Formel geht es mit dem Dreisatz: 100 % sind 80 €, 1 % sind 0,80 €, 15 % sind 15 · 0,80 € = 12 €.
+00:00:18.484 --> 00:00:23.497
+Beide führen zum selben Ergebnis, und du kannst dir aussuchen, welcher dir besser liegt.
 
 6
-00:00:36.279 --> 00:00:38.269
-Das Wichtigste in Kürze:
+00:00:24.797 --> 00:00:30.124
+Gesucht ist der Teil, z. B. „Wie viel sind 15 % von 80 €?“.
 
 7
-00:00:38.269 --> 00:00:39.512
-W = G · p : 100
+00:00:30.124 --> 00:00:33.284
+Die Formel lautet: W = G · p : 100.
 
 8
-00:00:39.512 --> 00:00:43.327
-Dreisatz: erst 1 %, dann die gesuchten Prozent
+00:00:34.584 --> 00:00:36.192
+Woher kommt diese Formel?
 
 9
-00:00:43.327 --> 00:00:46.229
-10 % = Komma eine Stelle nach links
+00:00:36.192 --> 00:00:38.187
+15 Prozent sind 15 Hundertstel.
 
 10
-00:00:47.529 --> 00:00:49.978
+00:00:38.187 --> 00:00:42.304
+Und 15 Hundertstel von 80 bedeutet: 80 mal 15 geteilt durch 100.
+
+11
+00:00:42.304 --> 00:00:50.797
+Wenn du jetzt für 80 den Buchstaben G und für 15 den Buchstaben p einsetzt, steht die Formel da: W gleich G mal p geteilt durch 100.
+
+12
+00:00:50.797 --> 00:00:56.330
+Du musst sie also nicht blind auswendig lernen, du kannst sie dir jederzeit herleiten.
+
+13
+00:00:57.630 --> 00:01:05.141
+Rechnung: 80 · 15 : 100 = 12. Also sind 15 % von 80 € genau 12 €.
+
+14
+00:01:06.441 --> 00:01:17.041
+Ohne Formel geht es mit dem Dreisatz: 100 % sind 80 €, 1 % sind 0,80 €, 15 % sind 15 · 0,80 € = 12 €.
+
+15
+00:01:18.341 --> 00:01:21.754
+Schauen wir uns den Dreisatz noch einmal genau an.
+
+16
+00:01:21.754 --> 00:01:24.826
+Erste Zeile: 100 Prozent entsprechen 80 Euro.
+
+17
+00:01:24.826 --> 00:01:28.035
+Zweite Zeile: Du teilst beide Seiten durch 100.
+
+18
+00:01:28.035 --> 00:01:30.356
+1 Prozent entspricht also 80 Cent.
+
+19
+00:01:30.356 --> 00:01:36.978
+Dritte Zeile: Du nimmst beide Seiten mal 15. 15 Prozent entsprechen 15 mal 80 Cent, also 12 Euro.
+
+20
+00:01:36.978 --> 00:01:41.073
+Wichtig ist, dass du links und rechts immer dasselbe machst.
+
+21
+00:01:42.373 --> 00:01:45.163
+Es gibt noch einen schnellen Weg im Kopf.
+
+22
+00:01:45.163 --> 00:01:47.068
+10 Prozent sind ein Zehntel.
+
+23
+00:01:47.068 --> 00:01:53.599
+Du verschiebst also nur das Komma um eine Stelle nach links: 10 Prozent von 80 Euro sind 8 Euro.
+
+24
+00:01:53.599 --> 00:01:56.660
+5 Prozent sind die Hälfte davon, also 4 Euro.
+
+25
+00:01:56.660 --> 00:02:02.511
+Und 15 Prozent sind 10 Prozent plus 5 Prozent, also 8 Euro plus 4 Euro gleich 12 Euro.
+
+26
+00:02:02.511 --> 00:02:04.212
+Wieder dasselbe Ergebnis.
+
+27
+00:02:05.512 --> 00:02:12.679
+Noch ein Beispiel. In einer Klasse sind 28 Kinder, 25 Prozent davon haben ein Haustier.
+
+28
+00:02:12.679 --> 00:02:14.820
+Wie viele Kinder sind das?
+
+29
+00:02:14.820 --> 00:02:18.445
+Mit der Formel: 28 mal 25 geteilt durch 100.
+
+30
+00:02:18.445 --> 00:02:24.046
+28 mal 25 sind 700, geteilt durch 100 sind 7. Es sind also 7 Kinder.
+
+31
+00:02:24.046 --> 00:02:31.460
+Im Kopf geht es noch schneller: 25 Prozent sind ein Viertel, und ein Viertel von 28 ist 7.
+
+32
+00:02:32.760 --> 00:02:41.480
+Ein häufiger Fehler ist, einfach durch den Prozentsatz zu teilen: 80 geteilt durch 15. Das ergibt etwa 5 Komma 3, und das ist falsch.
+
+33
+00:02:41.480 --> 00:02:47.381
+Merke: Beim Prozentwert nimmst du das Ganze mal den Prozentsatz und teilst dann durch 100.
+
+34
+00:02:47.381 --> 00:02:51.380
+Eine gute Kontrolle: 15 Prozent sind weniger als ein Fünftel.
+
+35
+00:02:51.380 --> 00:02:57.280
+Ein Fünftel von 80 ist 16. Das Ergebnis muss also etwas kleiner als 16 sein, und 12 passt.
+
+36
+00:02:58.580 --> 00:03:02.134
+Jetzt du. Ein Fahrrad kostet 400 Euro.
+
+37
+00:03:02.134 --> 00:03:06.622
+Du zahlst 30 Prozent an. Wie viel Euro sind das?
+
+38
+00:03:06.622 --> 00:03:11.671
+Halte das Video an und rechne auf einem der drei Wege.
+
+39
+00:03:11.671 --> 00:03:17.188
+… Die Lösung: 400 mal 30 geteilt durch 100 ergibt 120 Euro.
+
+40
+00:03:17.188 --> 00:03:23.827
+Oder im Kopf: 10 Prozent von 400 sind 40, und dreimal 40 sind 120 Euro.
+
+41
+00:03:25.127 --> 00:03:27.591
+Und eine letzte Aufgabe mit Kommazahl.
+
+42
+00:03:27.591 --> 00:03:32.971
+Eine Flasche Saftgetränk enthält 1 Komma 5 Liter, davon sind 12 Prozent Fruchtsaft.
+
+43
+00:03:32.971 --> 00:03:34.786
+Wie viel Fruchtsaft ist das?
+
+44
+00:03:34.786 --> 00:03:39.971
+1 Komma 5 mal 12 ergibt 18, geteilt durch 100 ergibt null Komma eins acht Liter.
+
+45
+00:03:39.971 --> 00:03:45.027
+Das sind 180 Milliliter. Die Formel funktioniert also genauso mit Kommazahlen.
+
+46
+00:03:46.327 --> 00:03:47.902
+Welcher Weg ist der beste?
+
+47
+00:03:47.902 --> 00:03:49.598
+Das hängt von den Zahlen ab.
+
+48
+00:03:49.598 --> 00:03:54.928
+Bei glatten Prozentsätzen wie 10, 25 oder 50 Prozent rechnest du am schnellsten im Kopf.
+
+49
+00:03:54.928 --> 00:04:00.865
+Bei krummen Zahlen wie 17 Prozent von 236 Euro nimmst du besser die Formel und den Taschenrechner.
+
+50
+00:04:00.865 --> 00:04:05.347
+Und wenn du dir bei einer Aufgabe unsicher bist, schreib den Dreisatz auf.
+
+51
+00:04:05.347 --> 00:04:10.011
+Er zeigt dir Schritt für Schritt, was passiert, und du machst weniger Fehler.
+
+52
+00:04:11.311 --> 00:04:16.370
+Probieren wir genau dieses Beispiel: 17 Prozent von 236 Euro.
+
+53
+00:04:16.370 --> 00:04:20.765
+Mit der Formel rechnest du 236 mal 17, das sind 4012.
+
+54
+00:04:20.765 --> 00:04:33.701
+Geteilt durch 100 sind das 40 Euro 12. Zur Kontrolle eine grobe Schätzung: 17 Prozent sind etwas weniger als 20 Prozent, also etwas weniger als ein Fünftel.
+
+55
+00:04:33.701 --> 00:04:42.159
+Ein Fünftel von 236 ist ungefähr 47. Unser Ergebnis von etwa 40 Euro ist etwas kleiner, das passt gut.
+
+56
+00:04:43.459 --> 00:04:48.153
+Zusammengefasst: Den Prozentwert berechnest du mit W gleich G mal p geteilt durch 100.
+
+57
+00:04:48.153 --> 00:04:53.065
+Alternativ rechnest du mit dem Dreisatz erst 1 Prozent aus und dann die gesuchten Prozent.
+
+58
+00:04:53.065 --> 00:04:59.069
+Und für das Kopfrechnen hilft dir: 10 Prozent bekommst du, indem du das Komma eine Stelle nach links schiebst.
+
+59
+00:04:59.069 --> 00:05:01.907
+Prüfe am Ende immer, ob das Ergebnis ungefähr passt.
+
+60
+00:05:03.207 --> 00:05:05.197
+Das Wichtigste in Kürze:
+
+61
+00:05:05.197 --> 00:05:06.441
+W = G · p : 100
+
+62
+00:05:06.441 --> 00:05:10.255
+Dreisatz: erst 1 %, dann die gesuchten Prozent
+
+63
+00:05:10.255 --> 00:05:13.157
+10 % = Komma eine Stelle nach links
+
+64
+00:05:14.457 --> 00:05:16.907
 Jetzt bist du dran: Teste dich im Mini-Test.
 

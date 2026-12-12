@@ -5,50 +5,254 @@ WEBVTT
 Prozentrechnung – Lektion 4: Prozente im Alltag
 
 2
-00:00:05.629 --> 00:00:13.580
-Rabatt: Der Preis sinkt. Neuer Preis = alter Preis · (1 − p : 100).
+00:00:05.629 --> 00:00:09.077
+In dieser letzten Lektion nutzen wir die Prozentrechnung im Alltag.
 
 3
-00:00:13.580 --> 00:00:20.699
-Eine Jacke für 60 € mit 25 % Rabatt kostet 60 · 0,75 = 45 €.
+00:00:09.077 --> 00:00:16.177
+Es geht um Rabatte, um die Mehrwertsteuer und um eine Falle, auf die viele hereinfallen: Wenn ein Preis erst steigt und dann wieder sinkt.
 
 4
-00:00:21.999 --> 00:00:24.720
-Erhöhung: Der Wert steigt.
+00:00:16.177 --> 00:00:22.197
+Das Besondere heute ist ein Wachstumsfaktor, mit dem du solche Aufgaben in einem einzigen Rechenschritt lösen kannst.
 
 5
-00:00:24.720 --> 00:00:28.906
-Neuer Wert = alter Wert · (1 + p : 100).
+00:00:23.497 --> 00:00:31.447
+Rabatt: Der Preis sinkt. Neuer Preis = alter Preis · (1 − p : 100).
 
 6
-00:00:28.906 --> 00:00:37.487
-In Deutschland kommen auf viele Preise 19 % Mehrwertsteuer: 50 € · 1,19 = 59,50 €.
+00:00:31.447 --> 00:00:38.567
+Eine Jacke für 60 € mit 25 % Rabatt kostet 60 · 0,75 = 45 €.
 
 7
-00:00:38.787 --> 00:00:44.937
-Achtung: +10 % und danach −10 % ergibt nicht den alten Wert.
+00:00:39.867 --> 00:00:42.223
+Beim Rabatt gibt es zwei Wege.
 
 8
-00:00:44.937 --> 00:00:53.137
-100 € → 110 € → 99 €, weil die 10 % beim zweiten Mal von 110 € berechnet werden.
+00:00:42.223 --> 00:00:51.729
+Weg eins: Du rechnest den Rabatt aus, 25 Prozent von 60 Euro sind 15 Euro, und ziehst ihn ab: 60 minus 15 gleich 45 Euro.
 
 9
-00:00:54.437 --> 00:00:57.430
-Das Wichtigste in Kürze:
+00:00:51.729 --> 00:00:56.128
+Weg zwei: Du überlegst, wie viel Prozent du noch zahlst.
 
 10
-00:00:57.430 --> 00:01:00.298
-Rabatt: · (1 − p : 100)
+00:00:56.128 --> 00:01:00.685
+100 minus 25 sind 75 Prozent, also null Komma sieben fünf.
 
 11
-00:01:00.298 --> 00:01:03.415
-Erhöhung: · (1 + p : 100)
+00:01:00.685 --> 00:01:04.220
+60 mal null Komma sieben fünf gleich 45 Euro.
 
 12
-00:01:03.415 --> 00:01:07.904
-+10 % und −10 % heben sich nicht auf
+00:01:04.220 --> 00:01:08.462
+Weg zwei ist kürzer, besonders mit dem Taschenrechner.
 
 13
-00:01:09.204 --> 00:01:11.654
+00:01:09.762 --> 00:01:12.483
+Erhöhung: Der Wert steigt.
+
+14
+00:01:12.483 --> 00:01:16.669
+Neuer Wert = alter Wert · (1 + p : 100).
+
+15
+00:01:16.669 --> 00:01:25.250
+In Deutschland kommen auf viele Preise 19 % Mehrwertsteuer: 50 € · 1,19 = 59,50 €.
+
+16
+00:01:26.550 --> 00:01:29.950
+Die Zahl, mit der du malnimmst, heißt Wachstumsfaktor.
+
+17
+00:01:29.950 --> 00:01:36.563
+Bei einer Erhöhung um 19 Prozent ist er eins Komma eins neun, weil du 100 Prozent plus 19 Prozent zahlst.
+
+18
+00:01:36.563 --> 00:01:39.523
+Bei plus 5 Prozent ist er eins Komma null fünf.
+
+19
+00:01:39.523 --> 00:01:44.813
+Und bei minus 30 Prozent ist er null Komma sieben, denn es bleiben 70 Prozent übrig.
+
+20
+00:01:44.813 --> 00:01:47.458
+Ist der Faktor größer als 1, wird es mehr.
+
+21
+00:01:47.458 --> 00:01:49.851
+Ist er kleiner als 1, wird es weniger.
+
+22
+00:01:51.151 --> 00:01:53.372
+Ein Beispiel zur Mehrwertsteuer.
+
+23
+00:01:53.372 --> 00:01:58.093
+Ein Gerät kostet ohne Steuer 200 Euro, das nennt man den Nettopreis.
+
+24
+00:01:58.093 --> 00:02:04.549
+Mit 19 Prozent Mehrwertsteuer rechnest du 200 mal eins Komma eins neun und erhältst 238 Euro.
+
+25
+00:02:04.549 --> 00:02:07.256
+Die Steuer selbst beträgt also 38 Euro.
+
+26
+00:02:07.256 --> 00:02:14.545
+Für manche Waren, zum Beispiel viele Lebensmittel, gilt in Deutschland ein ermäßigter Satz von 7 Prozent.
+
+27
+00:02:15.845 --> 00:02:19.468
+Mit dem Faktor kannst du auch rückwärts rechnen.
+
+28
+00:02:19.468 --> 00:02:23.469
+Eine Hose kostet nach 20 Prozent Rabatt noch 48 Euro.
+
+29
+00:02:23.469 --> 00:02:25.582
+Was hat sie vorher gekostet?
+
+30
+00:02:25.582 --> 00:02:37.282
+Der Faktor ist null Komma acht, also gilt: alter Preis mal null Komma acht gleich 48. Rückwärts teilst du: 48 geteilt durch null Komma acht gleich 60 Euro.
+
+31
+00:02:37.282 --> 00:02:42.339
+Achtung: 48 plus 20 Prozent wäre falsch, das ergäbe nur 57 Euro 60.
+
+32
+00:02:43.639 --> 00:02:49.789
+Achtung: +10 % und danach −10 % ergibt nicht den alten Wert.
+
+33
+00:02:49.789 --> 00:02:57.989
+100 € → 110 € → 99 €, weil die 10 % beim zweiten Mal von 110 € berechnet werden.
+
+34
+00:02:59.289 --> 00:03:02.094
+Mit Faktoren sieht man sofort, warum das so ist.
+
+35
+00:03:02.094 --> 00:03:07.120
+Plus 10 Prozent heißt mal eins Komma eins, minus 10 Prozent heißt mal null Komma neun.
+
+36
+00:03:07.120 --> 00:03:11.445
+Zusammen: eins Komma eins mal null Komma neun gleich null Komma neun neun.
+
+37
+00:03:11.445 --> 00:03:15.828
+Am Ende hast du also 99 Prozent vom Anfangswert, das ist 1 Prozent weniger.
+
+38
+00:03:15.828 --> 00:03:20.094
+Mehrere Änderungen hintereinander werden also malgenommen, nicht addiert.
+
+39
+00:03:21.394 --> 00:03:23.578
+Drei Aufgaben zum Schluss.
+
+40
+00:03:23.578 --> 00:03:27.947
+a: Schuhe kosten 80 Euro, es gibt 15 Prozent Rabatt.
+
+41
+00:03:27.947 --> 00:03:33.239
+b: Ein Netto-Preis von 50 Euro, dazu 19 Prozent Mehrwertsteuer.
+
+42
+00:03:33.239 --> 00:03:37.188
+c: Nach 25 Prozent Rabatt kostet etwas 30 Euro.
+
+43
+00:03:37.188 --> 00:03:39.456
+Was hat es vorher gekostet?
+
+44
+00:03:39.456 --> 00:03:46.009
+Halte das Video an. … Lösungen: a: 80 mal null Komma acht fünf gleich 68 Euro.
+
+45
+00:03:46.009 --> 00:03:55.081
+b: 50 mal eins Komma eins neun gleich 59 Euro 50. c: 30 geteilt durch null Komma sieben fünf gleich 40 Euro.
+
+46
+00:03:56.381 --> 00:03:58.552
+Auch Zinsen sind Prozentrechnung.
+
+47
+00:03:58.552 --> 00:04:05.785
+Legst du 500 Euro auf ein Sparkonto mit 2 Prozent Zinsen pro Jahr, bekommst du nach einem Jahr 2 Prozent dazu.
+
+48
+00:04:05.785 --> 00:04:09.796
+Mit dem Faktor: 500 mal eins Komma null zwei gleich 510 Euro.
+
+49
+00:04:09.796 --> 00:04:11.966
+Die Zinsen betragen also 10 Euro.
+
+50
+00:04:11.966 --> 00:04:18.805
+Lässt du das Geld liegen, bekommst du im zweiten Jahr Zinsen auf die 510 Euro, also auf etwas mehr Geld.
+
+51
+00:04:18.805 --> 00:04:20.449
+Das nennt man Zinseszins.
+
+52
+00:04:21.749 --> 00:04:23.593
+Mit Prozenten wird gern geworben.
+
+53
+00:04:23.593 --> 00:04:30.744
+„Bis zu 70 Prozent reduziert“ heißt nur, dass wenige Artikel so stark reduziert sind, viele andere vielleicht nur um 10 Prozent.
+
+54
+00:04:30.744 --> 00:04:35.437
+Und „30 Prozent mehr Inhalt“ sagt nichts darüber, ob der Preis gleich geblieben ist.
+
+55
+00:04:35.437 --> 00:04:43.761
+Mit dem, was du in diesem Kurs gelernt hast, kannst du solche Angebote selbst nachrechnen und vergleichen, zum Beispiel über den Preis pro Kilogramm.
+
+56
+00:04:45.061 --> 00:04:47.463
+Das war der ganze Kurs zur Prozentrechnung.
+
+57
+00:04:47.463 --> 00:04:57.351
+Zum Abschluss: Bei Rabatten nimmst du mal einen Faktor kleiner als 1, bei Erhöhungen mal einen Faktor größer als 1. Willst du den alten Preis wissen, teilst du durch den Faktor.
+
+58
+00:04:57.351 --> 00:05:00.535
+Und mehrere Änderungen hintereinander werden malgenommen.
+
+59
+00:05:00.535 --> 00:05:03.719
+Viel Erfolg beim Mini-Test und danach beim Abschlusstest.
+
+60
+00:05:05.019 --> 00:05:08.012
+Das Wichtigste in Kürze:
+
+61
+00:05:08.012 --> 00:05:10.880
+Rabatt: · (1 − p : 100)
+
+62
+00:05:10.880 --> 00:05:13.997
+Erhöhung: · (1 + p : 100)
+
+63
+00:05:13.997 --> 00:05:18.486
++10 % und −10 % heben sich nicht auf
+
+64
+00:05:19.786 --> 00:05:22.236
 Jetzt bist du dran: Teste dich im Mini-Test.
 

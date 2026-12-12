@@ -5,54 +5,234 @@ WEBVTT
 Percentages – Lesson 4: Percentages in everyday life
 
 2
-00:00:05.629 --> 00:00:09.493
-Discount: the price goes down.
+00:00:05.629 --> 00:00:08.885
+In this last lesson we use percentages in everyday life.
 
 3
-00:00:09.493 --> 00:00:14.388
-New price = old price · (1 − r ÷ 100).
+00:00:08.885 --> 00:00:16.151
+It is about discounts, about VAT and about a trap that many people fall into: when a price first goes up and then down again.
 
 4
-00:00:14.388 --> 00:00:20.699
-A €60 jacket with 25 % off costs 60 · 0.75 = €45.
+00:00:16.151 --> 00:00:22.197
+What is special today is a growth factor that lets you solve such problems in a single calculation step.
 
 5
-00:00:21.999 --> 00:00:25.387
-Increase: the value goes up.
+00:00:23.497 --> 00:00:27.361
+Discount: the price goes down.
 
 6
-00:00:25.387 --> 00:00:29.985
-New value = old value · (1 + r ÷ 100).
+00:00:27.361 --> 00:00:32.255
+New price = old price · (1 − r ÷ 100).
 
 7
-00:00:29.985 --> 00:00:37.487
-In Germany, many prices include 19 % VAT: €50 · 1.19 = €59.50.
+00:00:32.255 --> 00:00:38.567
+A €60 jacket with 25 % off costs 60 · 0.75 = €45.
 
 8
-00:00:38.787 --> 00:00:45.904
-Careful: +10 % followed by −10 % does not give the old value.
+00:00:39.867 --> 00:00:43.495
+There are two ways to work out a discount.
 
 9
-00:00:45.904 --> 00:00:53.137
-€100 → €110 → €99, because the second 10 % is taken from €110.
+00:00:43.495 --> 00:00:53.689
+Way one: you calculate the discount, 25 percent of 60 euros is 15 euros, and subtract it: 60 minus 15 equals 45 euros.
 
 10
-00:00:54.437 --> 00:00:56.498
-The key points:
+00:00:53.689 --> 00:00:58.441
+Way two: you think about what percentage you still pay.
 
 11
-00:00:56.498 --> 00:00:59.934
-Discount: · (1 − r ÷ 100)
+00:00:58.441 --> 00:01:04.229
+100 minus 25 is 75 percent, so 0.75. 60 times 0.75 equals 45 euros.
 
 12
-00:00:59.934 --> 00:01:03.369
-Increase: · (1 + r ÷ 100)
+00:01:04.229 --> 00:01:08.462
+Way two is shorter, especially with a calculator.
 
 13
-00:01:03.369 --> 00:01:07.904
-+10 % and −10 % do not cancel out
+00:01:09.762 --> 00:01:13.150
+Increase: the value goes up.
 
 14
-00:01:09.204 --> 00:01:11.654
+00:01:13.150 --> 00:01:17.748
+New value = old value · (1 + r ÷ 100).
+
+15
+00:01:17.748 --> 00:01:25.250
+In Germany, many prices include 19 % VAT: €50 · 1.19 = €59.50.
+
+16
+00:01:26.550 --> 00:01:30.580
+The number you multiply by is called the growth factor.
+
+17
+00:01:30.580 --> 00:01:36.881
+For an increase of 19 percent it is 1.19, because you pay 100 percent plus 19 percent.
+
+18
+00:01:36.881 --> 00:01:43.769
+For plus 5 percent it is 1.05. And for minus 30 percent it is 0.7, because 70 percent remains.
+
+19
+00:01:43.769 --> 00:01:47.433
+If the factor is greater than 1, the amount grows.
+
+20
+00:01:47.433 --> 00:01:49.851
+If it is less than 1, it shrinks.
+
+21
+00:01:51.151 --> 00:01:58.602
+An example of VAT. A device costs 200 euros without tax; that is called the net price.
+
+22
+00:01:58.602 --> 00:02:04.408
+With 19 percent VAT you calculate 200 times 1.19 and get 238 euros.
+
+23
+00:02:04.408 --> 00:02:07.007
+So the tax itself is 38 euros.
+
+24
+00:02:07.007 --> 00:02:14.545
+For some goods, for example many foods, a reduced rate of 7 percent applies in Germany.
+
+25
+00:02:15.845 --> 00:02:19.852
+With the factor you can also calculate backwards.
+
+26
+00:02:19.852 --> 00:02:25.003
+After a 20 percent discount, a pair of trousers costs 48 euros.
+
+27
+00:02:25.003 --> 00:02:36.043
+What did it cost before? The factor is 0.8, so: old price times 0.8 equals 48. Backwards you divide: 48 divided by 0.8 equals 60 euros.
+
+28
+00:02:36.043 --> 00:02:42.339
+Careful: 48 plus 20 percent would be wrong; that would only give 57 euros 60.
+
+29
+00:02:43.639 --> 00:02:50.756
+Careful: +10 % followed by −10 % does not give the old value.
+
+30
+00:02:50.756 --> 00:02:57.989
+€100 → €110 → €99, because the second 10 % is taken from €110.
+
+31
+00:02:59.289 --> 00:03:02.805
+With factors you can see at once why this is so.
+
+32
+00:03:02.805 --> 00:03:16.358
+Plus 10 percent means times 1.1, minus 10 percent means times 0.9. Together: 1.1 times 0.9 equals 0.99. So at the end you have 99 percent of the starting value, which is 1 percent less.
+
+33
+00:03:16.358 --> 00:03:20.094
+Several changes in a row are multiplied, not added.
+
+34
+00:03:21.394 --> 00:03:23.849
+Three problems to finish.
+
+35
+00:03:23.849 --> 00:03:28.858
+a: shoes cost 80 euros, with a 15 percent discount.
+
+36
+00:03:28.858 --> 00:03:33.573
+b: a net price of 50 euros, plus 19 percent VAT.
+
+37
+00:03:33.573 --> 00:03:39.171
+c: after a 25 percent discount, something costs 30 euros.
+
+38
+00:03:39.171 --> 00:03:43.198
+What did it cost before? Pause the video.
+
+39
+00:03:43.198 --> 00:03:47.715
+… Solutions: a: 80 times 0.85 equals 68 euros.
+
+40
+00:03:47.715 --> 00:03:55.081
+b: 50 times 1.19 equals 59 euros 50. c: 30 divided by 0.75 equals 40 euros.
+
+41
+00:03:56.381 --> 00:03:58.935
+Interest is also percentage calculation.
+
+42
+00:03:58.935 --> 00:04:06.404
+If you put 500 euros into a savings account with 2 percent interest per year, you get 2 percent added after one year.
+
+43
+00:04:06.404 --> 00:04:09.532
+With the factor: 500 times 1.02 equals 510 euros.
+
+44
+00:04:09.532 --> 00:04:11.320
+So the interest is 10 euros.
+
+45
+00:04:11.320 --> 00:04:18.342
+If you leave the money there, in the second year you get interest on the 510 euros, so on a little more money.
+
+46
+00:04:18.342 --> 00:04:20.449
+This is called compound interest.
+
+47
+00:04:21.749 --> 00:04:23.985
+Percentages are popular in advertising.
+
+48
+00:04:23.985 --> 00:04:31.207
+“Up to 70 percent off” only means that a few items are reduced that much, while many others may be reduced by only 10 percent.
+
+49
+00:04:31.207 --> 00:04:36.195
+And “30 percent more content” says nothing about whether the price has stayed the same.
+
+50
+00:04:36.195 --> 00:04:43.761
+With what you have learned in this course, you can check and compare such offers yourself, for example using the price per kilogram.
+
+51
+00:04:45.061 --> 00:04:47.545
+That was the whole course on percentages.
+
+52
+00:04:47.545 --> 00:04:57.540
+To finish: for discounts you multiply by a factor less than 1, for increases by a factor greater than 1. If you want to know the old price, you divide by the factor.
+
+53
+00:04:57.540 --> 00:05:00.205
+And several changes in a row are multiplied.
+
+54
+00:05:00.205 --> 00:05:03.719
+Good luck with the mini quiz and then with the final test.
+
+55
+00:05:05.019 --> 00:05:07.080
+The key points:
+
+56
+00:05:07.080 --> 00:05:10.516
+Discount: · (1 − r ÷ 100)
+
+57
+00:05:10.516 --> 00:05:13.951
+Increase: · (1 + r ÷ 100)
+
+58
+00:05:13.951 --> 00:05:18.486
++10 % and −10 % do not cancel out
+
+59
+00:05:19.786 --> 00:05:22.236
 Now it’s your turn: test yourself in the mini quiz.
 

@@ -5,46 +5,262 @@ WEBVTT
 Prozentrechnung – Lektion 3: Prozentsatz und Grundwert
 
 2
-00:00:05.908 --> 00:00:10.763
-Prozentsatz gesucht: p = W : G · 100.
+00:00:05.908 --> 00:00:08.698
+In der letzten Lektion hast du den Teil ausgerechnet.
 
 3
-00:00:10.763 --> 00:00:18.505
-Beispiel: 9 von 36 Aufgaben richtig → 9 : 36 = 0,25 → 25 %.
+00:00:08.698 --> 00:00:10.382
+Heute drehen wir die Aufgabe um.
 
 4
-00:00:19.805 --> 00:00:23.487
-Grundwert gesucht: G = W · 100 : p.
+00:00:10.382 --> 00:00:14.593
+Erstens: Du kennst den Teil und das Ganze und suchst, wie viel Prozent das sind.
 
 5
-00:00:23.487 --> 00:00:30.219
-Beispiel: 30 % sind 12 Schüler → G = 12 · 100 : 30 = 40 Schüler.
+00:00:14.593 --> 00:00:18.277
+Zweitens: Du kennst den Teil und den Prozentsatz und suchst das Ganze.
 
 6
-00:00:31.519 --> 00:00:34.980
-Tipp: Prüfe am Ende, ob das Ergebnis Sinn ergibt.
+00:00:18.277 --> 00:00:21.593
+Beide Formeln kommen aus derselben Grundformel, nur umgestellt.
 
 7
-00:00:34.980 --> 00:00:39.994
-Der Teil (W) ist bei weniger als 100 % immer kleiner als das Ganze (G).
+00:00:22.893 --> 00:00:27.748
+Prozentsatz gesucht: p = W : G · 100.
 
 8
-00:00:41.294 --> 00:00:43.633
-Das Wichtigste in Kürze:
+00:00:27.748 --> 00:00:35.490
+Beispiel: 9 von 36 Aufgaben richtig → 9 : 36 = 0,25 → 25 %.
 
 9
-00:00:43.633 --> 00:00:45.095
-p = W : G · 100
+00:00:36.790 --> 00:00:39.366
+Gehen wir das Beispiel langsam durch.
 
 10
-00:00:45.095 --> 00:00:46.556
-G = W · 100 : p
+00:00:39.366 --> 00:00:41.733
+Du hast 9 von 36 Aufgaben richtig.
 
 11
-00:00:46.556 --> 00:00:49.479
-Ergebnis immer auf Sinn prüfen
+00:00:41.733 --> 00:00:47.999
+Zuerst teilst du den Teil durch das Ganze: 9 geteilt durch 36 ergibt null Komma zwei fünf.
 
 12
-00:00:50.779 --> 00:00:53.229
+00:00:47.999 --> 00:00:50.435
+Das ist der Anteil als Dezimalzahl.
+
+13
+00:00:50.435 --> 00:00:53.708
+Dann nimmst du mal 100 und erhältst 25 Prozent.
+
+14
+00:00:53.708 --> 00:00:56.840
+Kurz gesagt: Teil durch Ganzes, dann mal 100.
+
+15
+00:00:58.140 --> 00:01:00.051
+Ein Beispiel aus der Schule.
+
+16
+00:01:00.051 --> 00:01:02.780
+In einem Test hast du 34 von 40 Punkten.
+
+17
+00:01:02.780 --> 00:01:06.054
+34 geteilt durch 40 ergibt null Komma acht fünf.
+
+18
+00:01:06.054 --> 00:01:07.964
+Mal 100 sind das 85 Prozent.
+
+19
+00:01:07.964 --> 00:01:13.763
+Viele Lehrkräfte rechnen Punkte genau so in Prozent um, bevor sie eine Note vergeben.
+
+20
+00:01:13.763 --> 00:01:19.085
+Wie die Prozente dann in Noten übersetzt werden, legt jede Schule selbst fest.
+
+21
+00:01:20.385 --> 00:01:24.067
+Grundwert gesucht: G = W · 100 : p.
+
+22
+00:01:24.067 --> 00:01:30.799
+Beispiel: 30 % sind 12 Schüler → G = 12 · 100 : 30 = 40 Schüler.
+
+23
+00:01:32.099 --> 00:01:35.305
+Auch den Grundwert kannst du mit dem Dreisatz finden.
+
+24
+00:01:35.305 --> 00:01:37.422
+30 Prozent entsprechen 12 Schülern.
+
+25
+00:01:37.422 --> 00:01:41.414
+Teilst du durch 30, entspricht 1 Prozent null Komma vier Schülern.
+
+26
+00:01:41.414 --> 00:01:46.071
+Natürlich gibt es keine halben Schüler, aber das ist nur ein Zwischenschritt.
+
+27
+00:01:46.071 --> 00:01:50.849
+Nimmst du mal 100, entsprechen 100 Prozent 40 Schülern. Das Ganze sind also 40.
+
+28
+00:01:52.149 --> 00:01:59.890
+Ein Beispiel: Du hast 45 Euro gespart, das sind 60 Prozent des Preises für eine Jacke.
+
+29
+00:01:59.890 --> 00:02:12.581
+Wie teuer ist die Jacke? G gleich 45 mal 100 geteilt durch 60. 45 mal 100 sind 4500, geteilt durch 60 sind 75. Die Jacke kostet also 75 Euro.
+
+30
+00:02:12.581 --> 00:02:16.542
+Kontrolle: 60 Prozent von 75 sind 45. Passt.
+
+31
+00:02:17.842 --> 00:02:20.434
+Hier siehst du alle drei Formeln untereinander.
+
+32
+00:02:20.434 --> 00:02:24.958
+Sie sind eigentlich eine einzige Formel, nur nach verschiedenen Größen umgestellt.
+
+33
+00:02:24.958 --> 00:02:31.854
+Wenn du dir nur die erste merkst, W gleich G mal p geteilt durch 100, kannst du die anderen beiden durch Umstellen herleiten.
+
+34
+00:02:31.854 --> 00:02:34.723
+Und wenn du unsicher bist, hilft immer der Dreisatz.
+
+35
+00:02:36.023 --> 00:02:39.483
+Tipp: Prüfe am Ende, ob das Ergebnis Sinn ergibt.
+
+36
+00:02:39.483 --> 00:02:44.498
+Der Teil (W) ist bei weniger als 100 % immer kleiner als das Ganze (G).
+
+37
+00:02:45.798 --> 00:02:52.009
+Der häufigste Fehler beim Prozentsatz ist, die Zahlen zu vertauschen: das Ganze durch den Teil.
+
+38
+00:02:52.009 --> 00:02:56.978
+Bei 9 von 36 käme dann 36 geteilt durch 9 gleich 4 heraus, also 400 Prozent.
+
+39
+00:02:56.978 --> 00:03:01.163
+Das kann nicht stimmen, denn der Teil ist kleiner als das Ganze.
+
+40
+00:03:01.163 --> 00:03:04.432
+Merke dir deshalb: immer der Teil durch das Ganze.
+
+41
+00:03:05.732 --> 00:03:12.580
+Zwei Aufgaben für dich. a: Von 48 Losen gewinnen 12. Wie viel Prozent sind das?
+
+42
+00:03:12.580 --> 00:03:16.394
+b: 20 Prozent einer Ladung sind 8 Kilogramm.
+
+43
+00:03:16.394 --> 00:03:19.167
+Wie schwer ist die ganze Ladung?
+
+44
+00:03:19.167 --> 00:03:27.316
+Halte das Video an. … Lösung a: 12 geteilt durch 48 ist null Komma zwei fünf, also 25 Prozent.
+
+45
+00:03:27.316 --> 00:03:32.256
+Lösung b: 8 mal 100 geteilt durch 20 ergibt 40 Kilogramm.
+
+46
+00:03:32.256 --> 00:03:37.457
+Oder: 20 Prozent sind ein Fünftel, also fünfmal 8 gleich 40.
+
+47
+00:03:38.757 --> 00:03:42.347
+Der Prozentsatz kann auch größer als 100 Prozent sein.
+
+48
+00:03:42.347 --> 00:03:49.060
+Für ein Fest waren 50 Gäste geplant, gekommen sind 60. Wie viel Prozent der geplanten Gäste sind das?
+
+49
+00:03:49.060 --> 00:03:53.912
+60 geteilt durch 50 ergibt eins Komma zwei, mal 100 sind das 120 Prozent.
+
+50
+00:03:53.912 --> 00:03:57.236
+Es sind also 20 Prozent mehr gekommen als geplant.
+
+51
+00:03:57.236 --> 00:04:02.221
+Mehr als 100 Prozent bedeutet immer: Der Teil ist größer als der Grundwert.
+
+52
+00:04:03.521 --> 00:04:05.719
+Oft geht die Rechnung nicht glatt auf.
+
+53
+00:04:05.719 --> 00:04:12.835
+Bei 7 von 9 Aufgaben ergibt 7 geteilt durch 9 null Komma sieben sieben sieben und so weiter, mit unendlich vielen Siebenen.
+
+54
+00:04:12.835 --> 00:04:18.099
+Dann rundest du sinnvoll, meistens auf eine Stelle nach dem Komma: etwa 77 Komma 8 Prozent.
+
+55
+00:04:18.099 --> 00:04:22.149
+Wichtig: Erst am Ende runden, nicht schon bei den Zwischenergebnissen.
+
+56
+00:04:22.149 --> 00:04:24.000
+Sonst wird das Ergebnis ungenau.
+
+57
+00:04:24.000 --> 00:04:30.363
+Und schreib beim gerundeten Ergebnis ein Ungefähr-Zeichen, damit klar ist, dass der Wert nicht ganz genau ist.
+
+58
+00:04:31.663 --> 00:04:37.952
+Zusammengefasst: Den Prozentsatz bekommst du, wenn du den Teil durch das Ganze teilst und mit 100 malnimmst.
+
+59
+00:04:37.952 --> 00:04:43.309
+Den Grundwert bekommst du, wenn du den Teil mal 100 nimmst und durch den Prozentsatz teilst.
+
+60
+00:04:43.309 --> 00:04:46.162
+Und am Ende prüfst du: Ist das Ergebnis sinnvoll?
+
+61
+00:04:46.162 --> 00:04:50.529
+In der letzten Lektion wenden wir alles auf Rabatte und Preiserhöhungen an.
+
+62
+00:04:51.829 --> 00:04:54.168
+Das Wichtigste in Kürze:
+
+63
+00:04:54.168 --> 00:04:55.630
+p = W : G · 100
+
+64
+00:04:55.630 --> 00:04:57.091
+G = W · 100 : p
+
+65
+00:04:57.091 --> 00:05:00.015
+Ergebnis immer auf Sinn prüfen
+
+66
+00:05:01.315 --> 00:05:03.764
 Jetzt bist du dran: Teste dich im Mini-Test.
 

@@ -5,38 +5,242 @@ WEBVTT
 Percentages – Lesson 2: Finding the percentage value
 
 2
-00:00:05.780 --> 00:00:08.987
-You are looking for the part, e.g.
+00:00:05.780 --> 00:00:12.844
+This lesson is about the most common percentage problem: you know the whole and the rate and you are looking for the part.
 
 3
-00:00:08.987 --> 00:00:14.267
-“What is 15 % of €80?”. The formula is: P = B · r ÷ 100.
+00:00:12.844 --> 00:00:15.623
+For example: how much is 15 percent of 80 euros?
 
 4
-00:00:15.567 --> 00:00:23.079
-Calculation: 80 · 15 ÷ 100 = 12. So 15 % of €80 is exactly €12.
+00:00:15.623 --> 00:00:19.271
+I will show you two methods: the formula and the rule of three.
 
 5
-00:00:24.379 --> 00:00:34.979
-Without the formula, use the rule of three: 100 % is €80, 1 % is €0.80, 15 % is 15 · €0.80 = €12.
+00:00:19.271 --> 00:00:23.497
+Both lead to the same result, and you can choose the one you like better.
 
 6
-00:00:36.279 --> 00:00:37.473
-The key points:
+00:00:24.797 --> 00:00:28.003
+You are looking for the part, e.g.
 
 7
-00:00:37.473 --> 00:00:38.667
-P = B · r ÷ 100
+00:00:28.003 --> 00:00:33.284
+“What is 15 % of €80?”. The formula is: P = B · r ÷ 100.
 
 8
-00:00:38.667 --> 00:00:42.726
-Rule of three: first 1 %, then the percent you need
+00:00:34.584 --> 00:00:36.985
+Where does this formula come from?
 
 9
-00:00:42.726 --> 00:00:46.229
-10 % = move the decimal point one place left
+00:00:36.985 --> 00:00:38.961
+15 percent is 15 hundredths.
 
 10
-00:00:47.529 --> 00:00:49.978
+00:00:38.961 --> 00:00:43.056
+And 15 hundredths of 80 means: 80 times 15 divided by 100.
+
+11
+00:00:43.056 --> 00:00:51.246
+If you now put the letter G for 80 and the letter p for 15, you have the formula: W equals G times p divided by 100.
+
+12
+00:00:51.246 --> 00:00:56.330
+So you don’t have to memorise it blindly; you can derive it at any time.
+
+13
+00:00:57.630 --> 00:01:05.141
+Calculation: 80 · 15 ÷ 100 = 12. So 15 % of €80 is exactly €12.
+
+14
+00:01:06.441 --> 00:01:17.041
+Without the formula, use the rule of three: 100 % is €80, 1 % is €0.80, 15 % is 15 · €0.80 = €12.
+
+15
+00:01:18.341 --> 00:01:21.634
+Let’s look at the rule of three once more in detail.
+
+16
+00:01:21.634 --> 00:01:24.673
+First line: 100 percent corresponds to 80 euros.
+
+17
+00:01:24.673 --> 00:01:27.333
+Second line: you divide both sides by 100.
+
+18
+00:01:27.333 --> 00:01:29.676
+So 1 percent corresponds to 80 cents.
+
+19
+00:01:29.676 --> 00:01:36.008
+Third line: you multiply both sides by 15. 15 percent corresponds to 15 times 80 cents, so 12 euros.
+
+20
+00:01:36.008 --> 00:01:41.073
+The important thing is that you always do the same on the left and on the right.
+
+21
+00:01:42.373 --> 00:01:45.462
+There is another quick method in your head.
+
+22
+00:01:45.462 --> 00:01:53.724
+10 percent is a tenth. So you just move the decimal point one place to the left: 10 percent of 80 euros is 8 euros.
+
+23
+00:01:53.724 --> 00:01:56.453
+5 percent is half of that, so 4 euros.
+
+24
+00:01:56.453 --> 00:02:04.212
+And 15 percent is 10 percent plus 5 percent, so 8 euros plus 4 euros equals 12 euros. The same result again.
+
+25
+00:02:05.512 --> 00:02:12.888
+Another example. There are 28 children in a class, and 25 percent of them have a pet.
+
+26
+00:02:12.888 --> 00:02:15.145
+How many children is that?
+
+27
+00:02:15.145 --> 00:02:19.050
+With the formula: 28 times 25 divided by 100.
+
+28
+00:02:19.050 --> 00:02:24.344
+28 times 25 is 700, divided by 100 is 7. So it is 7 children.
+
+29
+00:02:24.344 --> 00:02:31.460
+In your head it is even faster: 25 percent is a quarter, and a quarter of 28 is 7.
+
+30
+00:02:32.760 --> 00:02:40.908
+A common mistake is to simply divide by the rate: 80 divided by 15. That gives about 5.3, and that is wrong.
+
+31
+00:02:40.908 --> 00:02:47.925
+Remember: for the percentage value you multiply the whole by the rate and then divide by 100.
+
+32
+00:02:47.925 --> 00:02:51.396
+A good check: 15 percent is less than a fifth.
+
+33
+00:02:51.396 --> 00:02:57.280
+A fifth of 80 is 16. So the result must be a bit smaller than 16, and 12 fits.
+
+34
+00:02:58.580 --> 00:03:01.624
+Your turn. A bike costs 400 euros.
+
+35
+00:03:01.624 --> 00:03:04.221
+You pay a 30 percent deposit.
+
+36
+00:03:04.221 --> 00:03:11.831
+How many euros is that? Pause the video and calculate using one of the three methods.
+
+37
+00:03:11.831 --> 00:03:17.202
+… The solution: 400 times 30 divided by 100 gives 120 euros.
+
+38
+00:03:17.202 --> 00:03:23.827
+Or in your head: 10 percent of 400 is 40, and three times 40 is 120 euros.
+
+39
+00:03:25.127 --> 00:03:27.723
+And one last problem with a decimal.
+
+40
+00:03:27.723 --> 00:03:33.563
+A bottle of juice drink contains 1.5 litres, and 12 percent of it is fruit juice.
+
+41
+00:03:33.563 --> 00:03:35.654
+How much fruit juice is that?
+
+42
+00:03:35.654 --> 00:03:39.692
+1.5 times 12 gives 18, divided by 100 gives 0.18 litres.
+
+43
+00:03:39.692 --> 00:03:45.027
+That is 180 millilitres. So the formula works just the same with decimals.
+
+44
+00:03:46.327 --> 00:03:49.536
+Which method is best? That depends on the numbers.
+
+45
+00:03:49.536 --> 00:03:54.222
+With round rates like 10, 25 or 50 percent, mental arithmetic is fastest.
+
+46
+00:03:54.222 --> 00:04:00.961
+With awkward numbers like 17 percent of 236 euros, you are better off using the formula and a calculator.
+
+47
+00:04:00.961 --> 00:04:05.326
+And if you are unsure about a problem, write down the rule of three.
+
+48
+00:04:05.326 --> 00:04:10.011
+It shows you step by step what is happening, and you make fewer mistakes.
+
+49
+00:04:11.311 --> 00:04:16.275
+Let’s try exactly this example: 17 percent of 236 euros.
+
+50
+00:04:16.275 --> 00:04:21.505
+With the formula you calculate 236 times 17, which is 4012.
+
+51
+00:04:21.505 --> 00:04:34.093
+Divided by 100, that is 40 euros 12. As a check, a rough estimate: 17 percent is a little less than 20 percent, so a little less than a fifth.
+
+52
+00:04:34.093 --> 00:04:42.159
+A fifth of 236 is about 47. Our result of about 40 euros is a bit smaller, which fits well.
+
+53
+00:04:43.459 --> 00:04:47.842
+In summary: you calculate the percentage value with W equals G times p divided by 100.
+
+54
+00:04:47.842 --> 00:04:52.938
+Alternatively, with the rule of three you first work out 1 percent and then the percentage you need.
+
+55
+00:04:52.938 --> 00:04:58.697
+And for mental arithmetic it helps to know: you get 10 percent by moving the decimal point one place to the left.
+
+56
+00:04:58.697 --> 00:05:01.907
+Always check at the end whether the result roughly makes sense.
+
+57
+00:05:03.207 --> 00:05:04.401
+The key points:
+
+58
+00:05:04.401 --> 00:05:05.595
+P = B · r ÷ 100
+
+59
+00:05:05.595 --> 00:05:09.655
+Rule of three: first 1 %, then the percent you need
+
+60
+00:05:09.655 --> 00:05:13.157
+10 % = move the decimal point one place left
+
+61
+00:05:14.457 --> 00:05:16.907
 Now it’s your turn: test yourself in the mini quiz.
 
