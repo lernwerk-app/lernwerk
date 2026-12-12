@@ -7,7 +7,7 @@
    So sehen alle sofort die neue Version, sobald sie online sind.
 
    Bei jeder neuen Version die Nummer in CACHE erhöhen (dann werden alte Caches gelöscht). */
-const CACHE = 'lernwerk-v28';
+const CACHE = 'lernwerk-v29';
 const FILES = [
   './',
   'index.html',
@@ -50,7 +50,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // Hintergrundgeräusche (große Audiodateien) nicht speichern: sie werden gestreamt;
   // offline erzeugt die App die Geräusche selbst.
-  if (new URL(e.request.url).pathname.includes('/sounds/')) return;
+  const pfad = new URL(e.request.url).pathname;
+  // Töne und Kurs-Videos nicht zwischenspeichern (groß, Videos laden in Teilen)
+  if (pfad.includes('/sounds/') || pfad.includes('/kurse/videos/')) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }) // no-cache: beim Server nachfragen, ob es Neues gibt
       .then(response => {

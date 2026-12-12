@@ -15,6 +15,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 | `hefte.js` | Hefte: Zeichnen (Stift, Marker, Radierer, Text, Emoji, Foto), Speicher in IndexedDB |
 | `kurse/index.html` | Kurs-Seite (/kurse/): Oberfläche, Speicher, Zertifikat-Druck |
 | `kurse.js` | Kurse: Inhalte (DE/EN/FR), Abschlusstest, Prüfnummer für das Zertifikat |
+| `kurse/videos/` | Erklärvideos zu jeder Lektion (MP4, Vorschaubild, Untertitel DE/EN/FR), erzeugt mit `video/make_kursvideos.mjs` |
 | `qr.js` | QR-Code-Erzeuger ohne Bibliothek (für „Gerät wechseln“) |
 | `samples.js` | Fertige Beispiel-Stapel (Englisch, Französisch, Hauptstädte, Chemie, Mathe) |
 | `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
@@ -74,7 +75,7 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
 - **Lückenkarten:** In die Frage `{{Wort}}` schreiben (oder Wort markieren und „Lücke“ tippen), z. B.
   „Die Hauptstadt von Frankreich ist {{Paris}}.“ Vorne steht „[…]“, hinten ist das Wort markiert.
   Die Antwort füllt sich selbst aus; Quiz, Boss-Kampf, Zeitrunde, Drucken und CSV funktionieren damit.
-- **Kurse** (eigene Seite **lernwerk-fwspf.de/kurse**, Datei `kurse/index.html`; der Tab „Kurse“ in der App führt dorthin): Prozentrechnung und Photosynthese – je 4 Lektionen mit Merke-Kasten und Mini-Test, dann ein Abschlusstest (10 Fragen, ab 80 % bestanden). Danach kann man ein Zertifikat drucken oder als PDF speichern. Die Prüfnummer zeigt, ob Name, Kurs, Datum und Ergebnis zusammenpassen; sie ist kein Fälschungsschutz und das Zertifikat kein amtliches Zeugnis. Die Fragen lassen sich über einen Link als Karteikarten-Stapel in die App übernehmen. Der Fortschritt steht im localStorage unter `lernwerk-kurse`.
+- **Kurse** (eigene Seite **lernwerk-fwspf.de/kurse**, Datei `kurse/index.html`; der Tab „Kurse“ in der App führt dorthin): 12 Kurse (Prozentrechnung, Photosynthese, Satz des Pythagoras, Lineare Funktionen, Die Zelle, Atombau und Periodensystem, Stromkreis und ohmsches Gesetz, Französische Revolution, Plattentektonik, Simple Past und Present Perfect, Kommasetzung, Binärsystem) – je 3 oder 4 Lektionen mit Erklärvideo, Merke-Kasten und Mini-Test, dann ein Abschlusstest (10 Fragen, ab 80 % bestanden). Danach kann man ein Zertifikat drucken oder als PDF speichern. Die Prüfnummer zeigt, ob Name, Kurs, Datum und Ergebnis zusammenpassen; sie ist kein Fälschungsschutz und das Zertifikat kein amtliches Zeugnis. Die Fragen lassen sich über einen Link als Karteikarten-Stapel in die App übernehmen. Der Fortschritt steht im localStorage unter `lernwerk-kurse`. Die Videos sind auf Deutsch gesprochen (Piper, Stimmen „Thorsten“, CC0, und für englische Beispiele „Alba“, CC BY 4.0, University of Edinburgh) und haben Untertitel in drei Sprachen; der Service Worker speichert sie nicht zwischen.
 - **Notenrechner** (im Tab „Prüfung“): Noten 1–6 je Fach, auch „2+“, „2-“, „2,5“. Schriftliche Noten zählen doppelt.
   Zeigt den Schnitt je Fach, den Gesamtschnitt und „Was brauche ich?“ für einen Wunsch-Schnitt.
   Gespeichert in `S.grades` (Datenformat Version 9, alte Daten werden automatisch übernommen).

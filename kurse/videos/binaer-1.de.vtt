@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.376
+Das Binärsystem – Lektion 1: Zahlen mit zwei Ziffern
+
+2
+00:00:05.676 --> 00:00:10.546
+Computer speichern alles mit nur zwei Zuständen, zum Beispiel Strom an oder aus.
+
+3
+00:00:10.546 --> 00:00:12.189
+Man schreibt dafür 1 und 0.
+
+4
+00:00:13.489 --> 00:00:17.448
+Eine einzelne 0 oder 1 heißt Bit. 8 Bit ergeben ein Byte.
+
+5
+00:00:18.748 --> 00:00:28.222
+Mit einem Byte kann man 2⁸ = 256 verschiedene Werte darstellen, zum Beispiel die Zahlen von 0 bis 255.
+
+6
+00:00:29.522 --> 00:00:32.344
+Das Wichtigste in Kürze:
+
+7
+00:00:32.344 --> 00:00:34.578
+Bit = eine 0 oder 1
+
+8
+00:00:34.578 --> 00:00:36.224
+8 Bit = 1 Byte
+
+9
+00:00:36.224 --> 00:00:39.634
+1 Byte: 256 Werte (0 bis 255)
+
+10
+00:00:40.934 --> 00:00:43.384
+Jetzt bist du dran: Teste dich im Mini-Test.
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.527
+The binary system – Lesson 2: From binary to decimal
+
+2
+00:00:05.827 --> 00:00:19.550
+In the decimal system each place is worth ten times the place to its right: 1, 10, 100 … In the binary system each place is worth twice as much: 1, 2, 4, 8, 16 …
+
+3
+00:00:20.850 --> 00:00:25.784
+Read the places from right to left and add up the place values that have a 1.
+
+4
+00:00:27.084 --> 00:00:34.480
+Example: 1011 in binary is 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+
+5
+00:00:35.780 --> 00:00:37.921
+The key points:
+
+6
+00:00:37.921 --> 00:00:43.775
+Place values: 1, 2, 4, 8, 16, 32, 64, 128
+
+7
+00:00:43.775 --> 00:00:47.773
+Add the values that have a 1
+
+8
+00:00:47.773 --> 00:00:49.201
+1011₂ = 11
+
+9
+00:00:50.501 --> 00:00:52.950
+Now it’s your turn: test yourself in the mini quiz.
+

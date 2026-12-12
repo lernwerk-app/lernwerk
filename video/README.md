@@ -12,6 +12,7 @@ ohne KI-Videogenerator, ohne Stock-Material, ohne Online-Dienste.
 | `poster.png` | Vorschaubild 1920×1080 |
 | `lernwerk-trailer.mp4`, `lernwerk-trailer-vertical.mp4` | Trailer, ca. 33 s: sechs ganze Sätze aus dem Erklärvideo und ein Schlussbild mit QR-Code (`node video/make_trailer.mjs`) |
 | `make_video.mjs` | das Skript: Sprechertext, Drehbuch, Aufnahme, Zusammensetzen, ffmpeg |
+| `make_kursvideos.mjs` | Erklärvideos für die Kurse: ein Video pro Lektion nach `../kurse/videos/` (Folien aus `kurse.js`, Stimme, Untertitel DE/EN/FR). `NARR_ONLY=1` gibt nur die Sprechtexte zum Prüfen aus. Braucht zusätzlich die englische Stimme `en_GB-alba-medium` (CC BY 4.0) in `voice/`. |
 | `tts.py` | wandelt den Sprechertext lokal mit Piper in WAV-Dateien um |
 | `demo-state.mjs` | erfundene Demo-Daten (Karten, Notizen, Hefte, Mindmap, Prüfungen, Noten …) |
 
@@ -80,3 +81,20 @@ Scrollbalken ausgeblendet und Netzanfragen blockiert.
 - Die Druckansicht wird als Bildschirm-Vorschau der Druckseite gezeigt, nicht als echtes PDF.
 - Die Computerstimme ist gut verständlich, aber nicht ganz so lebendig wie ein echter Sprecher.
   Englische Wörter werden über eine kleine Ersetzungsliste (`SAY`) deutsch ausgesprochen.
+
+## Kurs-Videos
+
+```bash
+node video/make_kursvideos.mjs            # alle Kurse
+node video/make_kursvideos.mjs prozent    # nur ein Kurs
+```
+
+Der Text auf den Folien ist genau der Lektionstext aus `kurse.js`. Was gesprochen wird, steht im Feld
+`say` (wenn vorhanden) oder wird aus dem Text erzeugt (z. B. „%“ → „Prozent“, „1789“ → „siebzehnhundertneunundachtzig“).
+Stellen in `[en:…]` spricht die englische Stimme. Englische Stimme einmal herunterladen:
+
+```bash
+for f in en_GB-alba-medium.onnx en_GB-alba-medium.onnx.json; do
+  curl -L -o video/voice/$f "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/alba/medium/$f"
+done
+```

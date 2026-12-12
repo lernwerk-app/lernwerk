@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.399
+Pythagorean theorem – Lesson 3: Calculating with the theorem
+
+2
+00:00:05.699 --> 00:00:14.755
+To find the hypotenuse, calculate c = √(a² + b²): square the legs, add them, then take the square root.
+
+3
+00:00:16.055 --> 00:00:22.784
+To find a leg, calculate a = √(c² − b²).
+
+4
+00:00:22.784 --> 00:00:27.663
+Example: c = 13 cm, b = 5 cm.
+
+5
+00:00:27.663 --> 00:00:34.224
+Then a² = 169 − 25 = 144, so a = 12 cm.
+
+6
+00:00:35.524 --> 00:00:42.427
+An application: a 5 m ladder stands 3 m away from the wall at the bottom.
+
+7
+00:00:42.427 --> 00:00:46.020
+It reaches √(25 − 9) = √16 = 4 m high.
+
+8
+00:00:47.320 --> 00:00:49.257
+The key points:
+
+9
+00:00:49.257 --> 00:00:51.064
+c = √(a² + b²)
+
+10
+00:00:51.064 --> 00:00:52.872
+a = √(c² − b²)
+
+11
+00:00:52.872 --> 00:00:56.875
+Take the square root at the end
+
+12
+00:00:58.175 --> 00:01:00.625
+Now it’s your turn: test yourself in the mini quiz.
+

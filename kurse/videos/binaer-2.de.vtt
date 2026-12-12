@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.527
+Das Binärsystem – Lektion 2: Von binär nach dezimal
+
+2
+00:00:05.827 --> 00:00:19.550
+Im Dezimalsystem ist jede Stelle zehnmal so viel wert wie die Stelle rechts davon: 1, 10, 100 … Im Binärsystem ist jede Stelle doppelt so viel wert: 1, 2, 4, 8, 16 …
+
+3
+00:00:20.850 --> 00:00:25.784
+Man liest die Stellen von rechts nach links und addiert die Stellenwerte, an denen eine 1 steht.
+
+4
+00:00:27.084 --> 00:00:34.480
+Beispiel: 1011 im Binärsystem ist 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+
+5
+00:00:35.780 --> 00:00:38.969
+Das Wichtigste in Kürze:
+
+6
+00:00:38.969 --> 00:00:44.417
+Stellenwerte: 1, 2, 4, 8, 16, 32, 64, 128
+
+7
+00:00:44.417 --> 00:00:47.872
+Werte mit einer 1 addieren
+
+8
+00:00:47.872 --> 00:00:49.201
+1011₂ = 11
+
+9
+00:00:50.501 --> 00:00:52.950
+Jetzt bist du dran: Teste dich im Mini-Test.
+

@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.970
+Lineare Funktionen – Lektion 2: Die Steigung
+
+2
+00:00:05.270 --> 00:00:11.590
+Die Steigung m sagt: Geht man 1 nach rechts, geht die Gerade um m nach oben.
+
+3
+00:00:11.590 --> 00:00:16.996
+Aus zwei Punkten berechnet man sie so: m = (y₂ − y₁) : (x₂ − x₁).
+
+4
+00:00:18.296 --> 00:00:20.776
+Ist m positiv, steigt die Gerade.
+
+5
+00:00:20.776 --> 00:00:22.654
+Ist m negativ, fällt sie.
+
+6
+00:00:22.654 --> 00:00:25.285
+Ist m = 0, verläuft sie waagerecht.
+
+7
+00:00:26.585 --> 00:00:35.051
+Beispiel: Die Punkte (1|3) und (3|7) liegen auf einer Geraden.
+
+8
+00:00:35.051 --> 00:00:40.923
+Dann ist m = (7 − 3) : (3 − 1) = 4 : 2 = 2.
+
+9
+00:00:42.223 --> 00:00:45.013
+Das Wichtigste in Kürze:
+
+10
+00:00:45.013 --> 00:00:47.918
+m = (y₂ − y₁) : (x₂ − x₁)
+
+11
+00:00:47.918 --> 00:00:51.056
+m > 0: steigt, m < 0: fällt
+
+12
+00:00:51.056 --> 00:00:53.032
+m = 0: waagerecht
+
+13
+00:00:54.332 --> 00:00:56.782
+Jetzt bist du dran: Teste dich im Mini-Test.
+

@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.434
+Das Binärsystem – Lektion 3: Von dezimal nach binär
+
+2
+00:00:05.734 --> 00:00:09.722
+Man teilt die Zahl immer wieder durch 2 und schreibt jeweils den Rest auf.
+
+3
+00:00:09.722 --> 00:00:12.955
+Die Reste von unten nach oben gelesen ergeben die Binärzahl.
+
+4
+00:00:14.255 --> 00:00:30.916
+Beispiel 13: 13 : 2 = 6 Rest 1, 6 : 2 = 3 Rest 0, 3 : 2 = 1 Rest 1, 1 : 2 = 0 Rest 1. Von unten nach oben gelesen: 1101.
+
+5
+00:00:32.216 --> 00:00:44.069
+Zur Probe: 8 + 4 + 0 + 1 = 13. Auch Buchstaben werden als Zahlen gespeichert: Im ASCII-Code ist das große A die 65, binär 01000001.
+
+6
+00:00:45.369 --> 00:00:47.306
+Das Wichtigste in Kürze:
+
+7
+00:00:47.306 --> 00:00:50.130
+Immer durch 2 teilen, Rest notieren
+
+8
+00:00:50.130 --> 00:00:52.631
+Reste von unten nach oben lesen
+
+9
+00:00:52.631 --> 00:00:53.438
+13 = 1101₂
+
+10
+00:00:54.738 --> 00:00:57.188
+Jetzt bist du dran: Teste dich im Mini-Test.
+

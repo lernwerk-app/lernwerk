@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.399
+Satz des Pythagoras – Lektion 3: Rechnen mit dem Satz
+
+2
+00:00:05.699 --> 00:00:14.755
+Ist die Hypotenuse gesucht, rechnet man c = √(a² + b²): erst die Katheten quadrieren, dann addieren, dann die Wurzel ziehen.
+
+3
+00:00:16.055 --> 00:00:23.578
+Ist eine Kathete gesucht, rechnet man a = √(c² − b²).
+
+4
+00:00:23.578 --> 00:00:27.837
+Beispiel: c = 13 cm, b = 5 cm.
+
+5
+00:00:27.837 --> 00:00:34.224
+Dann ist a² = 169 − 25 = 144, also a = 12 cm.
+
+6
+00:00:35.524 --> 00:00:42.521
+Eine Anwendung: Eine 5 m lange Leiter steht unten 3 m von der Wand entfernt.
+
+7
+00:00:42.521 --> 00:00:46.020
+Sie reicht √(25 − 9) = √16 = 4 m hoch.
+
+8
+00:00:47.320 --> 00:00:50.151
+Das Wichtigste in Kürze:
+
+9
+00:00:50.151 --> 00:00:51.803
+c = √(a² + b²)
+
+10
+00:00:51.803 --> 00:00:53.454
+a = √(c² − b²)
+
+11
+00:00:53.454 --> 00:00:56.875
+Zum Schluss die Wurzel ziehen
+
+12
+00:00:58.175 --> 00:01:00.625
+Jetzt bist du dran: Teste dich im Mini-Test.
+

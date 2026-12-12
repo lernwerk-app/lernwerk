@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.434
+Le système binaire – Leçon 3: Du décimal au binaire
+
+2
+00:00:05.734 --> 00:00:09.609
+On divise le nombre par 2 encore et encore en notant chaque reste.
+
+3
+00:00:09.609 --> 00:00:12.955
+Lus de bas en haut, les restes donnent le nombre binaire.
+
+4
+00:00:14.255 --> 00:00:30.916
+Exemple 13 : 13 : 2 = 6 reste 1, 6 : 2 = 3 reste 0, 3 : 2 = 1 reste 1, 1 : 2 = 0 reste 1. Lu de bas en haut : 1101.
+
+5
+00:00:32.216 --> 00:00:44.069
+Vérification : 8 + 4 + 0 + 1 = 13. Les lettres sont aussi enregistrées comme des nombres : en ASCII, le A majuscule vaut 65, en binaire 01000001.
+
+6
+00:00:45.369 --> 00:00:46.649
+L’essentiel :
+
+7
+00:00:46.649 --> 00:00:49.502
+Diviser par 2, noter le reste
+
+8
+00:00:49.502 --> 00:00:52.454
+Lire les restes de bas en haut
+
+9
+00:00:52.454 --> 00:00:53.438
+13 = 1101₂
+
+10
+00:00:54.738 --> 00:00:57.188
+À toi de jouer : teste-toi avec le mini-quiz.
+

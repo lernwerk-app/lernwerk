@@ -117,6 +117,9 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .kurs-text p { font-size: 1.05rem; line-height: 1.6; margin: 0 0 12px; }
 .kurs-text p:last-child { margin-bottom: 0; }
 .kurs-merke { border-left: 4px solid var(--red); }
+.kurs-video h2 { display: flex; align-items: center; gap: 8px; margin-top: 0; }
+.kurs-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: #000; }
+.kurs-video p { margin: 8px 0 0; }
 .kurs-merke h2 { display: flex; align-items: center; gap: 8px; }
 .kurs-merke li { margin: 4px 0; font-weight: 600; }
 .act { margin: 0 0 20px; }
@@ -199,6 +202,7 @@ const T = {
     heroTitle: 'Kurse', heroSub: 'Lerne ein Schulthema Schritt für Schritt: kurze Lektionen, Mini-Tests und am Ende ein Abschlusstest. Wer besteht, bekommt ein Zertifikat zum Ausdrucken.',
     kLessons: '{n} Lektionen', kStart: 'Kurs starten', kGo: 'Weiter lernen', kOpen: 'Öffnen', kStartL: 'Starten',
     kDoneN: '{d} von {n} Lektionen', kBack: 'Alle Kurse', kBackKurs: 'Zurück zum Kurs', kLesson: 'Lektion {n}',
+    kVideo: 'Erklärvideo', kVideoNote: 'Gesprochen auf Deutsch. Untertitel (Deutsch, Englisch, Französisch) kannst du im Player einschalten.', kVoices: 'Stimmen: „Thorsten“ (CC0) und „Alba“ (CC BY 4.0, University of Edinburgh), erzeugt mit Piper.',
     kMerke: 'Merke', kToQuiz: 'Zum Mini-Test', kQuizDone: 'Mini-Test geschafft: {s} von {n} richtig.', kNextLesson: 'Nächste Lektion',
     kFinal: 'Abschlusstest', kFinalInfo: '{n} Fragen. Ab {p} % ist der Test bestanden – dann bekommst du das Zertifikat.',
     kFinalLocked: 'Schließe zuerst alle Lektionen ab.', kFinalStart: 'Abschlusstest starten', kLocked: 'gesperrt',
@@ -222,6 +226,7 @@ const T = {
     heroTitle: 'Courses', heroSub: 'Learn a school topic step by step: short lessons, mini tests and a final test at the end. Pass it and you get a certificate to print.',
     kLessons: '{n} lessons', kStart: 'Start course', kGo: 'Continue', kOpen: 'Open', kStartL: 'Start',
     kDoneN: '{d} of {n} lessons', kBack: 'All courses', kBackKurs: 'Back to the course', kLesson: 'Lesson {n}',
+    kVideo: 'Explainer video', kVideoNote: 'Narrated in German. English subtitles are switched on; you can change them in the player.', kVoices: 'Voices: “Thorsten” (CC0) and “Alba” (CC BY 4.0, University of Edinburgh), generated with Piper.',
     kMerke: 'Remember', kToQuiz: 'Take the mini test', kQuizDone: 'Mini test done: {s} of {n} correct.', kNextLesson: 'Next lesson',
     kFinal: 'Final test', kFinalInfo: '{n} questions. You pass with {p} % or more – then you get the certificate.',
     kFinalLocked: 'Finish all lessons first.', kFinalStart: 'Start the final test', kLocked: 'locked',
@@ -245,6 +250,7 @@ const T = {
     heroTitle: 'Cours', heroSub: 'Apprends un thème scolaire pas à pas : des leçons courtes, des mini-tests et un test final. Si tu le réussis, tu obtiens un certificat à imprimer.',
     kLessons: '{n} leçons', kStart: 'Commencer le cours', kGo: 'Continuer', kOpen: 'Ouvrir', kStartL: 'Commencer',
     kDoneN: '{d} leçons sur {n}', kBack: 'Tous les cours', kBackKurs: 'Retour au cours', kLesson: 'Leçon {n}',
+    kVideo: 'Vidéo explicative', kVideoNote: 'Commentée en allemand. Les sous-titres français sont activés ; tu peux les changer dans le lecteur.', kVoices: 'Voix : « Thorsten » (CC0) et « Alba » (CC BY 4.0, University of Edinburgh), générées avec Piper.',
     kMerke: 'À retenir', kToQuiz: 'Passer le mini-test', kQuizDone: 'Mini-test terminé : {s} sur {n} justes.', kNextLesson: 'Leçon suivante',
     kFinal: 'Test final', kFinalInfo: '{n} questions. Le test est réussi à partir de {p} % – tu obtiens alors le certificat.',
     kFinalLocked: 'Termine d’abord toutes les leçons.', kFinalStart: 'Commencer le test final', kLocked: 'verrouillé',
@@ -314,6 +320,17 @@ const ICONS = {
   kurse: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
   pct: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
   leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19l8-8"/>',
+  tri: '<path d="M5 19V5l14 14z"/><path d="M5 15h4v4"/>',
+  chart: '<path d="M4 4v16h16"/><path d="M7 16l11-9"/>',
+  cell: '<ellipse cx="12" cy="12" rx="9" ry="7"/><circle cx="12" cy="12" r="2.5"/>',
+  atom: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  flag: '<path d="M5 22V3"/><path d="M5 4h12l-2 4 2 4H5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+  speech: '<path d="M4 5h16v11H9l-5 4z"/>',
+  comma: '<circle cx="12" cy="9" r="2.5"/><path d="M14.5 9c0 5-2 8-5 9"/>',
+  binary: '<rect x="4" y="5" width="5" height="14" rx="2.5"/><path d="M15 5v14M13 7l2-2"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
   lockSmall: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
 function icon(name) {
@@ -388,9 +405,24 @@ function kursView(k) {
     <div class="act">${cardsLink ? `<a class="btn ghost" href="${esc(cardsLink)}" id="cardsLink">${icon('cards')} ${t('kCards')}</a>
       <p class="small muted">${t('kCardsHint')}</p>` : ''}</div>`;
 }
+// Erklärvideo der Lektion (Dateien in videos/, erzeugt mit video/make_kursvideos.mjs)
+const VLANG = { de: 'Deutsch', en: 'English', fr: 'Français' };
+function videoBlock(k, li) {
+  const base = `videos/${encodeURIComponent(k.id)}-${li + 1}`;
+  const tracks = ['de', 'en', 'fr'].map(g =>
+    `<track kind="subtitles" srclang="${g}" label="${VLANG[g]}" src="${base}.${g}.vtt"${g === st.lang && g !== 'de' ? ' default' : ''}>`).join('');
+  return `<section class="card kurs-video" aria-labelledby="vidH">
+      <h2 id="vidH">${icon('play')} ${t('kVideo')}</h2>
+      <video controls preload="none" playsinline poster="${base}.jpg" width="1280" height="720" id="lessonVideo">
+        <source src="${base}.mp4" type="video/mp4">${tracks}
+      </video>
+      <p class="small muted">${t('kVideoNote')}</p>
+    </section>`;
+}
 function lessonView(k) {
   const l = k.lessons[view.li];
   return `${pageHead(L(l.title), t('kLesson', { n: view.li + 1 }) + ' · ' + L(k.title), backBtn('toKurs', t('kBackKurs')))}
+    ${videoBlock(k, view.li)}
     <section class="card kurs-text">${l.text.map(x => `<p>${L(x)}</p>`).join('')}</section>
     <section class="card kurs-merke"><h2>${icon('bulb')} ${t('kMerke')}</h2><ul>${l.points.map(x => `<li>${L(x)}</li>`).join('')}</ul></section>
     <div class="act"><button data-a="quiz" id="quizBtn">${t('kToQuiz')} ${icon('arrow')}</button></div>`;
@@ -490,7 +522,8 @@ function render() {
       <a class="btn ghost" href="../">${t('toApp')}</a>
     </div></header>
     <main id="main" tabindex="-1">${html}</main>
-    <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html" hreflang="de">${t('impressum')}</a> · <a href="../datenschutz.html" hreflang="de">${t('datenschutz')}</a></span></p></footer>`;
+    <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html" hreflang="de">${t('impressum')}</a> · <a href="../datenschutz.html" hreflang="de">${t('datenschutz')}</a></span></p>
+    <p class="small muted">${t('kVoices')}</p></footer>`;
   if (pendingFocus) {
     const el = document.getElementById(pendingFocus) || document.getElementById('pageTitle');
     if (el) el.focus();

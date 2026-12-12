@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.968
+Les fonctions affines – Leçon 1: Qu’est-ce qu’une fonction affine ?
+
+2
+00:00:06.268 --> 00:00:09.482
+Une fonction affine s’écrit y = m · x + b.
+
+3
+00:00:09.482 --> 00:00:12.085
+Sa courbe est toujours une droite.
+
+4
+00:00:13.385 --> 00:00:16.766
+m est le coefficient directeur : il indique la pente de la droite.
+
+5
+00:00:16.766 --> 00:00:20.455
+b est l’ordonnée à l’origine : c’est là que la droite coupe l’axe des y.
+
+6
+00:00:21.755 --> 00:00:31.867
+Exemple : y = 2x + 1. Pour x = 0, y = 1 ; pour x = 3, y = 2 · 3 + 1 = 7.
+
+7
+00:00:33.167 --> 00:00:34.328
+L’essentiel :
+
+8
+00:00:34.328 --> 00:00:35.490
+y = m · x + b
+
+9
+00:00:35.490 --> 00:00:37.723
+m = coefficient directeur
+
+10
+00:00:37.723 --> 00:00:39.866
+b = ordonnée à l’origine
+
+11
+00:00:41.166 --> 00:00:43.616
+À toi de jouer : teste-toi avec le mini-quiz.
+

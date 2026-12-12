@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.527
+Le système binaire – Leçon 2: Du binaire au décimal
+
+2
+00:00:05.827 --> 00:00:19.550
+Dans le système décimal, chaque position vaut dix fois celle de droite : 1, 10, 100 … Dans le système binaire, chaque position vaut le double : 1, 2, 4, 8, 16 …
+
+3
+00:00:20.850 --> 00:00:25.784
+On lit les positions de droite à gauche et on additionne les valeurs des positions où se trouve un 1.
+
+4
+00:00:27.084 --> 00:00:34.480
+Exemple : 1011 en binaire vaut 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.
+
+5
+00:00:35.780 --> 00:00:37.337
+L’essentiel :
+
+6
+00:00:37.337 --> 00:00:43.449
+Valeurs des positions : 1, 2, 4, 8, 16, 32, 64, 128
+
+7
+00:00:43.449 --> 00:00:48.002
+Additionner les valeurs où il y a un 1
+
+8
+00:00:48.002 --> 00:00:49.201
+1011₂ = 11
+
+9
+00:00:50.501 --> 00:00:52.950
+À toi de jouer : teste-toi avec le mini-quiz.
+

@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.376
+The binary system – Lesson 1: Numbers with two digits
+
+2
+00:00:05.676 --> 00:00:10.456
+Computers store everything using just two states, for example current on or off.
+
+3
+00:00:10.456 --> 00:00:12.189
+These are written as 1 and 0.
+
+4
+00:00:13.489 --> 00:00:17.448
+A single 0 or 1 is called a bit. 8 bits make one byte.
+
+5
+00:00:18.748 --> 00:00:28.222
+With one byte you can represent 2⁸ = 256 different values, for example the numbers from 0 to 255.
+
+6
+00:00:29.522 --> 00:00:31.544
+The key points:
+
+7
+00:00:31.544 --> 00:00:33.702
+Bit = one 0 or 1
+
+8
+00:00:33.702 --> 00:00:35.724
+8 bits = 1 byte
+
+9
+00:00:35.724 --> 00:00:39.634
+1 byte: 256 values (0 to 255)
+
+10
+00:00:40.934 --> 00:00:43.384
+Now it’s your turn: test yourself in the mini quiz.
+

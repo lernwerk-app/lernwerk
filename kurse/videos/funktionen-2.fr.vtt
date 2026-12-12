@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.970
+Les fonctions affines – Leçon 2: Le coefficient directeur
+
+2
+00:00:05.270 --> 00:00:11.904
+Le coefficient m signifie : quand on avance de 1 vers la droite, la droite monte de m.
+
+3
+00:00:11.904 --> 00:00:16.996
+Avec deux points, on le calcule ainsi : m = (y₂ − y₁) : (x₂ − x₁).
+
+4
+00:00:18.296 --> 00:00:20.771
+Si m est positif, la droite monte.
+
+5
+00:00:20.771 --> 00:00:23.028
+Si m est négatif, elle descend.
+
+6
+00:00:23.028 --> 00:00:25.285
+Si m = 0, elle est horizontale.
+
+7
+00:00:26.585 --> 00:00:35.188
+Exemple : les points (1 ; 3) et (3 ; 7) sont sur une droite.
+
+8
+00:00:35.188 --> 00:00:40.923
+Alors m = (7 − 3) : (3 − 1) = 4 : 2 = 2.
+
+9
+00:00:42.223 --> 00:00:43.838
+L’essentiel :
+
+10
+00:00:43.838 --> 00:00:46.944
+m = (y₂ − y₁) : (x₂ − x₁)
+
+11
+00:00:46.944 --> 00:00:50.671
+m > 0 : monte, m < 0 : descend
+
+12
+00:00:50.671 --> 00:00:53.032
+m = 0 : horizontale
+
+13
+00:00:54.332 --> 00:00:56.782
+À toi de jouer : teste-toi avec le mini-quiz.
+

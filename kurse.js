@@ -20,7 +20,8 @@
    ===================================================================== */
 
 // Kleiner Helfer, damit die Texte kurz bleiben
-function L3(de, en, fr) { return { de, en, fr }; }
+// say: optionaler gesprochener Text (Deutsch) für die Erklärvideos
+function L3(de, en, fr, say) { return say ? { de, en, fr, say } : { de, en, fr }; }
 function Q(q, o, w) { return { q, o, w }; }
 
 const KURS_PASS = 80;       // ab so viel Prozent ist der Abschlusstest bestanden
@@ -41,10 +42,12 @@ const KURSE = [
         text: [
           L3('„Prozent“ heißt „von Hundert“. 1 % ist also ein Hundertstel: 1 % = 1/100 = 0,01.',
             '“Percent” means “per hundred”. So 1 % is one hundredth: 1 % = 1/100 = 0.01.',
-            '« Pour cent » veut dire « sur cent ». 1 % est donc un centième : 1 % = 1/100 = 0,01.'),
+            '« Pour cent » veut dire « sur cent ». 1 % est donc un centième : 1 % = 1/100 = 0,01.',
+            '„Prozent“ heißt „von Hundert“. 1 Prozent ist also ein Hundertstel, als Dezimalzahl null Komma null eins.'),
           L3('Bei jeder Prozentaufgabe gibt es drei Größen: den Grundwert G (das Ganze, immer 100 %), den Prozentwert W (der Teil) und den Prozentsatz p % (wie viel Prozent der Teil ist).',
             'Every percentage problem has three quantities: the base value B (the whole, always 100 %), the percentage value P (the part) and the rate r % (what percent the part is).',
-            'Chaque exercice a trois grandeurs : la valeur de base B (le tout, toujours 100 %), la valeur en pourcentage V (la partie) et le taux t % (le pourcentage de la partie).'),
+            'Chaque exercice a trois grandeurs : la valeur de base B (le tout, toujours 100 %), la valeur en pourcentage V (la partie) et le taux t % (le pourcentage de la partie).',
+            'Bei jeder Prozentaufgabe gibt es drei Größen: den Grundwert G, das ist das Ganze, immer 100 Prozent. Den Prozentwert W, das ist der Teil. Und den Prozentsatz p, er sagt, wie viel Prozent der Teil ist.'),
           L3('Beispiel: In einer Klasse mit 24 Kindern tragen 6 eine Brille. 6 von 24 ist ein Viertel, also 25 %.',
             'Example: In a class of 24 children, 6 wear glasses. 6 out of 24 is a quarter, so 25 %.',
             'Exemple : dans une classe de 24 élèves, 6 portent des lunettes. 6 sur 24, c’est un quart, donc 25 %.')
@@ -72,13 +75,15 @@ const KURSE = [
         text: [
           L3('Gesucht ist der Teil, z. B. „Wie viel sind 15 % von 80 €?“. Die Formel lautet: W = G · p : 100.',
             'You are looking for the part, e.g. “What is 15 % of €80?”. The formula is: P = B · r ÷ 100.',
-            'On cherche la partie, p. ex. « Combien font 15 % de 80 € ? ». La formule est : V = B · t : 100.'),
+            'On cherche la partie, p. ex. « Combien font 15 % de 80 € ? ». La formule est : V = B · t : 100.',
+            'Gesucht ist der Teil, zum Beispiel: Wie viel sind 15 Prozent von 80 Euro? Die Formel lautet: W gleich G mal p geteilt durch 100.'),
           L3('Rechnung: 80 · 15 : 100 = 12. Also sind 15 % von 80 € genau 12 €.',
             'Calculation: 80 · 15 ÷ 100 = 12. So 15 % of €80 is exactly €12.',
             'Calcul : 80 · 15 : 100 = 12. Donc 15 % de 80 € font exactement 12 €.'),
           L3('Ohne Formel geht es mit dem Dreisatz: 100 % sind 80 €, 1 % sind 0,80 €, 15 % sind 15 · 0,80 € = 12 €.',
             'Without the formula, use the rule of three: 100 % is €80, 1 % is €0.80, 15 % is 15 · €0.80 = €12.',
-            'Sans formule, on utilise la règle de trois : 100 % = 80 €, 1 % = 0,80 €, 15 % = 15 · 0,80 € = 12 €.')
+            'Sans formule, on utilise la règle de trois : 100 % = 80 €, 1 % = 0,80 €, 15 % = 15 · 0,80 € = 12 €.',
+            'Ohne Formel geht es mit dem Dreisatz: 100 Prozent sind 80 Euro, 1 Prozent sind 80 Cent, 15 Prozent sind 15 mal 80 Cent, also 12 Euro.')
         ],
         points: [
           L3('W = G · p : 100', 'P = B · r ÷ 100', 'V = B · t : 100'),
@@ -134,13 +139,16 @@ const KURSE = [
         text: [
           L3('Rabatt: Der Preis sinkt. Neuer Preis = alter Preis · (1 − p : 100). Eine Jacke für 60 € mit 25 % Rabatt kostet 60 · 0,75 = 45 €.',
             'Discount: the price goes down. New price = old price · (1 − r ÷ 100). A €60 jacket with 25 % off costs 60 · 0.75 = €45.',
-            'Remise : le prix baisse. Nouveau prix = ancien prix · (1 − t : 100). Une veste à 60 € avec 25 % de remise coûte 60 · 0,75 = 45 €.'),
+            'Remise : le prix baisse. Nouveau prix = ancien prix · (1 − t : 100). Une veste à 60 € avec 25 % de remise coûte 60 · 0,75 = 45 €.',
+            'Rabatt: Der Preis sinkt. Neuer Preis gleich alter Preis mal, in Klammern, 1 minus p geteilt durch 100. Eine Jacke für 60 Euro mit 25 Prozent Rabatt kostet 60 mal null Komma sieben fünf, also 45 Euro.'),
           L3('Erhöhung: Der Wert steigt. Neuer Wert = alter Wert · (1 + p : 100). In Deutschland kommen auf viele Preise 19 % Mehrwertsteuer: 50 € · 1,19 = 59,50 €.',
             'Increase: the value goes up. New value = old value · (1 + r ÷ 100). In Germany, many prices include 19 % VAT: €50 · 1.19 = €59.50.',
-            'Hausse : la valeur augmente. Nouvelle valeur = ancienne valeur · (1 + t : 100). En Allemagne, beaucoup de prix comprennent 19 % de TVA : 50 € · 1,19 = 59,50 €.'),
+            'Hausse : la valeur augmente. Nouvelle valeur = ancienne valeur · (1 + t : 100). En Allemagne, beaucoup de prix comprennent 19 % de TVA : 50 € · 1,19 = 59,50 €.',
+            'Erhöhung: Der Wert steigt. Neuer Wert gleich alter Wert mal, in Klammern, 1 plus p geteilt durch 100. In Deutschland kommen auf viele Preise 19 Prozent Mehrwertsteuer: 50 Euro mal eins Komma eins neun ergibt 59 Euro 50.'),
           L3('Achtung: +10 % und danach −10 % ergibt nicht den alten Wert. 100 € → 110 € → 99 €, weil die 10 % beim zweiten Mal von 110 € berechnet werden.',
             'Careful: +10 % followed by −10 % does not give the old value. €100 → €110 → €99, because the second 10 % is taken from €110.',
-            'Attention : +10 % puis −10 % ne redonne pas la valeur de départ. 100 € → 110 € → 99 €, car les 10 % suivants sont calculés sur 110 €.')
+            'Attention : +10 % puis −10 % ne redonne pas la valeur de départ. 100 € → 110 € → 99 €, car les 10 % suivants sont calculés sur 110 €.',
+            'Achtung: plus 10 Prozent und danach minus 10 Prozent ergibt nicht den alten Wert. Aus 100 Euro werden erst 110 Euro und dann 99 Euro, weil die 10 Prozent beim zweiten Mal von 110 Euro berechnet werden.')
         ],
         points: [
           L3('Rabatt: · (1 − p : 100)', 'Discount: · (1 − r ÷ 100)', 'Remise : · (1 − t : 100)'),
@@ -221,10 +229,12 @@ const KURSE = [
         text: [
           L3('Als Wortgleichung: Kohlenstoffdioxid + Wasser → Glucose + Sauerstoff (mit Licht und Chlorophyll).',
             'In words: carbon dioxide + water → glucose + oxygen (with light and chlorophyll).',
-            'En mots : dioxyde de carbone + eau → glucose + oxygène (avec lumière et chlorophylle).'),
+            'En mots : dioxyde de carbone + eau → glucose + oxygène (avec lumière et chlorophylle).',
+            'Als Wortgleichung: Kohlenstoffdioxid und Wasser reagieren mit Licht und Chlorophyll zu Glucose und Sauerstoff.'),
           L3('Mit Formeln: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Für ein Zuckermolekül braucht die Pflanze 6 CO₂ und 6 H₂O und gibt 6 O₂ ab.',
             'With formulas: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. For one sugar molecule, the plant needs 6 CO₂ and 6 H₂O and releases 6 O₂.',
-            'Avec les formules : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Pour une molécule de sucre, la plante utilise 6 CO₂ et 6 H₂O et rejette 6 O₂.'),
+            'Avec les formules : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Pour une molécule de sucre, la plante utilise 6 CO₂ et 6 H₂O et rejette 6 O₂.',
+            'Mit Formeln: 6 C O 2 plus 6 H 2 O reagieren zu C 6 H 12 O 6 plus 6 O 2. Für ein Zuckermolekül braucht die Pflanze also 6 Moleküle Kohlenstoffdioxid und 6 Moleküle Wasser und gibt 6 Moleküle Sauerstoff ab.'),
           L3('Das CO₂ kommt aus der Luft durch winzige Spaltöffnungen an der Blattunterseite. Das Wasser nehmen die Wurzeln aus dem Boden auf. Der Sauerstoff geht durch die Spaltöffnungen hinaus.',
             'The CO₂ comes from the air through tiny pores (stomata) on the underside of the leaf. The roots take up water from the soil. The oxygen leaves through the stomata.',
             'Le CO₂ vient de l’air par de minuscules ouvertures (les stomates) sous la feuille. Les racines puisent l’eau dans le sol. L’oxygène sort par les stomates.')
@@ -293,7 +303,8 @@ const KURSE = [
             'L’oxygène de l’air que nous respirons vient de la photosynthèse. En même temps, les plantes absorbent du CO₂.'),
           L3('Die Zellatmung ist die Umkehrung: Glucose + Sauerstoff → CO₂ + Wasser + Energie. Sie läuft in allen Lebewesen, auch in Pflanzen, Tag und Nacht. Nachts gibt es keine Photosynthese, die Zellatmung läuft aber weiter.',
             'Cellular respiration is the reverse: glucose + oxygen → CO₂ + water + energy. It runs in all living things, plants included, day and night. At night there is no photosynthesis, but respiration continues.',
-            'La respiration cellulaire est l’inverse : glucose + oxygène → CO₂ + eau + énergie. Elle a lieu chez tous les êtres vivants, plantes comprises, jour et nuit. La nuit, il n’y a pas de photosynthèse, mais la respiration continue.')
+            'La respiration cellulaire est l’inverse : glucose + oxygène → CO₂ + eau + énergie. Elle a lieu chez tous les êtres vivants, plantes comprises, jour et nuit. La nuit, il n’y a pas de photosynthèse, mais la respiration continue.',
+            'Die Zellatmung ist die Umkehrung: Glucose und Sauerstoff werden zu Kohlenstoffdioxid und Wasser, dabei wird Energie frei. Sie läuft in allen Lebewesen, auch in Pflanzen, Tag und Nacht. Nachts gibt es keine Photosynthese, die Zellatmung läuft aber weiter.')
         ],
         points: [
           L3('Pflanzen = Produzenten', 'Plants = producers', 'Plantes = producteurs'),
@@ -340,6 +351,1240 @@ const KURSE = [
           L3('Gar nicht – sie gibt sie ab', 'Not at all – it gives it away', 'À rien – elle le rejette'),
           L3('Zum Einfangen von Licht', 'To capture light', 'Pour capter la lumière')],
         L3('Glucose liefert Energie und wird z. B. zu Stärke umgebaut.', 'Glucose provides energy and is turned into starch, for example.', 'Le glucose fournit de l’énergie et devient p. ex. de l’amidon.'))
+    ]
+  },
+  {
+    id: 'pythagoras', nr: 3, icon: 'tri',
+    fach: L3('Mathematik', 'Maths', 'Mathématiques'),
+    title: L3('Satz des Pythagoras', 'Pythagorean theorem', 'Le théorème de Pythagore'),
+    desc: L3('Rechtwinklige Dreiecke verstehen und fehlende Seiten berechnen.',
+      'Understand right-angled triangles and work out missing sides.',
+      'Comprendre les triangles rectangles et calculer les côtés manquants.'),
+    lessons: [
+      {
+        title: L3('Das rechtwinklige Dreieck', 'The right-angled triangle', 'Le triangle rectangle'),
+        text: [
+          L3('Ein rechtwinkliges Dreieck hat einen Winkel von genau 90°. Die Seite gegenüber dem rechten Winkel ist die längste Seite und heißt Hypotenuse.',
+            'A right-angled triangle has one angle of exactly 90°. The side opposite the right angle is the longest side and is called the hypotenuse.',
+            'Un triangle rectangle a un angle de exactement 90°. Le côté opposé à l’angle droit est le plus long : c’est l’hypoténuse.',
+            'Ein rechtwinkliges Dreieck hat einen Winkel von genau 90 Grad. Die Seite gegenüber dem rechten Winkel ist die längste Seite und heißt Hypotenuse.'),
+          L3('Die beiden anderen Seiten bilden zusammen den rechten Winkel. Sie heißen Katheten.',
+            'The two other sides form the right angle. They are called the legs (or catheti).',
+            'Les deux autres côtés forment l’angle droit. On les appelle les côtés de l’angle droit (ou cathètes).'),
+          L3('Meist nennt man die Katheten a und b und die Hypotenuse c. Die Hypotenuse liegt also immer gegenüber dem rechten Winkel.',
+            'Usually the legs are called a and b and the hypotenuse c. So the hypotenuse is always opposite the right angle.',
+            'En général, on note les cathètes a et b et l’hypoténuse c. L’hypoténuse est donc toujours en face de l’angle droit.')
+        ],
+        points: [
+          L3('Rechter Winkel = 90°', 'Right angle = 90°', 'Angle droit = 90°'),
+          L3('Hypotenuse: gegenüber dem rechten Winkel, längste Seite', 'Hypotenuse: opposite the right angle, longest side', 'Hypoténuse : en face de l’angle droit, côté le plus long'),
+          L3('Katheten: bilden den rechten Winkel', 'Legs: form the right angle', 'Cathètes : forment l’angle droit')
+        ],
+        quiz: [
+          Q(L3('Wie heißt die längste Seite im rechtwinkligen Dreieck?', 'What is the longest side of a right-angled triangle called?', 'Comment s’appelle le côté le plus long d’un triangle rectangle ?'),
+            [L3('Hypotenuse', 'Hypotenuse', 'L’hypoténuse'), L3('Kathete', 'Leg', 'Une cathète'), L3('Höhe', 'Height', 'La hauteur'), L3('Diagonale', 'Diagonal', 'La diagonale')],
+            L3('Sie liegt gegenüber dem rechten Winkel.', 'It lies opposite the right angle.', 'Il est en face de l’angle droit.')),
+          Q(L3('Wie groß ist ein rechter Winkel?', 'How big is a right angle?', 'Combien mesure un angle droit ?'),
+            [L3('90°', '90°', '90°'), L3('180°', '180°', '180°'), L3('45°', '45°', '45°'), L3('60°', '60°', '60°')],
+            L3('Ein rechter Winkel misst genau 90°.', 'A right angle measures exactly 90°.', 'Un angle droit mesure exactement 90°.')),
+          Q(L3('Welche Seiten bilden den rechten Winkel?', 'Which sides form the right angle?', 'Quels côtés forment l’angle droit ?'),
+            [L3('Die beiden Katheten', 'The two legs', 'Les deux cathètes'), L3('Die Hypotenuse und eine Kathete', 'The hypotenuse and one leg', 'L’hypoténuse et une cathète'),
+              L3('Nur die Hypotenuse', 'Only the hypotenuse', 'Seulement l’hypoténuse'), L3('Gar keine Seiten', 'No sides at all', 'Aucun côté')],
+            L3('Die Katheten treffen sich im rechten Winkel.', 'The legs meet at the right angle.', 'Les cathètes se rejoignent à l’angle droit.'))
+        ]
+      },
+      {
+        title: L3('Der Satz des Pythagoras', 'The theorem', 'Le théorème'),
+        text: [
+          L3('In jedem rechtwinkligen Dreieck gilt: a² + b² = c². Die Quadrate über den beiden Katheten sind zusammen genauso groß wie das Quadrat über der Hypotenuse.',
+            'In every right-angled triangle: a² + b² = c². The squares on the two legs together are as big as the square on the hypotenuse.',
+            'Dans tout triangle rectangle : a² + b² = c². Les carrés construits sur les deux cathètes ont ensemble la même aire que le carré construit sur l’hypoténuse.',
+            'In jedem rechtwinkligen Dreieck gilt: a Quadrat plus b Quadrat gleich c Quadrat. Die Quadrate über den beiden Katheten sind zusammen genauso groß wie das Quadrat über der Hypotenuse.'),
+          L3('Beispiel: a = 3 cm und b = 4 cm. Dann ist c² = 9 + 16 = 25 und damit c = 5 cm.',
+            'Example: a = 3 cm and b = 4 cm. Then c² = 9 + 16 = 25, so c = 5 cm.',
+            'Exemple : a = 3 cm et b = 4 cm. Alors c² = 9 + 16 = 25, donc c = 5 cm.',
+            'Ein Beispiel: a ist 3 Zentimeter und b ist 4 Zentimeter. Dann ist c Quadrat gleich 9 plus 16, also 25. Damit ist c gleich 5 Zentimeter.'),
+          L3('Der Satz gilt nur für rechtwinklige Dreiecke. Er ist nach dem griechischen Mathematiker Pythagoras von Samos benannt, der um 570 v. Chr. geboren wurde.',
+            'The theorem only works for right-angled triangles. It is named after the Greek mathematician Pythagoras of Samos, born around 570 BC.',
+            'Le théorème ne vaut que pour les triangles rectangles. Il porte le nom du mathématicien grec Pythagore de Samos, né vers 570 av. J.-C.',
+            'Der Satz gilt nur für rechtwinklige Dreiecke. Er ist nach dem griechischen Mathematiker Pythagoras von Samos benannt, der um 570 vor Christus geboren wurde.')
+        ],
+        points: [
+          L3('a² + b² = c²', 'a² + b² = c²', 'a² + b² = c²'),
+          L3('Gilt nur im rechtwinkligen Dreieck', 'Only true in right-angled triangles', 'Vrai seulement dans un triangle rectangle'),
+          L3('c ist immer die Hypotenuse', 'c is always the hypotenuse', 'c est toujours l’hypoténuse')
+        ],
+        quiz: [
+          Q(L3('Wie lautet der Satz des Pythagoras?', 'What does the Pythagorean theorem say?', 'Que dit le théorème de Pythagore ?'),
+            [L3('a² + b² = c²', 'a² + b² = c²', 'a² + b² = c²'), L3('a + b = c', 'a + b = c', 'a + b = c'), L3('a² − b² = c²', 'a² − b² = c²', 'a² − b² = c²'), L3('2a + 2b = c', '2a + 2b = c', '2a + 2b = c')],
+            L3('Die Quadrate der Katheten ergeben zusammen das Quadrat der Hypotenuse.', 'The squares of the legs add up to the square of the hypotenuse.', 'La somme des carrés des cathètes est égale au carré de l’hypoténuse.')),
+          Q(L3('Die Katheten sind 6 cm und 8 cm lang. Wie lang ist die Hypotenuse?', 'The legs are 6 cm and 8 cm long. How long is the hypotenuse?', 'Les cathètes mesurent 6 cm et 8 cm. Combien mesure l’hypoténuse ?'),
+            [L3('10 cm', '10 cm', '10 cm'), L3('14 cm', '14 cm', '14 cm'), L3('48 cm', '48 cm', '48 cm'), L3('100 cm', '100 cm', '100 cm')],
+            L3('36 + 64 = 100, die Wurzel aus 100 ist 10.', '36 + 64 = 100, and the square root of 100 is 10.', '36 + 64 = 100, et la racine carrée de 100 est 10.')),
+          Q(L3('Für welche Dreiecke gilt der Satz des Pythagoras?', 'Which triangles does the theorem apply to?', 'À quels triangles s’applique le théorème ?'),
+            [L3('Nur für rechtwinklige', 'Only right-angled ones', 'Seulement aux triangles rectangles'), L3('Für alle Dreiecke', 'All triangles', 'À tous les triangles'),
+              L3('Nur für gleichseitige', 'Only equilateral ones', 'Seulement aux triangles équilatéraux'), L3('Nur für stumpfwinklige', 'Only obtuse ones', 'Seulement aux triangles obtusangles')],
+            L3('Ohne rechten Winkel stimmt die Gleichung nicht.', 'Without a right angle the equation is not true.', 'Sans angle droit, l’égalité n’est pas vraie.'))
+        ]
+      },
+      {
+        title: L3('Rechnen mit dem Satz', 'Calculating with the theorem', 'Calculer avec le théorème'),
+        text: [
+          L3('Ist die Hypotenuse gesucht, rechnet man c = √(a² + b²): erst die Katheten quadrieren, dann addieren, dann die Wurzel ziehen.',
+            'To find the hypotenuse, calculate c = √(a² + b²): square the legs, add them, then take the square root.',
+            'Pour trouver l’hypoténuse, on calcule c = √(a² + b²) : on élève les cathètes au carré, on les additionne, puis on prend la racine carrée.',
+            'Ist die Hypotenuse gesucht, rechnet man: c gleich Wurzel aus a Quadrat plus b Quadrat. Also erst die Katheten quadrieren, dann addieren, dann die Wurzel ziehen.'),
+          L3('Ist eine Kathete gesucht, rechnet man a = √(c² − b²). Beispiel: c = 13 cm, b = 5 cm. Dann ist a² = 169 − 25 = 144, also a = 12 cm.',
+            'To find a leg, calculate a = √(c² − b²). Example: c = 13 cm, b = 5 cm. Then a² = 169 − 25 = 144, so a = 12 cm.',
+            'Pour trouver une cathète, on calcule a = √(c² − b²). Exemple : c = 13 cm, b = 5 cm. Alors a² = 169 − 25 = 144, donc a = 12 cm.',
+            'Ist eine Kathete gesucht, rechnet man: a gleich Wurzel aus c Quadrat minus b Quadrat. Ein Beispiel: c ist 13 Zentimeter, b ist 5 Zentimeter. Dann ist a Quadrat gleich 169 minus 25, also 144. Damit ist a gleich 12 Zentimeter.'),
+          L3('Eine Anwendung: Eine 5 m lange Leiter steht unten 3 m von der Wand entfernt. Sie reicht √(25 − 9) = √16 = 4 m hoch.',
+            'An application: a 5 m ladder stands 3 m away from the wall at the bottom. It reaches √(25 − 9) = √16 = 4 m high.',
+            'Une application : une échelle de 5 m est posée à 3 m du mur. Elle atteint √(25 − 9) = √16 = 4 m de haut.',
+            'Eine Anwendung: Eine 5 Meter lange Leiter steht unten 3 Meter von der Wand entfernt. Sie reicht Wurzel aus 25 minus 9, also Wurzel aus 16, das sind 4 Meter hoch.')
+        ],
+        points: [
+          L3('c = √(a² + b²)', 'c = √(a² + b²)', 'c = √(a² + b²)'),
+          L3('a = √(c² − b²)', 'a = √(c² − b²)', 'a = √(c² − b²)'),
+          L3('Zum Schluss die Wurzel ziehen', 'Take the square root at the end', 'À la fin, prendre la racine carrée')
+        ],
+        quiz: [
+          Q(L3('Hypotenuse c = 13, Kathete b = 5. Wie lang ist die Kathete a?', 'Hypotenuse c = 13, leg b = 5. How long is leg a?', 'Hypoténuse c = 13, cathète b = 5. Combien mesure la cathète a ?'),
+            [L3('12', '12', '12'), L3('8', '8', '8'), L3('18', '18', '18'), L3('144', '144', '144')],
+            L3('169 − 25 = 144, die Wurzel aus 144 ist 12.', '169 − 25 = 144, and √144 = 12.', '169 − 25 = 144, et √144 = 12.')),
+          Q(L3('Was macht man zum Schluss, um c zu erhalten?', 'What is the last step to get c?', 'Quelle est la dernière étape pour obtenir c ?'),
+            [L3('Die Wurzel ziehen', 'Take the square root', 'Prendre la racine carrée'), L3('Quadrieren', 'Square it', 'Élever au carré'),
+              L3('Durch 2 teilen', 'Divide by 2', 'Diviser par 2'), L3('Mit 2 multiplizieren', 'Multiply by 2', 'Multiplier par 2')],
+            L3('a² + b² ergibt c², nicht c – darum noch die Wurzel.', 'a² + b² gives c², not c – so take the root.', 'a² + b² donne c², pas c – il faut donc la racine.')),
+          Q(L3('Ein Bildschirm ist 80 cm breit und 60 cm hoch. Wie lang ist die Diagonale?', 'A screen is 80 cm wide and 60 cm high. How long is the diagonal?', 'Un écran mesure 80 cm de large et 60 cm de haut. Combien mesure la diagonale ?'),
+            [L3('100 cm', '100 cm', '100 cm'), L3('140 cm', '140 cm', '140 cm'), L3('70 cm', '70 cm', '70 cm'), L3('120 cm', '120 cm', '120 cm')],
+            L3('6400 + 3600 = 10 000, die Wurzel ist 100.', '6400 + 3600 = 10,000, and the root is 100.', '6400 + 3600 = 10 000, la racine est 100.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Hypotenuse 10 cm, eine Kathete 6 cm. Wie lang ist die andere Kathete?', 'Hypotenuse 10 cm, one leg 6 cm. How long is the other leg?', 'Hypoténuse 10 cm, une cathète 6 cm. Combien mesure l’autre cathète ?'),
+        [L3('8 cm', '8 cm', '8 cm'), L3('4 cm', '4 cm', '4 cm'), L3('16 cm', '16 cm', '16 cm'), L3('64 cm', '64 cm', '64 cm')],
+        L3('100 − 36 = 64, die Wurzel aus 64 ist 8.', '100 − 36 = 64, and √64 = 8.', '100 − 36 = 64, et √64 = 8.')),
+      Q(L3('Ist ein Dreieck mit den Seiten 5, 12 und 13 rechtwinklig?', 'Is a triangle with sides 5, 12 and 13 right-angled?', 'Un triangle de côtés 5, 12 et 13 est-il rectangle ?'),
+        [L3('Ja, denn 25 + 144 = 169', 'Yes, because 25 + 144 = 169', 'Oui, car 25 + 144 = 169'), L3('Nein, nie', 'No, never', 'Non, jamais'),
+          L3('Nur wenn alle Seiten gleich lang sind', 'Only if all sides are equal', 'Seulement si tous les côtés sont égaux'), L3('Das kann man nicht prüfen', 'You cannot check that', 'On ne peut pas le vérifier')],
+        L3('Gilt a² + b² = c², ist das Dreieck rechtwinklig (Umkehrung des Satzes).', 'If a² + b² = c², the triangle is right-angled (converse of the theorem).', 'Si a² + b² = c², le triangle est rectangle (réciproque du théorème).')),
+      Q(L3('Ein Quadrat hat 1 m Seitenlänge. Wie lang ist seine Diagonale ungefähr?', 'A square has sides of 1 m. About how long is its diagonal?', 'Un carré a des côtés de 1 m. Combien mesure environ sa diagonale ?'),
+        [L3('1,41 m', '1.41 m', '1,41 m'), L3('2 m', '2 m', '2 m'), L3('1 m', '1 m', '1 m'), L3('1,5 m', '1.5 m', '1,5 m')],
+        L3('√(1 + 1) = √2 ≈ 1,41.', '√(1 + 1) = √2 ≈ 1.41.', '√(1 + 1) = √2 ≈ 1,41.')),
+      Q(L3('Wo liegt die Hypotenuse?', 'Where is the hypotenuse?', 'Où se trouve l’hypoténuse ?'),
+        [L3('Gegenüber dem rechten Winkel', 'Opposite the right angle', 'En face de l’angle droit'), L3('Am rechten Winkel', 'Next to the right angle', 'Contre l’angle droit'),
+          L3('Immer unten', 'Always at the bottom', 'Toujours en bas'), L3('Immer links', 'Always on the left', 'Toujours à gauche')],
+        L3('Wie man das Dreieck dreht, ist egal – die Hypotenuse liegt dem rechten Winkel gegenüber.', 'However you turn the triangle, the hypotenuse is opposite the right angle.', 'Peu importe l’orientation : l’hypoténuse est en face de l’angle droit.'))
+    ]
+  },
+  {
+    id: 'funktionen', nr: 4, icon: 'chart',
+    fach: L3('Mathematik', 'Maths', 'Mathématiques'),
+    title: L3('Lineare Funktionen', 'Linear functions', 'Les fonctions affines'),
+    desc: L3('Steigung, y-Achsenabschnitt und Geraden im Alltag.',
+      'Slope, y-intercept and straight lines in everyday life.',
+      'Coefficient directeur, ordonnée à l’origine et droites au quotidien.'),
+    lessons: [
+      {
+        title: L3('Was ist eine lineare Funktion?', 'What is a linear function?', 'Qu’est-ce qu’une fonction affine ?'),
+        text: [
+          L3('Eine lineare Funktion hat die Form y = m · x + b. Ihr Graph ist immer eine Gerade.',
+            'A linear function has the form y = m · x + b. Its graph is always a straight line.',
+            'Une fonction affine s’écrit y = m · x + b. Sa courbe est toujours une droite.',
+            'Eine lineare Funktion hat die Form: y gleich m mal x plus b. Ihr Graph ist immer eine Gerade.'),
+          L3('m ist die Steigung: Sie sagt, wie steil die Gerade ist. b ist der y-Achsenabschnitt: Dort schneidet die Gerade die y-Achse.',
+            'm is the slope: it tells you how steep the line is. b is the y-intercept: that is where the line crosses the y-axis.',
+            'm est le coefficient directeur : il indique la pente de la droite. b est l’ordonnée à l’origine : c’est là que la droite coupe l’axe des y.',
+            'm ist die Steigung: Sie sagt, wie steil die Gerade ist. b ist der y Achsenabschnitt: Dort schneidet die Gerade die y Achse.'),
+          L3('Beispiel: y = 2x + 1. Für x = 0 ist y = 1, für x = 3 ist y = 2 · 3 + 1 = 7.',
+            'Example: y = 2x + 1. For x = 0, y = 1; for x = 3, y = 2 · 3 + 1 = 7.',
+            'Exemple : y = 2x + 1. Pour x = 0, y = 1 ; pour x = 3, y = 2 · 3 + 1 = 7.',
+            'Ein Beispiel: y gleich 2 x plus 1. Für x gleich 0 ist y gleich 1. Für x gleich 3 ist y gleich 2 mal 3 plus 1, also 7.')
+        ],
+        points: [
+          L3('y = m · x + b', 'y = m · x + b', 'y = m · x + b'),
+          L3('m = Steigung', 'm = slope', 'm = coefficient directeur'),
+          L3('b = y-Achsenabschnitt', 'b = y-intercept', 'b = ordonnée à l’origine')
+        ],
+        quiz: [
+          Q(L3('Wie sieht der Graph einer linearen Funktion aus?', 'What does the graph of a linear function look like?', 'À quoi ressemble la courbe d’une fonction affine ?'),
+            [L3('Wie eine Gerade', 'A straight line', 'Une droite'), L3('Wie eine Parabel', 'A parabola', 'Une parabole'), L3('Wie ein Kreis', 'A circle', 'Un cercle'), L3('Wie eine Welle', 'A wave', 'Une vague')],
+            L3('„Linear“ kommt von Linie – der Graph ist eine Gerade.', '“Linear” comes from line – the graph is a straight line.', '« Linéaire » vient de ligne – la courbe est une droite.')),
+          Q(L3('Wo schneidet y = 3x + 2 die y-Achse?', 'Where does y = 3x + 2 cross the y-axis?', 'Où y = 3x + 2 coupe-t-elle l’axe des y ?'),
+            [L3('Bei y = 2', 'At y = 2', 'En y = 2'), L3('Bei y = 3', 'At y = 3', 'En y = 3'), L3('Bei y = 5', 'At y = 5', 'En y = 5'), L3('Bei y = 0', 'At y = 0', 'En y = 0')],
+            L3('b = 2 ist der y-Achsenabschnitt.', 'b = 2 is the y-intercept.', 'b = 2 est l’ordonnée à l’origine.')),
+          Q(L3('y = 2x + 1. Welchen Wert hat y für x = 4?', 'y = 2x + 1. What is y when x = 4?', 'y = 2x + 1. Combien vaut y pour x = 4 ?'),
+            [L3('9', '9', '9'), L3('7', '7', '7'), L3('8', '8', '8'), L3('6', '6', '6')],
+            L3('2 · 4 + 1 = 9.', '2 · 4 + 1 = 9.', '2 · 4 + 1 = 9.'))
+        ]
+      },
+      {
+        title: L3('Die Steigung', 'The slope', 'Le coefficient directeur'),
+        text: [
+          L3('Die Steigung m sagt: Geht man 1 nach rechts, geht die Gerade um m nach oben. Aus zwei Punkten berechnet man sie so: m = (y₂ − y₁) : (x₂ − x₁).',
+            'The slope m means: go 1 to the right and the line goes up by m. From two points you calculate it like this: m = (y₂ − y₁) ÷ (x₂ − x₁).',
+            'Le coefficient m signifie : quand on avance de 1 vers la droite, la droite monte de m. Avec deux points, on le calcule ainsi : m = (y₂ − y₁) : (x₂ − x₁).',
+            'Die Steigung m sagt: Geht man eins nach rechts, geht die Gerade um m nach oben. Aus zwei Punkten berechnet man sie so: m gleich y 2 minus y 1, geteilt durch x 2 minus x 1.'),
+          L3('Ist m positiv, steigt die Gerade. Ist m negativ, fällt sie. Ist m = 0, verläuft sie waagerecht.',
+            'If m is positive, the line rises. If m is negative, it falls. If m = 0, it is horizontal.',
+            'Si m est positif, la droite monte. Si m est négatif, elle descend. Si m = 0, elle est horizontale.',
+            'Ist m positiv, steigt die Gerade. Ist m negativ, fällt sie. Ist m gleich null, verläuft sie waagerecht.'),
+          L3('Beispiel: Die Punkte (1|3) und (3|7) liegen auf einer Geraden. Dann ist m = (7 − 3) : (3 − 1) = 4 : 2 = 2.',
+            'Example: the points (1, 3) and (3, 7) lie on a line. Then m = (7 − 3) ÷ (3 − 1) = 4 ÷ 2 = 2.',
+            'Exemple : les points (1 ; 3) et (3 ; 7) sont sur une droite. Alors m = (7 − 3) : (3 − 1) = 4 : 2 = 2.',
+            'Ein Beispiel: Der Punkt mit x gleich 1 und y gleich 3 und der Punkt mit x gleich 3 und y gleich 7 liegen auf einer Geraden. Dann ist m gleich 7 minus 3, geteilt durch 3 minus 1. Das ist 4 geteilt durch 2, also 2.')
+        ],
+        points: [
+          L3('m = (y₂ − y₁) : (x₂ − x₁)', 'm = (y₂ − y₁) ÷ (x₂ − x₁)', 'm = (y₂ − y₁) : (x₂ − x₁)'),
+          L3('m > 0: steigt, m < 0: fällt', 'm > 0: rises, m < 0: falls', 'm > 0 : monte, m < 0 : descend'),
+          L3('m = 0: waagerecht', 'm = 0: horizontal', 'm = 0 : horizontale')
+        ],
+        quiz: [
+          Q(L3('Steigt oder fällt die Gerade y = −2x + 5?', 'Does the line y = −2x + 5 rise or fall?', 'La droite y = −2x + 5 monte-t-elle ou descend-elle ?'),
+            [L3('Sie fällt', 'It falls', 'Elle descend'), L3('Sie steigt', 'It rises', 'Elle monte'), L3('Sie ist waagerecht', 'It is horizontal', 'Elle est horizontale'), L3('Sie ist senkrecht', 'It is vertical', 'Elle est verticale')],
+            L3('m = −2 ist negativ.', 'm = −2 is negative.', 'm = −2 est négatif.')),
+          Q(L3('Eine Gerade geht durch (0|1) und (2|5). Wie groß ist m?', 'A line passes through (0, 1) and (2, 5). What is m?', 'Une droite passe par (0 ; 1) et (2 ; 5). Combien vaut m ?'),
+            [L3('2', '2', '2'), L3('4', '4', '4'), L3('3', '3', '3'), L3('0,5', '0.5', '0,5')],
+            L3('(5 − 1) : (2 − 0) = 4 : 2 = 2.', '(5 − 1) ÷ (2 − 0) = 4 ÷ 2 = 2.', '(5 − 1) : (2 − 0) = 4 : 2 = 2.')),
+          Q(L3('Welche Gerade verläuft waagerecht?', 'Which line is horizontal?', 'Quelle droite est horizontale ?'),
+            [L3('y = 4', 'y = 4', 'y = 4'), L3('y = 4x', 'y = 4x', 'y = 4x'), L3('y = x + 4', 'y = x + 4', 'y = x + 4'), L3('y = −4x', 'y = −4x', 'y = −4x')],
+            L3('Bei y = 4 ist m = 0.', 'For y = 4, m = 0.', 'Pour y = 4, m = 0.'))
+        ]
+      },
+      {
+        title: L3('Lineare Funktionen im Alltag', 'Linear functions in everyday life', 'Les fonctions affines au quotidien'),
+        text: [
+          L3('Viele Rechnungen im Alltag sind linear. Ein Handytarif kostet zum Beispiel 5 € Grundgebühr und 0,10 € pro Minute. Das ist y = 0,1x + 5.',
+            'Many everyday calculations are linear. For example, a phone plan costs €5 per month plus €0.10 per minute. That is y = 0.1x + 5.',
+            'Beaucoup de calculs du quotidien sont affines. Par exemple, un forfait coûte 5 € par mois plus 0,10 € par minute. C’est y = 0,1x + 5.',
+            'Viele Rechnungen im Alltag sind linear. Ein Handytarif kostet zum Beispiel 5 Euro Grundgebühr und 10 Cent pro Minute. Das ist: y gleich null Komma eins x plus 5.'),
+          L3('Hier ist b = 5 der feste Betrag und m = 0,1 der Preis pro Minute. Für 30 Minuten zahlt man 0,1 · 30 + 5 = 8 €.',
+            'Here b = 5 is the fixed amount and m = 0.1 is the price per minute. For 30 minutes you pay 0.1 · 30 + 5 = €8.',
+            'Ici, b = 5 est le montant fixe et m = 0,1 le prix par minute. Pour 30 minutes, on paie 0,1 · 30 + 5 = 8 €.',
+            'Hier ist b gleich 5 der feste Betrag und m gleich null Komma eins der Preis pro Minute. Für 30 Minuten zahlt man null Komma eins mal 30 plus 5, also 8 Euro.'),
+          L3('Den Schnittpunkt zweier Geraden findet man, indem man die beiden Terme gleichsetzt. So sieht man zum Beispiel, ab wann ein Tarif günstiger ist als ein anderer.',
+            'You find where two lines cross by setting the two expressions equal. This shows, for example, from when on one plan is cheaper than another.',
+            'On trouve le point d’intersection de deux droites en égalant les deux expressions. On voit ainsi, par exemple, à partir de quand un forfait est moins cher qu’un autre.')
+        ],
+        points: [
+          L3('b = fester Betrag (Startwert)', 'b = fixed amount (starting value)', 'b = montant fixe (valeur de départ)'),
+          L3('m = Änderung pro Einheit', 'm = change per unit', 'm = variation par unité'),
+          L3('Schnittpunkt: Terme gleichsetzen', 'Intersection: set the expressions equal', 'Intersection : égaler les expressions')
+        ],
+        quiz: [
+          Q(L3('Ein Taxi kostet 3 € plus 2 € pro Kilometer. Welche Funktion passt?', 'A taxi costs €3 plus €2 per kilometre. Which function fits?', 'Un taxi coûte 3 € plus 2 € par kilomètre. Quelle fonction convient ?'),
+            [L3('y = 2x + 3', 'y = 2x + 3', 'y = 2x + 3'), L3('y = 3x + 2', 'y = 3x + 2', 'y = 3x + 2'), L3('y = 5x', 'y = 5x', 'y = 5x'), L3('y = 2x − 3', 'y = 2x − 3', 'y = 2x − 3')],
+            L3('2 € pro km ist die Steigung, 3 € der feste Betrag.', '€2 per km is the slope, €3 the fixed amount.', '2 € par km est le coefficient, 3 € le montant fixe.')),
+          Q(L3('Tarif y = 0,1x + 5: Was kosten 50 Minuten?', 'Plan y = 0.1x + 5: what do 50 minutes cost?', 'Forfait y = 0,1x + 5 : combien coûtent 50 minutes ?'),
+            [L3('10 €', '€10', '10 €'), L3('5,50 €', '€5.50', '5,50 €'), L3('55 €', '€55', '55 €'), L3('15 €', '€15', '15 €')],
+            L3('0,1 · 50 + 5 = 5 + 5 = 10.', '0.1 · 50 + 5 = 5 + 5 = 10.', '0,1 · 50 + 5 = 5 + 5 = 10.')),
+          Q(L3('Wie findet man den Schnittpunkt zweier Geraden?', 'How do you find where two lines cross?', 'Comment trouve-t-on l’intersection de deux droites ?'),
+            [L3('Die Terme gleichsetzen', 'Set the expressions equal', 'En égalant les expressions'), L3('Die Steigungen addieren', 'Add the slopes', 'En additionnant les coefficients'),
+              L3('Die y-Achsenabschnitte multiplizieren', 'Multiply the y-intercepts', 'En multipliant les ordonnées à l’origine'), L3('Das kann man nicht berechnen', 'It cannot be calculated', 'On ne peut pas la calculer')],
+            L3('Am Schnittpunkt haben beide Geraden denselben y-Wert.', 'At the intersection both lines have the same y-value.', 'Au point d’intersection, les deux droites ont la même valeur de y.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Bei welchem x schneiden sich y = 2x + 1 und y = x + 4?', 'At which x do y = 2x + 1 and y = x + 4 cross?', 'Pour quel x les droites y = 2x + 1 et y = x + 4 se coupent-elles ?'),
+        [L3('x = 3', 'x = 3', 'x = 3'), L3('x = 1', 'x = 1', 'x = 1'), L3('x = 4', 'x = 4', 'x = 4'), L3('x = 5', 'x = 5', 'x = 5')],
+        L3('2x + 1 = x + 4 → x = 3.', '2x + 1 = x + 4 → x = 3.', '2x + 1 = x + 4 → x = 3.')),
+      Q(L3('Welcher Punkt liegt auf y = 3x − 1?', 'Which point lies on y = 3x − 1?', 'Quel point est sur y = 3x − 1 ?'),
+        [L3('(2|5)', '(2, 5)', '(2 ; 5)'), L3('(1|3)', '(1, 3)', '(1 ; 3)'), L3('(0|1)', '(0, 1)', '(0 ; 1)'), L3('(3|7)', '(3, 7)', '(3 ; 7)')],
+        L3('3 · 2 − 1 = 5.', '3 · 2 − 1 = 5.', '3 · 2 − 1 = 5.')),
+      Q(L3('Was bedeutet m = 0,5?', 'What does m = 0.5 mean?', 'Que signifie m = 0,5 ?'),
+        [L3('Pro 1 nach rechts geht es 0,5 nach oben', 'For every 1 to the right, it goes up 0.5', 'Pour 1 vers la droite, on monte de 0,5'),
+          L3('Pro 1 nach rechts geht es 5 nach oben', 'For every 1 to the right, it goes up 5', 'Pour 1 vers la droite, on monte de 5'),
+          L3('Die Gerade fällt', 'The line falls', 'La droite descend'),
+          L3('Die Gerade schneidet die y-Achse bei 0,5', 'The line crosses the y-axis at 0.5', 'La droite coupe l’axe des y en 0,5')],
+        L3('Die Steigung gibt den Anstieg pro Einheit an.', 'The slope is the rise per unit.', 'Le coefficient donne la montée par unité.')),
+      Q(L3('Zwei Geraden haben dieselbe Steigung, aber ein anderes b. Sie sind …', 'Two lines have the same slope but a different b. They are …', 'Deux droites ont le même coefficient mais un b différent. Elles sont …'),
+        [L3('parallel', 'parallel', 'parallèles'), L3('senkrecht zueinander', 'perpendicular', 'perpendiculaires'), L3('genau gleich', 'exactly the same', 'identiques'), L3('immer bei x = 0 geschnitten', 'always crossing at x = 0', 'toujours sécantes en x = 0')],
+        L3('Gleich steil, aber verschoben – sie schneiden sich nie.', 'Equally steep but shifted – they never meet.', 'Même pente mais décalées – elles ne se coupent jamais.'))
+    ]
+  },
+  {
+    id: 'zelle', nr: 5, icon: 'cell',
+    fach: L3('Biologie', 'Biology', 'Biologie'),
+    title: L3('Die Zelle', 'The cell', 'La cellule'),
+    desc: L3('Woraus Lebewesen bestehen: Tierzelle und Pflanzenzelle im Vergleich.',
+      'What living things are made of: animal and plant cells compared.',
+      'De quoi sont faits les êtres vivants : cellule animale et cellule végétale comparées.'),
+    lessons: [
+      {
+        title: L3('Bausteine des Lebens', 'The building blocks of life', 'Les briques du vivant'),
+        text: [
+          L3('Alle Lebewesen bestehen aus Zellen. Bakterien bestehen nur aus einer einzigen Zelle, ein Mensch aus vielen Billionen Zellen.',
+            'All living things are made of cells. Bacteria consist of just one cell, a human being of trillions of cells.',
+            'Tous les êtres vivants sont faits de cellules. Une bactérie n’a qu’une seule cellule, un être humain en a des dizaines de milliers de milliards.'),
+          L3('Die meisten Zellen sind so klein, dass man sie nur mit dem Mikroskop sehen kann. Viele sind etwa 0,01 bis 0,1 Millimeter groß.',
+            'Most cells are so small that you can only see them with a microscope. Many are about 0.01 to 0.1 millimetres in size.',
+            'La plupart des cellules sont si petites qu’on ne les voit qu’au microscope. Beaucoup mesurent environ 0,01 à 0,1 millimètre.',
+            'Die meisten Zellen sind so klein, dass man sie nur mit dem Mikroskop sehen kann. Viele sind etwa ein Hundertstel bis ein Zehntel Millimeter groß.'),
+          L3('Jede Zelle ist von einer Zellmembran umgeben. Innen befindet sich das Zellplasma mit kleinen Bestandteilen, den Zellorganellen.',
+            'Every cell is surrounded by a cell membrane. Inside is the cytoplasm with small parts called organelles.',
+            'Chaque cellule est entourée d’une membrane. À l’intérieur se trouve le cytoplasme avec de petits éléments : les organites.')
+        ],
+        points: [
+          L3('Alle Lebewesen bestehen aus Zellen', 'All living things are made of cells', 'Tous les êtres vivants sont faits de cellules'),
+          L3('Zellen sieht man meist nur mit dem Mikroskop', 'Cells are usually only visible under a microscope', 'On voit les cellules surtout au microscope'),
+          L3('Die Zellmembran umgibt jede Zelle', 'The cell membrane surrounds every cell', 'La membrane entoure chaque cellule')
+        ],
+        quiz: [
+          Q(L3('Woraus bestehen alle Lebewesen?', 'What are all living things made of?', 'De quoi sont faits tous les êtres vivants ?'),
+            [L3('Aus Zellen', 'Cells', 'De cellules'), L3('Aus Kristallen', 'Crystals', 'De cristaux'), L3('Aus Muskeln', 'Muscles', 'De muscles'), L3('Aus Knochen', 'Bones', 'D’os')],
+            L3('Die Zelle ist die kleinste Einheit des Lebens.', 'The cell is the smallest unit of life.', 'La cellule est la plus petite unité du vivant.')),
+          Q(L3('Womit kann man die meisten Zellen sehen?', 'What do you need to see most cells?', 'Avec quoi peut-on voir la plupart des cellules ?'),
+            [L3('Mit dem Mikroskop', 'A microscope', 'Un microscope'), L3('Mit bloßem Auge', 'The naked eye', 'À l’œil nu'), L3('Mit einem Fernrohr', 'A telescope', 'Une longue-vue'), L3('Mit einem Thermometer', 'A thermometer', 'Un thermomètre')],
+            L3('Sie sind meist kleiner als 0,1 mm.', 'They are usually smaller than 0.1 mm.', 'Elles mesurent en général moins de 0,1 mm.')),
+          Q(L3('Was umgibt jede Zelle?', 'What surrounds every cell?', 'Qu’est-ce qui entoure chaque cellule ?'),
+            [L3('Die Zellmembran', 'The cell membrane', 'La membrane cellulaire'), L3('Die Zellwand', 'The cell wall', 'La paroi cellulaire'),
+              L3('Ein Chloroplast', 'A chloroplast', 'Un chloroplaste'), L3('Die Vakuole', 'The vacuole', 'La vacuole')],
+            L3('Eine Zellwand haben nicht alle Zellen – eine Membran schon.', 'Not every cell has a wall – but every cell has a membrane.', 'Toutes les cellules n’ont pas de paroi – mais toutes ont une membrane.'))
+        ]
+      },
+      {
+        title: L3('Die Tierzelle', 'The animal cell', 'La cellule animale'),
+        text: [
+          L3('Der Zellkern enthält die Erbinformation, die DNA. Er steuert die Vorgänge in der Zelle.',
+            'The nucleus contains the genetic information, the DNA. It controls what happens in the cell.',
+            'Le noyau contient l’information génétique, l’ADN. Il commande ce qui se passe dans la cellule.'),
+          L3('Mitochondrien sind die „Kraftwerke“ der Zelle: Hier wird bei der Zellatmung Energie aus Nährstoffen gewonnen.',
+            'Mitochondria are the “power stations” of the cell: here energy is released from nutrients during cellular respiration.',
+            'Les mitochondries sont les « centrales électriques » de la cellule : c’est là que la respiration cellulaire tire l’énergie des nutriments.'),
+          L3('Die Zellmembran lässt nur bestimmte Stoffe hinein und hinaus. Im Zellplasma laufen viele Stoffwechselvorgänge ab.',
+            'The cell membrane only lets certain substances in and out. Many metabolic processes take place in the cytoplasm.',
+            'La membrane ne laisse entrer et sortir que certaines substances. De nombreuses réactions du métabolisme ont lieu dans le cytoplasme.')
+        ],
+        points: [
+          L3('Zellkern: Erbinformation, Steuerung', 'Nucleus: genetic information, control', 'Noyau : information génétique, commande'),
+          L3('Mitochondrien: Energie durch Zellatmung', 'Mitochondria: energy from respiration', 'Mitochondries : énergie par la respiration'),
+          L3('Zellmembran: kontrolliert den Stoffaustausch', 'Membrane: controls what goes in and out', 'Membrane : contrôle les échanges')
+        ],
+        quiz: [
+          Q(L3('Wo liegt die Erbinformation (DNA) vor allem?', 'Where is most of the genetic information (DNA)?', 'Où se trouve surtout l’information génétique (ADN) ?'),
+            [L3('Im Zellkern', 'In the nucleus', 'Dans le noyau'), L3('In der Zellmembran', 'In the cell membrane', 'Dans la membrane'), L3('In der Vakuole', 'In the vacuole', 'Dans la vacuole'), L3('In der Zellwand', 'In the cell wall', 'Dans la paroi')],
+            L3('Der Zellkern ist die Steuerzentrale mit der DNA.', 'The nucleus is the control centre with the DNA.', 'Le noyau est le centre de commande qui contient l’ADN.')),
+          Q(L3('Wofür sind Mitochondrien zuständig?', 'What do mitochondria do?', 'À quoi servent les mitochondries ?'),
+            [L3('Für die Energiegewinnung', 'They release energy', 'À produire de l’énergie'), L3('Für die Photosynthese', 'Photosynthesis', 'À la photosynthèse'),
+              L3('Für die Stabilität', 'They give support', 'À soutenir la cellule'), L3('Für die Fortbewegung', 'Movement', 'Au déplacement')],
+            L3('Bei der Zellatmung wird dort Energie frei.', 'Energy is released there during respiration.', 'L’énergie y est libérée par la respiration.')),
+          Q(L3('Was macht die Zellmembran?', 'What does the cell membrane do?', 'Que fait la membrane cellulaire ?'),
+            [L3('Sie kontrolliert, welche Stoffe hinein und hinaus gelangen', 'It controls which substances get in and out', 'Elle contrôle les substances qui entrent et sortent'),
+              L3('Sie betreibt Photosynthese', 'It carries out photosynthesis', 'Elle fait la photosynthèse'),
+              L3('Sie speichert die Erbinformation', 'It stores the genetic information', 'Elle stocke l’information génétique'),
+              L3('Sie ist ein harter Panzer', 'It is a hard shell', 'C’est une carapace dure')],
+            L3('Sie ist eine dünne, wählerische Hülle.', 'It is a thin, selective boundary.', 'C’est une enveloppe fine et sélective.'))
+        ]
+      },
+      {
+        title: L3('Die Pflanzenzelle', 'The plant cell', 'La cellule végétale'),
+        text: [
+          L3('Pflanzenzellen haben ebenfalls Zellkern, Zellmembran, Zellplasma und Mitochondrien. Dazu kommen drei Bestandteile, die Tierzellen fehlen: Zellwand, Chloroplasten und eine große Vakuole.',
+            'Plant cells also have a nucleus, a membrane, cytoplasm and mitochondria. In addition they have three parts that animal cells lack: a cell wall, chloroplasts and a large vacuole.',
+            'Les cellules végétales ont aussi un noyau, une membrane, du cytoplasme et des mitochondries. Elles ont en plus trois éléments absents des cellules animales : une paroi, des chloroplastes et une grande vacuole.'),
+          L3('Die Zellwand aus Cellulose gibt der Zelle eine feste Form. In den Chloroplasten findet die Photosynthese statt.',
+            'The cell wall, made of cellulose, gives the cell a firm shape. Photosynthesis takes place in the chloroplasts.',
+            'La paroi en cellulose donne à la cellule une forme rigide. La photosynthèse a lieu dans les chloroplastes.'),
+          L3('Die Vakuole ist mit Zellsaft gefüllt. Sie speichert Stoffe und sorgt mit ihrem Druck dafür, dass die Pflanze straff bleibt.',
+            'The vacuole is filled with cell sap. It stores substances and its pressure keeps the plant firm.',
+            'La vacuole est remplie de suc cellulaire. Elle stocke des substances et, grâce à sa pression, la plante reste ferme.')
+        ],
+        points: [
+          L3('Zusätzlich: Zellwand, Chloroplasten, Vakuole', 'Extra: cell wall, chloroplasts, vacuole', 'En plus : paroi, chloroplastes, vacuole'),
+          L3('Zellwand aus Cellulose: feste Form', 'Cellulose wall: firm shape', 'Paroi en cellulose : forme rigide'),
+          L3('Chloroplasten: Photosynthese', 'Chloroplasts: photosynthesis', 'Chloroplastes : photosynthèse')
+        ],
+        quiz: [
+          Q(L3('Was hat eine Pflanzenzelle, eine Tierzelle aber nicht?', 'What does a plant cell have that an animal cell does not?', 'Qu’a une cellule végétale qu’une cellule animale n’a pas ?'),
+            [L3('Chloroplasten', 'Chloroplasts', 'Des chloroplastes'), L3('Einen Zellkern', 'A nucleus', 'Un noyau'), L3('Eine Zellmembran', 'A cell membrane', 'Une membrane'), L3('Mitochondrien', 'Mitochondria', 'Des mitochondries')],
+            L3('Kern, Membran und Mitochondrien haben beide.', 'Both have a nucleus, membrane and mitochondria.', 'Les deux ont un noyau, une membrane et des mitochondries.')),
+          Q(L3('Woraus besteht die Zellwand der Pflanzen hauptsächlich?', 'What is the plant cell wall mainly made of?', 'De quoi est faite principalement la paroi des cellules végétales ?'),
+            [L3('Aus Cellulose', 'Cellulose', 'De cellulose'), L3('Aus Fett', 'Fat', 'De graisse'), L3('Aus Kalk', 'Lime', 'De calcaire'), L3('Aus Eiweiß', 'Protein', 'De protéines')],
+            L3('Cellulose ist ein fester Baustoff aus Zuckerbausteinen.', 'Cellulose is a strong material built from sugar units.', 'La cellulose est un matériau solide fait d’unités de sucre.')),
+          Q(L3('Wozu dient die Vakuole?', 'What is the vacuole for?', 'À quoi sert la vacuole ?'),
+            [L3('Sie speichert Zellsaft und hält die Zelle straff', 'It stores cell sap and keeps the cell firm', 'Elle stocke le suc cellulaire et garde la cellule ferme'),
+              L3('Sie betreibt Photosynthese', 'It carries out photosynthesis', 'Elle fait la photosynthèse'),
+              L3('Sie steuert die Zelle', 'It controls the cell', 'Elle commande la cellule'),
+              L3('Sie ist das Kraftwerk der Zelle', 'It is the power station of the cell', 'C’est la centrale de la cellule')],
+            L3('Fehlt Wasser, schrumpft die Vakuole und die Pflanze welkt.', 'Without water the vacuole shrinks and the plant wilts.', 'Sans eau, la vacuole rétrécit et la plante fane.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Welches Organell haben Tier- und Pflanzenzellen beide?', 'Which organelle do both animal and plant cells have?', 'Quel organite ont à la fois les cellules animales et végétales ?'),
+        [L3('Mitochondrien', 'Mitochondria', 'Les mitochondries'), L3('Chloroplasten', 'Chloroplasts', 'Les chloroplastes'), L3('Zellwand', 'Cell wall', 'La paroi'), L3('Große Vakuole', 'Large vacuole', 'La grande vacuole')],
+        L3('Auch Pflanzen brauchen Zellatmung.', 'Plants need respiration too.', 'Les plantes ont aussi besoin de respirer.')),
+      Q(L3('Warum sind Pflanzenzellen oft eckig?', 'Why are plant cells often angular?', 'Pourquoi les cellules végétales sont-elles souvent anguleuses ?'),
+        [L3('Wegen der festen Zellwand', 'Because of the firm cell wall', 'À cause de la paroi rigide'), L3('Wegen des Zellkerns', 'Because of the nucleus', 'À cause du noyau'),
+          L3('Wegen der Mitochondrien', 'Because of the mitochondria', 'À cause des mitochondries'), L3('Weil sie keine Membran haben', 'Because they have no membrane', 'Parce qu’elles n’ont pas de membrane')],
+        L3('Die Zellwand gibt die Form vor.', 'The wall gives them their shape.', 'La paroi leur donne leur forme.')),
+      Q(L3('Mit welchem Gerät wurden Zellen entdeckt?', 'Which instrument was used to discover cells?', 'Avec quel instrument a-t-on découvert les cellules ?'),
+        [L3('Mit dem Mikroskop', 'The microscope', 'Le microscope'), L3('Mit dem Teleskop', 'The telescope', 'Le télescope'), L3('Mit dem Thermometer', 'The thermometer', 'Le thermomètre'), L3('Mit der Waage', 'The scales', 'La balance')],
+        L3('Robert Hooke sah 1665 im Mikroskop kleine Kammern in Kork und nannte sie „cells“.', 'In 1665 Robert Hooke saw small chambers in cork under a microscope and called them “cells”.', 'En 1665, Robert Hooke vit au microscope de petites cavités dans du liège et les appela « cells ».')),
+      Q(L3('Was enthält der Zellkern?', 'What does the nucleus contain?', 'Que contient le noyau ?'),
+        [L3('Die Erbinformation (DNA)', 'The genetic information (DNA)', 'L’information génétique (ADN)'), L3('Zellsaft', 'Cell sap', 'Du suc cellulaire'), L3('Chlorophyll', 'Chlorophyll', 'De la chlorophylle'), L3('Cellulose', 'Cellulose', 'De la cellulose')],
+        L3('Die DNA ist der Bauplan des Lebewesens.', 'DNA is the blueprint of the organism.', 'L’ADN est le plan de construction de l’être vivant.'))
+    ]
+  },
+  {
+    id: 'atom', nr: 6, icon: 'atom',
+    fach: L3('Chemie', 'Chemistry', 'Chimie'),
+    title: L3('Atombau und Periodensystem', 'Atoms and the periodic table', 'L’atome et le tableau périodique'),
+    desc: L3('Protonen, Neutronen, Elektronen – und wie das Periodensystem geordnet ist.',
+      'Protons, neutrons, electrons – and how the periodic table is organised.',
+      'Protons, neutrons, électrons – et l’organisation du tableau périodique.'),
+    lessons: [
+      {
+        title: L3('Aufbau eines Atoms', 'The structure of an atom', 'La structure d’un atome'),
+        text: [
+          L3('Ein Atom besteht aus einem winzigen Atomkern und der Atomhülle. Im Kern sitzen positiv geladene Protonen und meist auch Neutronen ohne Ladung. Nur der gewöhnliche Wasserstoff hat kein Neutron.',
+            'An atom consists of a tiny nucleus and the electron shell. The nucleus contains positively charged protons and usually also neutrons, which have no charge. Only ordinary hydrogen has no neutron.',
+            'Un atome est formé d’un minuscule noyau et d’un nuage d’électrons. Le noyau contient des protons de charge positive et, en général, des neutrons sans charge. Seul l’hydrogène ordinaire n’a pas de neutron.'),
+          L3('In der Hülle bewegen sich die Elektronen. Sie sind negativ geladen und sehr viel leichter als Protonen und Neutronen.',
+            'The electrons move in the shell. They are negatively charged and much lighter than protons and neutrons.',
+            'Les électrons se déplacent autour du noyau. Ils ont une charge négative et sont beaucoup plus légers que les protons et les neutrons.'),
+          L3('Ein Atom ist nach außen elektrisch neutral: Es hat genauso viele Elektronen wie Protonen.',
+            'An atom is electrically neutral overall: it has exactly as many electrons as protons.',
+            'Un atome est électriquement neutre : il a exactement autant d’électrons que de protons.')
+        ],
+        points: [
+          L3('Kern: Protonen (+) und Neutronen (keine Ladung)', 'Nucleus: protons (+) and neutrons (no charge)', 'Noyau : protons (+) et neutrons (sans charge)'),
+          L3('Hülle: Elektronen (−)', 'Shell: electrons (−)', 'Autour : électrons (−)'),
+          L3('Neutrales Atom: Elektronen = Protonen', 'Neutral atom: electrons = protons', 'Atome neutre : électrons = protons')
+        ],
+        quiz: [
+          Q(L3('Welche Ladung hat ein Proton?', 'What charge does a proton have?', 'Quelle est la charge d’un proton ?'),
+            [L3('Positiv', 'Positive', 'Positive'), L3('Negativ', 'Negative', 'Négative'), L3('Keine', 'None', 'Aucune'), L3('Mal positiv, mal negativ', 'Sometimes positive, sometimes negative', 'Tantôt positive, tantôt négative')],
+            L3('Protonen sind positiv, Elektronen negativ, Neutronen neutral.', 'Protons are positive, electrons negative, neutrons neutral.', 'Les protons sont positifs, les électrons négatifs, les neutrons neutres.')),
+          Q(L3('Wo befinden sich die Elektronen?', 'Where are the electrons?', 'Où se trouvent les électrons ?'),
+            [L3('In der Atomhülle', 'In the shell around the nucleus', 'Autour du noyau'), L3('Im Atomkern', 'In the nucleus', 'Dans le noyau'), L3('In den Neutronen', 'Inside the neutrons', 'Dans les neutrons'), L3('Nirgends', 'Nowhere', 'Nulle part')],
+            L3('Der Kern enthält Protonen und Neutronen, die Hülle die Elektronen.', 'The nucleus holds protons and neutrons, the shell the electrons.', 'Le noyau contient protons et neutrons, les électrons sont autour.')),
+          Q(L3('Ein neutrales Atom hat 8 Protonen. Wie viele Elektronen hat es?', 'A neutral atom has 8 protons. How many electrons does it have?', 'Un atome neutre a 8 protons. Combien a-t-il d’électrons ?'),
+            [L3('8', '8', '8'), L3('16', '16', '16'), L3('4', '4', '4'), L3('0', '0', '0')],
+            L3('Neutral heißt: gleich viele Elektronen wie Protonen.', 'Neutral means: as many electrons as protons.', 'Neutre signifie : autant d’électrons que de protons.'))
+        ]
+      },
+      {
+        title: L3('Das Periodensystem', 'The periodic table', 'Le tableau périodique'),
+        text: [
+          L3('Im Periodensystem sind alle chemischen Elemente nach ihrer Ordnungszahl sortiert. Die Ordnungszahl ist die Anzahl der Protonen im Kern.',
+            'The periodic table lists all chemical elements in order of their atomic number. The atomic number is the number of protons in the nucleus.',
+            'Le tableau périodique classe tous les éléments chimiques selon leur numéro atomique. Ce numéro est le nombre de protons du noyau.'),
+          L3('Die waagerechten Zeilen heißen Perioden, die senkrechten Spalten Gruppen. Elemente derselben Hauptgruppe haben ähnliche chemische Eigenschaften.',
+            'The horizontal rows are called periods, the vertical columns groups. Elements in the same main group have similar chemical properties.',
+            'Les lignes horizontales s’appellent des périodes, les colonnes des groupes. Les éléments d’un même groupe ont des propriétés chimiques semblables.'),
+          L3('Beispiel: Kohlenstoff hat die Ordnungszahl 6. Er hat also 6 Protonen und als neutrales Atom auch 6 Elektronen.',
+            'Example: carbon has the atomic number 6. So it has 6 protons and, as a neutral atom, also 6 electrons.',
+            'Exemple : le carbone a le numéro atomique 6. Il a donc 6 protons et, comme atome neutre, aussi 6 électrons.')
+        ],
+        points: [
+          L3('Ordnungszahl = Anzahl der Protonen', 'Atomic number = number of protons', 'Numéro atomique = nombre de protons'),
+          L3('Zeilen = Perioden, Spalten = Gruppen', 'Rows = periods, columns = groups', 'Lignes = périodes, colonnes = groupes'),
+          L3('Gleiche Hauptgruppe → ähnliche Eigenschaften', 'Same main group → similar properties', 'Même groupe → propriétés semblables')
+        ],
+        quiz: [
+          Q(L3('Was gibt die Ordnungszahl an?', 'What does the atomic number tell you?', 'Qu’indique le numéro atomique ?'),
+            [L3('Die Anzahl der Protonen', 'The number of protons', 'Le nombre de protons'), L3('Die Anzahl der Neutronen', 'The number of neutrons', 'Le nombre de neutrons'),
+              L3('Die Masse in Gramm', 'The mass in grams', 'La masse en grammes'), L3('Wie viele Atome es gibt', 'How many atoms exist', 'Combien d’atomes existent')],
+            L3('Die Protonenzahl bestimmt, um welches Element es sich handelt.', 'The number of protons decides which element it is.', 'Le nombre de protons détermine de quel élément il s’agit.')),
+          Q(L3('Wie heißen die senkrechten Spalten im Periodensystem?', 'What are the vertical columns of the periodic table called?', 'Comment s’appellent les colonnes du tableau périodique ?'),
+            [L3('Gruppen', 'Groups', 'Des groupes'), L3('Perioden', 'Periods', 'Des périodes'), L3('Schichten', 'Layers', 'Des couches'), L3('Klassen', 'Classes', 'Des classes')],
+            L3('Zeilen sind Perioden, Spalten sind Gruppen.', 'Rows are periods, columns are groups.', 'Les lignes sont des périodes, les colonnes des groupes.')),
+          Q(L3('Kohlenstoff hat die Ordnungszahl 6. Wie viele Elektronen hat ein neutrales Kohlenstoffatom?', 'Carbon has atomic number 6. How many electrons does a neutral carbon atom have?', 'Le carbone a le numéro atomique 6. Combien d’électrons a un atome de carbone neutre ?'),
+            [L3('6', '6', '6'), L3('12', '12', '12'), L3('3', '3', '3'), L3('0', '0', '0')],
+            L3('6 Protonen, also 6 Elektronen.', '6 protons, so 6 electrons.', '6 protons, donc 6 électrons.'))
+        ]
+      },
+      {
+        title: L3('Elektronen auf Schalen', 'Electrons in shells', 'Les électrons sur des couches'),
+        text: [
+          L3('Im Schalenmodell sind die Elektronen auf Schalen um den Kern verteilt. Die erste Schale fasst höchstens 2 Elektronen, die zweite höchstens 8.',
+            'In the shell model the electrons are arranged in shells around the nucleus. The first shell holds at most 2 electrons, the second at most 8.',
+            'Dans le modèle en couches, les électrons sont répartis sur des couches autour du noyau. La première couche contient au plus 2 électrons, la deuxième au plus 8.'),
+          L3('Die Elektronen auf der äußersten Schale heißen Valenzelektronen. Bei den Hauptgruppenelementen entspricht ihre Anzahl der Nummer der Hauptgruppe – nur Helium ist eine Ausnahme.',
+            'The electrons in the outermost shell are called valence electrons. For main-group elements their number equals the number of the main group – helium is the only exception.',
+            'Les électrons de la couche externe s’appellent électrons de valence. Pour les éléments des groupes principaux, leur nombre correspond au numéro du groupe – seul l’hélium fait exception.'),
+          L3('Beispiel Natrium mit der Ordnungszahl 11: 2 Elektronen auf der ersten, 8 auf der zweiten und 1 auf der dritten Schale. Natrium steht in der I. Hauptgruppe.',
+            'Example: sodium, atomic number 11: 2 electrons in the first shell, 8 in the second and 1 in the third. Sodium is in main group I.',
+            'Exemple : le sodium, numéro atomique 11 : 2 électrons sur la première couche, 8 sur la deuxième et 1 sur la troisième. Le sodium est dans le groupe I.',
+            'Ein Beispiel ist Natrium mit der Ordnungszahl 11: 2 Elektronen auf der ersten, 8 auf der zweiten und 1 auf der dritten Schale. Natrium steht in der ersten Hauptgruppe.')
+        ],
+        points: [
+          L3('1. Schale: max. 2, 2. Schale: max. 8', '1st shell: max. 2, 2nd shell: max. 8', '1re couche : max. 2, 2e couche : max. 8'),
+          L3('Valenzelektronen = Elektronen der äußersten Schale', 'Valence electrons = electrons in the outer shell', 'Électrons de valence = électrons de la couche externe'),
+          L3('Hauptgruppennummer = Zahl der Valenzelektronen', 'Main group number = number of valence electrons', 'Numéro du groupe = nombre d’électrons de valence')
+        ],
+        quiz: [
+          Q(L3('Wie viele Elektronen passen höchstens auf die erste Schale?', 'How many electrons fit in the first shell at most?', 'Combien d’électrons au maximum sur la première couche ?'),
+            [L3('2', '2', '2'), L3('8', '8', '8'), L3('18', '18', '18'), L3('1', '1', '1')],
+            L3('Erste Schale: höchstens 2.', 'First shell: at most 2.', 'Première couche : au plus 2.')),
+          Q(L3('Natrium hat 11 Elektronen. Wie viele sind auf der äußersten Schale?', 'Sodium has 11 electrons. How many are in the outer shell?', 'Le sodium a 11 électrons. Combien sont sur la couche externe ?'),
+            [L3('1', '1', '1'), L3('3', '3', '3'), L3('8', '8', '8'), L3('11', '11', '11')],
+            L3('2 + 8 + 1 = 11 – außen bleibt 1.', '2 + 8 + 1 = 11 – 1 is left on the outside.', '2 + 8 + 1 = 11 – il en reste 1 à l’extérieur.')),
+          Q(L3('Was sind Valenzelektronen?', 'What are valence electrons?', 'Que sont les électrons de valence ?'),
+            [L3('Elektronen auf der äußersten Schale', 'Electrons in the outermost shell', 'Les électrons de la couche externe'), L3('Elektronen im Kern', 'Electrons in the nucleus', 'Des électrons dans le noyau'),
+              L3('Alle Protonen eines Atoms', 'All protons of an atom', 'Tous les protons d’un atome'), L3('Neutronen in der Hülle', 'Neutrons in the shell', 'Des neutrons autour du noyau')],
+            L3('Sie bestimmen, wie ein Element reagiert.', 'They decide how an element reacts.', 'Ils déterminent comment un élément réagit.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Welche Teilchen haben keine Ladung?', 'Which particles have no charge?', 'Quelles particules n’ont pas de charge ?'),
+        [L3('Neutronen', 'Neutrons', 'Les neutrons'), L3('Protonen', 'Protons', 'Les protons'), L3('Elektronen', 'Electrons', 'Les électrons'), L3('Ionen', 'Ions', 'Les ions')],
+        L3('„Neutron“ kommt von neutral.', '“Neutron” comes from neutral.', '« Neutron » vient de neutre.')),
+      Q(L3('Sauerstoff hat die Ordnungszahl 8. Wie sind seine Elektronen verteilt?', 'Oxygen has atomic number 8. How are its electrons arranged?', 'L’oxygène a le numéro atomique 8. Comment ses électrons sont-ils répartis ?'),
+        [L3('2 und 6', '2 and 6', '2 et 6'), L3('8 und 0', '8 and 0', '8 et 0'), L3('4 und 4', '4 and 4', '4 et 4'), L3('2, 2 und 4', '2, 2 and 4', '2, 2 et 4')],
+        L3('Erste Schale 2, der Rest (6) auf der zweiten.', 'First shell 2, the other 6 in the second.', 'Première couche 2, les 6 autres sur la deuxième.')),
+      Q(L3('Welche Elemente haben ähnliche Eigenschaften?', 'Which elements have similar properties?', 'Quels éléments ont des propriétés semblables ?'),
+        [L3('Elemente derselben Hauptgruppe', 'Elements in the same main group', 'Les éléments d’un même groupe'), L3('Elemente mit gleichem Anfangsbuchstaben', 'Elements with the same first letter', 'Les éléments qui commencent par la même lettre'),
+          L3('Elemente, die gleich viel wiegen', 'Elements that weigh the same', 'Les éléments qui ont la même masse'), L3('Elemente, die zufällig nebeneinander erfunden wurden', 'Elements discovered in the same year', 'Les éléments découverts la même année')],
+        L3('Gleiche Zahl an Valenzelektronen → ähnliches Verhalten.', 'Same number of valence electrons → similar behaviour.', 'Même nombre d’électrons de valence → comportement semblable.')),
+      Q(L3('Chlor steht in der VII. Hauptgruppe. Wie viele Valenzelektronen hat es?', 'Chlorine is in main group VII. How many valence electrons does it have?', 'Le chlore est dans le groupe VII. Combien a-t-il d’électrons de valence ?'),
+        [L3('7', '7', '7'), L3('1', '1', '1'), L3('17', '17', '17'), L3('8', '8', '8')],
+        L3('Hauptgruppe VII → 7 Valenzelektronen.', 'Main group VII → 7 valence electrons.', 'Groupe VII → 7 électrons de valence.'))
+    ]
+  },
+  {
+    id: 'strom', nr: 7, icon: 'bolt',
+    fach: L3('Physik', 'Physics', 'Physique'),
+    title: L3('Stromkreis und ohmsches Gesetz', 'Circuits and Ohm’s law', 'Le circuit électrique et la loi d’Ohm'),
+    desc: L3('Spannung, Stromstärke und Widerstand – und wie sie zusammenhängen.',
+      'Voltage, current and resistance – and how they are connected.',
+      'Tension, intensité et résistance – et le lien entre elles.'),
+    lessons: [
+      {
+        title: L3('Der Stromkreis', 'The circuit', 'Le circuit'),
+        text: [
+          L3('Strom fließt nur in einem geschlossenen Stromkreis. Dafür braucht man eine Spannungsquelle wie eine Batterie, Leitungen und einen Verbraucher wie eine Lampe.',
+            'Current only flows in a closed circuit. You need a voltage source such as a battery, wires and a component such as a lamp.',
+            'Le courant ne circule que dans un circuit fermé. Il faut une source de tension comme une pile, des fils et un récepteur comme une lampe.'),
+          L3('Elektrischer Strom ist bewegte elektrische Ladung. In Metalldrähten bewegen sich Elektronen.',
+            'Electric current is moving electric charge. In metal wires, electrons move.',
+            'Le courant électrique est un déplacement de charges électriques. Dans les fils métalliques, ce sont des électrons qui se déplacent.'),
+          L3('Mit einem Schalter kann man den Stromkreis öffnen und schließen. Ist er offen, fließt kein Strom.',
+            'A switch opens and closes the circuit. When it is open, no current flows.',
+            'Un interrupteur ouvre et ferme le circuit. Quand il est ouvert, le courant ne passe pas.')
+        ],
+        points: [
+          L3('Strom fließt nur im geschlossenen Stromkreis', 'Current only flows in a closed circuit', 'Le courant ne passe que dans un circuit fermé'),
+          L3('Strom = bewegte Ladung (in Metallen: Elektronen)', 'Current = moving charge (in metals: electrons)', 'Courant = charges en mouvement (dans les métaux : électrons)'),
+          L3('Schalter offen → kein Strom', 'Switch open → no current', 'Interrupteur ouvert → pas de courant')
+        ],
+        quiz: [
+          Q(L3('Wann fließt Strom?', 'When does current flow?', 'Quand le courant circule-t-il ?'),
+            [L3('Nur im geschlossenen Stromkreis', 'Only in a closed circuit', 'Seulement dans un circuit fermé'), L3('Auch im offenen Stromkreis', 'In an open circuit too', 'Aussi dans un circuit ouvert'),
+              L3('Nur bei Tageslicht', 'Only in daylight', 'Seulement à la lumière du jour'), L3('Nur ohne Verbraucher', 'Only without a component', 'Seulement sans récepteur')],
+            L3('Die Ladung braucht einen geschlossenen Weg.', 'The charge needs a closed path.', 'Les charges ont besoin d’un chemin fermé.')),
+          Q(L3('Was bewegt sich in einem Metalldraht, wenn Strom fließt?', 'What moves in a metal wire when current flows?', 'Qu’est-ce qui se déplace dans un fil métallique quand le courant passe ?'),
+            [L3('Elektronen', 'Electrons', 'Des électrons'), L3('Protonen', 'Protons', 'Des protons'), L3('Neutronen', 'Neutrons', 'Des neutrons'), L3('Ganze Atomkerne', 'Whole nuclei', 'Des noyaux entiers')],
+            L3('In Metallen sind Elektronen frei beweglich.', 'In metals, electrons can move freely.', 'Dans les métaux, les électrons sont libres de se déplacer.')),
+          Q(L3('Was passiert, wenn man den Schalter öffnet?', 'What happens when you open the switch?', 'Que se passe-t-il quand on ouvre l’interrupteur ?'),
+            [L3('Der Strom hört auf zu fließen', 'The current stops', 'Le courant s’arrête'), L3('Der Strom wird stärker', 'The current gets stronger', 'Le courant devient plus fort'),
+              L3('Die Batterie lädt sich auf', 'The battery charges up', 'La pile se recharge'), L3('Gar nichts', 'Nothing at all', 'Rien du tout')],
+            L3('Der Stromkreis ist unterbrochen.', 'The circuit is broken.', 'Le circuit est interrompu.'))
+        ]
+      },
+      {
+        title: L3('Spannung, Stromstärke, Widerstand', 'Voltage, current, resistance', 'Tension, intensité, résistance'),
+        text: [
+          L3('Die Spannung U treibt den Strom an. Man misst sie in Volt (V). Eine normale Batterie hat 1,5 V.',
+            'The voltage U drives the current. It is measured in volts (V). A normal battery has 1.5 V.',
+            'La tension U met le courant en mouvement. On la mesure en volts (V). Une pile ordinaire a 1,5 V.',
+            'Die Spannung, Formelzeichen U, treibt den Strom an. Man misst sie in Volt. Eine normale Batterie hat 1 Komma 5 Volt.'),
+          L3('Die Stromstärke I gibt an, wie viel Ladung pro Sekunde fließt. Man misst sie in Ampere (A).',
+            'The current I tells you how much charge flows per second. It is measured in amperes (A).',
+            'L’intensité I indique quelle quantité de charge passe par seconde. On la mesure en ampères (A).',
+            'Die Stromstärke, Formelzeichen I, gibt an, wie viel Ladung pro Sekunde fließt. Man misst sie in Ampere.'),
+          L3('Der Widerstand R gibt an, wie stark ein Bauteil den Strom hemmt. Man misst ihn in Ohm (Ω).',
+            'The resistance R tells you how strongly a component opposes the current. It is measured in ohms (Ω).',
+            'La résistance R indique à quel point un composant freine le courant. On la mesure en ohms (Ω).',
+            'Der Widerstand, Formelzeichen R, gibt an, wie stark ein Bauteil den Strom hemmt. Man misst ihn in Ohm.')
+        ],
+        points: [
+          L3('Spannung U in Volt (V)', 'Voltage U in volts (V)', 'Tension U en volts (V)'),
+          L3('Stromstärke I in Ampere (A)', 'Current I in amperes (A)', 'Intensité I en ampères (A)'),
+          L3('Widerstand R in Ohm (Ω)', 'Resistance R in ohms (Ω)', 'Résistance R en ohms (Ω)')
+        ],
+        quiz: [
+          Q(L3('In welcher Einheit misst man die Stromstärke?', 'What is the unit of current?', 'Quelle est l’unité de l’intensité ?'),
+            [L3('Ampere', 'Ampere', 'L’ampère'), L3('Volt', 'Volt', 'Le volt'), L3('Ohm', 'Ohm', 'L’ohm'), L3('Kilogramm', 'Kilogram', 'Le kilogramme')],
+            L3('I in Ampere (A).', 'I in amperes (A).', 'I en ampères (A).')),
+          Q(L3('Was treibt den Strom an?', 'What drives the current?', 'Qu’est-ce qui met le courant en mouvement ?'),
+            [L3('Die Spannung', 'The voltage', 'La tension'), L3('Der Widerstand', 'The resistance', 'La résistance'), L3('Die Farbe des Kabels', 'The colour of the wire', 'La couleur du fil'), L3('Die Länge des Schalters', 'The length of the switch', 'La longueur de l’interrupteur')],
+            L3('Ohne Spannung fließt kein Strom.', 'Without voltage there is no current.', 'Sans tension, pas de courant.')),
+          Q(L3('In welcher Einheit misst man den Widerstand?', 'What is the unit of resistance?', 'Quelle est l’unité de la résistance ?'),
+            [L3('Ohm', 'Ohm', 'L’ohm'), L3('Ampere', 'Ampere', 'L’ampère'), L3('Volt', 'Volt', 'Le volt'), L3('Meter', 'Metre', 'Le mètre')],
+            L3('R in Ohm (Ω).', 'R in ohms (Ω).', 'R en ohms (Ω).'))
+        ]
+      },
+      {
+        title: L3('Das ohmsche Gesetz', 'Ohm’s law', 'La loi d’Ohm'),
+        text: [
+          L3('Für viele Leiter gilt bei gleichbleibender Temperatur: U = R · I. Die Spannung ist gleich Widerstand mal Stromstärke.',
+            'For many conductors at constant temperature: U = R · I. Voltage equals resistance times current.',
+            'Pour beaucoup de conducteurs, à température constante : U = R · I. La tension est égale à la résistance multipliée par l’intensité.',
+            'Für viele Leiter gilt bei gleichbleibender Temperatur: U gleich R mal I. Die Spannung ist gleich Widerstand mal Stromstärke.'),
+          L3('Umgestellt gilt: I = U : R und R = U : I. Beispiel: 12 V an einem Widerstand von 4 Ω ergeben I = 12 : 4 = 3 A.',
+            'Rearranged: I = U ÷ R and R = U ÷ I. Example: 12 V across a 4 Ω resistor gives I = 12 ÷ 4 = 3 A.',
+            'En transformant : I = U : R et R = U : I. Exemple : 12 V aux bornes d’une résistance de 4 Ω donnent I = 12 : 4 = 3 A.',
+            'Umgestellt gilt: I gleich U geteilt durch R, und R gleich U geteilt durch I. Ein Beispiel: 12 Volt an einem Widerstand von 4 Ohm ergeben I gleich 12 geteilt durch 4, also 3 Ampere.'),
+          L3('Doppelte Spannung bei gleichem Widerstand bedeutet doppelte Stromstärke. Ein größerer Widerstand bei gleicher Spannung bedeutet weniger Strom.',
+            'Double the voltage with the same resistance means double the current. A bigger resistance with the same voltage means less current.',
+            'Une tension double avec la même résistance donne une intensité double. Une résistance plus grande avec la même tension donne moins de courant.')
+        ],
+        points: [
+          L3('U = R · I', 'U = R · I', 'U = R · I'),
+          L3('I = U : R und R = U : I', 'I = U ÷ R and R = U ÷ I', 'I = U : R et R = U : I'),
+          L3('Doppelte Spannung → doppelte Stromstärke', 'Double voltage → double current', 'Tension double → intensité double')
+        ],
+        quiz: [
+          Q(L3('6 V liegen an einem Widerstand von 2 Ω. Wie groß ist I?', '6 V across a 2 Ω resistor. What is I?', '6 V aux bornes d’une résistance de 2 Ω. Combien vaut I ?'),
+            [L3('3 A', '3 A', '3 A'), L3('12 A', '12 A', '12 A'), L3('8 A', '8 A', '8 A'), L3('4 A', '4 A', '4 A')],
+            L3('I = U : R = 6 : 2 = 3.', 'I = U ÷ R = 6 ÷ 2 = 3.', 'I = U : R = 6 : 2 = 3.')),
+          Q(L3('Ein Gerät an 230 V nimmt 2 A auf. Wie groß ist sein Widerstand?', 'A device on 230 V draws 2 A. What is its resistance?', 'Un appareil sous 230 V consomme 2 A. Quelle est sa résistance ?'),
+            [L3('115 Ω', '115 Ω', '115 Ω'), L3('460 Ω', '460 Ω', '460 Ω'), L3('232 Ω', '232 Ω', '232 Ω'), L3('228 Ω', '228 Ω', '228 Ω')],
+            L3('R = U : I = 230 : 2 = 115.', 'R = U ÷ I = 230 ÷ 2 = 115.', 'R = U : I = 230 : 2 = 115.')),
+          Q(L3('Der Widerstand wird größer, die Spannung bleibt gleich. Was passiert mit der Stromstärke?', 'The resistance increases, the voltage stays the same. What happens to the current?', 'La résistance augmente, la tension reste la même. Que devient l’intensité ?'),
+            [L3('Sie wird kleiner', 'It decreases', 'Elle diminue'), L3('Sie wird größer', 'It increases', 'Elle augmente'), L3('Sie bleibt gleich', 'It stays the same', 'Elle reste la même'), L3('Sie wird negativ', 'It becomes negative', 'Elle devient négative')],
+            L3('I = U : R – wird R größer, wird I kleiner.', 'I = U ÷ R – a bigger R gives a smaller I.', 'I = U : R – si R augmente, I diminue.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Wie lautet das ohmsche Gesetz?', 'What is Ohm’s law?', 'Comment s’écrit la loi d’Ohm ?'),
+        [L3('U = R · I', 'U = R · I', 'U = R · I'), L3('U = R + I', 'U = R + I', 'U = R + I'), L3('I = R · U', 'I = R · U', 'I = R · U'), L3('R = U · I', 'R = U · I', 'R = U · I')],
+        L3('Spannung = Widerstand mal Stromstärke.', 'Voltage = resistance times current.', 'Tension = résistance fois intensité.')),
+      Q(L3('9 V und 0,5 A. Wie groß ist der Widerstand?', '9 V and 0.5 A. What is the resistance?', '9 V et 0,5 A. Quelle est la résistance ?'),
+        [L3('18 Ω', '18 Ω', '18 Ω'), L3('4,5 Ω', '4.5 Ω', '4,5 Ω'), L3('9,5 Ω', '9.5 Ω', '9,5 Ω'), L3('45 Ω', '45 Ω', '45 Ω')],
+        L3('R = 9 : 0,5 = 18.', 'R = 9 ÷ 0.5 = 18.', 'R = 9 : 0,5 = 18.')),
+      Q(L3('Mit welchem Messgerät misst man die Spannung?', 'Which instrument measures voltage?', 'Avec quel appareil mesure-t-on la tension ?'),
+        [L3('Mit einem Voltmeter', 'A voltmeter', 'Un voltmètre'), L3('Mit einem Amperemeter', 'An ammeter', 'Un ampèremètre'), L3('Mit einem Thermometer', 'A thermometer', 'Un thermomètre'), L3('Mit einem Tachometer', 'A speedometer', 'Un compteur de vitesse')],
+        L3('Volt → Voltmeter, Ampere → Amperemeter.', 'Volts → voltmeter, amperes → ammeter.', 'Volts → voltmètre, ampères → ampèremètre.')),
+      Q(L3('Was gehört mindestens zu einem Stromkreis?', 'What does a circuit need at least?', 'De quoi un circuit a-t-il besoin au minimum ?'),
+        [L3('Spannungsquelle, Leitungen und Verbraucher', 'A voltage source, wires and a component', 'Une source de tension, des fils et un récepteur'), L3('Nur eine Lampe', 'Only a lamp', 'Seulement une lampe'),
+          L3('Nur eine Batterie', 'Only a battery', 'Seulement une pile'), L3('Ein Schalter ohne Leitungen', 'A switch without wires', 'Un interrupteur sans fils')],
+        L3('Erst alle Teile zusammen ergeben einen geschlossenen Kreis.', 'Only all parts together make a closed circuit.', 'C’est l’ensemble des éléments qui forme un circuit fermé.'))
+    ]
+  },
+  {
+    id: 'revolution', nr: 8, icon: 'flag',
+    fach: L3('Geschichte', 'History', 'Histoire'),
+    title: L3('Die Französische Revolution', 'The French Revolution', 'La Révolution française'),
+    desc: L3('Von der absoluten Monarchie über 1789 bis zu Napoleon.',
+      'From absolute monarchy through 1789 to Napoleon.',
+      'De la monarchie absolue à Napoléon, en passant par 1789.'),
+    lessons: [
+      {
+        title: L3('Frankreich vor 1789', 'France before 1789', 'La France avant 1789'),
+        text: [
+          L3('Vor der Revolution war Frankreich eine absolute Monarchie. König Ludwig XVI. hatte fast unbegrenzte Macht.',
+            'Before the Revolution, France was an absolute monarchy. King Louis XVI had almost unlimited power.',
+            'Avant la Révolution, la France était une monarchie absolue. Le roi Louis XVI avait un pouvoir presque illimité.',
+            'Vor der Revolution war Frankreich eine absolute Monarchie. König Ludwig der Sechzehnte hatte fast unbegrenzte Macht.'),
+          L3('Die Gesellschaft war in drei Stände geteilt: der Klerus als Erster Stand, der Adel als Zweiter Stand und der Dritte Stand mit etwa 98 % der Bevölkerung.',
+            'Society was divided into three estates: the clergy as the First Estate, the nobility as the Second Estate and the Third Estate with about 98 % of the population.',
+            'La société était divisée en trois ordres : le clergé (premier ordre), la noblesse (deuxième ordre) et le tiers état, environ 98 % de la population.',
+            'Die Gesellschaft war in drei Stände geteilt: der Klerus als Erster Stand, der Adel als Zweiter Stand und der Dritte Stand mit etwa 98 Prozent der Bevölkerung.'),
+          L3('Der Dritte Stand trug fast die ganze Steuerlast, während Klerus und Adel große Vorrechte hatten. Dazu kamen hohe Staatsschulden und teures Brot.',
+            'The Third Estate bore almost the whole tax burden, while the clergy and nobility had great privileges. On top of that came huge state debts and expensive bread.',
+            'Le tiers état supportait presque tous les impôts, tandis que le clergé et la noblesse avaient de grands privilèges. S’y ajoutaient une énorme dette de l’État et le pain cher.')
+        ],
+        points: [
+          L3('Absolute Monarchie unter Ludwig XVI.', 'Absolute monarchy under Louis XVI', 'Monarchie absolue sous Louis XVI'),
+          L3('Drei Stände: Klerus, Adel, Dritter Stand', 'Three estates: clergy, nobility, Third Estate', 'Trois ordres : clergé, noblesse, tiers état'),
+          L3('Dritter Stand: ca. 98 %, trug die Steuern', 'Third Estate: about 98 %, paid the taxes', 'Tiers état : environ 98 %, payait les impôts')
+        ],
+        quiz: [
+          Q(L3('Wer war 1789 König von Frankreich?', 'Who was King of France in 1789?', 'Qui était roi de France en 1789 ?'),
+            [L3('Ludwig XVI.', 'Louis XVI', 'Louis XVI'), L3('Ludwig XIV.', 'Louis XIV', 'Louis XIV'), L3('Napoleon Bonaparte', 'Napoleon Bonaparte', 'Napoléon Bonaparte'), L3('Karl der Große', 'Charlemagne', 'Charlemagne')],
+            L3('Ludwig XIV. war der „Sonnenkönig“ und starb schon 1715.', 'Louis XIV was the “Sun King” and died in 1715.', 'Louis XIV, le « Roi-Soleil », était mort en 1715.')),
+          Q(L3('Welcher Stand war der größte?', 'Which estate was the largest?', 'Quel ordre était le plus nombreux ?'),
+            [L3('Der Dritte Stand', 'The Third Estate', 'Le tiers état'), L3('Der Klerus', 'The clergy', 'Le clergé'), L3('Der Adel', 'The nobility', 'La noblesse'), L3('Alle waren gleich groß', 'All were the same size', 'Ils étaient tous égaux')],
+            L3('Etwa 98 % gehörten zum Dritten Stand.', 'About 98 % belonged to the Third Estate.', 'Environ 98 % appartenaient au tiers état.')),
+          Q(L3('Wer trug fast alle Steuern?', 'Who paid almost all the taxes?', 'Qui payait presque tous les impôts ?'),
+            [L3('Der Dritte Stand', 'The Third Estate', 'Le tiers état'), L3('Der Adel', 'The nobility', 'La noblesse'), L3('Der Klerus', 'The clergy', 'Le clergé'), L3('Der König', 'The king', 'Le roi')],
+            L3('Klerus und Adel waren weitgehend von Steuern befreit.', 'The clergy and nobility were largely exempt from taxes.', 'Le clergé et la noblesse étaient en grande partie exemptés d’impôts.'))
+        ]
+      },
+      {
+        title: L3('1789 – die Revolution beginnt', '1789 – the Revolution begins', '1789 – la Révolution commence'),
+        text: [
+          L3('Im Mai 1789 trafen sich die Generalstände in Versailles. Am 17. Juni erklärten sich die Vertreter des Dritten Standes zur Nationalversammlung.',
+            'In May 1789 the Estates-General met in Versailles. On 17 June the representatives of the Third Estate declared themselves the National Assembly.',
+            'En mai 1789, les états généraux se réunirent à Versailles. Le 17 juin, les députés du tiers état se proclamèrent Assemblée nationale.',
+            'Im Mai 1789 trafen sich die Generalstände in Versailles. Am siebzehnten Juni erklärten sich die Vertreter des Dritten Standes zur Nationalversammlung.'),
+          L3('Am 14. Juli 1789 stürmten Pariser Bürger die Bastille, ein Gefängnis und Symbol der Königsmacht. Der 14. Juli ist heute der französische Nationalfeiertag.',
+            'On 14 July 1789 the people of Paris stormed the Bastille, a prison and a symbol of royal power. 14 July is France’s national holiday today.',
+            'Le 14 juillet 1789, les Parisiens prirent la Bastille, une prison et un symbole du pouvoir royal. Le 14 juillet est aujourd’hui la fête nationale française.',
+            'Am vierzehnten Juli 1789 stürmten Pariser Bürger die Bastille, ein Gefängnis und Symbol der Königsmacht. Der vierzehnte Juli ist heute der französische Nationalfeiertag.'),
+          L3('Am 26. August 1789 beschloss die Nationalversammlung die Erklärung der Menschen- und Bürgerrechte. Darin heißt es: Die Menschen sind frei und gleich an Rechten geboren.',
+            'On 26 August 1789 the National Assembly adopted the Declaration of the Rights of Man and of the Citizen. It says: men are born free and equal in rights.',
+            'Le 26 août 1789, l’Assemblée nationale adopta la Déclaration des droits de l’homme et du citoyen : « Les hommes naissent et demeurent libres et égaux en droits. »',
+            'Am sechsundzwanzigsten August 1789 beschloss die Nationalversammlung die Erklärung der Menschen- und Bürgerrechte. Darin heißt es: Die Menschen sind frei und gleich an Rechten geboren.')
+        ],
+        points: [
+          L3('17. Juni 1789: Nationalversammlung', '17 June 1789: National Assembly', '17 juin 1789 : Assemblée nationale'),
+          L3('14. Juli 1789: Sturm auf die Bastille', '14 July 1789: storming of the Bastille', '14 juillet 1789 : prise de la Bastille'),
+          L3('26. August 1789: Menschen- und Bürgerrechte', '26 August 1789: Rights of Man', '26 août 1789 : Droits de l’homme')
+        ],
+        quiz: [
+          Q(L3('Wann wurde die Bastille gestürmt?', 'When was the Bastille stormed?', 'Quand la Bastille a-t-elle été prise ?'),
+            [L3('Am 14. Juli 1789', 'On 14 July 1789', 'Le 14 juillet 1789'), L3('Am 1. Mai 1789', 'On 1 May 1789', 'Le 1er mai 1789'), L3('Am 14. Juli 1799', 'On 14 July 1799', 'Le 14 juillet 1799'), L3('Am 4. Juli 1776', 'On 4 July 1776', 'Le 4 juillet 1776')],
+            L3('Der 4. Juli 1776 ist die Unabhängigkeitserklärung der USA.', '4 July 1776 is the US Declaration of Independence.', 'Le 4 juillet 1776 est la Déclaration d’indépendance des États-Unis.')),
+          Q(L3('Was beschloss die Nationalversammlung im August 1789?', 'What did the National Assembly adopt in August 1789?', 'Qu’a adopté l’Assemblée nationale en août 1789 ?'),
+            [L3('Die Erklärung der Menschen- und Bürgerrechte', 'The Declaration of the Rights of Man and of the Citizen', 'La Déclaration des droits de l’homme et du citoyen'),
+              L3('Die Hinrichtung des Königs', 'The execution of the king', 'L’exécution du roi'),
+              L3('Die Kaiserkrönung Napoleons', 'Napoleon’s coronation as emperor', 'Le sacre de Napoléon'),
+              L3('Die Abschaffung der Republik', 'The abolition of the republic', 'L’abolition de la République')],
+            L3('Die Hinrichtung des Königs folgte erst 1793.', 'The king was not executed until 1793.', 'Le roi ne fut exécuté qu’en 1793.')),
+          Q(L3('Wer erklärte sich 1789 zur Nationalversammlung?', 'Who declared themselves the National Assembly in 1789?', 'Qui s’est proclamé Assemblée nationale en 1789 ?'),
+            [L3('Die Vertreter des Dritten Standes', 'The representatives of the Third Estate', 'Les députés du tiers état'), L3('Der Adel', 'The nobility', 'La noblesse'),
+              L3('Der König', 'The king', 'Le roi'), L3('Die Armee', 'The army', 'L’armée')],
+            L3('Sie wollten für das ganze Volk sprechen.', 'They wanted to speak for the whole nation.', 'Ils voulaient parler au nom de toute la nation.'))
+        ]
+      },
+      {
+        title: L3('Republik, Terror und Napoleon', 'Republic, Terror and Napoleon', 'République, Terreur et Napoléon'),
+        text: [
+          L3('Im September 1792 wurde Frankreich Republik. Im Januar 1793 wurde Ludwig XVI. hingerichtet.',
+            'In September 1792 France became a republic. In January 1793 Louis XVI was executed.',
+            'En septembre 1792, la France devint une république. En janvier 1793, Louis XVI fut exécuté.',
+            'Im September 1792 wurde Frankreich Republik. Im Januar 1793 wurde Ludwig der Sechzehnte hingerichtet.'),
+          L3('Von 1793 bis 1794 herrschten die Jakobiner um Robespierre mit Terror. Tausende Menschen wurden mit der Guillotine hingerichtet.',
+            'From 1793 to 1794 the Jacobins around Robespierre ruled by terror. Thousands of people were executed with the guillotine.',
+            'De 1793 à 1794, les Jacobins autour de Robespierre gouvernèrent par la Terreur. Des milliers de personnes furent guillotinées.'),
+          L3('1799 übernahm Napoleon Bonaparte die Macht, 1804 krönte er sich zum Kaiser. Die Ideen der Revolution – Freiheit, Gleichheit, Brüderlichkeit – wirken bis heute.',
+            'In 1799 Napoleon Bonaparte seized power, and in 1804 he crowned himself emperor. The ideas of the Revolution – liberty, equality, fraternity – still have an effect today.',
+            'En 1799, Napoléon Bonaparte prit le pouvoir et en 1804, il se couronna empereur. Les idées de la Révolution – liberté, égalité, fraternité – sont toujours présentes.')
+        ],
+        points: [
+          L3('1792 Republik, 1793 Hinrichtung des Königs', '1792 republic, 1793 execution of the king', '1792 République, 1793 exécution du roi'),
+          L3('1793–1794 Schreckensherrschaft (Robespierre)', '1793–1794 Reign of Terror (Robespierre)', '1793–1794 la Terreur (Robespierre)'),
+          L3('1799 Napoleon an der Macht, 1804 Kaiser', '1799 Napoleon in power, 1804 emperor', '1799 Napoléon au pouvoir, 1804 empereur')
+        ],
+        quiz: [
+          Q(L3('Wann wurde Ludwig XVI. hingerichtet?', 'When was Louis XVI executed?', 'Quand Louis XVI a-t-il été exécuté ?'),
+            [L3('1793', '1793', '1793'), L3('1789', '1789', '1789'), L3('1804', '1804', '1804'), L3('1815', '1815', '1815')],
+            L3('Im Januar 1793, nach der Ausrufung der Republik.', 'In January 1793, after the republic was proclaimed.', 'En janvier 1793, après la proclamation de la République.')),
+          Q(L3('Wer führte die Schreckensherrschaft an?', 'Who led the Reign of Terror?', 'Qui dirigeait la Terreur ?'),
+            [L3('Robespierre', 'Robespierre', 'Robespierre'), L3('Napoleon', 'Napoleon', 'Napoléon'), L3('Ludwig XVI.', 'Louis XVI', 'Louis XVI'), L3('Marie Antoinette', 'Marie Antoinette', 'Marie-Antoinette')],
+            L3('Robespierre wurde 1794 selbst hingerichtet.', 'Robespierre himself was executed in 1794.', 'Robespierre fut lui-même guillotiné en 1794.')),
+          Q(L3('Was wurde Napoleon im Jahr 1804?', 'What did Napoleon become in 1804?', 'Que devint Napoléon en 1804 ?'),
+            [L3('Kaiser der Franzosen', 'Emperor of the French', 'Empereur des Français'), L3('König von Spanien', 'King of Spain', 'Roi d’Espagne'), L3('Papst', 'Pope', 'Pape'), L3('Präsident der USA', 'President of the USA', 'Président des États-Unis')],
+            L3('Er setzte sich die Krone selbst auf.', 'He placed the crown on his own head.', 'Il posa lui-même la couronne sur sa tête.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Wie lautet das Motto der Revolution?', 'What is the motto of the Revolution?', 'Quelle est la devise de la Révolution ?'),
+        [L3('Freiheit, Gleichheit, Brüderlichkeit', 'Liberty, equality, fraternity', 'Liberté, égalité, fraternité'), L3('Einigkeit und Recht und Freiheit', 'Unity and justice and freedom', 'Unité, justice et liberté'),
+          L3('Gott, König, Vaterland', 'God, king, fatherland', 'Dieu, roi, patrie'), L3('Ordnung und Fortschritt', 'Order and progress', 'Ordre et progrès')],
+        L3('„Liberté, égalité, fraternité“ ist heute das Motto Frankreichs.', '“Liberté, égalité, fraternité” is France’s motto today.', '« Liberté, égalité, fraternité » est aujourd’hui la devise de la France.')),
+      Q(L3('Woran erinnert der französische Nationalfeiertag am 14. Juli?', 'What does France’s national holiday on 14 July recall?', 'Que rappelle la fête nationale du 14 juillet ?'),
+        [L3('An den Sturm auf die Bastille 1789', 'The storming of the Bastille in 1789', 'La prise de la Bastille en 1789'), L3('An Napoleons Geburtstag', 'Napoleon’s birthday', 'L’anniversaire de Napoléon'),
+          L3('An das Ende des Ersten Weltkriegs', 'The end of the First World War', 'La fin de la Première Guerre mondiale'), L3('An die Krönung Ludwigs XVI.', 'The coronation of Louis XVI', 'Le sacre de Louis XVI')],
+        L3('Der Sturm auf die Bastille gilt als Beginn der Revolution.', 'The storming of the Bastille is seen as the start of the Revolution.', 'La prise de la Bastille est considérée comme le début de la Révolution.')),
+      Q(L3('Was war die Bastille?', 'What was the Bastille?', 'Qu’était la Bastille ?'),
+        [L3('Ein Gefängnis in Paris', 'A prison in Paris', 'Une prison à Paris'), L3('Das Schloss in Versailles', 'The palace of Versailles', 'Le château de Versailles'),
+          L3('Eine Kirche', 'A church', 'Une église'), L3('Das Parlament', 'The parliament', 'Le parlement')],
+        L3('Sie war Festung und Staatsgefängnis.', 'It was a fortress and state prison.', 'C’était une forteresse et une prison d’État.')),
+      Q(L3('Welche Staatsform hatte Frankreich vor 1789?', 'What form of government did France have before 1789?', 'Quel régime avait la France avant 1789 ?'),
+        [L3('Absolute Monarchie', 'Absolute monarchy', 'La monarchie absolue'), L3('Republik', 'Republic', 'La république'), L3('Demokratie', 'Democracy', 'La démocratie'), L3('Kaiserreich', 'Empire', 'L’empire')],
+        L3('Der König herrschte allein – ohne gewähltes Parlament.', 'The king ruled alone – without an elected parliament.', 'Le roi gouvernait seul – sans parlement élu.'))
+    ]
+  },
+  {
+    id: 'tektonik', nr: 9, icon: 'globe',
+    fach: L3('Erdkunde', 'Geography', 'Géographie'),
+    title: L3('Plattentektonik', 'Plate tectonics', 'La tectonique des plaques'),
+    desc: L3('Aufbau der Erde, wandernde Platten, Erdbeben und Gebirge.',
+      'The structure of the Earth, moving plates, earthquakes and mountains.',
+      'La structure de la Terre, les plaques qui bougent, les séismes et les montagnes.'),
+    lessons: [
+      {
+        title: L3('Der Aufbau der Erde', 'The structure of the Earth', 'La structure de la Terre'),
+        text: [
+          L3('Die Erde ist aus Schalen aufgebaut: außen die Erdkruste, darunter der Erdmantel und in der Mitte der Erdkern.',
+            'The Earth is built in layers: the crust on the outside, the mantle below it and the core in the middle.',
+            'La Terre est formée de couches : la croûte à l’extérieur, le manteau en dessous et le noyau au centre.'),
+          L3('Die Erdkruste ist sehr dünn: unter den Ozeanen etwa 5 bis 10 km, unter den Kontinenten meist 30 bis 50 km.',
+            'The crust is very thin: about 5 to 10 km under the oceans and usually 30 to 50 km under the continents.',
+            'La croûte est très mince : environ 5 à 10 km sous les océans et en général 30 à 50 km sous les continents.',
+            'Die Erdkruste ist sehr dünn: unter den Ozeanen etwa 5 bis 10 Kilometer, unter den Kontinenten meist 30 bis 50 Kilometer.'),
+          L3('Der Erdkern besteht vor allem aus Eisen und Nickel. Im Inneren ist er etwa 5000 bis 6000 °C heiß.',
+            'The core is made mainly of iron and nickel. At its centre it is about 5,000 to 6,000 °C hot.',
+            'Le noyau est surtout composé de fer et de nickel. En son centre, il atteint environ 5 000 à 6 000 °C.',
+            'Der Erdkern besteht vor allem aus Eisen und Nickel. Im Inneren ist er etwa 5000 bis 6000 Grad Celsius heiß.')
+        ],
+        points: [
+          L3('Erdkruste – Erdmantel – Erdkern', 'Crust – mantle – core', 'Croûte – manteau – noyau'),
+          L3('Kruste: 5–10 km (Ozean), 30–50 km (Kontinent)', 'Crust: 5–10 km (ocean), 30–50 km (continent)', 'Croûte : 5–10 km (océan), 30–50 km (continent)'),
+          L3('Kern: Eisen und Nickel, sehr heiß', 'Core: iron and nickel, very hot', 'Noyau : fer et nickel, très chaud')
+        ],
+        quiz: [
+          Q(L3('Wie heißt die äußerste Schicht des Erdkörpers?', 'What is the outermost layer of the solid Earth called?', 'Comment s’appelle la couche la plus externe de la Terre solide ?'),
+            [L3('Erdkruste', 'Crust', 'La croûte'), L3('Erdmantel', 'Mantle', 'Le manteau'), L3('Erdkern', 'Core', 'Le noyau'), L3('Grundwasser', 'Groundwater', 'La nappe phréatique')],
+            L3('Kruste außen, Mantel darunter, Kern in der Mitte.', 'Crust outside, mantle below, core in the middle.', 'Croûte dehors, manteau dessous, noyau au centre.')),
+          Q(L3('Woraus besteht der Erdkern vor allem?', 'What is the core mainly made of?', 'De quoi est surtout composé le noyau ?'),
+            [L3('Aus Eisen und Nickel', 'Iron and nickel', 'De fer et de nickel'), L3('Aus Granit', 'Granite', 'De granite'), L3('Aus Wasser', 'Water', 'D’eau'), L3('Aus Sand', 'Sand', 'De sable')],
+            L3('Diese schweren Metalle sind in die Mitte gesunken.', 'These heavy metals sank to the centre.', 'Ces métaux lourds se sont accumulés au centre.')),
+          Q(L3('Wo ist die Erdkruste dünner?', 'Where is the crust thinner?', 'Où la croûte est-elle plus mince ?'),
+            [L3('Unter den Ozeanen', 'Under the oceans', 'Sous les océans'), L3('Unter den Kontinenten', 'Under the continents', 'Sous les continents'), L3('Unter hohen Gebirgen', 'Under high mountains', 'Sous les hautes montagnes'), L3('Sie ist überall gleich dick', 'It is the same everywhere', 'Elle a partout la même épaisseur')],
+            L3('Ozeankruste: etwa 5–10 km.', 'Oceanic crust: about 5–10 km.', 'Croûte océanique : environ 5–10 km.'))
+        ]
+      },
+      {
+        title: L3('Die Platten bewegen sich', 'The plates move', 'Les plaques bougent'),
+        text: [
+          L3('Die Erdkruste und der oberste Teil des Erdmantels bilden zusammen die Lithosphäre. Sie ist in große Platten zerbrochen.',
+            'The crust and the uppermost part of the mantle together form the lithosphere. It is broken into large plates.',
+            'La croûte et la partie supérieure du manteau forment ensemble la lithosphère. Elle est découpée en grandes plaques.'),
+          L3('Die Platten bewegen sich jedes Jahr um wenige Zentimeter – ungefähr so schnell, wie Fingernägel wachsen.',
+            'The plates move a few centimetres every year – roughly as fast as fingernails grow.',
+            'Les plaques se déplacent de quelques centimètres par an – à peu près à la vitesse de pousse des ongles.'),
+          L3('Angetrieben werden sie vor allem durch Strömungen im heißen Erdmantel und durch das Gewicht absinkender Plattenränder. Alfred Wegener stellte 1912 die Idee der Kontinentalverschiebung vor.',
+            'They are driven mainly by currents in the hot mantle and by the weight of sinking plate edges. Alfred Wegener presented the idea of continental drift in 1912.',
+            'Elles sont mises en mouvement surtout par des courants dans le manteau chaud et par le poids des bords de plaques qui s’enfoncent. Alfred Wegener a présenté l’idée de la dérive des continents en 1912.')
+        ],
+        points: [
+          L3('Lithosphäre = Kruste + oberster Mantel, in Platten zerbrochen', 'Lithosphere = crust + upper mantle, broken into plates', 'Lithosphère = croûte + haut du manteau, découpée en plaques'),
+          L3('Bewegung: wenige Zentimeter pro Jahr', 'Movement: a few centimetres per year', 'Mouvement : quelques centimètres par an'),
+          L3('Alfred Wegener 1912: Kontinentalverschiebung', 'Alfred Wegener 1912: continental drift', 'Alfred Wegener 1912 : dérive des continents')
+        ],
+        quiz: [
+          Q(L3('Wie schnell bewegen sich die Platten?', 'How fast do the plates move?', 'À quelle vitesse les plaques se déplacent-elles ?'),
+            [L3('Wenige Zentimeter pro Jahr', 'A few centimetres per year', 'Quelques centimètres par an'), L3('Mehrere Meter pro Tag', 'Several metres per day', 'Plusieurs mètres par jour'),
+              L3('Gar nicht', 'Not at all', 'Pas du tout'), L3('Einen Kilometer pro Jahr', 'One kilometre per year', 'Un kilomètre par an')],
+            L3('Etwa so schnell, wie Fingernägel wachsen.', 'About as fast as fingernails grow.', 'À peu près à la vitesse de pousse des ongles.')),
+          Q(L3('Wer stellte 1912 die Idee der Kontinentalverschiebung vor?', 'Who presented the idea of continental drift in 1912?', 'Qui a présenté l’idée de la dérive des continents en 1912 ?'),
+            [L3('Alfred Wegener', 'Alfred Wegener', 'Alfred Wegener'), L3('Albert Einstein', 'Albert Einstein', 'Albert Einstein'), L3('Charles Darwin', 'Charles Darwin', 'Charles Darwin'), L3('Isaac Newton', 'Isaac Newton', 'Isaac Newton')],
+            L3('Wegener war ein deutscher Geowissenschaftler.', 'Wegener was a German geoscientist.', 'Wegener était un géoscientifique allemand.')),
+          Q(L3('Was bildet die Lithosphäre?', 'What makes up the lithosphere?', 'Qu’est-ce qui forme la lithosphère ?'),
+            [L3('Erdkruste und oberster Erdmantel', 'The crust and the uppermost mantle', 'La croûte et le haut du manteau'), L3('Nur der Erdkern', 'Only the core', 'Seulement le noyau'),
+              L3('Die Luft', 'The air', 'L’air'), L3('Das Meerwasser', 'Sea water', 'L’eau de mer')],
+            L3('Diese feste Schicht ist in Platten zerbrochen.', 'This rigid layer is broken into plates.', 'Cette couche rigide est découpée en plaques.'))
+        ]
+      },
+      {
+        title: L3('An den Plattengrenzen', 'At the plate boundaries', 'Aux limites des plaques'),
+        text: [
+          L3('Wo Platten auseinanderdriften, steigt Magma auf und es entsteht neue Kruste – zum Beispiel am Mittelatlantischen Rücken.',
+            'Where plates move apart, magma rises and new crust forms – for example at the Mid-Atlantic Ridge.',
+            'Là où les plaques s’écartent, du magma remonte et une nouvelle croûte se forme – par exemple à la dorsale médio-atlantique.'),
+          L3('Wo Platten aufeinanderstoßen, taucht oft eine Platte unter die andere ab, oder es falten sich Gebirge auf. So ist der Himalaya entstanden.',
+            'Where plates collide, one plate often sinks beneath the other, or mountains are folded up. That is how the Himalayas formed.',
+            'Là où les plaques se rencontrent, l’une plonge souvent sous l’autre, ou des montagnes se plissent. C’est ainsi que l’Himalaya s’est formé.'),
+          L3('Wo Platten aneinander vorbeigleiten, verhaken sie sich und lösen sich ruckartig. Dann gibt es Erdbeben, etwa an der San-Andreas-Verwerfung in Kalifornien.',
+            'Where plates slide past each other, they get stuck and then jerk free. This causes earthquakes, for example along the San Andreas Fault in California.',
+            'Là où les plaques coulissent l’une contre l’autre, elles se bloquent puis se libèrent brusquement. Cela provoque des séismes, par exemple le long de la faille de San Andreas en Californie.')
+        ],
+        points: [
+          L3('Auseinander: neue Kruste (Mittelatlantischer Rücken)', 'Apart: new crust (Mid-Atlantic Ridge)', 'Écartement : nouvelle croûte (dorsale médio-atlantique)'),
+          L3('Zusammen: Abtauchen oder Gebirge (Himalaya)', 'Together: subduction or mountains (Himalayas)', 'Rapprochement : subduction ou montagnes (Himalaya)'),
+          L3('Aneinander vorbei: Erdbeben (San Andreas)', 'Sliding past: earthquakes (San Andreas)', 'Coulissement : séismes (San Andreas)')
+        ],
+        quiz: [
+          Q(L3('Wie ist der Himalaya entstanden?', 'How did the Himalayas form?', 'Comment l’Himalaya s’est-il formé ?'),
+            [L3('Zwei Platten stießen zusammen', 'Two plates collided', 'Deux plaques sont entrées en collision'), L3('Durch einen Meteoriten', 'Through a meteorite', 'À cause d’une météorite'),
+              L3('Durch Regen', 'Through rain', 'À cause de la pluie'), L3('Durch einen einzigen Vulkan', 'Through a single volcano', 'À cause d’un seul volcan')],
+            L3('Die Indische Platte drückt gegen die Eurasische Platte.', 'The Indian Plate pushes against the Eurasian Plate.', 'La plaque indienne pousse contre la plaque eurasienne.')),
+          Q(L3('Was passiert, wo Platten auseinanderdriften?', 'What happens where plates move apart?', 'Que se passe-t-il là où les plaques s’écartent ?'),
+            [L3('Magma steigt auf und neue Kruste entsteht', 'Magma rises and new crust forms', 'Du magma remonte et une nouvelle croûte se forme'), L3('Ein Gebirge faltet sich auf', 'Mountains fold up', 'Des montagnes se plissent'),
+              L3('Gar nichts', 'Nothing at all', 'Rien du tout'), L3('Das Meer friert zu', 'The sea freezes over', 'La mer gèle')],
+            L3('So wächst zum Beispiel der Atlantik.', 'This is how the Atlantic grows, for example.', 'C’est ainsi que l’Atlantique s’élargit, par exemple.')),
+          Q(L3('Welche Art von Plattengrenze ist die San-Andreas-Verwerfung?', 'What kind of plate boundary is the San Andreas Fault?', 'Quel type de limite est la faille de San Andreas ?'),
+            [L3('Platten gleiten aneinander vorbei', 'Plates slide past each other', 'Les plaques coulissent l’une contre l’autre'), L3('Platten driften auseinander', 'Plates move apart', 'Les plaques s’écartent'),
+              L3('Platten stoßen frontal zusammen', 'Plates collide head-on', 'Les plaques se heurtent de face'), L3('Gar keine Plattengrenze', 'Not a plate boundary at all', 'Ce n’est pas une limite de plaques')],
+            L3('Pazifische und Nordamerikanische Platte gleiten dort aneinander vorbei.', 'The Pacific and North American plates slide past each other there.', 'Les plaques pacifique et nord-américaine y coulissent.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Wo gibt es besonders viele Vulkane und Erdbeben?', 'Where are there especially many volcanoes and earthquakes?', 'Où y a-t-il particulièrement beaucoup de volcans et de séismes ?'),
+        [L3('An den Plattengrenzen', 'At plate boundaries', 'Aux limites des plaques'), L3('Genau in der Mitte der Platten', 'Right in the middle of the plates', 'Au milieu des plaques'),
+          L3('Nur am Nordpol', 'Only at the North Pole', 'Seulement au pôle Nord'), L3('Nur in Wüsten', 'Only in deserts', 'Seulement dans les déserts')],
+        L3('Zum Beispiel rund um den Pazifik („Pazifischer Feuerring“).', 'For example around the Pacific (the “Ring of Fire”).', 'Par exemple autour du Pacifique (la « ceinture de feu »).')),
+      Q(L3('Welche Schicht liegt zwischen Erdkruste und Erdkern?', 'Which layer lies between the crust and the core?', 'Quelle couche se trouve entre la croûte et le noyau ?'),
+        [L3('Der Erdmantel', 'The mantle', 'Le manteau'), L3('Der Ozean', 'The ocean', 'L’océan'), L3('Das Grundwasser', 'Groundwater', 'La nappe phréatique'), L3('Die Atmosphäre', 'The atmosphere', 'L’atmosphère')],
+        L3('Der Mantel ist die dickste Schicht der Erde.', 'The mantle is the thickest layer of the Earth.', 'Le manteau est la couche la plus épaisse de la Terre.')),
+      Q(L3('Woraus entsteht neue Ozeankruste?', 'What does new oceanic crust form from?', 'À partir de quoi se forme la nouvelle croûte océanique ?'),
+        [L3('Aus aufsteigendem Magma', 'Rising magma', 'Du magma qui remonte'), L3('Aus Sand von Flüssen', 'Sand from rivers', 'Du sable des rivières'), L3('Aus Korallen', 'Corals', 'Des coraux'), L3('Aus Eis', 'Ice', 'De la glace')],
+        L3('Das Magma erstarrt am Meeresboden zu Gestein.', 'The magma cools into rock on the sea floor.', 'Le magma se solidifie en roche au fond de l’océan.')),
+      Q(L3('Warum passen die Küsten von Südamerika und Afrika so gut zusammen?', 'Why do the coasts of South America and Africa fit together so well?', 'Pourquoi les côtes de l’Amérique du Sud et de l’Afrique s’emboîtent-elles si bien ?'),
+        [L3('Die Kontinente hingen früher zusammen', 'The continents used to be joined', 'Les continents étaient autrefois réunis'), L3('Reiner Zufall', 'Pure coincidence', 'Un pur hasard'),
+          L3('Das Meer hat sie so geschliffen', 'The sea ground them into shape', 'La mer les a façonnées ainsi'), L3('Die Karten wurden so gezeichnet', 'The maps were drawn that way', 'Les cartes ont été dessinées ainsi')],
+        L3('Das war einer von Wegeners wichtigsten Hinweisen.', 'This was one of Wegener’s most important clues.', 'C’était l’un des indices les plus importants de Wegener.'))
+    ]
+  },
+  {
+    id: 'tenses', nr: 10, icon: 'speech',
+    fach: L3('Englisch', 'English', 'Anglais'),
+    title: L3('Simple Past und Present Perfect', 'Simple past and present perfect', 'Le prétérit et le present perfect'),
+    desc: L3('Zwei Zeitformen der Vergangenheit – wann man welche benutzt.',
+      'Two past tenses – when to use which.',
+      'Deux temps du passé – quand utiliser lequel.'),
+    lessons: [
+      {
+        title: L3('Das Simple Past', 'The simple past', 'Le prétérit (simple past)'),
+        text: [
+          L3('Das Simple Past benutzt man für Handlungen, die zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen sind. Typische Signalwörter sind yesterday, last week, ago und in 2020.',
+            'You use the simple past for actions that were completed at a specific time in the past. Typical signal words are yesterday, last week, ago and in 2020.',
+            'On utilise le prétérit pour des actions terminées à un moment précis du passé. Les mots typiques sont yesterday, last week, ago et in 2020.',
+            'Das Simple Past benutzt man für Handlungen, die zu einem bestimmten Zeitpunkt in der Vergangenheit abgeschlossen sind. Typische Signalwörter sind [en:yesterday, last week, ago,] und [en:in 2020.]'),
+          L3('Regelmäßige Verben bekommen die Endung -ed: play wird zu played, visit zu visited. Unregelmäßige Verben muss man lernen: go wird zu went, see zu saw.',
+            'Regular verbs add -ed: play becomes played, visit becomes visited. Irregular verbs have to be learned: go becomes went, see becomes saw.',
+            'Les verbes réguliers prennent -ed : play devient played, visit devient visited. Les verbes irréguliers s’apprennent par cœur : go devient went, see devient saw.',
+            'Regelmäßige Verben bekommen die Endung e d: [en:play] wird zu [en:played,] [en:visit] zu [en:visited.] Unregelmäßige Verben muss man lernen: [en:go] wird zu [en:went,] [en:see] zu [en:saw.]'),
+          L3('Verneinung und Fragen bildet man mit did, das Hauptverb steht dann in der Grundform: I didn’t go. Did you see it?',
+            'Negatives and questions use did, and the main verb is then in the base form: I didn’t go. Did you see it?',
+            'La négation et les questions se forment avec did, et le verbe principal reste à la base verbale : I didn’t go. Did you see it?',
+            'Verneinung und Fragen bildet man mit [en:did,] das Hauptverb steht dann in der Grundform: [en:I didn’t go. Did you see it?]')
+        ],
+        points: [
+          L3('Abgeschlossen, bestimmter Zeitpunkt (yesterday, ago …)', 'Completed, specific time (yesterday, ago …)', 'Terminé, moment précis (yesterday, ago …)'),
+          L3('Regelmäßig: -ed, unregelmäßig: lernen (went, saw)', 'Regular: -ed, irregular: learn them (went, saw)', 'Réguliers : -ed, irréguliers : à apprendre (went, saw)'),
+          L3('didn’t + Grundform, Did …?', 'didn’t + base form, Did …?', 'didn’t + base verbale, Did …?')
+        ],
+        quiz: [
+          Q(L3('Ergänze: „I ___ to London last year.“', 'Complete: “I ___ to London last year.”', 'Complète : « I ___ to London last year. »'),
+            [L3('went', 'went', 'went'), L3('have gone', 'have gone', 'have gone'), L3('go', 'go', 'go'), L3('goes', 'goes', 'goes')],
+            L3('„last year“ ist ein bestimmter Zeitpunkt → Simple Past.', '“last year” is a specific time → simple past.', '« last year » est un moment précis → prétérit.')),
+          Q(L3('Welches Wort ist ein Signalwort für das Simple Past?', 'Which word signals the simple past?', 'Quel mot signale le prétérit ?'),
+            [L3('yesterday', 'yesterday', 'yesterday'), L3('already', 'already', 'already'), L3('ever', 'ever', 'ever'), L3('since', 'since', 'since')],
+            L3('already, ever und since gehören zum Present Perfect.', 'already, ever and since go with the present perfect.', 'already, ever et since vont avec le present perfect.')),
+          Q(L3('Welche Verneinung ist richtig?', 'Which negative is correct?', 'Quelle négation est correcte ?'),
+            [L3('She didn’t watch TV.', 'She didn’t watch TV.', 'She didn’t watch TV.'), L3('She didn’t watched TV.', 'She didn’t watched TV.', 'She didn’t watched TV.'),
+              L3('She not watched TV.', 'She not watched TV.', 'She not watched TV.'), L3('She don’t watched TV.', 'She don’t watched TV.', 'She don’t watched TV.')],
+            L3('Nach didn’t steht die Grundform: watch.', 'After didn’t comes the base form: watch.', 'Après didn’t, on met la base verbale : watch.'))
+        ]
+      },
+      {
+        title: L3('Das Present Perfect', 'The present perfect', 'Le present perfect'),
+        text: [
+          L3('Das Present Perfect verbindet Vergangenheit und Gegenwart: Etwas ist passiert, und das Ergebnis ist jetzt wichtig. Wann genau es passiert ist, spielt keine Rolle.',
+            'The present perfect links the past and the present: something has happened and the result matters now. Exactly when it happened is not important.',
+            'Le present perfect relie le passé et le présent : quelque chose s’est passé et le résultat compte maintenant. Le moment exact n’a pas d’importance.'),
+          L3('Man bildet es mit have oder has und der 3. Form des Verbs: I have finished. She has seen the film.',
+            'It is formed with have or has plus the past participle: I have finished. She has seen the film.',
+            'Il se forme avec have ou has et le participe passé : I have finished. She has seen the film.',
+            'Man bildet es mit [en:have] oder [en:has] und der dritten Form des Verbs: [en:I have finished. She has seen the film.]'),
+          L3('Typische Signalwörter sind already, just, ever, never, yet, since und for.',
+            'Typical signal words are already, just, ever, never, yet, since and for.',
+            'Les mots typiques sont already, just, ever, never, yet, since et for.',
+            'Typische Signalwörter sind [en:already, just, ever, never, yet, since] und [en:for.]')
+        ],
+        points: [
+          L3('Vergangenheit mit Bezug zur Gegenwart', 'Past with a link to the present', 'Passé lié au présent'),
+          L3('have/has + 3. Form', 'have/has + past participle', 'have/has + participe passé'),
+          L3('already, just, ever, never, yet, since, for', 'already, just, ever, never, yet, since, for', 'already, just, ever, never, yet, since, for')
+        ],
+        quiz: [
+          Q(L3('Ergänze: „She ___ her homework already.“', 'Complete: “She ___ her homework already.”', 'Complète : « She ___ her homework already. »'),
+            [L3('has finished', 'has finished', 'has finished'), L3('finished', 'finished', 'finished'), L3('have finished', 'have finished', 'have finished'), L3('finish', 'finish', 'finish')],
+            L3('already → Present Perfect, bei she: has.', 'already → present perfect, with she: has.', 'already → present perfect, avec she : has.')),
+          Q(L3('Wie bildet man das Present Perfect?', 'How is the present perfect formed?', 'Comment se forme le present perfect ?'),
+            [L3('have/has + 3. Form', 'have/has + past participle', 'have/has + participe passé'), L3('did + Grundform', 'did + base form', 'did + base verbale'),
+              L3('was/were + -ing', 'was/were + -ing', 'was/were + -ing'), L3('will + Grundform', 'will + base form', 'will + base verbale')],
+            L3('Zum Beispiel: I have seen.', 'For example: I have seen.', 'Par exemple : I have seen.')),
+          Q(L3('Welches Wort ist ein Signalwort für das Present Perfect?', 'Which word signals the present perfect?', 'Quel mot signale le present perfect ?'),
+            [L3('never', 'never', 'never'), L3('yesterday', 'yesterday', 'yesterday'), L3('last week', 'last week', 'last week'), L3('ago', 'ago', 'ago')],
+            L3('yesterday, last week und ago nennen einen Zeitpunkt → Simple Past.', 'yesterday, last week and ago name a time → simple past.', 'yesterday, last week et ago indiquent un moment → prétérit.'))
+        ]
+      },
+      {
+        title: L3('Welche Zeitform passt?', 'Which tense fits?', 'Quel temps choisir ?'),
+        text: [
+          L3('Wird ein bestimmter Zeitpunkt in der Vergangenheit genannt, nimmt man das Simple Past: I saw him yesterday.',
+            'If a specific time in the past is mentioned, use the simple past: I saw him yesterday.',
+            'Si un moment précis du passé est indiqué, on utilise le prétérit : I saw him yesterday.',
+            'Wird ein bestimmter Zeitpunkt in der Vergangenheit genannt, nimmt man das Simple Past: [en:I saw him yesterday.]'),
+          L3('Wird kein Zeitpunkt genannt und zählt das Ergebnis, nimmt man das Present Perfect: I have seen this film – ich kenne ihn also.',
+            'If no time is mentioned and the result matters, use the present perfect: I have seen this film – so I know it.',
+            'Si aucun moment n’est indiqué et que le résultat compte, on utilise le present perfect : I have seen this film – je le connais donc.',
+            'Wird kein Zeitpunkt genannt und zählt das Ergebnis, nimmt man das Present Perfect: [en:I have seen this film.] Ich kenne ihn also.'),
+          L3('Achtung bei since und for: I have lived here since 2015 oder for ten years. Im Deutschen sagt man dafür meist die Gegenwart: Ich wohne hier seit 2015.',
+            'Watch out with since and for: I have lived here since 2015, or for ten years. German usually uses the present tense here: Ich wohne hier seit 2015.',
+            'Attention avec since et for : I have lived here since 2015, ou for ten years. En français, on utilise ici le présent : J’habite ici depuis 2015.',
+            'Achtung bei [en:since] und [en:for:] [en:I have lived here since 2015,] oder [en:for ten years.] Im Deutschen sagt man dafür meist die Gegenwart: Ich wohne hier seit 2015.')
+        ],
+        points: [
+          L3('Zeitpunkt genannt → Simple Past', 'Specific time → simple past', 'Moment précis → prétérit'),
+          L3('Kein Zeitpunkt, Ergebnis zählt → Present Perfect', 'No time, result matters → present perfect', 'Pas de moment, résultat important → present perfect'),
+          L3('since (Zeitpunkt) / for (Zeitraum) → Present Perfect', 'since (point in time) / for (period) → present perfect', 'since (moment) / for (durée) → present perfect')
+        ],
+        quiz: [
+          Q(L3('Ergänze: „We ___ the museum last Sunday.“', 'Complete: “We ___ the museum last Sunday.”', 'Complète : « We ___ the museum last Sunday. »'),
+            [L3('visited', 'visited', 'visited'), L3('have visited', 'have visited', 'have visited'), L3('has visited', 'has visited', 'has visited'), L3('visit', 'visit', 'visit')],
+            L3('„last Sunday“ ist ein bestimmter Zeitpunkt.', '“last Sunday” is a specific time.', '« last Sunday » est un moment précis.')),
+          Q(L3('Ergänze: „I ___ in Berlin since 2019.“', 'Complete: “I ___ in Berlin since 2019.”', 'Complète : « I ___ in Berlin since 2019. »'),
+            [L3('have lived', 'have lived', 'have lived'), L3('lived', 'lived', 'lived'), L3('live', 'live', 'live'), L3('did live', 'did live', 'did live')],
+            L3('since → Present Perfect (es dauert bis heute an).', 'since → present perfect (it continues until now).', 'since → present perfect (cela dure jusqu’à maintenant).')),
+          Q(L3('Ergänze: „Have you ever ___ sushi?“', 'Complete: “Have you ever ___ sushi?”', 'Complète : « Have you ever ___ sushi? »'),
+            [L3('eaten', 'eaten', 'eaten'), L3('ate', 'ate', 'ate'), L3('eat', 'eat', 'eat'), L3('eating', 'eating', 'eating')],
+            L3('Nach have kommt die 3. Form: eat – ate – eaten.', 'After have comes the past participle: eat – ate – eaten.', 'Après have, on met le participe passé : eat – ate – eaten.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Wie lautet das Simple Past von „buy“?', 'What is the simple past of “buy”?', 'Quel est le prétérit de « buy » ?'),
+        [L3('bought', 'bought', 'bought'), L3('buyed', 'buyed', 'buyed'), L3('brought', 'brought', 'brought'), L3('boughted', 'boughted', 'boughted')],
+        L3('buy – bought – bought. (brought kommt von bring.)', 'buy – bought – bought. (brought comes from bring.)', 'buy – bought – bought. (brought vient de bring.)')),
+      Q(L3('Ergänze: „He ___ just ___ the bus.“', 'Complete: “He ___ just ___ the bus.”', 'Complète : « He ___ just ___ the bus. »'),
+        [L3('has … missed', 'has … missed', 'has … missed'), L3('did … miss', 'did … miss', 'did … miss'), L3('have … missed', 'have … missed', 'have … missed'), L3('was … missing', 'was … missing', 'was … missing')],
+        L3('just → Present Perfect, bei he: has.', 'just → present perfect, with he: has.', 'just → present perfect, avec he : has.')),
+      Q(L3('Ergänze: „Two days ago, I ___ my phone.“', 'Complete: “Two days ago, I ___ my phone.”', 'Complète : « Two days ago, I ___ my phone. »'),
+        [L3('lost', 'lost', 'lost'), L3('have lost', 'have lost', 'have lost'), L3('has lost', 'has lost', 'has lost'), L3('lose', 'lose', 'lose')],
+        L3('ago nennt einen Zeitpunkt → Simple Past.', 'ago names a point in time → simple past.', 'ago indique un moment → prétérit.')),
+      Q(L3('Was ist der Unterschied zwischen since und for?', 'What is the difference between since and for?', 'Quelle est la différence entre since et for ?'),
+        [L3('since: Zeitpunkt, for: Zeitraum', 'since: point in time, for: period of time', 'since : moment, for : durée'), L3('since: Zeitraum, for: Zeitpunkt', 'since: period of time, for: point in time', 'since : durée, for : moment'),
+          L3('Es gibt keinen Unterschied', 'There is no difference', 'Il n’y a pas de différence'), L3('for steht nur in Fragen', 'for is only used in questions', 'for ne s’emploie que dans les questions')],
+        L3('since 2015 (Zeitpunkt), for ten years (Zeitraum).', 'since 2015 (point in time), for ten years (period).', 'since 2015 (moment), for ten years (durée).'))
+    ]
+  },
+  {
+    id: 'komma', nr: 11, icon: 'comma',
+    fach: L3('Deutsch', 'German', 'Allemand'),
+    title: L3('Kommasetzung', 'Commas in German', 'La virgule en allemand'),
+    desc: L3('Die wichtigsten Kommaregeln: Aufzählung, Nebensatz, Relativsatz, Einschub.',
+      'The most important German comma rules: lists, subordinate clauses, relative clauses, insertions.',
+      'Les règles essentielles de la virgule en allemand : énumération, subordonnée, relative, incise.'),
+    lessons: [
+      {
+        title: L3('Komma bei Aufzählungen', 'Commas in lists', 'La virgule dans les énumérations'),
+        text: [
+          L3('Gleichrangige Wörter oder Wortgruppen in einer Aufzählung trennt man durch Kommas: Ich kaufe Äpfel, Birnen, Bananen.',
+            'Words or word groups of equal rank in a list are separated by commas: Ich kaufe Äpfel, Birnen, Bananen.',
+            'Les mots ou groupes de mots de même niveau dans une énumération sont séparés par des virgules : Ich kaufe Äpfel, Birnen, Bananen.'),
+          L3('Werden sie durch und, oder oder sowie verbunden, steht dort kein Komma: Ich kaufe Äpfel, Birnen und Bananen.',
+            'If they are joined by und, oder or sowie (and, or, as well as), there is no comma there: Ich kaufe Äpfel, Birnen und Bananen.',
+            'S’ils sont reliés par und, oder ou sowie (et, ou, ainsi que), on ne met pas de virgule : Ich kaufe Äpfel, Birnen und Bananen.'),
+          L3('Auch gleichrangige Adjektive trennt man: ein langer, spannender Film. Ein Test hilft: Passt „und“ dazwischen, setzt man ein Komma.',
+            'Adjectives of equal rank are also separated: ein langer, spannender Film. A test helps: if “und” fits between them, use a comma.',
+            'On sépare aussi les adjectifs de même niveau : ein langer, spannender Film. Un test aide : si « und » peut s’insérer entre eux, on met une virgule.')
+        ],
+        points: [
+          L3('Aufzählung → Komma', 'List → comma', 'Énumération → virgule'),
+          L3('Vor und, oder, sowie: kein Komma', 'Before und, oder, sowie: no comma', 'Devant und, oder, sowie : pas de virgule'),
+          L3('Und-Probe bei Adjektiven', 'The “und” test for adjectives', 'Le test du « und » pour les adjectifs')
+        ],
+        quiz: [
+          Q(L3('Welcher Satz ist richtig?', 'Which sentence is correct?', 'Quelle phrase est correcte ?'),
+            [L3('Wir brauchen Mehl, Zucker und Eier.', 'Wir brauchen Mehl, Zucker und Eier.', 'Wir brauchen Mehl, Zucker und Eier.'), L3('Wir brauchen Mehl Zucker, und Eier.', 'Wir brauchen Mehl Zucker, und Eier.', 'Wir brauchen Mehl Zucker, und Eier.'),
+              L3('Wir brauchen, Mehl, Zucker und Eier.', 'Wir brauchen, Mehl, Zucker und Eier.', 'Wir brauchen, Mehl, Zucker und Eier.'), L3('Wir brauchen Mehl, Zucker, und, Eier.', 'Wir brauchen Mehl, Zucker, und, Eier.', 'Wir brauchen Mehl, Zucker, und, Eier.')],
+            L3('Komma zwischen den Gliedern, aber nicht vor „und“.', 'Comma between the items, but not before “und”.', 'Virgule entre les éléments, mais pas devant « und ».')),
+          Q(L3('Steht in einer einfachen Aufzählung ein Komma vor „und“?', 'In a simple list, is there a comma before “und”?', 'Dans une énumération simple, met-on une virgule devant « und » ?'),
+            [L3('Nein', 'No', 'Non'), L3('Ja, immer', 'Yes, always', 'Oui, toujours'), L3('Nur bei genau drei Wörtern', 'Only with exactly three words', 'Seulement avec exactement trois mots'), L3('Nur am Satzende', 'Only at the end of the sentence', 'Seulement en fin de phrase')],
+            L3('„und“ ersetzt das Komma.', '“und” replaces the comma.', '« und » remplace la virgule.')),
+          Q(L3('Wo fehlt das Komma? „ein kalter windiger Tag“', 'Where is the comma missing? “ein kalter windiger Tag”', 'Où manque la virgule ? « ein kalter windiger Tag »'),
+            [L3('Zwischen kalter und windiger', 'Between kalter and windiger', 'Entre kalter et windiger'), L3('Nach ein', 'After ein', 'Après ein'), L3('Nach Tag', 'After Tag', 'Après Tag'), L3('Es fehlt keines', 'None is missing', 'Il n’en manque aucune')],
+            L3('„ein kalter und windiger Tag“ passt – also: ein kalter, windiger Tag.', '“ein kalter und windiger Tag” works – so: ein kalter, windiger Tag.', '« ein kalter und windiger Tag » fonctionne – donc : ein kalter, windiger Tag.'))
+        ]
+      },
+      {
+        title: L3('Hauptsatz und Nebensatz', 'Main and subordinate clauses', 'Principale et subordonnée'),
+        text: [
+          L3('Ein Nebensatz wird immer durch ein Komma vom Hauptsatz getrennt. Nebensätze beginnen oft mit weil, dass, wenn, obwohl, als oder ob.',
+            'A subordinate clause is always separated from the main clause by a comma. Subordinate clauses often begin with weil, dass, wenn, obwohl, als or ob.',
+            'Une subordonnée est toujours séparée de la principale par une virgule. Les subordonnées commencent souvent par weil, dass, wenn, obwohl, als ou ob.'),
+          L3('Im Nebensatz steht das gebeugte Verb am Ende: Ich bleibe zu Hause, weil ich krank bin.',
+            'In the subordinate clause the conjugated verb goes at the end: Ich bleibe zu Hause, weil ich krank bin.',
+            'Dans la subordonnée, le verbe conjugué se place à la fin : Ich bleibe zu Hause, weil ich krank bin.'),
+          L3('Steht der Nebensatz vorne, kommt das Komma hinter ihn: Weil ich krank bin, bleibe ich zu Hause.',
+            'If the subordinate clause comes first, the comma goes after it: Weil ich krank bin, bleibe ich zu Hause.',
+            'Si la subordonnée est en tête, la virgule se place après elle : Weil ich krank bin, bleibe ich zu Hause.')
+        ],
+        points: [
+          L3('Zwischen Haupt- und Nebensatz: immer Komma', 'Between main and subordinate clause: always a comma', 'Entre principale et subordonnée : toujours une virgule'),
+          L3('Im Nebensatz: gebeugtes Verb am Ende', 'In the subordinate clause: verb at the end', 'Dans la subordonnée : verbe conjugué à la fin'),
+          L3('Typische Einleitewörter: weil, dass, wenn, obwohl', 'Typical conjunctions: weil, dass, wenn, obwohl', 'Conjonctions typiques : weil, dass, wenn, obwohl')
+        ],
+        quiz: [
+          Q(L3('Welcher Satz ist richtig?', 'Which sentence is correct?', 'Quelle phrase est correcte ?'),
+            [L3('Ich weiß, dass du recht hast.', 'Ich weiß, dass du recht hast.', 'Ich weiß, dass du recht hast.'), L3('Ich weiß dass, du recht hast.', 'Ich weiß dass, du recht hast.', 'Ich weiß dass, du recht hast.'),
+              L3('Ich weiß dass du recht hast.', 'Ich weiß dass du recht hast.', 'Ich weiß dass du recht hast.'), L3('Ich, weiß dass du recht hast.', 'Ich, weiß dass du recht hast.', 'Ich, weiß dass du recht hast.')],
+            L3('Das Komma steht vor dem Einleitewort „dass“.', 'The comma goes before the conjunction “dass”.', 'La virgule se place devant la conjonction « dass ».')),
+          Q(L3('Woran erkennt man einen Nebensatz oft?', 'How can you often recognise a subordinate clause?', 'À quoi reconnaît-on souvent une subordonnée ?'),
+            [L3('Das gebeugte Verb steht am Ende', 'The conjugated verb is at the end', 'Le verbe conjugué est à la fin'), L3('Er hat gar kein Verb', 'It has no verb at all', 'Elle n’a pas de verbe'),
+              L3('Er beginnt immer mit „und“', 'It always starts with “und”', 'Elle commence toujours par « und »'), L3('Er steht immer in Klammern', 'It is always in brackets', 'Elle est toujours entre parenthèses')],
+            L3('Zum Beispiel: …, weil ich krank bin.', 'For example: …, weil ich krank bin.', 'Par exemple : …, weil ich krank bin.')),
+          Q(L3('„Wenn es regnet ___ nehme ich den Bus.“ Was gehört in die Lücke?', '“Wenn es regnet ___ nehme ich den Bus.” What goes in the gap?', '« Wenn es regnet ___ nehme ich den Bus. » Que faut-il mettre ?'),
+            [L3('Ein Komma', 'A comma', 'Une virgule'), L3('Ein Punkt', 'A full stop', 'Un point'), L3('Nichts', 'Nothing', 'Rien'), L3('Ein Doppelpunkt', 'A colon', 'Deux-points')],
+            L3('Der Nebensatz steht vorne, danach kommt das Komma.', 'The subordinate clause comes first, followed by the comma.', 'La subordonnée est en tête, suivie de la virgule.'))
+        ]
+      },
+      {
+        title: L3('Relativsätze und Einschübe', 'Relative clauses and insertions', 'Relatives et incises'),
+        text: [
+          L3('Relativsätze beginnen mit der, die, das, welcher oder welche. Man trennt sie durch Kommas ab: Das Buch, das ich lese, ist spannend.',
+            'Relative clauses begin with der, die, das, welcher or welche. They are set off by commas: Das Buch, das ich lese, ist spannend.',
+            'Les relatives commencent par der, die, das, welcher ou welche. On les isole par des virgules : Das Buch, das ich lese, ist spannend.'),
+          L3('Wird ein Satz in der Mitte unterbrochen, steht vor und nach dem Einschub ein Komma – wie eine Klammer.',
+            'If a sentence is interrupted in the middle, there is a comma before and after the insertion – like brackets.',
+            'Si une phrase est interrompue au milieu, on met une virgule avant et après l’incise – comme des parenthèses.'),
+          L3('Auch Anreden und Ausrufe werden abgetrennt: Anna, kommst du mit? Ach, das wusste ich nicht.',
+            'Forms of address and exclamations are also set off: Anna, kommst du mit? Ach, das wusste ich nicht.',
+            'Les apostrophes et les interjections sont aussi isolées : Anna, kommst du mit? Ach, das wusste ich nicht.')
+        ],
+        points: [
+          L3('Relativsatz: Komma davor und danach, wenn der Satz weitergeht', 'Relative clause: comma before, and after if the sentence goes on', 'Relative : virgule avant, et après si la phrase continue'),
+          L3('Einschub: Komma vorne und hinten', 'Insertion: comma before and after', 'Incise : virgule avant et après'),
+          L3('Anrede und Ausruf: Komma', 'Address and exclamation: comma', 'Apostrophe et interjection : virgule')
+        ],
+        quiz: [
+          Q(L3('Welcher Satz ist richtig?', 'Which sentence is correct?', 'Quelle phrase est correcte ?'),
+            [L3('Der Junge, der dort steht, ist mein Bruder.', 'Der Junge, der dort steht, ist mein Bruder.', 'Der Junge, der dort steht, ist mein Bruder.'), L3('Der Junge der dort steht, ist mein Bruder.', 'Der Junge der dort steht, ist mein Bruder.', 'Der Junge der dort steht, ist mein Bruder.'),
+              L3('Der Junge, der dort steht ist mein Bruder.', 'Der Junge, der dort steht ist mein Bruder.', 'Der Junge, der dort steht ist mein Bruder.'), L3('Der Junge der, dort steht ist mein Bruder.', 'Der Junge der, dort steht ist mein Bruder.', 'Der Junge der, dort steht ist mein Bruder.')],
+            L3('Der Relativsatz steht mitten im Satz – also Komma davor und danach.', 'The relative clause is in the middle – so a comma before and after.', 'La relative est au milieu – donc virgule avant et après.')),
+          Q(L3('„Tim ___ hilfst du mir?“ Was ist richtig?', '“Tim ___ hilfst du mir?” What is correct?', '« Tim ___ hilfst du mir? » Qu’est-ce qui est correct ?'),
+            [L3('Ein Komma nach Tim', 'A comma after Tim', 'Une virgule après Tim'), L3('Gar kein Zeichen', 'No punctuation at all', 'Aucun signe'), L3('Ein Punkt nach Tim', 'A full stop after Tim', 'Un point après Tim'), L3('Ein Komma nach du', 'A comma after du', 'Une virgule après du')],
+            L3('Eine Anrede wird mit Komma abgetrennt.', 'A form of address is set off with a comma.', 'Une apostrophe est isolée par une virgule.')),
+          Q(L3('Wie viele Kommas braucht ein Einschub mitten im Satz?', 'How many commas does an insertion in the middle of a sentence need?', 'Combien de virgules faut-il pour une incise au milieu d’une phrase ?'),
+            [L3('Zwei', 'Two', 'Deux'), L3('Eins', 'One', 'Une'), L3('Keins', 'None', 'Aucune'), L3('Drei', 'Three', 'Trois')],
+            L3('Eins davor, eins danach – wie eine Klammer.', 'One before, one after – like brackets.', 'Une avant, une après – comme des parenthèses.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Welcher Satz ist richtig?', 'Which sentence is correct?', 'Quelle phrase est correcte ?'),
+        [L3('Ich hoffe, dass morgen die Sonne scheint.', 'Ich hoffe, dass morgen die Sonne scheint.', 'Ich hoffe, dass morgen die Sonne scheint.'), L3('Ich hoffe dass, morgen die Sonne scheint.', 'Ich hoffe dass, morgen die Sonne scheint.', 'Ich hoffe dass, morgen die Sonne scheint.'),
+          L3('Ich hoffe dass morgen, die Sonne scheint.', 'Ich hoffe dass morgen, die Sonne scheint.', 'Ich hoffe dass morgen, die Sonne scheint.'), L3('Ich, hoffe dass morgen die Sonne scheint.', 'Ich, hoffe dass morgen die Sonne scheint.', 'Ich, hoffe dass morgen die Sonne scheint.')],
+        L3('Komma vor „dass“.', 'Comma before “dass”.', 'Virgule devant « dass ».')),
+      Q(L3('„Obwohl er müde war ___ spielte er weiter.“ Was gehört in die Lücke?', '“Obwohl er müde war ___ spielte er weiter.” What goes in the gap?', '« Obwohl er müde war ___ spielte er weiter. » Que faut-il mettre ?'),
+        [L3('Ein Komma', 'A comma', 'Une virgule'), L3('Nichts', 'Nothing', 'Rien'), L3('Ein Fragezeichen', 'A question mark', 'Un point d’interrogation'), L3('Ein Bindestrich', 'A hyphen', 'Un trait d’union')],
+        L3('Nebensatz vorne → Komma danach.', 'Subordinate clause first → comma after it.', 'Subordonnée en tête → virgule après.')),
+      Q(L3('Welche Aufzählung ist richtig?', 'Which list is correct?', 'Quelle énumération est correcte ?'),
+        [L3('Rot, Gelb und Grün sind Ampelfarben.', 'Rot, Gelb und Grün sind Ampelfarben.', 'Rot, Gelb und Grün sind Ampelfarben.'), L3('Rot Gelb, und Grün sind Ampelfarben.', 'Rot Gelb, und Grün sind Ampelfarben.', 'Rot Gelb, und Grün sind Ampelfarben.'),
+          L3('Rot, Gelb, und Grün, sind Ampelfarben.', 'Rot, Gelb, und Grün, sind Ampelfarben.', 'Rot, Gelb, und Grün, sind Ampelfarben.'), L3('Rot, Gelb und, Grün sind Ampelfarben.', 'Rot, Gelb und, Grün sind Ampelfarben.', 'Rot, Gelb und, Grün sind Ampelfarben.')],
+        L3('Komma zwischen Rot und Gelb, „und“ vor Grün.', 'Comma between Rot and Gelb, “und” before Grün.', 'Virgule entre Rot et Gelb, « und » devant Grün.')),
+      Q(L3('„Die Stadt ___ in der ich wohne ___ ist klein.“ Wo stehen Kommas?', '“Die Stadt ___ in der ich wohne ___ ist klein.” Where do the commas go?', '« Die Stadt ___ in der ich wohne ___ ist klein. » Où vont les virgules ?'),
+        [L3('In beiden Lücken', 'In both gaps', 'Dans les deux espaces'), L3('Nur in der ersten Lücke', 'Only in the first gap', 'Seulement dans le premier'),
+          L3('Nur in der zweiten Lücke', 'Only in the second gap', 'Seulement dans le second'), L3('In keiner Lücke', 'In neither gap', 'Dans aucun')],
+        L3('„in der ich wohne“ ist ein eingeschobener Relativsatz.', '“in der ich wohne” is an inserted relative clause.', '« in der ich wohne » est une relative insérée.'))
+    ]
+  },
+  {
+    id: 'binaer', nr: 12, icon: 'binary',
+    fach: L3('Informatik', 'Computer science', 'Informatique'),
+    title: L3('Das Binärsystem', 'The binary system', 'Le système binaire'),
+    desc: L3('Bits und Bytes – und wie man zwischen Binär- und Dezimalzahlen umrechnet.',
+      'Bits and bytes – and how to convert between binary and decimal numbers.',
+      'Bits et octets – et comment passer du binaire au décimal.'),
+    lessons: [
+      {
+        title: L3('Zahlen mit zwei Ziffern', 'Numbers with two digits', 'Des nombres avec deux chiffres'),
+        text: [
+          L3('Computer speichern alles mit nur zwei Zuständen, zum Beispiel Strom an oder aus. Man schreibt dafür 1 und 0.',
+            'Computers store everything using just two states, for example current on or off. These are written as 1 and 0.',
+            'Les ordinateurs enregistrent tout avec seulement deux états, par exemple courant ou pas de courant. On les note 1 et 0.'),
+          L3('Eine einzelne 0 oder 1 heißt Bit. 8 Bit ergeben ein Byte.',
+            'A single 0 or 1 is called a bit. 8 bits make one byte.',
+            'Un seul 0 ou 1 s’appelle un bit. 8 bits forment un octet.'),
+          L3('Mit einem Byte kann man 2⁸ = 256 verschiedene Werte darstellen, zum Beispiel die Zahlen von 0 bis 255.',
+            'With one byte you can represent 2⁸ = 256 different values, for example the numbers from 0 to 255.',
+            'Avec un octet, on peut représenter 2⁸ = 256 valeurs différentes, par exemple les nombres de 0 à 255.',
+            'Mit einem Byte kann man 2 hoch 8, also 256 verschiedene Werte darstellen, zum Beispiel die Zahlen von 0 bis 255.')
+        ],
+        points: [
+          L3('Bit = eine 0 oder 1', 'Bit = one 0 or 1', 'Bit = un 0 ou un 1'),
+          L3('8 Bit = 1 Byte', '8 bits = 1 byte', '8 bits = 1 octet'),
+          L3('1 Byte: 256 Werte (0 bis 255)', '1 byte: 256 values (0 to 255)', '1 octet : 256 valeurs (0 à 255)')
+        ],
+        quiz: [
+          Q(L3('Wie viele Bit hat ein Byte?', 'How many bits are in a byte?', 'Combien de bits dans un octet ?'),
+            [L3('8', '8', '8'), L3('2', '2', '2'), L3('10', '10', '10'), L3('16', '16', '16')],
+            L3('1 Byte = 8 Bit.', '1 byte = 8 bits.', '1 octet = 8 bits.')),
+          Q(L3('Wie viele verschiedene Werte passen in ein Byte?', 'How many different values fit in one byte?', 'Combien de valeurs différentes tiennent dans un octet ?'),
+            [L3('256', '256', '256'), L3('255', '255', '255'), L3('8', '8', '8'), L3('1000', '1000', '1000')],
+            L3('2⁸ = 256 Werte – von 0 bis 255.', '2⁸ = 256 values – from 0 to 255.', '2⁸ = 256 valeurs – de 0 à 255.')),
+          Q(L3('Was ist ein Bit?', 'What is a bit?', 'Qu’est-ce qu’un bit ?'),
+            [L3('Eine einzelne 0 oder 1', 'A single 0 or 1', 'Un seul 0 ou 1'), L3('Acht Zeichen', 'Eight characters', 'Huit caractères'), L3('Ein Buchstabe', 'A letter', 'Une lettre'), L3('Tausend Byte', 'A thousand bytes', 'Mille octets')],
+            L3('Bit ist die kleinste Informationseinheit.', 'A bit is the smallest unit of information.', 'Le bit est la plus petite unité d’information.'))
+        ]
+      },
+      {
+        title: L3('Von binär nach dezimal', 'From binary to decimal', 'Du binaire au décimal'),
+        text: [
+          L3('Im Dezimalsystem ist jede Stelle zehnmal so viel wert wie die Stelle rechts davon: 1, 10, 100 … Im Binärsystem ist jede Stelle doppelt so viel wert: 1, 2, 4, 8, 16 …',
+            'In the decimal system each place is worth ten times the place to its right: 1, 10, 100 … In the binary system each place is worth twice as much: 1, 2, 4, 8, 16 …',
+            'Dans le système décimal, chaque position vaut dix fois celle de droite : 1, 10, 100 … Dans le système binaire, chaque position vaut le double : 1, 2, 4, 8, 16 …'),
+          L3('Man liest die Stellen von rechts nach links und addiert die Stellenwerte, an denen eine 1 steht.',
+            'Read the places from right to left and add up the place values that have a 1.',
+            'On lit les positions de droite à gauche et on additionne les valeurs des positions où se trouve un 1.'),
+          L3('Beispiel: 1011 im Binärsystem ist 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.',
+            'Example: 1011 in binary is 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.',
+            'Exemple : 1011 en binaire vaut 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.',
+            'Ein Beispiel: Die Binärzahl eins null eins eins ist eins mal 8 plus null mal 4 plus eins mal 2 plus eins mal 1, zusammen also 11.')
+        ],
+        points: [
+          L3('Stellenwerte: 1, 2, 4, 8, 16, 32, 64, 128', 'Place values: 1, 2, 4, 8, 16, 32, 64, 128', 'Valeurs des positions : 1, 2, 4, 8, 16, 32, 64, 128'),
+          L3('Werte mit einer 1 addieren', 'Add the values that have a 1', 'Additionner les valeurs où il y a un 1'),
+          L3('1011₂ = 11', '1011₂ = 11', '1011₂ = 11')
+        ],
+        quiz: [
+          Q(L3('Welche Dezimalzahl ist 101 (binär)?', 'Which decimal number is binary 101?', 'Quel nombre décimal correspond à 101 en binaire ?'),
+            [L3('5', '5', '5'), L3('3', '3', '3'), L3('6', '6', '6'), L3('101', '101', '101')],
+            L3('4 + 0 + 1 = 5.', '4 + 0 + 1 = 5.', '4 + 0 + 1 = 5.')),
+          Q(L3('Welchen Wert hat die 4. Stelle von rechts im Binärsystem?', 'What is the value of the 4th place from the right in binary?', 'Quelle est la valeur de la 4e position en partant de la droite ?'),
+            [L3('8', '8', '8'), L3('4', '4', '4'), L3('16', '16', '16'), L3('3', '3', '3')],
+            L3('1, 2, 4, 8 – die vierte ist 8.', '1, 2, 4, 8 – the fourth is 8.', '1, 2, 4, 8 – la quatrième vaut 8.')),
+          Q(L3('Welche Dezimalzahl ist 1111 (binär)?', 'Which decimal number is binary 1111?', 'Quel nombre décimal correspond à 1111 en binaire ?'),
+            [L3('15', '15', '15'), L3('4', '4', '4'), L3('16', '16', '16'), L3('1111', '1111', '1111')],
+            L3('8 + 4 + 2 + 1 = 15.', '8 + 4 + 2 + 1 = 15.', '8 + 4 + 2 + 1 = 15.'))
+        ]
+      },
+      {
+        title: L3('Von dezimal nach binär', 'From decimal to binary', 'Du décimal au binaire'),
+        text: [
+          L3('Man teilt die Zahl immer wieder durch 2 und schreibt jeweils den Rest auf. Die Reste von unten nach oben gelesen ergeben die Binärzahl.',
+            'Divide the number by 2 again and again and write down the remainder each time. Read from bottom to top, the remainders give the binary number.',
+            'On divise le nombre par 2 encore et encore en notant chaque reste. Lus de bas en haut, les restes donnent le nombre binaire.'),
+          L3('Beispiel 13: 13 : 2 = 6 Rest 1, 6 : 2 = 3 Rest 0, 3 : 2 = 1 Rest 1, 1 : 2 = 0 Rest 1. Von unten nach oben gelesen: 1101.',
+            'Example 13: 13 ÷ 2 = 6 remainder 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Read from bottom to top: 1101.',
+            'Exemple 13 : 13 : 2 = 6 reste 1, 6 : 2 = 3 reste 0, 3 : 2 = 1 reste 1, 1 : 2 = 0 reste 1. Lu de bas en haut : 1101.',
+            'Ein Beispiel mit 13: 13 geteilt durch 2 ist 6, Rest 1. 6 geteilt durch 2 ist 3, Rest 0. 3 geteilt durch 2 ist 1, Rest 1. 1 geteilt durch 2 ist 0, Rest 1. Von unten nach oben gelesen ergibt das: eins eins null eins.'),
+          L3('Zur Probe: 8 + 4 + 0 + 1 = 13. Auch Buchstaben werden als Zahlen gespeichert: Im ASCII-Code ist das große A die 65, binär 01000001.',
+            'Check: 8 + 4 + 0 + 1 = 13. Letters are stored as numbers too: in ASCII, capital A is 65, in binary 01000001.',
+            'Vérification : 8 + 4 + 0 + 1 = 13. Les lettres sont aussi enregistrées comme des nombres : en ASCII, le A majuscule vaut 65, en binaire 01000001.',
+            'Zur Probe: 8 plus 4 plus 0 plus 1 ergibt 13. Auch Buchstaben werden als Zahlen gespeichert: Im Ascii Code ist das große A die Zahl 65, binär null eins null null null null null eins.')
+        ],
+        points: [
+          L3('Immer durch 2 teilen, Rest notieren', 'Keep dividing by 2, note the remainder', 'Diviser par 2, noter le reste'),
+          L3('Reste von unten nach oben lesen', 'Read the remainders from bottom to top', 'Lire les restes de bas en haut'),
+          L3('13 = 1101₂', '13 = 1101₂', '13 = 1101₂')
+        ],
+        quiz: [
+          Q(L3('Wie schreibt man 6 im Binärsystem?', 'How do you write 6 in binary?', 'Comment écrit-on 6 en binaire ?'),
+            [L3('110', '110', '110'), L3('101', '101', '101'), L3('111', '111', '111'), L3('100', '100', '100')],
+            L3('4 + 2 = 6 → 110.', '4 + 2 = 6 → 110.', '4 + 2 = 6 → 110.')),
+          Q(L3('In welcher Reihenfolge liest man die Reste?', 'In which order do you read the remainders?', 'Dans quel ordre lit-on les restes ?'),
+            [L3('Von unten nach oben', 'From bottom to top', 'De bas en haut'), L3('Von oben nach unten', 'From top to bottom', 'De haut en bas'),
+              L3('Nur den ersten Rest', 'Only the first remainder', 'Seulement le premier reste'), L3('Gar nicht – man addiert sie', 'Not at all – you add them up', 'On ne les lit pas – on les additionne')],
+            L3('Der letzte Rest ist die vorderste Stelle.', 'The last remainder is the leftmost digit.', 'Le dernier reste est le chiffre le plus à gauche.')),
+          Q(L3('Wie schreibt man 10 im Binärsystem?', 'How do you write 10 in binary?', 'Comment écrit-on 10 en binaire ?'),
+            [L3('1010', '1010', '1010'), L3('1001', '1001', '1001'), L3('1100', '1100', '1100'), L3('0110', '0110', '0110')],
+            L3('8 + 2 = 10 → 1010.', '8 + 2 = 10 → 1010.', '8 + 2 = 10 → 1010.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Welche Dezimalzahl ist 100 (binär)?', 'Which decimal number is binary 100?', 'Quel nombre décimal correspond à 100 en binaire ?'),
+        [L3('4', '4', '4'), L3('100', '100', '100'), L3('2', '2', '2'), L3('8', '8', '8')],
+        L3('Die 1 steht an der Stelle mit dem Wert 4.', 'The 1 is in the place worth 4.', 'Le 1 est à la position qui vaut 4.')),
+      Q(L3('Welche ist die größte Zahl, die man mit 4 Bit schreiben kann?', 'What is the largest number you can write with 4 bits?', 'Quel est le plus grand nombre qu’on peut écrire avec 4 bits ?'),
+        [L3('15', '15', '15'), L3('16', '16', '16'), L3('8', '8', '8'), L3('4', '4', '4')],
+        L3('1111 = 8 + 4 + 2 + 1 = 15.', '1111 = 8 + 4 + 2 + 1 = 15.', '1111 = 8 + 4 + 2 + 1 = 15.')),
+      Q(L3('Wie schreibt man 9 im Binärsystem?', 'How do you write 9 in binary?', 'Comment écrit-on 9 en binaire ?'),
+        [L3('1001', '1001', '1001'), L3('1010', '1010', '1010'), L3('1100', '1100', '1100'), L3('0111', '0111', '0111')],
+        L3('8 + 1 = 9 → 1001.', '8 + 1 = 9 → 1001.', '8 + 1 = 9 → 1001.')),
+      Q(L3('Warum benutzen Computer das Binärsystem?', 'Why do computers use the binary system?', 'Pourquoi les ordinateurs utilisent-ils le binaire ?'),
+        [L3('Zwei Zustände wie an und aus lassen sich technisch leicht unterscheiden', 'Two states like on and off are easy to tell apart technically', 'Deux états comme allumé et éteint sont faciles à distinguer techniquement'),
+          L3('Binärzahlen sind immer kürzer als Dezimalzahlen', 'Binary numbers are always shorter than decimal ones', 'Les nombres binaires sont toujours plus courts'),
+          L3('Computer können nicht weiter als bis 1 zählen', 'Computers cannot count past 1', 'Les ordinateurs ne savent pas compter au-delà de 1'),
+          L3('Es gibt dafür keinen Grund', 'There is no reason', 'Il n’y a aucune raison')],
+        L3('Binärzahlen sind sogar länger – aber technisch einfach und zuverlässig.', 'Binary numbers are actually longer – but technically simple and reliable.', 'Les nombres binaires sont même plus longs – mais simples et fiables techniquement.'))
     ]
   }
 ];

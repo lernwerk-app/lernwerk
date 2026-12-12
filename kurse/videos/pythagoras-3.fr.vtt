@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.399
+Le théorème de Pythagore – Leçon 3: Calculer avec le théorème
+
+2
+00:00:05.699 --> 00:00:14.755
+Pour trouver l’hypoténuse, on calcule c = √(a² + b²) : on élève les cathètes au carré, on les additionne, puis on prend la racine carrée.
+
+3
+00:00:16.055 --> 00:00:23.674
+Pour trouver une cathète, on calcule a = √(c² − b²).
+
+4
+00:00:23.674 --> 00:00:28.070
+Exemple : c = 13 cm, b = 5 cm.
+
+5
+00:00:28.070 --> 00:00:34.224
+Alors a² = 169 − 25 = 144, donc a = 12 cm.
+
+6
+00:00:35.524 --> 00:00:41.638
+Une application : une échelle de 5 m est posée à 3 m du mur.
+
+7
+00:00:41.638 --> 00:00:46.020
+Elle atteint √(25 − 9) = √16 = 4 m de haut.
+
+8
+00:00:47.320 --> 00:00:48.976
+L’essentiel :
+
+9
+00:00:48.976 --> 00:00:50.760
+c = √(a² + b²)
+
+10
+00:00:50.760 --> 00:00:52.543
+a = √(c² − b²)
+
+11
+00:00:52.543 --> 00:00:56.875
+À la fin, prendre la racine carrée
+
+12
+00:00:58.175 --> 00:01:00.625
+À toi de jouer : teste-toi avec le mini-quiz.
+

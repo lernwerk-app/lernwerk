@@ -1,0 +1,15 @@
+# Model card for alba (medium)
+
+* Language: en_GB (English, Great Britain)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://datashare.ed.ac.uk/handle/10283/3270
+* License: CC BY 4.0 (University of Edinburgh, Centre for Speech Technology Research)
+
+## Training
+
+Piper voice from https://huggingface.co/rhasspy/piper-voices (en/en_GB/alba/medium).

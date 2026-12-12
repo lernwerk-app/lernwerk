@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.805
+Le circuit électrique et la loi d’Ohm – Leçon 3: La loi d’Ohm
+
+2
+00:00:06.105 --> 00:00:12.735
+Pour beaucoup de conducteurs, à température constante : U = R · I. La tension est égale à la résistance multipliée par l’intensité.
+
+3
+00:00:14.035 --> 00:00:24.472
+En transformant : I = U : R et R = U : I. Exemple : 12 V aux bornes d’une résistance de 4 Ω donnent I = 12 : 4 = 3 A.
+
+4
+00:00:25.772 --> 00:00:29.386
+Une tension double avec la même résistance donne une intensité double.
+
+5
+00:00:29.386 --> 00:00:33.052
+Une résistance plus grande avec la même tension donne moins de courant.
+
+6
+00:00:34.352 --> 00:00:35.798
+L’essentiel :
+
+7
+00:00:35.798 --> 00:00:36.800
+U = R · I
+
+8
+00:00:36.800 --> 00:00:39.248
+I = U : R et R = U : I
+
+9
+00:00:39.248 --> 00:00:42.920
+Tension double → intensité double
+
+10
+00:00:44.220 --> 00:00:46.669
+À toi de jouer : teste-toi avec le mini-quiz.
+

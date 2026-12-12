@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.434
+The binary system – Lesson 3: From decimal to binary
+
+2
+00:00:05.734 --> 00:00:09.729
+Divide the number by 2 again and again and write down the remainder each time.
+
+3
+00:00:09.729 --> 00:00:12.955
+Read from bottom to top, the remainders give the binary number.
+
+4
+00:00:14.255 --> 00:00:30.916
+Example 13: 13 ÷ 2 = 6 remainder 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Read from bottom to top: 1101.
+
+5
+00:00:32.216 --> 00:00:44.069
+Check: 8 + 4 + 0 + 1 = 13. Letters are stored as numbers too: in ASCII, capital A is 65, in binary 01000001.
+
+6
+00:00:45.369 --> 00:00:46.568
+The key points:
+
+7
+00:00:46.568 --> 00:00:49.604
+Keep dividing by 2, note the remainder
+
+8
+00:00:49.604 --> 00:00:52.639
+Read the remainders from bottom to top
+
+9
+00:00:52.639 --> 00:00:53.438
+13 = 1101₂
+
+10
+00:00:54.738 --> 00:00:57.188
+Now it’s your turn: test yourself in the mini quiz.
+

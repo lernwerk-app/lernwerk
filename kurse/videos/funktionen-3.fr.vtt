@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:05.061
+Les fonctions affines – Leçon 3: Les fonctions affines au quotidien
+
+2
+00:00:06.361 --> 00:00:09.966
+Beaucoup de calculs du quotidien sont affines.
+
+3
+00:00:09.966 --> 00:00:16.705
+Par exemple, un forfait coûte 5 € par mois plus 0,10 € par minute. C’est y = 0,1x + 5.
+
+4
+00:00:18.005 --> 00:00:23.921
+Ici, b = 5 est le montant fixe et m = 0,1 le prix par minute.
+
+5
+00:00:23.921 --> 00:00:28.187
+Pour 30 minutes, on paie 0,1 · 30 + 5 = 8 €.
+
+6
+00:00:29.487 --> 00:00:33.576
+On trouve le point d’intersection de deux droites en égalant les deux expressions.
+
+7
+00:00:33.576 --> 00:00:37.765
+On voit ainsi, par exemple, à partir de quand un forfait est moins cher qu’un autre.
+
+8
+00:00:39.065 --> 00:00:39.922
+L’essentiel :
+
+9
+00:00:39.922 --> 00:00:42.228
+b = montant fixe (valeur de départ)
+
+10
+00:00:42.228 --> 00:00:43.744
+m = variation par unité
+
+11
+00:00:43.744 --> 00:00:46.182
+Intersection : égaler les expressions
+
+12
+00:00:47.482 --> 00:00:49.932
+À toi de jouer : teste-toi avec le mini-quiz.
+
