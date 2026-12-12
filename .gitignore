@@ -3,3 +3,4 @@ video/voice/*.onnx
 video/voice/*.onnx.json
 node_modules/
 material/build/
+/[0-9]*-*.png
