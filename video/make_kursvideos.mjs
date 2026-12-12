@@ -69,6 +69,8 @@ function normalize(s, kursId) {
   s = s.replace(/z\. B\./g, 'zum Beispiel').replace(/v\. Chr\./g, 'vor Christus');
   s = s.replace(/unter Ludwig XVI\./g, 'unter Ludwig dem Sechzehnten.').replace(/Ludwig XVI\./g, 'Ludwig der Sechzehnte');
   s = s.replace(/(\d)–(\d)/g, '$1 bis $2');
+  // Tausendertrennung mit Leerzeichen (10 000) zusammenziehen, sonst liest Piper die Ziffern einzeln
+  s = s.replace(/(^|[^\d])(\d{1,3}) (\d{3})(?!\d)/g, '$1$2$3');
   s = s.replace(new RegExp(`(^|[.:]\\s)(\\d{1,2})\\. (${MONATE})`, 'g'), (m, a, d, mo) => `${a}Am ${ordinal(+d)}n ${mo}`);
   s = s.replace(/\b(I|II|III|IV|V|VI|VII|VIII)\. Hauptgruppe/g, (m, r) => ORD[ROM[r]] + ' Hauptgruppe');
   s = s.replace(new RegExp(`\\b(Der|der) (\\d{1,2})\\. (${MONATE})`, 'g'), (m, a, d, mo) => `${a} ${ordinal(+d)} ${mo}`);
@@ -156,7 +158,7 @@ function script(k, li) {
     for (const sc of buch) {
       if (sc.p !== undefined) { segs.push(absatz(sc.p)); continue; }
       segs.push({
-        kind: 'scene', h: sc.h, lines: sc.lines, say: sc.de,
+        kind: 'scene', h: sc.h, lines: sc.lines, say: sc.say || sc.de, // sc.say: abweichender Sprechtext (optional)
         sub: Object.fromEntries(LANGS.map(g => [g, sentences(g === 'de' ? sc.de.replace(/\[en:([^\]]*)\]/g, '$1') : sc[g])]))
       });
     }
