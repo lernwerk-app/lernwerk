@@ -138,6 +138,7 @@ const OUT = process.argv[2] || '.'; // Ordner für Screenshots
   await p.click('#tab-cards');
   await p.fill('#cardQ', 'Was ist Photosynthese?'); await p.fill('input[name=a]', 'Licht → Zucker');
   await p.fill('input[name=deck]', 'Bio');
+  await p.click('#cardMore summary');
   await p.fill('form[data-f=addCard] textarea[name=points]', 'Licht\nCO2 und Wasser\nZucker und Sauerstoff');
   await p.click('form[data-f=addCard] button:not([type=button])');
   await p.click('[data-a=explStart]');

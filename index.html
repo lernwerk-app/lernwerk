@@ -962,7 +962,34 @@ h2 { margin-bottom: 10px; }
 .fb-card { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-left: 4px solid var(--red); }
 .fb-card .grow { flex: 1 1 220px; }
 .fb-tool svg { width: 20px; height: 20px; }
-@media (max-width: 520px) { .fb-card .btn { width: 100%; } }
+/* ===== Kompakt, Runde 2 ===== */
+details.more { margin-top: 6px; }
+details.more > summary { cursor: pointer; color: var(--red-text); font-weight: 600; font-size: .88rem; min-height: 32px; display: flex; align-items: center; }
+details.more[open] > summary { margin-bottom: 6px; }
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; }
+.card-meta .chip { font-size: .72rem; padding: 2px 8px; }
+#cardList li { flex-wrap: nowrap; align-items: flex-start; gap: 8px; padding: 9px 0; }
+#cardList li .grow { flex: 1 1 auto; }
+#cardList li > button { flex: none; }
+.formel { gap: 4px; padding: 12px 14px; }
+.fx { padding: 8px 10px; font-size: .98rem; }
+.badges { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.badges li { padding: 10px 6px; gap: 5px; font-size: .8rem; }
+.badges .stat-icon { width: 30px; height: 30px; }
+.badges .stat-icon svg { width: 16px; height: 16px; }
+@media (max-width: 860px) {
+  .hide-sm { display: none; }
+  .pet-card { grid-template-columns: 64px 1fr; gap: 2px 12px; padding: 12px 14px; }
+  .pet-card .pet-pic svg { width: 64px; height: 64px; }
+  .fb-card { padding: 10px 12px; gap: 8px 10px; }
+  .fb-card .stat-icon { display: none; }
+  .fb-card .btn { width: auto; min-height: 40px; padding: 6px 12px; }
+  .cols-4 .card.stat { padding: 8px 10px; }
+  .stat-num { font-size: 1.2rem; }
+}
+.plan-goal { margin-top: 10px; display: grid; gap: 6px; }
+.plan-goal .bar { height: 6px; }
+@media (max-width: 860px) { .pet-info > .small.muted { display: none; } }
 </style>
 </head>
 <body>
@@ -1768,18 +1795,13 @@ const VIEWS = {
       ${planHtml(d)}
       ${fbCardHtml()}
       <div class="grid cols-2">
-        <section class="card">
-          <div class="card-head"><h2>${t('goal')}</h2><span class="chip ${pct >= 100 ? 't-green' : ''}">${log.c} / ${S.goal}</span></div>
-          ${bar(pct, t('goal'))}
-          <p class="small muted">${pct >= 100 ? t('goalReached') : t('goalLeft', { n: S.goal - log.c })}</p>
-        </section>
         ${countdownHtml(d)}
-      </div>
-      <section class="card">
-        <div class="card-head"><h2>${t('upcoming')}</h2>
-          <button class="ghost" data-t="plan">${t('showAll')}</button></div>
-        ${taskHtml}
-      </section>`;
+        <section class="card">
+          <div class="card-head"><h2>${t('upcoming')}</h2>
+            <button class="ghost" data-t="plan">${t('showAll')}</button></div>
+          ${taskHtml}
+        </section>
+      </div>`;
   },
 
   cards() {
@@ -1818,12 +1840,14 @@ const VIEWS = {
           </div>
           <div class="cloze-row"><button type="button" class="ghost" data-cloze aria-label="${t('clozeBtnL')}" title="${t('clozeBtnL')}">{{ }} ${t('clozeBtn')}</button>
             <p class="small muted" id="clozeHint">${esc(t('clozeHint'))}</p></div>
-          <div class="row" style="margin-top:12px">
+          <div class="row" style="margin-top:8px;align-items:flex-end">
             <label>${t('deck')}<input name="deck" list="decklist" placeholder="${t('defDeck')}"></label>
-            <label>${t('image')}<input name="img" type="file" accept="image/*"></label>
+            <button>${icon('plus')} ${t('add')}</button>
           </div>
-          <label style="margin-top:12px">${t('points')}<textarea name="points" rows="2" style="min-height:64px"></textarea></label>
-          <button style="margin-top:12px">${icon('plus')} ${t('add')}</button>
+          <details class="more" id="cardMore"><summary>${t('moreOpts')}</summary>
+            <label>${t('image')}<input name="img" type="file" accept="image/*"></label>
+            <label style="margin-top:8px">${t('points')}<textarea name="points" rows="2" style="min-height:56px"></textarea></label>
+          </details>
           <datalist id="decklist">${decks().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
         </form>
       </div>
@@ -2231,6 +2255,10 @@ function epochsHtml(d) {
 // hier wird nur das HTML gebaut. Jede Zeile ist ein Button, der zum passenden Tab führt.
 function planHtml(d) {
   const plan = dailyPlan(S, d);
+  // Tagesziel als schmaler Balken unter dem Plan (früher eine eigene Karte)
+  const log = S.log[d] || { c: 0, m: 0 };
+  const pct = Math.min(100, Math.round(log.c / S.goal * 100));
+  const goalBar = `<div class="plan-goal"><div class="small muted">${pct >= 100 ? t('goalReached') : t('goalLeft', { n: S.goal - log.c })}</div>${bar(pct, t('goal'))}</div>`;
   const row = (item, tabName, title, sub) => `
     <li class="${item.done ? 'done' : ''}">
       <button class="plan-row" data-t="${tabName}">
@@ -2261,6 +2289,7 @@ function planHtml(d) {
   return `<section class="card">
       <div class="card-head"><h2>${t('planToday')}</h2>${chip}</div>
       <ul class="list plan">${rows}</ul>
+      ${goalBar}
     </section>`;
 }
 
@@ -2297,13 +2326,13 @@ function cardRow(c) {
   return `<li>
     ${c.img ? `<img class="thumb" src="${esc(c.img)}" alt="">` : ''}
     <div class="grow"><div class="item-title">${cardQHtml(c, true)}</div><div class="item-sub">${esc(c.a)}</div>
-      ${c.expl !== null ? `<div class="item-sub small">${t('lastExpl', { p: Math.round(c.expl * 100) })}</div>` : ''}</div>
+      ${c.expl !== null ? `<div class="item-sub small">${t('lastExpl', { p: Math.round(c.expl * 100) })}</div>` : ''}
+      <div class="card-meta">${c.a ? '' : `<span class="chip t-red">${t('noAnswer')}</span>`}
+        <span class="chip">${esc(c.deck)}</span>
+        <span class="dots" role="img" aria-label="${t('box')} ${c.box}" title="${t('box')} ${c.box}">
+          ${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.box ? 'on' : ''}"></i>`).join('')}</span></div></div>
     ${c.points.length ? `<button class="ghost" data-a="explStart" data-kind="card" data-id="${c.id}"
-       aria-label="${esc(t('explain') + ': ' + c.q)}">${icon('bulb')} ${t('explain')}</button>` : ''}
-    ${c.a ? '' : `<span class="chip t-red">${t('noAnswer')}</span>`}
-    <span class="chip">${esc(c.deck)}</span>
-    <span class="dots" role="img" aria-label="${t('box')} ${c.box}" title="${t('box')} ${c.box}">
-      ${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.box ? 'on' : ''}"></i>`).join('')}</span>
+       aria-label="${esc(t('explain') + ': ' + c.q)}">${icon('bulb')} <span class="hide-sm">${t('explain')}</span></button>` : ''}
     <button class="mini" data-a="editCard" data-id="${c.id}" aria-label="${esc(t('editT') + ': ' + c.q)}" title="${t('editT')}">${icon('edit')}</button>
     ${delBtn('delCard', c.id, c.q)}
   </li>`;
@@ -5321,7 +5350,7 @@ document.getElementById('fbRoot').addEventListener('keydown', e => {
 Object.assign(T.de, {
   fbForm: 'Feedback geben', fbFormShort: 'Feedback', fbCardT: 'Wie gefällt dir LernWerk?', fbCardX: 'Dein Feedback macht die App besser – ca. 2 Minuten, anonym (Google-Formular).', fbFormHint: 'Öffnet ein Google-Formular in einem neuen Tab. Dort gelten die Datenschutzbestimmungen von Google.',
   tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung und Periodensystem zum Nachschlagen',
-  wFormeln: 'Formeln', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
+  wFormeln: 'Formeln', wMore: 'Größen und Beispiel', moreOpts: 'Mehr: Bild, Kernpunkte', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
   wPrint: 'Drucken (A4)', wNone: 'Keine Formel gefunden.', wEx: 'Beispiel', wCount: '{n} Formeln', wFach: 'Fach',
   wPrintTitle: 'Formelsammlung Klasse 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
   wElSearch: 'Element suchen', wElSearchPh: 'Name, Symbol oder Ordnungszahl', wElNone: 'Kein Element gefunden.', wPick: 'Tippe auf ein Element, um mehr zu sehen.',
@@ -5353,7 +5382,7 @@ Object.assign(T.de, {
 Object.assign(T.en, {
   fbForm: 'Give feedback', fbFormShort: 'Feedback', fbCardT: 'How do you like LernWerk?', fbCardX: 'Your feedback makes the app better – about 2 minutes, anonymous (Google form).', fbFormHint: 'Opens a Google form in a new tab. Google’s privacy policy applies there.',
   tab_wissen: 'Reference', sub_wissen: 'Formulas and periodic table to look things up',
-  wFormeln: 'Formulas', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
+  wFormeln: 'Formulas', wMore: 'Quantities and example', moreOpts: 'More: image, key points', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
   wPrint: 'Print (A4)', wNone: 'No formula found.', wEx: 'Example', wCount: '{n} formulas', wFach: 'Subject',
   wPrintTitle: 'Formula sheet, year 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
   wElSearch: 'Find element', wElSearchPh: 'Name, symbol or atomic number', wElNone: 'No element found.', wPick: 'Tap an element to see more.',
@@ -5385,7 +5414,7 @@ Object.assign(T.en, {
 Object.assign(T.fr, {
   fbForm: 'Donner mon avis', fbFormShort: 'Avis', fbCardT: 'Comment trouves-tu LernWerk ?', fbCardX: 'Ton avis améliore l’appli – environ 2 minutes, anonyme (formulaire Google).', fbFormHint: 'Ouvre un formulaire Google dans un nouvel onglet. La politique de confidentialité de Google s’y applique.',
   tab_wissen: 'Mémo', sub_wissen: 'Formulaire et tableau périodique à consulter',
-  wFormeln: 'Formules', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
+  wFormeln: 'Formules', wMore: 'Grandeurs et exemple', moreOpts: 'Plus : image, points clés', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
   wPrint: 'Imprimer (A4)', wNone: 'Aucune formule trouvée.', wEx: 'Exemple', wCount: '{n} formules', wFach: 'Matière',
   wPrintTitle: 'Formulaire, 3e', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
   wElSearch: 'Chercher un élément', wElSearchPh: 'Nom, symbole ou numéro atomique', wElNone: 'Aucun élément trouvé.', wPick: 'Touche un élément pour en savoir plus.',
@@ -5470,8 +5499,9 @@ function formelCard(f) {
   return `<article class="card formel">
     <div class="card-head"><h2>${esc(ft.name)}</h2><span class="chip f-${f.f}">${t(FACH_KEY[f.f])}</span></div>
     <pre class="fx">${esc(ft.x)}</pre>
-    ${ft.v.length ? `<dl class="fvars">${ft.v.map(v => `<div><dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd></div>`).join('')}</dl>` : ''}
-    ${ft.e ? `<p class="fex"><b>${t('wEx')}:</b> ${esc(ft.e)}</p>` : ''}
+    <details class="more" ${wiss.q ? 'open' : ''}><summary>${t(ft.v.length ? 'wMore' : 'wEx')}</summary>
+      ${ft.v.length ? `<dl class="fvars">${ft.v.map(v => `<div><dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd></div>`).join('')}</dl>` : ''}
+      ${ft.e ? `<p class="fex"><b>${t('wEx')}:</b> ${esc(ft.e)}</p>` : ''}</details>
   </article>`;
 }
 function formelListHtml() {
