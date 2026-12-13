@@ -21,8 +21,12 @@ const FILES = [
   'kurse/index.html',
   'qr.js',
   'wissen.js',
+  'ueben.js',
+  'vokabeln.js',
   'manifest.webmanifest',
   'fonts/syne-700.woff2',
+  'fonts/atkinson-400.woff2',
+  'fonts/atkinson-700.woff2',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png'

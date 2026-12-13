@@ -990,6 +990,119 @@ details.more[open] > summary { margin-bottom: 6px; }
 .plan-goal { margin-top: 10px; display: grid; gap: 6px; }
 .plan-goal .bar { height: 6px; }
 @media (max-width: 860px) { .pet-info > .small.muted { display: none; } }
+
+/* ===== Neu 2: Üben, Labor, Lesen & Sehen ===== */
+@font-face { font-family: 'Atkinson'; src: url('fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('fonts/atkinson-700.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
+:root.font-easy { --sans: 'Atkinson', system-ui, sans-serif; --display: 'Atkinson', system-ui, sans-serif; }
+:root.space-more body { line-height: 1.85; letter-spacing: .03em; word-spacing: .12em; }
+:root.space-more p, :root.space-more li { margin-bottom: .6em; }
+:root.contrast { --text: #000; --muted: #222; --line: #000; --bg: #fff; --card: #fff; --soft: #f0f0f0; --red: #b00012; --red-text: #8a000e; }
+:root.contrast[data-theme="dark"] { --text: #fff; --muted: #eee; --line: #fff; --bg: #000; --card: #000; --soft: #1c1c1c; --red: #ff5a6a; --red-text: #ff8a96; }
+@media (prefers-color-scheme: dark) { :root.contrast:not([data-theme="light"]) { --text: #fff; --muted: #eee; --line: #fff; --bg: #000; --card: #000; --soft: #1c1c1c; --red: #ff5a6a; --red-text: #ff8a96; } }
+:root.contrast .card, :root.contrast button.ghost, :root.contrast input, :root.contrast select { border-width: 2px; }
+:root.contrast a { text-decoration: underline; }
+:root.motion-less *, :root.motion-less *::before, :root.motion-less *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+.a11y-box { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 10px; margin: 0 0 10px; }
+.a11y-box legend { font-weight: 700; padding: 0 4px; }
+.a11y-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 14px; align-items: center; }
+.speak-btn { vertical-align: middle; width: 34px; height: 34px; min-height: 34px; padding: 0; margin-left: 4px; }
+@media (pointer: coarse) { .speak-btn { width: 44px; height: 44px; min-height: 44px; } }
+.seg-wrap { flex-wrap: wrap; }
+/* Probeprüfung */
+.pp-set label { flex: 1 1 150px; }
+.pp-kinds { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.pp-kinds legend { font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+.pp-shown { margin: 0 0 10px; }
+.opt.picked { border-color: var(--red); background: var(--red-soft); box-shadow: inset 0 0 0 1px var(--red); }
+.pp-move { justify-content: space-between; margin-top: 14px; }
+.pp-move .on { border-color: var(--yellow-ink); color: var(--yellow-ink); }
+.pp-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+.pp-dot { min-width: 34px; min-height: 34px; padding: 0; border-radius: 8px; background: var(--card); color: var(--text); border: 1px solid var(--line); font-weight: 600; font-size: .85rem; }
+.pp-dot.done { background: var(--soft); border-color: var(--muted); }
+.pp-dot.flag { box-shadow: inset 0 -4px 0 var(--yellow); }
+.pp-dot.cur { border: 2px solid var(--red); }
+.pp-clock { font-variant-numeric: tabular-nums; font-weight: 700; }
+.grade-big { width: 72px; height: 72px; margin: 0 auto; display: grid; place-items: center; border-radius: 50%; font: 800 2.4rem var(--display); background: var(--soft); }
+.grade-big.g1, .grade-big.g2, .grade-chip.g1, .grade-chip.g2 { background: var(--green-soft); color: var(--green-ink); }
+.grade-big.g3, .grade-big.g4, .grade-chip.g3, .grade-chip.g4 { background: var(--yellow-soft); color: var(--yellow-ink); }
+.grade-big.g5, .grade-big.g6, .grade-chip.g5, .grade-chip.g6 { background: var(--red-soft); color: var(--red-text); }
+.grade-chip { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+.ok-text { color: var(--green-ink); }
+/* Vokabeln */
+.topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.topic-chip { min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--text); border: 1px solid var(--line); font-weight: 500; font-size: .9rem; }
+.topic-chip.on { background: var(--red-soft); border-color: var(--red); color: var(--red-text); font-weight: 700; }
+.vok-btns { gap: 6px; flex: 0 1 auto; }
+.vok-btns button { padding: 8px 12px; min-height: 40px; }
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match-grid > div { display: grid; gap: 6px; align-content: start; }
+.match-btn { justify-content: center; text-align: center; padding: 10px; }
+/* Arbeitsblätter: Vorschau sieht aus wie Papier */
+.ab-preview { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #000; padding: 16px; }
+.ab-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 12px; font-size: .9rem; }
+.ab-head b { font-size: 1.15rem; }
+.ab-foot { margin-top: 14px; font-size: .75rem; color: #666; }
+table.cw, table.ws { border-collapse: collapse; margin: 0 auto 12px; }
+.cw td { width: 26px; height: 26px; border: 1px solid #000; position: relative; text-align: center; vertical-align: middle; font: 700 14px system-ui, sans-serif; padding: 0; }
+.cw td.cw-x { border: 0; background: transparent; }
+.cw-n { position: absolute; top: 0; left: 1px; font-size: 8px; font-weight: 400; line-height: 1; }
+.cw-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; font-size: .88rem; }
+.cw-clues h3 { font-size: .95rem; margin: 0 0 4px; }
+.cw-clues ol { margin: 0; padding-left: 22px; }
+.ws td { width: 26px; height: 26px; text-align: center; font: 600 15px ui-monospace, monospace; border: 1px solid #ccc; padding: 0; }
+.ws td.hit { background: #ffe066; }
+.ab-match { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.ab-match td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
+.ab-match .m-num, .ab-match .m-let { font-weight: 700; width: 24px; }
+.ab-match .m-box { width: 26px; } .ab-match .m-box::after { content: ''; display: block; width: 20px; height: 20px; border: 1px solid #000; }
+.ab-match .m-gap { width: 30px; }
+.ab-test { padding-left: 22px; font-size: .92rem; } .ab-test li { margin-bottom: 10px; break-inside: avoid; }
+.ab-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-top: 3px; }
+/* Labor */
+.lab-mode { margin-top: 8px; }
+@media (min-width: 861px) { #labBox { position: relative; } #labBox > .lab-mode { position: absolute; top: -64px; right: 0; margin: 0; } }
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; margin-top: 12px; align-items: start; }
+.lab-svg { width: 100%; height: auto; color: var(--text); background: var(--soft); border-radius: 10px; }
+.lab-t { font: 600 13px var(--sans); fill: currentColor; }
+.lab-plot .g { stroke: var(--line); stroke-width: 1; } .lab-plot .ax { stroke: var(--muted); stroke-width: 2; }
+.lab-plot .curve { fill: none; stroke: var(--red); stroke-width: 3; }
+.lab-slider { display: block; margin-bottom: 8px; }
+.lab-slider input { width: 100%; min-height: 32px; accent-color: var(--red); padding: 0; }
+.lab-slider output { font-weight: 700; }
+.lab-out { margin-top: 10px; }
+.equation { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0; font-size: 1.05rem; }
+.coef { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; }
+.coef b { min-width: 1.4em; text-align: center; color: var(--red-text); }
+.coef .formula { font-weight: 600; padding: 0 6px; }
+.equation .plus, .equation .arrow { font-weight: 700; color: var(--muted); }
+table.atoms { border-collapse: collapse; margin: 6px 0 10px; }
+table.atoms caption { text-align: left; font-weight: 600; margin-bottom: 4px; }
+table.atoms th, table.atoms td { padding: 4px 14px; border-bottom: 1px solid var(--line); text-align: center; }
+table.atoms tr.eq td { color: var(--green-ink); } table.atoms tr.ne td { color: var(--red-text); font-weight: 700; }
+.feedback.ok { background: var(--green-soft); }
+@media (max-width: 860px) {
+  .lab-grid { grid-template-columns: 1fr; }
+  .seg-wrap { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .lab-nav, .lab-mode { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
+  .lab-nav button, .lab-mode button { padding: 6px 4px; font-size: .9rem; }
+  .page-head .sub { display: none; } /* kompakt: Untertitel nur auf großen Bildschirmen */
+  .seg-wrap button { min-height: 40px; padding: 6px 8px; font-size: .9rem; }
+  .vok-btns button { flex: 1 1 auto; }
+  .cw td, .ws td { width: 22px; height: 22px; font-size: 12px; }
+  .cw-clues, .ab-opts { grid-template-columns: 1fr; }
+}
+@media (pointer: coarse) { .pp-dot, .topic-chip { min-width: 44px; min-height: 44px; } .vok-btns button, .seg-wrap button { min-height: 44px; } }
+@media print {
+  body.print-ab #pr { font-family: system-ui, sans-serif; }
+  .ab-print .ab-page { break-after: page; page-break-after: always; }
+  .ab-print .ab-page:last-child { break-after: auto; page-break-after: auto; }
+  .ab-print .cw td, .ab-print .ws td { width: 8mm; height: 8mm; }
+  .ab-print .ws td { font-size: 13pt; }
+  .ab-print .cw-clues, .ab-print .ab-opts { grid-template-columns: 1fr 1fr; }
+  .ab-print .ab-opts { grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px 8mm; }
+  .ab-print .ab-test li { margin-bottom: 5mm; }
+}
 </style>
 </head>
 <body>
@@ -1009,6 +1122,9 @@ details.more[open] > summary { margin-bottom: 6px; }
 <script src="hefte.js"></script>
 <script src="qr.js"></script>
 <script src="wissen.js"></script>
+<script src="kurse.js"></script>
+<script src="ueben.js"></script>
+<script src="vokabeln.js"></script>
 <script>
 /* =====================================================================
    LernWerk – Oberfläche
@@ -1871,7 +1987,7 @@ const VIEWS = {
   },
 
   quiz() {
-    const head = pageHead(t('tab_quiz'), t('sub_quiz'));
+    const head = pageHead(t('tab_quiz'), t('sub_quiz'), quiz ? '' : uebSeg());
     if (quiz && quiz.duel && quiz.i >= quiz.qs.length) duelFinish(); // Duell fertig → Ergebnis + QR-Code
     if (!quiz) {
       if (duelIn) return head + duelInHtml();
@@ -1913,7 +2029,7 @@ const VIEWS = {
       ${bar(Math.round(quiz.i / quiz.qs.length * 100), t('tab_quiz'), 'red')}
       <section class="card" style="margin-top:16px">
         ${cardImg(q.id)}
-        <p class="quiz-q">${esc(q.q)}</p>
+        <p class="quiz-q">${esc(q.q)} ${speakBtn(q.q)}</p>
         <div class="options">${opts}</div>${feedback}
       </section>`;
   },
@@ -3022,9 +3138,9 @@ function studyView() {
     ${bar(Math.round(doneCount / study.total * 100), t('study'), 'red')}
     <section class="card flash" style="margin-top:16px">
       ${cardImg(card.id)}
-      <p class="label">${t('question')}</p>
+      <p class="label">${t('question')} ${speakBtn(cardFront(card))}</p>
       <p class="q">${cardQHtml(card, study.shown)}</p>
-      ${study.shown ? `<hr><p class="label">${t('answer')}</p><p class="a">${esc(card.a)}</p>` : ''}
+      ${study.shown ? `<hr><p class="label">${t('answer')} ${speakBtn(card.a)}</p><p class="a">${esc(card.a)}</p>` : ''}
     </section>
     ${study.shown
       ? `<div class="rate">
@@ -3094,6 +3210,7 @@ function render() {
                 <label class="btn ghost file-label">${t('importC')}<input type="file" accept=".csv,text/csv,text/plain" data-c="importCSV"></label>
                 <label class="btn ghost file-label">${t('simp')}<input type="file" id="fd" accept=".json,application/json" data-c="importDeck"></label>
               </div>
+              ${a11yHtml()}
               <div class="row"><button class="ghost" data-a="introOpen" id="introAgain">${t('inAgain')}</button></div>
               ${feedbackFormUrl() ? `<div class="row"><a class="btn ghost" href="${esc(feedbackFormUrl())}" target="_blank" rel="noopener noreferrer" id="fbForm">${icon('edit')} ${t('fbForm')}</a>
                 <span class="small muted">${t('fbFormHint')}</span></div>` : ''}
@@ -5349,7 +5466,7 @@ document.getElementById('fbRoot').addEventListener('keydown', e => {
    ===================================================================== */
 Object.assign(T.de, {
   fbForm: 'Feedback geben', fbFormShort: 'Feedback', fbCardT: 'Wie gefällt dir LernWerk?', fbCardX: 'Dein Feedback macht die App besser – ca. 2 Minuten, anonym (Google-Formular).', fbFormHint: 'Öffnet ein Google-Formular in einem neuen Tab. Dort gelten die Datenschutzbestimmungen von Google.',
-  tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung und Periodensystem zum Nachschlagen',
+  tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung, Periodensystem und Labor zum Ausprobieren',
   wFormeln: 'Formeln', wMore: 'Größen und Beispiel', moreOpts: 'Mehr: Bild, Kernpunkte', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
   wPrint: 'Drucken (A4)', wNone: 'Keine Formel gefunden.', wEx: 'Beispiel', wCount: '{n} Formeln', wFach: 'Fach',
   wPrintTitle: 'Formelsammlung Klasse 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5381,7 +5498,7 @@ Object.assign(T.de, {
 });
 Object.assign(T.en, {
   fbForm: 'Give feedback', fbFormShort: 'Feedback', fbCardT: 'How do you like LernWerk?', fbCardX: 'Your feedback makes the app better – about 2 minutes, anonymous (Google form).', fbFormHint: 'Opens a Google form in a new tab. Google’s privacy policy applies there.',
-  tab_wissen: 'Reference', sub_wissen: 'Formulas and periodic table to look things up',
+  tab_wissen: 'Reference', sub_wissen: 'Formulas, periodic table and a lab to try things out',
   wFormeln: 'Formulas', wMore: 'Quantities and example', moreOpts: 'More: image, key points', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
   wPrint: 'Print (A4)', wNone: 'No formula found.', wEx: 'Example', wCount: '{n} formulas', wFach: 'Subject',
   wPrintTitle: 'Formula sheet, year 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5413,7 +5530,7 @@ Object.assign(T.en, {
 });
 Object.assign(T.fr, {
   fbForm: 'Donner mon avis', fbFormShort: 'Avis', fbCardT: 'Comment trouves-tu LernWerk ?', fbCardX: 'Ton avis améliore l’appli – environ 2 minutes, anonyme (formulaire Google).', fbFormHint: 'Ouvre un formulaire Google dans un nouvel onglet. La politique de confidentialité de Google s’y applique.',
-  tab_wissen: 'Mémo', sub_wissen: 'Formulaire et tableau périodique à consulter',
+  tab_wissen: 'Mémo', sub_wissen: 'Formulaire, tableau périodique et labo pour expérimenter',
   wFormeln: 'Formules', wMore: 'Grandeurs et exemple', moreOpts: 'Plus : image, points clés', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
   wPrint: 'Imprimer (A4)', wNone: 'Aucune formule trouvée.', wEx: 'Exemple', wCount: '{n} formules', wFach: 'Matière',
   wPrintTitle: 'Formulaire, 3e', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5512,9 +5629,11 @@ function formelListHtml() {
 function wissenView() {
   const seg = `<div class="seg" role="group" aria-label="${t('tab_wissen')}">
       <button class="${wiss.sub === 'f' ? 'on' : ''}" data-a="wissSub" data-v="f" id="wissF" aria-pressed="${wiss.sub === 'f'}">${t('wFormeln')}</button>
-      <button class="${wiss.sub === 'p' ? 'on' : ''}" data-a="wissSub" data-v="p" id="wissP" aria-pressed="${wiss.sub === 'p'}">${t('wPse')}</button></div>`;
+      <button class="${wiss.sub === 'p' ? 'on' : ''}" data-a="wissSub" data-v="p" id="wissP" aria-pressed="${wiss.sub === 'p'}">${t('wPse')}</button>
+      <button class="${wiss.sub === 'l' ? 'on' : ''}" data-a="wissSub" data-v="l" id="wissL" aria-pressed="${wiss.sub === 'l'}">${t('wLab')}</button></div>`;
   const head = pageHead(t('tab_wissen'), t('sub_wissen'), seg);
   if (wiss.sub === 'p') return head + pseHtml();
+  if (wiss.sub === 'l') return head + labHtml();
   const fach = ['all', 'm', 'p', 'c'].map(k => `<button class="${wiss.fach === k ? 'on' : ''}" data-a="wissFach" data-v="${k}" id="wf-${k}" aria-pressed="${wiss.fach === k}">${t(k === 'all' ? 'wAll' : FACH_KEY[k])}</button>`).join('');
   return `${head}
     <section class="card wiss-bar">
@@ -5875,6 +5994,752 @@ Object.assign(CHANGES, {
   duelDeck(el) { duelDeck = el.value; focusAfter('duelDeck'); }
 });
 VIEWS.wissen = wissenView;
+
+/* =====================================================================
+   NEU 2: Üben (Probeprüfung, Vokabeln, Arbeitsblätter), Labor, Lesen & Sehen
+   ===================================================================== */
+Object.assign(T.de, {
+  tab_quiz: 'Üben', sub_quiz: 'Quiz, Duell, Probeprüfung, Vokabeln und Arbeitsblätter',
+  uQuiz: 'Quiz & Duell', uPp: 'Probeprüfung', uVok: 'Vokabeln', uAb: 'Arbeitsblatt', uNav: 'Bereiche zum Üben',
+  ppIntro: 'Wie eine echte Klassenarbeit: Zeit läuft, keine Hilfe, am Ende eine Note von 1 bis 6.',
+  ppSrc: 'Aufgaben aus', ppSrcCards: 'meinen Karten', ppSrcKurs: 'einem Kurs', ppSrcVok: 'Vokabeln', ppN: 'Anzahl Aufgaben', ppMin: 'Zeit',
+  ppNoLimit: 'ohne Zeit', ppKinds: 'Aufgabenarten', ppKmc: 'Auswahl (A–D)', ppKtype: 'Antwort eintippen', ppKtf: 'Richtig oder falsch?',
+  ppStart: 'Prüfung starten', ppNeed: 'Dafür brauchst du mindestens 4 Karten mit verschiedenen Antworten.', ppTask: 'Aufgabe {i} von {n}',
+  ppLeft: 'Restzeit', ppPrev: 'Zurück', ppNext: 'Weiter', ppFlag: 'Markieren', ppFlagged: 'Markiert', ppSubmit: 'Abgeben',
+  ppSubmitAsk: 'Abgeben? {o} von {n} Aufgaben sind beantwortet.', ppYes: 'Ja, abgeben', ppNo: 'Weiter bearbeiten', ppTimeUp: 'Die Zeit ist um – deine Prüfung wurde abgegeben.',
+  ppTf: 'Stimmt diese Antwort?', ppTrue: 'Richtig', ppFalse: 'Falsch', ppType: 'Deine Antwort', ppGrade: 'Note {g}', ppResult: '{r} von {n} richtig ({p} %)',
+  ppReview: 'Auswertung', ppYour: 'Deine Antwort', ppRight: 'Richtig wäre', ppEmpty: '(keine Antwort)', ppRepeat: 'Falsche Karten heute wiederholen',
+  ppRepeated: '{n} Karten sind jetzt fällig.', ppAgain: 'Neue Prüfung', ppHistory: 'Letzte Prüfungen', ppScale: 'Notenschlüssel: ab 92 % = 1, 81 % = 2, 67 % = 3, 50 % = 4, 30 % = 5. Deine Lehrkraft kann anders bewerten.',
+  ppG1: 'sehr gut', ppG2: 'gut', ppG3: 'befriedigend', ppG4: 'ausreichend', ppG5: 'mangelhaft', ppG6: 'ungenügend', ppNav: 'Aufgaben',
+  vIntro: 'Grundwortschatz für Englisch und Französisch – selbst zusammengestellt, je 15 Wörter pro Thema.',
+  vLang: 'Sprache', vEn: 'Englisch', vFr: 'Französisch', vWords: '{n} Wörter', vType: 'Schreiben', vListen: 'Hören', vMatch: 'Zuordnen', vToCards: 'Als Karten',
+  vAdded: '{n} Karten im Stapel „{d}“.', vIrr: 'Unregelmäßige Verben', vIrrX: '40 wichtige Verben: simple past und past participle',
+  vConj: 'Verben konjugieren', vConjX: 'Präsens: être, avoir, aller, faire … und regelmäßige Verben', vDir: 'Richtung',
+  vCheck: 'Prüfen', vRight: 'Richtig!', vClose: 'Fast richtig (kleiner Tippfehler).', vWrong: 'Leider falsch. Richtig: {a}', vNext: 'Weiter',
+  vDone: 'Geschafft: {s} von {n} richtig', vBack: 'Zurück zu den Themen', vListenBtn: 'Nochmal anhören', vListenHint: 'Hör zu und schreib das Wort.',
+  vNoVoice: 'Auf diesem Gerät gibt es keine Offline-Stimme für diese Sprache.', vMatchHint: 'Tippe ein deutsches Wort und dann die passende Übersetzung.',
+  vPast: 'simple past', vPart: 'past participle', vOf: '{i} von {n}',
+  abIntro: 'Erstellt Arbeitsblätter zum Ausdrucken – mit Lösungsblatt.', abSrc: 'Inhalt aus', abKind: 'Art', abCw: 'Kreuzworträtsel', abWs: 'Wortsuche',
+  abTest: 'Test (Auswahl)', abMatch: 'Zuordnen', abVar: 'Variante', abTitle: 'Überschrift', abPrint: 'Drucken (A4)', abSol: 'Lösungen', abName: 'Name', abDate: 'Datum',
+  abAcross: 'Waagerecht', abDown: 'Senkrecht', abFind: 'Finde diese Wörter:', abSkip: '{n} Einträge passen nicht (nur einzelne Wörter mit 3–14 Buchstaben).',
+  abNone: 'Damit lässt sich dieses Blatt nicht bauen. Wähle andere Inhalte oder eine andere Art.', abMatchHint: 'Verbinde oder schreib den passenden Buchstaben in das Kästchen.',
+  abTestHint: 'Kreuze die richtige Antwort an.', abPreview: 'Vorschau',
+  wLab: 'Labor', labCirc: 'Stromkreis', labFn: 'Funktionen', labChem: 'Reaktionen', labNav: 'Versuche',
+  labSeries: 'Reihenschaltung', labParallel: 'Parallelschaltung', labU: 'Spannung U', labR1: 'Widerstand R₁', labR2: 'Widerstand R₂',
+  labRtot: 'Gesamtwiderstand', labI: 'Stromstärke gesamt', labP: 'Leistung', labLamp: 'Je heller die Lampen, desto mehr Leistung.',
+  labLin: 'Gerade', labQuad: 'Parabel', labZero: 'Nullstelle', labZeros: 'Nullstellen', labNoZero: 'keine', labVertex: 'Scheitelpunkt', labYint: 'Schnitt mit der y-Achse',
+  labPlot: 'Graph von {f}', labPick: 'Reaktion', labAtoms: 'Atome zählen', labLeft: 'links', labRight: 'rechts', labOk: 'Ausgeglichen! Links und rechts gibt es gleich viele Atome.',
+  labNotYet: 'Noch nicht ausgeglichen.', labSol: 'Lösung zeigen', labReset: 'Zurücksetzen', labCoef: 'Koeffizient vor {f}', labMore: 'mehr', labLess: 'weniger',
+  a11yTitle: 'Lesen & Sehen', a11yFont: 'Lesefreundliche Schrift', a11ySpace: 'Mehr Abstand zwischen Zeilen und Buchstaben', a11yContrast: 'Hoher Kontrast',
+  a11yMotion: 'Weniger Bewegung', a11yTts: 'Vorlese-Knöpfe zeigen', a11yRate: 'Vorlese-Tempo', a11yRateS: 'langsam', a11yRateN: 'normal', a11yRateF: 'schnell',
+  a11yHint: 'Vorlesen nutzt nur Stimmen, die auf deinem Gerät installiert sind – es wird nichts ins Internet geschickt.',
+  speak: 'Vorlesen', speakStop: 'Vorlesen stoppen'
+});
+Object.assign(T.en, {
+  tab_quiz: 'Practice', sub_quiz: 'Quiz, duel, mock exam, vocabulary and worksheets',
+  uQuiz: 'Quiz & duel', uPp: 'Mock exam', uVok: 'Vocabulary', uAb: 'Worksheet', uNav: 'Practice areas',
+  ppIntro: 'Like a real test: the clock runs, no help, and at the end a German grade from 1 to 6.',
+  ppSrc: 'Questions from', ppSrcCards: 'my cards', ppSrcKurs: 'a course', ppSrcVok: 'vocabulary', ppN: 'Number of questions', ppMin: 'Time',
+  ppNoLimit: 'no limit', ppKinds: 'Question types', ppKmc: 'Multiple choice (A–D)', ppKtype: 'Type the answer', ppKtf: 'True or false?',
+  ppStart: 'Start exam', ppNeed: 'You need at least 4 cards with different answers.', ppTask: 'Question {i} of {n}',
+  ppLeft: 'Time left', ppPrev: 'Back', ppNext: 'Next', ppFlag: 'Flag', ppFlagged: 'Flagged', ppSubmit: 'Hand in',
+  ppSubmitAsk: 'Hand in? {o} of {n} questions are answered.', ppYes: 'Yes, hand in', ppNo: 'Keep working', ppTimeUp: 'Time is up – your exam has been handed in.',
+  ppTf: 'Is this answer correct?', ppTrue: 'True', ppFalse: 'False', ppType: 'Your answer', ppGrade: 'Grade {g}', ppResult: '{r} of {n} correct ({p} %)',
+  ppReview: 'Review', ppYour: 'Your answer', ppRight: 'Correct answer', ppEmpty: '(no answer)', ppRepeat: 'Review wrong cards today',
+  ppRepeated: '{n} cards are now due.', ppAgain: 'New exam', ppHistory: 'Recent exams', ppScale: 'Grading: from 92 % = 1, 81 % = 2, 67 % = 3, 50 % = 4, 30 % = 5. Your teacher may grade differently.',
+  ppG1: 'very good', ppG2: 'good', ppG3: 'satisfactory', ppG4: 'sufficient', ppG5: 'poor', ppG6: 'insufficient', ppNav: 'Questions',
+  vIntro: 'Basic vocabulary for English and French – compiled by LernWerk, 15 words per topic.',
+  vLang: 'Language', vEn: 'English', vFr: 'French', vWords: '{n} words', vType: 'Write', vListen: 'Listen', vMatch: 'Match', vToCards: 'As cards',
+  vAdded: '{n} cards in the deck “{d}”.', vIrr: 'Irregular verbs', vIrrX: '40 important verbs: simple past and past participle',
+  vConj: 'Conjugate verbs', vConjX: 'Present tense: être, avoir, aller, faire … and regular verbs', vDir: 'Direction',
+  vCheck: 'Check', vRight: 'Correct!', vClose: 'Almost (small typo).', vWrong: 'Not quite. Correct: {a}', vNext: 'Next',
+  vDone: 'Done: {s} of {n} correct', vBack: 'Back to topics', vListenBtn: 'Listen again', vListenHint: 'Listen and write the word.',
+  vNoVoice: 'This device has no offline voice for this language.', vMatchHint: 'Tap a German word, then its translation.',
+  vPast: 'simple past', vPart: 'past participle', vOf: '{i} of {n}',
+  abIntro: 'Creates printable worksheets – with an answer sheet.', abSrc: 'Content from', abKind: 'Type', abCw: 'Crossword', abWs: 'Word search',
+  abTest: 'Test (multiple choice)', abMatch: 'Matching', abVar: 'Version', abTitle: 'Title', abPrint: 'Print (A4)', abSol: 'Answers', abName: 'Name', abDate: 'Date',
+  abAcross: 'Across', abDown: 'Down', abFind: 'Find these words:', abSkip: '{n} entries do not fit (single words with 3–14 letters only).',
+  abNone: 'This sheet cannot be built from this content. Choose other content or another type.', abMatchHint: 'Draw a line or write the matching letter in the box.',
+  abTestHint: 'Tick the correct answer.', abPreview: 'Preview',
+  wLab: 'Lab', labCirc: 'Circuit', labFn: 'Functions', labChem: 'Reactions', labNav: 'Experiments',
+  labSeries: 'Series circuit', labParallel: 'Parallel circuit', labU: 'Voltage U', labR1: 'Resistor R₁', labR2: 'Resistor R₂',
+  labRtot: 'Total resistance', labI: 'Total current', labP: 'Power', labLamp: 'The brighter the lamps, the more power.',
+  labLin: 'Line', labQuad: 'Parabola', labZero: 'Zero', labZeros: 'Zeros', labNoZero: 'none', labVertex: 'Vertex', labYint: 'y-intercept',
+  labPlot: 'Graph of {f}', labPick: 'Reaction', labAtoms: 'Count the atoms', labLeft: 'left', labRight: 'right', labOk: 'Balanced! Both sides have the same atoms.',
+  labNotYet: 'Not balanced yet.', labSol: 'Show solution', labReset: 'Reset', labCoef: 'Coefficient of {f}', labMore: 'more', labLess: 'less',
+  a11yTitle: 'Reading & vision', a11yFont: 'Easy-to-read font', a11ySpace: 'More space between lines and letters', a11yContrast: 'High contrast',
+  a11yMotion: 'Less motion', a11yTts: 'Show read-aloud buttons', a11yRate: 'Reading speed', a11yRateS: 'slow', a11yRateN: 'normal', a11yRateF: 'fast',
+  a11yHint: 'Read-aloud only uses voices installed on your device – nothing is sent to the internet.',
+  speak: 'Read aloud', speakStop: 'Stop reading'
+});
+Object.assign(T.fr, {
+  tab_quiz: 'S’entraîner', sub_quiz: 'Quiz, duel, examen blanc, vocabulaire et fiches',
+  uQuiz: 'Quiz et duel', uPp: 'Examen blanc', uVok: 'Vocabulaire', uAb: 'Fiche', uNav: 'Zones d’entraînement',
+  ppIntro: 'Comme un vrai contrôle : le temps passe, pas d’aide, et à la fin une note allemande de 1 à 6.',
+  ppSrc: 'Questions tirées de', ppSrcCards: 'mes cartes', ppSrcKurs: 'un cours', ppSrcVok: 'vocabulaire', ppN: 'Nombre de questions', ppMin: 'Durée',
+  ppNoLimit: 'sans limite', ppKinds: 'Types de questions', ppKmc: 'QCM (A–D)', ppKtype: 'Écrire la réponse', ppKtf: 'Vrai ou faux ?',
+  ppStart: 'Commencer', ppNeed: 'Il faut au moins 4 cartes avec des réponses différentes.', ppTask: 'Question {i} sur {n}',
+  ppLeft: 'Temps restant', ppPrev: 'Retour', ppNext: 'Suivant', ppFlag: 'Marquer', ppFlagged: 'Marquée', ppSubmit: 'Rendre',
+  ppSubmitAsk: 'Rendre ? {o} questions sur {n} ont une réponse.', ppYes: 'Oui, rendre', ppNo: 'Continuer', ppTimeUp: 'Le temps est écoulé – ton examen a été rendu.',
+  ppTf: 'Cette réponse est-elle juste ?', ppTrue: 'Vrai', ppFalse: 'Faux', ppType: 'Ta réponse', ppGrade: 'Note {g}', ppResult: '{r} sur {n} justes ({p} %)',
+  ppReview: 'Correction', ppYour: 'Ta réponse', ppRight: 'Bonne réponse', ppEmpty: '(pas de réponse)', ppRepeat: 'Revoir les cartes fausses aujourd’hui',
+  ppRepeated: '{n} cartes sont maintenant à revoir.', ppAgain: 'Nouvel examen', ppHistory: 'Derniers examens', ppScale: 'Barème : dès 92 % = 1, 81 % = 2, 67 % = 3, 50 % = 4, 30 % = 5. Ton professeur peut noter autrement.',
+  ppG1: 'très bien', ppG2: 'bien', ppG3: 'assez bien', ppG4: 'passable', ppG5: 'insuffisant', ppG6: 'très insuffisant', ppNav: 'Questions',
+  vIntro: 'Vocabulaire de base en anglais et en français – composé par LernWerk, 15 mots par thème.',
+  vLang: 'Langue', vEn: 'Anglais', vFr: 'Français', vWords: '{n} mots', vType: 'Écrire', vListen: 'Écouter', vMatch: 'Associer', vToCards: 'En cartes',
+  vAdded: '{n} cartes dans le paquet « {d} ».', vIrr: 'Verbes irréguliers', vIrrX: '40 verbes importants : simple past et past participle',
+  vConj: 'Conjuguer', vConjX: 'Présent : être, avoir, aller, faire … et verbes réguliers', vDir: 'Sens',
+  vCheck: 'Vérifier', vRight: 'Juste !', vClose: 'Presque (petite faute de frappe).', vWrong: 'Pas tout à fait. Réponse : {a}', vNext: 'Suivant',
+  vDone: 'Terminé : {s} sur {n} justes', vBack: 'Retour aux thèmes', vListenBtn: 'Réécouter', vListenHint: 'Écoute et écris le mot.',
+  vNoVoice: 'Cet appareil n’a pas de voix hors ligne pour cette langue.', vMatchHint: 'Touche un mot allemand, puis sa traduction.',
+  vPast: 'simple past', vPart: 'past participle', vOf: '{i} sur {n}',
+  abIntro: 'Crée des fiches à imprimer – avec corrigé.', abSrc: 'Contenu', abKind: 'Type', abCw: 'Mots croisés', abWs: 'Mots mêlés',
+  abTest: 'Test (QCM)', abMatch: 'Associer', abVar: 'Version', abTitle: 'Titre', abPrint: 'Imprimer (A4)', abSol: 'Corrigé', abName: 'Nom', abDate: 'Date',
+  abAcross: 'Horizontalement', abDown: 'Verticalement', abFind: 'Trouve ces mots :', abSkip: '{n} entrées ne conviennent pas (un seul mot de 3 à 14 lettres).',
+  abNone: 'Impossible de créer cette fiche avec ce contenu. Choisis un autre contenu ou un autre type.', abMatchHint: 'Relie ou écris la bonne lettre dans la case.',
+  abTestHint: 'Coche la bonne réponse.', abPreview: 'Aperçu',
+  wLab: 'Labo', labCirc: 'Circuit', labFn: 'Fonctions', labChem: 'Réactions', labNav: 'Expériences',
+  labSeries: 'Montage en série', labParallel: 'Montage en parallèle', labU: 'Tension U', labR1: 'Résistance R₁', labR2: 'Résistance R₂',
+  labRtot: 'Résistance totale', labI: 'Intensité totale', labP: 'Puissance', labLamp: 'Plus les lampes brillent, plus la puissance est grande.',
+  labLin: 'Droite', labQuad: 'Parabole', labZero: 'Zéro', labZeros: 'Zéros', labNoZero: 'aucun', labVertex: 'Sommet', labYint: 'Ordonnée à l’origine',
+  labPlot: 'Courbe de {f}', labPick: 'Réaction', labAtoms: 'Compter les atomes', labLeft: 'gauche', labRight: 'droite', labOk: 'Équilibrée ! Les deux côtés ont les mêmes atomes.',
+  labNotYet: 'Pas encore équilibrée.', labSol: 'Voir la solution', labReset: 'Réinitialiser', labCoef: 'Coefficient de {f}', labMore: 'plus', labLess: 'moins',
+  a11yTitle: 'Lecture et vue', a11yFont: 'Police facile à lire', a11ySpace: 'Plus d’espace entre lignes et lettres', a11yContrast: 'Contraste élevé',
+  a11yMotion: 'Moins d’animations', a11yTts: 'Afficher les boutons de lecture', a11yRate: 'Vitesse de lecture', a11yRateS: 'lente', a11yRateN: 'normale', a11yRateF: 'rapide',
+  a11yHint: 'La lecture utilise uniquement les voix installées sur ton appareil – rien n’est envoyé sur Internet.',
+  speak: 'Lire à voix haute', speakStop: 'Arrêter la lecture'
+});
+ICONS.speaker = '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>';
+ICONS.lab = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>';
+ICONS.flag = '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>';
+
+
+/* ---------- Vorlesen: nur Stimmen auf dem Gerät (localService), sonst nichts ---------- */
+const TTS_LANG = { de: 'de', en: 'en', fr: 'fr', uk: 'uk', ru: 'ru', tr: 'tr', ar: 'ar' };
+function ttsVoice(lang) {
+  if (!('speechSynthesis' in window)) return null;
+  const want = TTS_LANG[lang] || lang;
+  const vs = speechSynthesis.getVoices().filter(v => v.localService && v.lang.toLowerCase().startsWith(want));
+  return vs.find(v => v.default) || vs[0] || null;
+}
+function speak(text, lang = S.lang) {
+  const v = ttsVoice(lang);
+  if (!v) { announce(t('vNoVoice')); return false; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text));
+  u.voice = v; u.lang = v.lang; u.rate = S.a11y.rate;
+  speechSynthesis.speak(u);
+  return true;
+}
+// Knopf zum Vorlesen (nur wenn eingeschaltet und eine Stimme da ist)
+function speakBtn(text, lang = S.lang, id = '') {
+  if (!S.a11y.tts || !ttsVoice(lang)) return '';
+  return `<button type="button" class="ghost icon-btn speak-btn" data-a="speak" data-l="${esc(lang)}" data-text="${esc(text)}" ${id ? `id="${id}"` : ''}
+    aria-label="${t('speak')}" title="${t('speak')}">${icon('speaker')}</button>`;
+}
+if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => { if (tab === 'quiz' || tab === 'cards') render(); });
+
+// Einstellungen „Lesen & Sehen“ auf die Seite anwenden
+function a11yApply() {
+  const h = document.documentElement.classList;
+  h.toggle('font-easy', S.a11y.font === 'easy');
+  h.toggle('space-more', S.a11y.space);
+  h.toggle('contrast', S.a11y.contrast);
+  h.toggle('motion-less', S.a11y.motion);
+}
+function a11yHtml() {
+  const box = (key, label, on) => `<label class="check"><input type="checkbox" data-c="a11y" data-k="${key}" id="a11y-${key}" ${on ? 'checked' : ''}> ${label}</label>`;
+  return `<fieldset class="a11y-box"><legend>${t('a11yTitle')}</legend>
+    <div class="a11y-grid">
+      ${box('font', t('a11yFont'), S.a11y.font === 'easy')}
+      ${box('space', t('a11ySpace'), S.a11y.space)}
+      ${box('contrast', t('a11yContrast'), S.a11y.contrast)}
+      ${box('motion', t('a11yMotion'), S.a11y.motion)}
+      ${box('tts', t('a11yTts'), S.a11y.tts)}
+      <label>${t('a11yRate')}<select data-c="a11yRate" id="a11yRate">
+        ${[[0.8, 'a11yRateS'], [1, 'a11yRateN'], [1.2, 'a11yRateF']].map(([v, k]) => `<option value="${v}" ${S.a11y.rate === v ? 'selected' : ''}>${t(k)}</option>`).join('')}</select></label>
+    </div>
+    <p class="small muted" style="margin:6px 0 0">${t('a11yHint')}</p></fieldset>`;
+}
+
+/* ---------- Üben: Unterbereiche ---------- */
+let ueb = 'quiz';
+function uebSeg() {
+  const items = [['quiz', 'uQuiz'], ['pp', 'uPp'], ['vok', 'uVok'], ['ab', 'uAb']];
+  return `<div class="seg seg-wrap" role="group" aria-label="${t('uNav')}">${items.map(([k, l]) =>
+    `<button class="${ueb === k ? 'on' : ''}" data-a="uebSub" data-v="${k}" id="ueb-${k}" aria-pressed="${ueb === k}">${t(l)}</button>`).join('')}</div>`;
+}
+const quizCore = VIEWS.quiz;
+VIEWS.quiz = function () {
+  if (ueb === 'quiz' || quiz || duelIn || duelOut) return quizCore();
+  const head = pageHead(t('tab_quiz'), t('sub_quiz'), uebSeg());
+  if (ueb === 'pp') return head + ppView();
+  if (ueb === 'vok') return head + vokView();
+  return head + abView();
+};
+
+/* ---------- Probeprüfung ---------- */
+let pp = null;        // laufende Prüfung: { tasks, answers, i, flags, end, src, ask, done, res }
+let ppSet = { src: 'cards', deck: '', kurs: '', vok: 'en:schule', n: 10, min: 20, kinds: ['mc', 'type', 'tf'] };
+let ppTimer = null;
+function ppSourceCards() {
+  if (ppSet.src === 'vok') { const [l, id] = ppSet.vok.split(':'); return vokCards(id, l); }
+  return ppSet.deck ? S.cards.filter(c => c.deck === ppSet.deck) : S.cards;
+}
+function ppSourceLabel() {
+  if (ppSet.src === 'kurs') { const k = KURSE.find(x => x.id === ppSet.kurs) || KURSE[0]; return kt(k.title, S.lang); }
+  if (ppSet.src === 'vok') { const [l, id] = ppSet.vok.split(':'); const tp = VOK_TOPICS.find(x => x.id === id); return t(l === 'en' ? 'vEn' : 'vFr') + ' – ' + tp.n[LANG_I[S.lang] || 0]; }
+  return ppSet.deck || t('allDecks');
+}
+function ppBuild() {
+  const rnd = Math.random;
+  if (ppSet.src === 'kurs') {
+    const k = KURSE.find(x => x.id === ppSet.kurs) || KURSE[0];
+    const pool = [...k.lessons.flatMap(l => l.quiz), ...k.final];
+    return mix(pool, rnd).slice(0, ppSet.n).map(q => {
+      const options = mix(q.o.map(o => kt(o, S.lang)), rnd);
+      return { kind: 'mc', id: '', q: kt(q.q, S.lang), a: kt(q.o[0], S.lang), options, w: kt(q.w, S.lang) };
+    });
+  }
+  return examFromCards(ppSourceCards(), ppSet.n, ppSet.kinds, rnd);
+}
+function vokOptions(sel) {
+  return VOK_TOPICS.map(tp => ['en', 'fr'].map(l => `<option value="${l}:${tp.id}" ${sel === l + ':' + tp.id ? 'selected' : ''}>${t(l === 'en' ? 'vEn' : 'vFr')} – ${esc(tp.n[LANG_I[S.lang] || 0])}</option>`).join('')).join('');
+}
+function ppView() {
+  if (pp && !pp.done) return ppRunView();
+  if (pp && pp.done) return ppResultView();
+  const ok = ppSet.src === 'kurs' || !!examFromCards(ppSourceCards(), 4, ['mc']);
+  const srcSel = ppSet.src === 'cards'
+    ? `<label>${t('examDeck')}<select data-c="ppDeck" id="ppDeck"><option value="">${t('allDecks')}</option>${decks().map(x => `<option value="${esc(x)}" ${x === ppSet.deck ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`
+    : ppSet.src === 'kurs'
+      ? `<label>${t('tab_kurse')}<select data-c="ppKurs" id="ppKurs">${KURSE.map(k => `<option value="${k.id}" ${k.id === ppSet.kurs ? 'selected' : ''}>${esc(kt(k.title, S.lang))}</option>`).join('')}</select></label>`
+      : `<label>${t('uVok')}<select data-c="ppVok" id="ppVok">${vokOptions(ppSet.vok)}</select></label>`;
+  const hist = S.ppLog.slice().reverse().slice(0, 5).map(e => `<li><span class="grade-chip g${e.g}">${e.g}</span>
+    <div class="grow"><div class="item-title">${esc(e.src)}</div><div class="item-sub">${niceDate(e.d, { day: 'numeric', month: 'short' })} · ${e.pct} % · ${e.n}</div></div></li>`).join('');
+  return `<section class="card">
+    <p class="small muted" style="margin-top:0">${t('ppIntro')}</p>
+    <div class="row pp-set">
+      <label>${t('ppSrc')}<select data-c="ppSrc" id="ppSrc">
+        ${[['cards', 'ppSrcCards'], ['kurs', 'ppSrcKurs'], ['vok', 'ppSrcVok']].map(([v, k]) => `<option value="${v}" ${ppSet.src === v ? 'selected' : ''}>${t(k)}</option>`).join('')}</select></label>
+      ${srcSel}
+      <label>${t('ppN')}<select data-c="ppN" id="ppN">${[5, 10, 15, 20, 30].map(n => `<option ${n === ppSet.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label>${t('ppMin')}<select data-c="ppMin" id="ppMin">${[0, 5, 10, 20, 30, 45].map(n => `<option value="${n}" ${n === ppSet.min ? 'selected' : ''}>${n ? n + ' min' : t('ppNoLimit')}</option>`).join('')}</select></label>
+    </div>
+    ${ppSet.src !== 'kurs' ? `<fieldset class="pp-kinds"><legend>${t('ppKinds')}</legend>
+      ${[['mc', 'ppKmc'], ['type', 'ppKtype'], ['tf', 'ppKtf']].map(([k, l]) => `<label class="check"><input type="checkbox" data-c="ppKind" data-k="${k}" ${ppSet.kinds.includes(k) ? 'checked' : ''}> ${t(l)}</label>`).join('')}
+    </fieldset>` : ''}
+    <div class="row" style="margin-top:10px"><button data-a="ppStart" id="ppStart" ${ok && (ppSet.src === 'kurs' || ppSet.kinds.length) ? '' : 'disabled'}>${t('ppStart')} ${icon('arrow')}</button></div>
+    ${ok ? '' : `<p class="small muted">${t('ppNeed')}</p>`}
+    <p class="small muted" style="margin-bottom:0">${t('ppScale')}</p>
+  </section>
+  ${hist ? `<section class="card"><h2>${t('ppHistory')}</h2><ul class="list">${hist}</ul></section>` : ''}`;
+}
+const ppLeftSec = () => (pp && pp.end ? Math.max(0, Math.round((pp.end - Date.now()) / 1000)) : null);
+const fmtClock = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function ppRunView() {
+  const task = pp.tasks[pp.i], n = pp.tasks.length, a = pp.answers[pp.i];
+  let body;
+  if (task.kind === 'mc') {
+    body = `<div class="options">${task.options.map((o, k) => `<button class="opt ${a === k ? 'picked' : ''}" data-a="ppPick" data-v="${k}" id="pp-opt-${k}" aria-pressed="${a === k}">
+      <span class="letter">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+  } else if (task.kind === 'tf') {
+    body = `<p class="pp-shown">${t('ppTf')}<br><b>${esc(task.shown)}</b></p>
+      <div class="row">${[['yes', 'ppTrue'], ['no', 'ppFalse']].map(([v, l]) => `<button class="opt ${a === v ? 'picked' : ''}" data-a="ppPick" data-v="${v}" id="pp-tf-${v}" aria-pressed="${a === v}" style="flex:1">${t(l)}</button>`).join('')}</div>`;
+  } else {
+    body = `<label>${t('ppType')}<input id="ppType" data-i="ppType" value="${esc(a || '')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`;
+  }
+  const left = ppLeftSec();
+  const nav = pp.tasks.map((_, k) => `<button class="pp-dot ${k === pp.i ? 'cur' : ''} ${pp.answers[k] !== undefined && pp.answers[k] !== '' ? 'done' : ''} ${pp.flags.includes(k) ? 'flag' : ''}"
+    data-a="ppGo" data-v="${k}" id="pp-go-${k}" aria-label="${t('ppTask', { i: k + 1, n })}${pp.flags.includes(k) ? ', ' + t('ppFlagged') : ''}" ${k === pp.i ? 'aria-current="step"' : ''}>${k + 1}</button>`).join('');
+  const answered = pp.answers.filter(x => x !== undefined && x !== '').length;
+  return `<section class="card pp-run">
+    <div class="card-head"><span class="chip">${t('ppTask', { i: pp.i + 1, n })}</span>
+      ${left !== null ? `<span class="chip pp-clock ${left < 60 ? 't-red' : ''}" role="timer" aria-label="${t('ppLeft')}"><span id="ppTime">${fmtClock(left)}</span></span>` : ''}</div>
+    <p class="quiz-q" id="ppQ" tabindex="-1">${esc(task.q)} ${speakBtn(task.q)}</p>
+    <div style="margin-top:14px">${body}</div>
+    <div class="row pp-move">
+      <button class="ghost" data-a="ppMove" data-v="-1" id="ppPrev" ${pp.i === 0 ? 'disabled' : ''}>${icon('left')} ${t('ppPrev')}</button>
+      <button class="ghost ${pp.flags.includes(pp.i) ? 'on' : ''}" data-a="ppFlag" id="ppFlag" aria-pressed="${pp.flags.includes(pp.i)}">${icon('flag')} ${t(pp.flags.includes(pp.i) ? 'ppFlagged' : 'ppFlag')}</button>
+      ${pp.i < n - 1 ? `<button data-a="ppMove" data-v="1" id="ppNext">${t('ppNext')} ${icon('right')}</button>` : ''}
+    </div>
+    <nav class="pp-nav" aria-label="${t('ppNav')}">${nav}</nav>
+    ${pp.ask ? `<div class="feedback" role="alertdialog" aria-labelledby="ppAsk"><b id="ppAsk">${t('ppSubmitAsk', { o: answered, n })}</b>
+      <div class="row"><button data-a="ppSubmitYes" id="ppSubmitYes">${t('ppYes')}</button><button class="ghost" data-a="ppSubmitNo" id="ppSubmitNo">${t('ppNo')}</button></div></div>`
+      : `<div class="row" style="justify-content:flex-end;margin-top:10px"><button data-a="ppSubmit" id="ppSubmit">${icon('check')} ${t('ppSubmit')}</button></div>`}
+  </section>`;
+}
+function ppResultView() {
+  const r = pp.res;
+  const review = pp.tasks.map((task, k) => {
+    if (r.ok[k]) return '';
+    const a = pp.answers[k];
+    const your = a === undefined || a === '' ? t('ppEmpty') : task.kind === 'mc' ? task.options[a] : task.kind === 'tf' ? t(a === 'yes' ? 'ppTrue' : 'ppFalse') : a;
+    const right = task.kind === 'tf' ? `${t(task.truth ? 'ppTrue' : 'ppFalse')} – ${task.a}` : task.a;
+    return `<li><div class="grow"><div class="item-title">${k + 1}. ${esc(task.q)}</div>
+      <div class="item-sub">${t('ppYour')}: <s>${esc(your)}</s></div><div class="item-sub ok-text">${t('ppRight')}: <b>${esc(right)}</b></div>
+      ${task.w ? `<div class="item-sub small">${esc(task.w)}</div>` : ''}</div></li>`;
+  }).join('');
+  const wrongCards = pp.tasks.filter((task, k) => !r.ok[k] && task.id && S.cards.some(c => c.id === task.id)).length;
+  return `<section class="card empty pp-res">
+      ${pp.timeUp ? `<p class="feedback bad" style="margin-top:0">${t('ppTimeUp')}</p>` : ''}
+      <div class="grade-big g${r.grade}" aria-hidden="true">${r.grade}</div>
+      <h2 id="ppResHead" tabindex="-1" style="margin:4px 0">${t('ppGrade', { g: r.grade })} – ${t('ppG' + r.grade)}</h2>
+      <p style="margin:0">${t('ppResult', { r: r.right, n: r.n, p: r.pct })}</p>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        ${wrongCards ? `<button class="ghost" data-a="ppRepeat" id="ppRepeat">${t('ppRepeat')}</button>` : ''}
+        <button data-a="ppAgain" id="ppAgain">${t('ppAgain')}</button></div>
+    </section>
+    ${review ? `<section class="card"><h2>${t('ppReview')}</h2><ul class="list">${review}</ul></section>` : ''}`;
+}
+function ppTick() {
+  if (!pp || pp.done || !pp.end) { clearInterval(ppTimer); ppTimer = null; return; }
+  const left = ppLeftSec();
+  const el = document.getElementById('ppTime');
+  if (el) el.textContent = fmtClock(left);
+  if (left <= 0) { ppFinish(true); render(); focusOn('ppResHead'); }
+}
+function ppFinish(timeUp = false) {
+  clearInterval(ppTimer); ppTimer = null;
+  pp.res = examScore(pp.tasks, pp.answers);
+  pp.done = true; pp.timeUp = timeUp; pp.ask = false;
+  S.ppLog = [...S.ppLog, { d: today(), src: pp.src, n: pp.res.n, pct: pp.res.pct, g: pp.res.grade }].slice(-PP_MAX);
+  todayLog().c += pp.res.n;
+  addXP(pp.res.right);
+  if (pp.res.grade <= 2) celebrate(t('ppGrade', { g: pp.res.grade }) + ' – ' + t('ppG' + pp.res.grade), 'win');
+  save();
+}
+
+/* ---------- Vokabeln ---------- */
+let vokLang = 'en', vokDir = 'de', vk = null; // vk: laufende Übung
+let vokTopic = 'schule';
+function vokView() {
+  if (vk) return vkRunView();
+  const special = vokLang === 'en' ? ['irr', t('vIrr'), t('vIrrX')] : ['conj', t('vConj'), t('vConjX')];
+  if (!VOK_TOPICS.some(x => x.id === vokTopic) && vokTopic !== special[0]) vokTopic = 'schule';
+  const chips = [...VOK_TOPICS.map(tp => [tp.id, tp.n[LANG_I[S.lang] || 0]]), [special[0], special[1]]].map(([id, name]) =>
+    `<button class="topic-chip ${vokTopic === id ? 'on' : ''}" data-a="vokTopic" data-v="${id}" id="vt-${id}" aria-pressed="${vokTopic === id}">${esc(name)}</button>`).join('');
+  const isSpecial = vokTopic === special[0];
+  const tp = VOK_TOPICS.find(x => x.id === vokTopic);
+  const btns = isSpecial
+    ? `<button data-a="vkStart" data-m="${special[0]}" data-id="${special[0]}" id="vkGo">${t('vType')} ${icon('arrow')}</button>`
+    : `<button data-a="vkStart" data-m="type" data-id="${tp.id}" id="vkGo">${t('vType')}</button>
+       <button class="ghost" data-a="vkStart" data-m="match" data-id="${tp.id}" id="vkGoMatch">${t('vMatch')}</button>
+       ${ttsVoice(vokLang) ? `<button class="ghost" data-a="vkStart" data-m="listen" data-id="${tp.id}" id="vkGoListen">${icon('speaker')} ${t('vListen')}</button>` : ''}
+       <button class="ghost" data-a="vkCards" data-id="${tp.id}" id="vkToCards">${icon('plus')} ${t('vToCards')}</button>`;
+  return `<section class="card">
+    <p class="small muted" style="margin-top:0">${t('vIntro')}</p>
+    <div class="row" style="align-items:flex-end">
+      <div class="seg" role="group" aria-label="${t('vLang')}">
+        ${[['en', 'vEn'], ['fr', 'vFr']].map(([l, k]) => `<button class="${vokLang === l ? 'on' : ''}" data-a="vokLang" data-v="${l}" id="vok-${l}" aria-pressed="${vokLang === l}">${t(k)}</button>`).join('')}</div>
+      <label style="flex:0 1 220px">${t('vDir')}<select data-c="vokDir" id="vokDir">
+        <option value="de" ${vokDir === 'de' ? 'selected' : ''}>Deutsch → ${t(vokLang === 'en' ? 'vEn' : 'vFr')}</option>
+        <option value="fx" ${vokDir === 'fx' ? 'selected' : ''}>${t(vokLang === 'en' ? 'vEn' : 'vFr')} → Deutsch</option></select></label>
+    </div>
+    <div class="topic-chips" role="group" aria-label="${t('uVok')}">${chips}</div>
+    <p class="small muted" style="margin:8px 0" aria-live="polite">${isSpecial ? special[2] : t('vWords', { n: tp[vokLang].length }) + ': ' + esc(tp[vokLang].slice(0, 4).map(w => w[1]).join(', ')) + ' …'}</p>
+    <div class="row vok-btns">${btns}</div>
+  </section>`;
+}
+function vkMake(mode, id) {
+  const r = Math.random;
+  if (mode === 'irr') return mix(EN_IRREGULAR, r).slice(0, 10).map(v => ({ q: `${v[0]} (${v[3]})`, a: v[1], a2: v[2], irr: true }));
+  if (mode === 'conj') {
+    const verbs = [...FR_VERBS.map(v => [v.inf, v.de]), ...FR_REGULAR];
+    return Array.from({ length: 10 }, () => {
+      const [inf, de] = verbs[Math.floor(r() * verbs.length)], p = Math.floor(r() * 6), f = frConjugate(inf)[p];
+      return { q: `${FR_PERSONS[p]} … (${inf} – ${de})`, a: f, full: frSubject(p, f) + f };
+    });
+  }
+  const tp = VOK_TOPICS.find(x => x.id === id);
+  const words = mix(tp[vokLang], r).slice(0, mode === 'match' ? 10 : 10);
+  if (mode === 'listen') return words.map(([de, fx]) => ({ q: de, a: fx.split(' / ')[0], say: fx.split(' / ')[0] }));
+  if (mode === 'match') return words.map(([de, fx]) => ({ q: de, a: fx.split(' / ')[0] }));
+  return words.map(([de, fx]) => (vokDir === 'de' ? { q: de, a: fx } : { q: fx.split(' / ')[0], a: de }));
+}
+function vkRunView() {
+  const n = vk.items.length;
+  if (vk.i >= n) {
+    return `<section class="card empty"><div class="stat-icon t-green">${icon('trophy')}</div>
+      <h2 id="vkDone" tabindex="-1">${t('vDone', { s: vk.score, n })}</h2>
+      <div class="row" style="justify-content:center"><button data-a="vkAgain" id="vkAgain">${t('newQuiz')}</button>
+      <button class="ghost" data-a="vkBack" id="vkBack">${t('vBack')}</button></div></section>`;
+  }
+  if (vk.mode === 'match') return vkMatchView();
+  const it = vk.items[vk.i];
+  const fb = vk.fb ? `<div class="feedback ${vk.fb === 'wrong' ? 'bad' : 'ok'}" role="status"><b>${vk.fb === 'right' ? t('vRight') : vk.fb === 'close' ? t('vClose') + ' ' + esc(it.full || it.a) : esc(t('vWrong', { a: it.irr ? it.a + ' – ' + it.a2 : it.full || it.a }))}</b>
+      <button data-a="vkNext" id="vkNext">${t('vNext')} ${icon('arrow')}</button></div>` : '';
+  const prompt = vk.mode === 'listen'
+    ? `<p class="muted" style="margin:0">${t('vListenHint')}</p><button class="ghost" data-a="vkSay" id="vkSay">${icon('speaker')} ${t('vListenBtn')}</button>`
+    : `<p class="quiz-q" id="vkQ" tabindex="-1">${esc(it.q)}</p>`;
+  const inputs = it.irr
+    ? `<div class="row"><label>${t('vPast')}<input name="a" id="vkIn" value="${esc(vk.given ? vk.given[0] : '')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${vk.fb ? 'disabled' : ''}></label>
+        <label>${t('vPart')}<input name="b" value="${esc(vk.given ? vk.given[1] : '')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${vk.fb ? 'disabled' : ''}></label></div>`
+    : `<label>${t('ppType')}<input name="a" id="vkIn" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${vk.mode === 'type' && vokDir === 'fx' ? 'de' : vokLang}" value="${esc(vk.given ? vk.given[0] : '')}" ${vk.fb ? 'disabled' : ''}></label>`;
+  return `<section class="card">
+    <div class="card-head"><span class="chip">${t('vOf', { i: vk.i + 1, n })}</span><button class="ghost" data-a="vkBack" id="vkBack">${icon('left')} ${t('vBack')}</button></div>
+    ${bar(Math.round(vk.i / n * 100), t('uVok'), 'red')}
+    <div style="margin-top:14px">${prompt}</div>
+    <form data-f="vkCheck" style="margin-top:10px">${inputs}
+      ${vk.fb ? '' : `<button style="margin-top:10px">${t('vCheck')}</button>`}</form>
+    ${fb}
+  </section>`;
+}
+function vkMatchView() {
+  // 5 Paare pro Runde; vk.i zählt erledigte Paare
+  const round = vk.items.slice(vk.round * 5, vk.round * 5 + 5);
+  const left = round.map((it, k) => ({ k, s: it.q })), right = vk.order.map(k => ({ k, s: round[k].a }));
+  const btn = (side, x) => {
+    const done = vk.matched.includes(x.k), sel = side === 'l' ? vk.selL === x.k : false;
+    return `<button class="opt match-btn ${done ? 'right' : ''} ${sel ? 'picked' : ''} ${vk.bad === side + x.k ? 'wrong' : ''}" data-a="vkMatch" data-s="${side}" data-k="${x.k}" id="m-${side}-${x.k}"
+      ${done ? 'disabled' : ''} aria-pressed="${sel}" ${side === 'r' ? `lang="${vokLang}"` : ''}>${esc(x.s)}</button>`;
+  };
+  return `<section class="card">
+    <div class="card-head"><span class="chip">${t('vOf', { i: Math.min(vk.i, vk.items.length), n: vk.items.length })}</span><button class="ghost" data-a="vkBack" id="vkBack">${t('vBack')}</button></div>
+    <p class="small muted">${t('vMatchHint')}</p>
+    <div class="match-grid"><div>${left.map(x => btn('l', x)).join('')}</div><div>${right.map(x => btn('r', x)).join('')}</div></div>
+  </section>`;
+}
+
+/* ---------- Arbeitsblätter ---------- */
+let abSet = { src: 'cards', deck: '', vok: 'en:schule', kurs: '', kind: 'cw', v: 1, title: '' };
+function abItems() {
+  if (abSet.src === 'vok') { const [l, id] = abSet.vok.split(':'); return vokCards(id, l).map(c => ({ q: c.q, a: c.a.split(' / ')[0] })); }
+  if (abSet.src === 'kurs') {
+    const k = KURSE.find(x => x.id === abSet.kurs) || KURSE[0];
+    return [...k.lessons.flatMap(l => l.quiz), ...k.final].map(q => ({ q: kt(q.q, S.lang), a: kt(q.o[0], S.lang), o: q.o.map(o => kt(o, S.lang)) }));
+  }
+  return (abSet.deck ? S.cards.filter(c => c.deck === abSet.deck) : S.cards).filter(c => c.a.trim()).map(c => ({ q: cardFront(c), a: c.a.trim() }));
+}
+function abDefaultTitle() {
+  if (abSet.src === 'vok') { const [l, id] = abSet.vok.split(':'); const tp = VOK_TOPICS.find(x => x.id === id); return t(l === 'en' ? 'vEn' : 'vFr') + ': ' + tp.n[LANG_I[S.lang] || 0]; }
+  if (abSet.src === 'kurs') { const k = KURSE.find(x => x.id === abSet.kurs) || KURSE[0]; return kt(k.title, S.lang); }
+  return abSet.deck || t('tab_cards');
+}
+// Blatt bauen: { sheet: HTML Aufgabe, sol: HTML Lösung, note } oder null
+function abBuild() {
+  const rnd = seeded(abSet.v * 7919 + fnv(abSet.src + abSet.deck + abSet.vok + abSet.kurs));
+  const items = abItems();
+  if (abSet.kind === 'cw') {
+    const cw = crossword(items.map(x => ({ word: x.a, clue: x.q })), rnd);
+    if (!cw) return null;
+    const cell = (x, y, sol) => {
+      const ch = cw.cells[y][x];
+      if (!ch) return '<td class="cw-x"></td>';
+      const num = cw.words.find(w => w.x === x && w.y === y);
+      return `<td>${num ? `<span class="cw-n">${num.n}</span>` : ''}${sol ? ch : ''}</td>`;
+    };
+    const table = sol => `<table class="cw" aria-label="${t('abCw')}">${cw.cells.map((row, y) => `<tr>${row.map((_, x) => cell(x, y, sol)).join('')}</tr>`).join('')}</table>`;
+    const clues = dir => cw.words.filter(w => w.dir === dir).map(w => `<li value="${w.n}">${esc(w.clue)} <span class="muted">(${w.word.length})</span></li>`).join('');
+    const skipped = items.length - cw.words.length;
+    return { sheet: `${table(false)}<div class="cw-clues"><div><h3>${t('abAcross')}</h3><ol>${clues('a')}</ol></div><div><h3>${t('abDown')}</h3><ol>${clues('d')}</ol></div></div>`,
+      sol: table(true), note: skipped > 0 ? t('abSkip', { n: skipped }) : '' };
+  }
+  if (abSet.kind === 'ws') {
+    const ws = wordSearch(items.map(x => x.a), rnd);
+    if (!ws) return null;
+    const hit = new Set();
+    ws.words.forEach(w => [...w.word].forEach((_, i) => hit.add((w.y + w.dy * i) * 100 + w.x + w.dx * i)));
+    const table = sol => `<table class="ws" aria-label="${t('abWs')}">${ws.grid.map((row, y) => `<tr>${row.map((c, x) => `<td class="${sol && hit.has(y * 100 + x) ? 'hit' : ''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
+    return { sheet: `${table(false)}<p><b>${t('abFind')}</b> ${ws.words.map(w => w.word).sort().join(' · ')}</p>`, sol: table(true),
+      note: items.length > ws.words.length ? t('abSkip', { n: items.length - ws.words.length }) : '' };
+  }
+  const list = mix(items, rnd).slice(0, abSet.kind === 'match' ? 10 : 12);
+  if (list.length < 4) return null;
+  if (abSet.kind === 'match') {
+    const order = mix(list.map((_, i) => i), rnd);
+    const letters = 'ABCDEFGHIJ';
+    const rows = list.map((x, i) => `<tr><td class="m-num">${i + 1}</td><td>${esc(x.q)}</td><td class="m-box"></td><td class="m-gap"></td><td class="m-let">${letters[i]}</td><td>${esc(list[order[i]].a)}</td></tr>`).join('');
+    const sol = list.map((x, i) => `${i + 1} → ${letters[order.indexOf(i)]}`).join(' · ');
+    return { sheet: `<p class="small">${t('abMatchHint')}</p><table class="ab-match">${rows}</table>`, sol: `<p>${sol}</p>`, note: '' };
+  }
+  // Test mit Auswahl
+  const answers = [...new Set(items.map(x => x.a))];
+  const qs = list.map(x => {
+    const opts = x.o ? mix(x.o, rnd) : mix([x.a, ...mix(answers.filter(a => a !== x.a), rnd).slice(0, 3)], rnd);
+    return { q: x.q, a: x.a, opts };
+  });
+  const sheet = `<p class="small">${t('abTestHint')}</p><ol class="ab-test">${qs.map(q => `<li><div>${esc(q.q)}</div><div class="ab-opts">${q.opts.map((o, k) => `<span>☐ ${'abcd'[k]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol>`;
+  const sol = `<ol class="ab-sol">${qs.map(q => `<li>${'abcd'[q.opts.indexOf(q.a)]}) ${esc(q.a)}</li>`).join('')}</ol>`;
+  return { sheet, sol, note: '' };
+}
+function abPage(title, body, solution) {
+  return `<div class="ab-page">
+    <div class="ab-head"><b>${esc(title)}${solution ? ' – ' + t('abSol') : ''}</b><span>${t('abName')}: ________________ &nbsp; ${t('abDate')}: ________</span></div>
+    ${body}<div class="ab-foot">LernWerk · ${t('abVar')} ${abSet.v === 1 ? 'A' : 'B'}</div></div>`;
+}
+function abView() {
+  const b = abBuild();
+  const title = abSet.title || abDefaultTitle();
+  const srcSel = abSet.src === 'cards'
+    ? `<label>${t('examDeck')}<select data-c="abDeck" id="abDeck"><option value="">${t('allDecks')}</option>${decks().map(x => `<option value="${esc(x)}" ${x === abSet.deck ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`
+    : abSet.src === 'kurs'
+      ? `<label>${t('tab_kurse')}<select data-c="abKurs" id="abKurs">${KURSE.map(k => `<option value="${k.id}" ${k.id === abSet.kurs ? 'selected' : ''}>${esc(kt(k.title, S.lang))}</option>`).join('')}</select></label>`
+      : `<label>${t('uVok')}<select data-c="abVok" id="abVok">${vokOptions(abSet.vok)}</select></label>`;
+  return `<section class="card">
+    <p class="small muted" style="margin-top:0">${t('abIntro')}</p>
+    <div class="row">
+      <label>${t('abSrc')}<select data-c="abSrc" id="abSrc">
+        ${[['cards', 'ppSrcCards'], ['kurs', 'ppSrcKurs'], ['vok', 'ppSrcVok']].map(([v, k]) => `<option value="${v}" ${abSet.src === v ? 'selected' : ''}>${t(k)}</option>`).join('')}</select></label>
+      ${srcSel}
+      <label>${t('abKind')}<select data-c="abKind" id="abKind">
+        ${[['cw', 'abCw'], ['ws', 'abWs'], ['test', 'abTest'], ['match', 'abMatch']].map(([v, k]) => `<option value="${v}" ${abSet.kind === v ? 'selected' : ''}>${t(k)}</option>`).join('')}</select></label>
+      <label style="flex:0 0 auto">${t('abVar')}<select data-c="abVar" id="abVar"><option value="1" ${abSet.v === 1 ? 'selected' : ''}>A</option><option value="2" ${abSet.v === 2 ? 'selected' : ''}>B</option></select></label>
+    </div>
+    <div class="row" style="align-items:flex-end;margin-top:8px">
+      <label style="flex:1 1 240px">${t('abTitle')}<input data-c="abTitle" id="abTitle" value="${esc(abSet.title)}" placeholder="${esc(abDefaultTitle())}" maxlength="80"></label>
+      <button data-a="abPrint" id="abPrint" ${b ? '' : 'disabled'}>${icon('printer')} ${t('abPrint')}</button>
+    </div>
+    ${b && b.note ? `<p class="small muted">${b.note}</p>` : ''}
+  </section>
+  <section class="card"><h2>${t('abPreview')}</h2>${b ? `<div class="ab-preview">${abPage(title, b.sheet, false)}</div>` : `<p class="muted">${t('abNone')}</p>`}</section>`;
+}
+function abPrintNow() {
+  const b = abBuild();
+  if (!b) return;
+  const title = abSet.title || abDefaultTitle();
+  const pr = document.getElementById('pr');
+  pr.innerHTML = `<div class="ab-print">${abPage(title, b.sheet, false)}${abPage(title, b.sol, true)}</div>`;
+  document.body.classList.add('print-deck', 'print-ab');
+  let timer = null;
+  const clean = () => { clearTimeout(timer); window.removeEventListener('afterprint', clean); pr.innerHTML = ''; document.body.classList.remove('print-deck', 'print-ab'); };
+  window.addEventListener('afterprint', clean);
+  timer = setTimeout(clean, 60000);
+  window.print();
+}
+
+/* ---------- Labor (im Bereich „Wissen“) ---------- */
+let lab = { k: 'circ', mode: 'reihe', U: 12, R1: 20, R2: 40, fn: 'lin', m: 1, b: 2, a: 1, d: 1, e: -4, rx: 0, co: null };
+const numFmt = (x, d = 2) => Number(x).toLocaleString(S.lang, { maximumFractionDigits: d });
+function slider(key, label, min, max, step, unit = '') {
+  return `<label class="lab-slider">${label}: <output id="out-${key}">${numFmt(lab[key])}${unit}</output>
+    <input type="range" id="lab-${key}" data-lab="${key}" min="${min}" max="${max}" step="${step}" value="${lab[key]}"></label>`;
+}
+function labCircHtml() {
+  const c = circuit(lab.mode, lab.U, lab.R1, lab.R2);
+  const glow = p => Math.min(1, 0.15 + p / 8); // Helligkeit der Lampe aus ihrer Leistung
+  const P1 = c.U1 * c.I1, P2 = c.U2 * c.I2;
+  const lamp = (x, y, p, label) => `<g transform="translate(${x} ${y})"><circle r="16" fill="#FFEC00" fill-opacity="${glow(p).toFixed(2)}" stroke="currentColor" stroke-width="2"/>
+    <path d="M-11 -11L11 11M11 -11L-11 11" stroke="currentColor" stroke-width="1.5"/><text y="34" text-anchor="middle" class="lab-t">${label}</text></g>`;
+  const svg = lab.mode === 'reihe'
+    ? `<path d="M40 40H360V160H40Z" fill="none" stroke="currentColor" stroke-width="2"/>${lamp(150, 40, P1, 'R₁')}${lamp(260, 40, P2, 'R₂')}`
+    : `<path d="M40 40H360M40 160H360M40 40V160M360 40V160M200 40V160" fill="none" stroke="currentColor" stroke-width="2"/>${lamp(120, 100, P1, 'R₁')}${lamp(280, 100, P2, 'R₂')}`;
+  const batt = `<g transform="translate(40 100)"><rect x="-14" y="-22" width="28" height="44" fill="var(--card)"/><path d="M-12 -6H12M-6 6H6" stroke="currentColor" stroke-width="3"/><text x="22" y="5" class="lab-t">${numFmt(lab.U)} V</text></g>`;
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<div class="seg lab-mode" role="group" aria-label="${t('labCirc')}">
+      ${[['reihe', 'labSeries'], ['parallel', 'labParallel']].map(([v, k]) => `<button class="${lab.mode === v ? 'on' : ''}" data-a="labMode" data-v="${v}" id="lm-${v}" aria-pressed="${lab.mode === v}">${t(k)}</button>`).join('')}</div>
+    <div class="lab-grid">
+      <svg viewBox="0 0 400 200" class="lab-svg" role="img" aria-label="${t(lab.mode === 'reihe' ? 'labSeries' : 'labParallel')}">${svg}${batt}</svg>
+      <div>${slider('U', t('labU'), 1, 24, 1, ' V')}${slider('R1', t('labR1'), 1, 100, 1, ' Ω')}${slider('R2', t('labR2'), 1, 100, 1, ' Ω')}</div>
+    </div>
+    <dl class="el-props lab-out" aria-live="polite">
+      ${row(t('labRtot'), numFmt(c.R) + ' Ω')}${row(t('labI'), numFmt(c.I, 3) + ' A')}
+      ${row('U₁ / U₂', numFmt(c.U1) + ' V / ' + numFmt(c.U2) + ' V')}${row('I₁ / I₂', numFmt(c.I1, 3) + ' A / ' + numFmt(c.I2, 3) + ' A')}
+      ${row(t('labP'), numFmt(c.P) + ' W')}
+    </dl><p class="small muted" style="margin:6px 0 0">${t('labLamp')}</p>`;
+}
+function labFnHtml() {
+  const W = 400, H = 300, X = x => 200 + x * 20, Y = y => 150 - y * 20; // −10 … 10 / −7,5 … 7,5
+  const f = lab.fn === 'lin' ? x => lab.m * x + lab.b : x => lab.a * (x - lab.d) ** 2 + lab.e;
+  let path = '';
+  for (let px = 0; px <= W; px += 2) {
+    const x = (px - 200) / 20, y = f(x), py = Y(y);
+    if (py < -50 || py > H + 50) { path += ' '; continue; }
+    path += (path.endsWith(' ') || !path ? 'M' : 'L') + px + ' ' + py.toFixed(1);
+  }
+  let grid = '';
+  for (let i = -10; i <= 10; i++) grid += `<path d="M${X(i)} 0V${H}" class="${i ? 'g' : 'ax'}"/>`;
+  for (let i = -7; i <= 7; i++) grid += `<path d="M0 ${Y(i)}H${W}" class="${i ? 'g' : 'ax'}"/>`;
+  const sgn = (v, first = false) => (v < 0 ? ' − ' + numFmt(-v) : (first ? '' : ' + ') + numFmt(v));
+  const label = lab.fn === 'lin' ? `y = ${numFmt(lab.m)}x${sgn(lab.b)}` : `y = ${lab.a === 1 ? '' : lab.a === -1 ? '−' : numFmt(lab.a)}(x${sgn(-lab.d)})²${sgn(lab.e)}`;
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  let info;
+  if (lab.fn === 'lin') {
+    const li = linInfo(lab.m, lab.b);
+    info = row(t('labZero'), li.zero === null ? t('labNoZero') : 'x = ' + numFmt(li.zero)) + row(t('labYint'), '(0 | ' + numFmt(li.yInt) + ')');
+  } else {
+    const q = quadInfo(lab.a, lab.d, lab.e);
+    info = row(t('labVertex'), `S(${numFmt(q.vertex[0])} | ${numFmt(q.vertex[1])})`) +
+      row(t('labZeros'), q.zeros.length ? q.zeros.map(z => 'x = ' + numFmt(z)).join(', ') : t('labNoZero')) + row(t('labYint'), '(0 | ' + numFmt(q.yInt) + ')');
+  }
+  return `<div class="seg lab-mode" role="group" aria-label="${t('labFn')}">
+      ${[['lin', 'labLin'], ['quad', 'labQuad']].map(([v, k]) => `<button class="${lab.fn === v ? 'on' : ''}" data-a="labFnMode" data-v="${v}" id="lf-${v}" aria-pressed="${lab.fn === v}">${t(k)}</button>`).join('')}</div>
+    <div class="lab-grid">
+      <svg viewBox="0 0 ${W} ${H}" class="lab-svg lab-plot" role="img" aria-label="${esc(t('labPlot', { f: label }))}">${grid}<path d="${path}" class="curve"/></svg>
+      <div><p class="fx" style="margin:0 0 8px">${esc(label)}</p>
+        ${lab.fn === 'lin' ? slider('m', 'm', -5, 5, 0.5) + slider('b', 'b', -7, 7, 0.5) : slider('a', 'a', -3, 3, 0.25) + slider('d', 'd', -8, 8, 0.5) + slider('e', 'e', -7, 7, 0.5)}
+        <dl class="el-props lab-out" aria-live="polite">${info}</dl></div>
+    </div>`;
+}
+function labChemHtml() {
+  const r = REACTIONS[lab.rx];
+  const co = lab.co || [...r.l, ...r.r].map(() => 1);
+  const left = co.slice(0, r.l.length), right = co.slice(r.l.length);
+  const a = sideCount(r.l, left), b = sideCount(r.r, right);
+  const els = [...new Set([...Object.keys(a), ...Object.keys(b)])];
+  const ok = isBalanced(r, left, right);
+  const stepper = (f, k) => `<span class="coef"><button class="ghost icon-btn" data-a="labCo" data-k="${k}" data-d="-1" aria-label="${esc(t('labCoef', { f: subFormula(f) }) + ': ' + t('labLess'))}" ${co[k] <= 1 ? 'disabled' : ''}>−</button>
+    <b aria-live="polite" id="co-${k}">${co[k]}</b><button class="ghost icon-btn" data-a="labCo" data-k="${k}" data-d="1" aria-label="${esc(t('labCoef', { f: subFormula(f) }) + ': ' + t('labMore'))}" ${co[k] >= 12 ? 'disabled' : ''}>+</button>
+    <span class="formula">${subFormula(f)}</span></span>`;
+  const side = (list, off) => list.map((f, k) => stepper(f, k + off)).join('<span class="plus">+</span>');
+  return `<label style="max-width:360px">${t('labPick')}<select data-c="labRx" id="labRx">${REACTIONS.map((x, k) => `<option value="${k}" ${k === lab.rx ? 'selected' : ''}>${esc(x.n[LANG_I[S.lang] || 0])}</option>`).join('')}</select></label>
+    <div class="equation">${side(r.l, 0)}<span class="arrow">→</span>${side(r.r, r.l.length)}</div>
+    <table class="atoms"><caption>${t('labAtoms')}</caption><thead><tr><th scope="col"></th><th scope="col">${t('labLeft')}</th><th scope="col">${t('labRight')}</th></tr></thead>
+      <tbody>${els.map(el => `<tr class="${a[el] === b[el] ? 'eq' : 'ne'}"><th scope="row">${el}</th><td>${a[el] || 0}</td><td>${b[el] || 0}</td></tr>`).join('')}</tbody></table>
+    <p class="feedback ${ok ? 'ok' : ''}" role="status">${ok ? t('labOk') : t('labNotYet')}</p>
+    <div class="row"><button class="ghost" data-a="labSol" id="labSol">${t('labSol')}</button><button class="ghost" data-a="labReset" id="labReset">${t('labReset')}</button></div>`;
+}
+function labHtml() {
+  const k = lab.k;
+  return `<section class="card">
+    <div class="seg lab-nav" role="group" aria-label="${t('labNav')}">
+      ${[['circ', 'labCirc'], ['fn', 'labFn'], ['chem', 'labChem']].map(([v, l]) => `<button class="${k === v ? 'on' : ''}" data-a="labK" data-v="${v}" id="lk-${v}" aria-pressed="${k === v}">${t(l)}</button>`).join('')}</div>
+    <div id="labBox" style="margin-top:12px">${k === 'circ' ? labCircHtml() : k === 'fn' ? labFnHtml() : labChemHtml()}</div>
+  </section>`;
+}
+// Schieberegler: nur den Labor-Bereich neu zeichnen, Fokus bleibt auf dem Regler
+document.addEventListener('input', e => {
+  const key = e.target.dataset && e.target.dataset.lab;
+  if (!key) return;
+  lab[key] = Number(e.target.value);
+  const box = document.getElementById('labBox');
+  if (!box) return;
+  box.innerHTML = lab.k === 'circ' ? labCircHtml() : labFnHtml();
+  const el = document.getElementById('lab-' + key);
+  if (el) el.focus();
+});
+/* ---------- Aktionen ---------- */
+Object.assign(A, {
+  speak(el) { speak(el.dataset.text, el.dataset.l); },
+  uebSub(el) { ueb = el.dataset.v; quiz = null; focusAfter(el.id); },
+  ppStart() {
+    const tasks = ppBuild();
+    if (!tasks || !tasks.length) return;
+    pp = { tasks, answers: [], i: 0, flags: [], end: ppSet.min ? Date.now() + ppSet.min * 60000 : 0, src: ppSourceLabel(), ask: false, done: false };
+    clearInterval(ppTimer);
+    if (pp.end) ppTimer = setInterval(ppTick, 1000);
+    focusAfter('ppQ');
+  },
+  ppPick(el) { const v = el.dataset.v; pp.answers[pp.i] = /^\d+$/.test(v) ? Number(v) : v; focusAfter(el.id); },
+  ppMove(el) { pp.i = clamp(pp.i + Number(el.dataset.v), 0, pp.tasks.length - 1); focusAfter('ppQ'); },
+  ppGo(el) { pp.i = Number(el.dataset.v); focusAfter('ppQ'); },
+  ppFlag() { pp.flags = pp.flags.includes(pp.i) ? pp.flags.filter(x => x !== pp.i) : [...pp.flags, pp.i]; focusAfter('ppFlag'); },
+  ppSubmit() { pp.ask = true; focusAfter('ppSubmitNo'); },
+  ppSubmitNo() { pp.ask = false; focusAfter('ppSubmit'); },
+  ppSubmitYes() { ppFinish(false); focusAfter('ppResHead'); },
+  ppRepeat() {
+    const ids = pp.tasks.filter((task, k) => !pp.res.ok[k] && task.id).map(x => x.id);
+    S.cards = S.cards.map(c => (ids.includes(c.id) ? { ...c, box: 0, due: today() } : c));
+    announce(t('ppRepeated', { n: ids.length }));
+    toast(t('ppRepeated', { n: ids.length }));
+    focusAfter('ppAgain');
+  },
+  ppAgain() { pp = null; focusAfter('ppStart'); },
+  vokLang(el) { vokLang = el.dataset.v; focusAfter(el.id); },
+  vokTopic(el) { vokTopic = el.dataset.v; focusAfter(el.id); },
+  vkStart(el) {
+    const mode = el.dataset.m;
+    const items = vkMake(mode, el.dataset.id);
+    vk = { mode, id: el.dataset.id, items, i: 0, score: 0, fb: null, round: 0, matched: [], selL: null, order: mix([0, 1, 2, 3, 4].slice(0, Math.min(5, items.length)), Math.random) };
+    if (mode === 'listen') setTimeout(() => speak(items[0].say, vokLang), 300);
+    focusAfter(mode === 'match' ? 'm-l-0' : 'vkIn');
+  },
+  vkNext() {
+    vk.i++; vk.fb = null; vk.given = null;
+    if (vk.mode === 'listen' && vk.i < vk.items.length) setTimeout(() => speak(vk.items[vk.i].say, vokLang), 200);
+    focusAfter(vk.i < vk.items.length ? 'vkIn' : 'vkDone');
+  },
+  vkSay() { speak(vk.items[vk.i].say, vokLang); },
+  vkBack() { vk = null; focusAfter('vkGo'); },
+  vkAgain(el) { const m = vk.mode, id = vk.id; vk = null; A.vkStart({ dataset: { m, id } }); },
+  vkCards(el) {
+    const tp = VOK_TOPICS.find(x => x.id === el.dataset.id);
+    const deck = t(vokLang === 'en' ? 'vEn' : 'vFr') + ' – ' + tp.n[LANG_I[S.lang] || 0];
+    const fresh = vokCards(tp.id, vokLang, vokDir).filter(c => !S.cards.some(x => x.deck === deck && x.q === c.q));
+    fresh.forEach(c => S.cards.push({ id: uid(), deck, q: c.q, a: c.a, box: 0, due: today(), img: '', points: [], expl: null }));
+    toast(t('vAdded', { n: fresh.length, d: deck }));
+    announce(t('vAdded', { n: fresh.length, d: deck }));
+  },
+  vkMatch(el) {
+    const side = el.dataset.s, k = Number(el.dataset.k);
+    vk.bad = null;
+    if (side === 'l') { vk.selL = k; focusAfter(el.id); return; }
+    if (vk.selL === null) { focusAfter('m-l-0'); return; }
+    if (vk.selL === k) {
+      vk.matched.push(k); vk.i++; vk.score++; sfx('ok');
+      const roundSize = Math.min(5, vk.items.length - vk.round * 5);
+      if (vk.matched.length >= roundSize) {
+        vk.round++; vk.matched = []; vk.selL = null;
+        const next = Math.min(5, vk.items.length - vk.round * 5);
+        vk.order = mix([...Array(Math.max(0, next)).keys()], Math.random);
+        if (next <= 0) vk.i = vk.items.length;
+        focusAfter(next > 0 ? 'm-l-0' : 'vkDone'); return;
+      }
+      vk.selL = null;
+      const nextL = [0, 1, 2, 3, 4].find(x => !vk.matched.includes(x) && document.getElementById('m-l-' + x));
+      focusAfter('m-l-' + (nextL === undefined ? 0 : nextL));
+    } else { vk.bad = 'r' + k; vk.score = Math.max(0, vk.score); sfx('no'); focusAfter(el.id); }
+  },
+  abPrint() { abPrintNow(); },
+  labK(el) { lab.k = el.dataset.v; focusAfter(el.id); },
+  labMode(el) { lab.mode = el.dataset.v; focusAfter(el.id); },
+  labFnMode(el) { lab.fn = el.dataset.v; focusAfter(el.id); },
+  labCo(el) {
+    const r = REACTIONS[lab.rx];
+    lab.co = lab.co || [...r.l, ...r.r].map(() => 1);
+    const k = Number(el.dataset.k);
+    lab.co[k] = clamp(lab.co[k] + Number(el.dataset.d), 1, 12);
+    if (isBalanced(r, lab.co.slice(0, r.l.length), lab.co.slice(r.l.length))) sfx('ok');
+    pendingEl = () => document.querySelector(`[data-a="labCo"][data-k="${k}"][data-d="${el.dataset.d}"]:not([disabled])`) || document.querySelector(`[data-a="labCo"][data-k="${k}"]:not([disabled])`);
+  },
+  labSol() { lab.co = REACTIONS[lab.rx].sol.slice(); focusAfter('labSol'); },
+  labReset() { lab.co = null; focusAfter('labReset'); }
+});
+Object.assign(FORMS, {
+  vkCheck(f) {
+    const it = vk.items[vk.i];
+    let res;
+    if (it.irr) {
+      const r1 = answerMatch(f.get('a'), it.a), r2 = answerMatch(f.get('b'), it.a2);
+      res = r1 === 'wrong' || r2 === 'wrong' ? 'wrong' : r1 === 'close' || r2 === 'close' ? 'close' : 'right';
+    } else res = answerMatch(f.get('a'), it.a);
+    vk.fb = res; vk.given = [String(f.get('a') || ''), String(f.get('b') || '')];
+    if (res !== 'wrong') { vk.score++; addXP(1); }
+    sfx(res === 'wrong' ? 'no' : 'ok');
+    todayLog().c++;
+    announce(res === 'right' ? t('vRight') : res === 'close' ? t('vClose') : t('vWrong', { a: it.a }));
+    focusAfter('vkNext');
+  }
+});
+Object.assign(CHANGES, {
+  a11y(el) {
+    const k = el.dataset.k;
+    if (k === 'font') S.a11y.font = el.checked ? 'easy' : 'std';
+    else S.a11y[k] = el.checked;
+    a11yApply();
+    focusAfter(el.id);
+  },
+  a11yRate(el) { S.a11y.rate = Number(el.value); focusAfter('a11yRate'); },
+  ppSrc(el) { ppSet.src = el.value; if (ppSet.src === 'kurs' && !ppSet.kurs) ppSet.kurs = KURSE[0].id; focusAfter('ppSrc'); },
+  ppDeck(el) { ppSet.deck = el.value; focusAfter('ppDeck'); },
+  ppKurs(el) { ppSet.kurs = el.value; focusAfter('ppKurs'); },
+  ppVok(el) { ppSet.vok = el.value; focusAfter('ppVok'); },
+  ppN(el) { ppSet.n = Number(el.value); focusAfter('ppN'); },
+  ppMin(el) { ppSet.min = Number(el.value); focusAfter('ppMin'); },
+  ppKind(el) { const k = el.dataset.k; ppSet.kinds = el.checked ? [...new Set([...ppSet.kinds, k])] : ppSet.kinds.filter(x => x !== k); pendingEl = () => document.querySelector(`[data-c="ppKind"][data-k="${k}"]`); },
+  vokDir(el) { vokDir = el.value; focusAfter('vokDir'); },
+  abSrc(el) { abSet.src = el.value; if (abSet.src === 'kurs' && !abSet.kurs) abSet.kurs = KURSE[0].id; focusAfter('abSrc'); },
+  abDeck(el) { abSet.deck = el.value; focusAfter('abDeck'); },
+  abKurs(el) { abSet.kurs = el.value; focusAfter('abKurs'); },
+  abVok(el) { abSet.vok = el.value; focusAfter('abVok'); },
+  abKind(el) { abSet.kind = el.value; focusAfter('abKind'); },
+  abVar(el) { abSet.v = Number(el.value); focusAfter('abVar'); },
+  abTitle(el) { abSet.title = el.value.slice(0, 80); focusAfter('abTitle'); },
+  labRx(el) { lab.rx = Number(el.value); lab.co = null; focusAfter('labRx'); }
+});
+// Eingetippte Antwort in der Probeprüfung merken (ohne neu zu zeichnen)
+document.addEventListener('input', e => { if (e.target.id === 'ppType' && pp) pp.answers[pp.i] = e.target.value.slice(0, 200); });
+a11yApply();
 
 /* ---------- Start ---------- */
 syncReceive(); // wurde die App über einen „Gerät wechseln“-Link geöffnet?

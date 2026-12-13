@@ -283,6 +283,20 @@ function upsertDuel(list, entry) {
   return [...list.filter(d => d.id !== entry.id), merged].slice(-DUEL_MAX);
 }
 
+/* ---------- Probeprüfungen: { d: Datum, src: Quelle (Text), n: Aufgaben, pct, g: Note } ---------- */
+const PP_MAX = 30;
+function cleanPpLog(x) {
+  return (Array.isArray(x) ? x : []).filter(e => e && typeof e === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(e.d)).slice(-PP_MAX).map(e => ({
+    d: e.d, src: String(e.src || '').slice(0, 80), n: clamp(Math.floor(Number(e.n) || 0), 0, 100),
+    pct: clamp(Math.round(Number(e.pct) || 0), 0, 100), g: clamp(Math.round(Number(e.g) || 6), 1, 6)
+  }));
+}
+/* ---------- Lesen & Sehen: Schrift, Abstände, Kontrast, Bewegung, Vorlesen ---------- */
+function cleanA11y(x) {
+  const a = x && typeof x === 'object' ? x : {};
+  return { font: a.font === 'easy' ? 'easy' : 'std', space: !!a.space, contrast: !!a.contrast, motion: !!a.motion, tts: a.tts !== false, rate: [0.8, 1, 1.2].includes(a.rate) ? a.rate : 1 };
+}
+
 /* ---------- Skizzen in Notizen ----------
    Striche auf einer Fläche von 600 × 400: { c: Farbe (0–5), w: Breite (1–12), p: [x1, y1, x2, y2, …] (ganze Zahlen) } */
 const SKETCH_W = 600, SKETCH_H = 400, SKETCH_COLORS = ['#1f1f1f', '#e2001a', '#1d5fbf', '#1a7f37', '#b35c00', '#ffffff'];
@@ -627,7 +641,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 11, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse, 11: Countdown, Duelle, Skizzen)
+    v: 12, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse, 11: Countdown, Duelle, Skizzen, 12: Probeprüfungen, Lesen & Sehen)
     lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -690,6 +704,9 @@ function migrate(raw, todayIso) {
     kurse: cleanKurse(d.kurse),
     // Neu in Version 11: eigene Termine für den Countdown und Duelle mit Freunden
     events: cleanEvents(d.events),
+    // Neu in Version 12: Ergebnisse der Probeprüfungen und Einstellungen für Lesen & Sehen
+    ppLog: cleanPpLog(d.ppLog),
+    a11y: cleanA11y(d.a11y),
     duels: cleanDuels(d.duels)
   };
 }
@@ -1184,7 +1201,7 @@ function isFreshStart(s) {
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
-    cleanKurse, EVENT_MAX, cleanEvents, nextOccurrence, countdown,
+    cleanKurse, PP_MAX, cleanPpLog, cleanA11y, EVENT_MAX, cleanEvents, nextOccurrence, countdown,
     DUEL_N, DUEL_TEXT, DUEL_MAX, makeDuel, duelId, cleanDuel, duelPack, cleanDuelReply, cleanDuels, duelWinner, upsertDuel,
     SKETCH_W, SKETCH_H, SKETCH_COLORS, SKETCH_MAX_STROKES, SKETCH_MAX_POINTS, cleanSketch, sketchSvg,
     CLOZE_GAP, hasCloze, clozeWords, clozeAnswer, clozeFront, clozeParts, cardFront,

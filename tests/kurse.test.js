@@ -75,7 +75,7 @@ test('Speicher: Kurs-Fortschritt wird beim Laden geprüft', () => {
     'böse<script>': { l: [0] },
     photosynthese: { l: 'kaputt', cert: { name: 5, date: 'gestern' } }
   } }, '2026-12-12');
-  assert.equal(s.v, 11);
+  assert.equal(s.v, 12);
   assert.deepEqual(s.kurse.prozent, { l: [0, 1], best: 100, cert: { name: 'Max', date: '2026-12-12', pct: 90, code: 'LW-AAAAA-BBBBB' } });
   assert.deepEqual(s.kurse.photosynthese, { l: [], best: 0, cert: null });
   assert.equal(Object.keys(s.kurse).length, 2);
