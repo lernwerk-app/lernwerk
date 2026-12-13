@@ -1120,6 +1120,28 @@ table.atoms tr.eq td { color: var(--green-ink); } table.atoms tr.ne td { color: 
 <div id="testBar" class="test-bar" hidden></div>
 <div id="fbRoot"></div>
 
+<script>
+/* Notfall beim Start: Passiert ein Fehler, bevor die App fertig ist (z. B. kurz nach einem Update
+   halb alte, halb neue Dateien), wird die Seite EINMAL neu geladen. Klappt es dann immer noch nicht,
+   erscheint ein Hinweis mit Knopf statt einer leeren Seite. */
+(function () {
+  function fail() {
+    if (window.lwOk) return;
+    var again = false;
+    try { again = !!sessionStorage.getItem('lw-retry'); sessionStorage.setItem('lw-retry', '1'); } catch (e) { again = true; }
+    if (!again) { setTimeout(function () { location.reload(); }, 200); return; }
+    var app = document.getElementById('app');
+    if (app && !app.querySelector('.layout')) app.innerHTML = '<div class="wrap" style="padding:32px;max-width:520px;margin:0 auto">' +
+      '<h1>LernWerk</h1><p>Die App konnte nicht starten. Bitte lade die Seite neu. Deine Daten bleiben erhalten.</p>' +
+      '<button type="button" onclick="location.reload()">Neu laden</button></div>';
+  }
+  window.addEventListener('error', function (e) {
+    // nur Skript-Fehler und nicht geladene Skripte zählen, keine Bilder
+    if (e.target && e.target.tagName && e.target.tagName !== 'SCRIPT') return;
+    fail();
+  }, true);
+})();
+</script>
 <script src="logic.js"></script>
 <script src="samples.js"></script>
 <script src="hefte.js"></script>
@@ -1705,7 +1727,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '32'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '33'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -6751,6 +6773,7 @@ document.addEventListener('input', e => { if (e.target.id === 'ppType' && pp) pp
 a11yApply();
 
 /* ---------- Start ---------- */
+window.lwOk = false;
 syncReceive(); // wurde die App über einen „Gerät wechseln“-Link geöffnet?
 render();
 if (syncIn) focusOn('syncBack');
@@ -6764,6 +6787,8 @@ setInterval(testBarRender, 15000); // Restzeit alle 15 Sekunden neu
 let introSeen = true;
 try { introSeen = !!localStorage.getItem(INTRO_KEY); } catch (e) { /* kein Speicher → keine Einführung */ }
 if (!introSeen && isFreshStart(S) && !syncIn && !deckIn && !duelIn && !duelOut) { introStep = 0; render(); focusOn('introNext'); }
+window.lwOk = true; // Start geschafft → Notfall-Neuladen nicht mehr nötig
+try { sessionStorage.removeItem('lw-retry'); } catch (e) { /* egal */ }
 
 // Service Worker registrieren → App funktioniert offline und ist installierbar.
 // (Funktioniert nur über http(s), nicht beim Öffnen als Datei.)
