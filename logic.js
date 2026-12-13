@@ -1039,7 +1039,7 @@ function feedbackMail(test, now, version) {
 /* Feedback-Formular (Google Forms): Link wird nur geöffnet, wenn man darauf tippt – vorher wird nichts geladen.
    Leer = Knopf wird nicht angezeigt. Nur echte Google-Forms-Adressen sind erlaubt. */
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScR8m-aRoriLzkuPvVFZ4-UjSggcJmtWH0bKjOitinTBY2Cuw/viewform';
-const KURS_FEEDBACK_FORM = ''; // eigenes Formular für die Kurse (leer = Knöpfe auf der Kurs-Seite ausgeblendet)
+const KURS_FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScDDK4m5ockyaJ5n39ce7PBVuLKcuNwbzuYOdUwbtlHOCQWXA/viewform'; // eigenes Formular für die Kurse (leer = Knöpfe auf der Kurs-Seite ausgeblendet)
 function feedbackFormUrl(url = FEEDBACK_FORM) {
   const u = String(url || '').trim();
   return /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)[A-Za-z0-9_\-\/?=&.%]+$/.test(u) ? u : '';
