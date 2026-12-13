@@ -959,6 +959,10 @@ h2 { margin-bottom: 10px; }
   .tab, .tools .icon-btn { min-height: 44px; height: auto; } /* Touch-Bildschirm: Ziele bleiben groß genug */
 }
 
+.fb-card { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-left: 4px solid var(--red); }
+.fb-card .grow { flex: 1 1 220px; }
+.fb-tool svg { width: 20px; height: 20px; }
+@media (max-width: 520px) { .fb-card .btn { width: 100%; } }
 </style>
 </head>
 <body>
@@ -1762,6 +1766,7 @@ const VIEWS = {
         ${stat('clock', 'green', log.m, t('minutes'))}
       </div>
       ${planHtml(d)}
+      ${fbCardHtml()}
       <div class="grid cols-2">
         <section class="card">
           <div class="card-head"><h2>${t('goal')}</h2><span class="chip ${pct >= 100 ? 't-green' : ''}">${log.c} / ${S.goal}</span></div>
@@ -3037,6 +3042,7 @@ function render() {
           <button class="ghost icon-btn" data-a="snd" id="sndBtn" aria-label="${t('snd')}" title="${t('snd')}" aria-pressed="${S.snd}"><span aria-hidden="true">${S.snd ? '🔊' : '🔇'}</span></button>
           <button class="ghost icon-btn" data-a="theme" id="themeBtn" aria-label="${t('theme')}" title="${t('theme')}">${icon('theme')}</button>
           <button class="ghost icon-btn" data-a="font" id="fontBtn" aria-label="${t('font')}" title="${t('font')}" aria-pressed="${S.big}">Aa</button>
+          ${feedbackFormUrl() ? `<a class="btn ghost icon-btn fb-tool" href="${esc(feedbackFormUrl())}" target="_blank" rel="noopener noreferrer" id="fbTool" aria-label="${t('fbForm')}" title="${t('fbForm')}">${icon('chat')}</a>` : ''}
         </div>
       </aside>
       <div class="content">
@@ -5313,7 +5319,7 @@ document.getElementById('fbRoot').addEventListener('keydown', e => {
    NEU: Countdown, Nachschlagen (Formeln + Periodensystem), Skizzen, Duell
    ===================================================================== */
 Object.assign(T.de, {
-  fbForm: 'Feedback geben', fbFormShort: 'Feedback', fbFormHint: 'Öffnet ein Google-Formular in einem neuen Tab. Dort gelten die Datenschutzbestimmungen von Google.',
+  fbForm: 'Feedback geben', fbFormShort: 'Feedback', fbCardT: 'Wie gefällt dir LernWerk?', fbCardX: 'Dein Feedback macht die App besser – ca. 2 Minuten, anonym (Google-Formular).', fbFormHint: 'Öffnet ein Google-Formular in einem neuen Tab. Dort gelten die Datenschutzbestimmungen von Google.',
   tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung und Periodensystem zum Nachschlagen',
   wFormeln: 'Formeln', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
   wPrint: 'Drucken (A4)', wNone: 'Keine Formel gefunden.', wEx: 'Beispiel', wCount: '{n} Formeln', wFach: 'Fach',
@@ -5345,7 +5351,7 @@ Object.assign(T.de, {
   duClose: 'Schließen', duQr: 'QR-Code für das Duell', duTag: 'Duell', duMix: 'Gemischt', duVs: 'gegen', duAgain: 'Neues Duell', duDone: 'Fertig!'
 });
 Object.assign(T.en, {
-  fbForm: 'Give feedback', fbFormShort: 'Feedback', fbFormHint: 'Opens a Google form in a new tab. Google’s privacy policy applies there.',
+  fbForm: 'Give feedback', fbFormShort: 'Feedback', fbCardT: 'How do you like LernWerk?', fbCardX: 'Your feedback makes the app better – about 2 minutes, anonymous (Google form).', fbFormHint: 'Opens a Google form in a new tab. Google’s privacy policy applies there.',
   tab_wissen: 'Reference', sub_wissen: 'Formulas and periodic table to look things up',
   wFormeln: 'Formulas', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
   wPrint: 'Print (A4)', wNone: 'No formula found.', wEx: 'Example', wCount: '{n} formulas', wFach: 'Subject',
@@ -5377,7 +5383,7 @@ Object.assign(T.en, {
   duClose: 'Close', duQr: 'QR code for the duel', duTag: 'Duel', duMix: 'Mixed', duVs: 'vs', duAgain: 'New duel', duDone: 'Done!'
 });
 Object.assign(T.fr, {
-  fbForm: 'Donner mon avis', fbFormShort: 'Avis', fbFormHint: 'Ouvre un formulaire Google dans un nouvel onglet. La politique de confidentialité de Google s’y applique.',
+  fbForm: 'Donner mon avis', fbFormShort: 'Avis', fbCardT: 'Comment trouves-tu LernWerk ?', fbCardX: 'Ton avis améliore l’appli – environ 2 minutes, anonyme (formulaire Google).', fbFormHint: 'Ouvre un formulaire Google dans un nouvel onglet. La politique de confidentialité de Google s’y applique.',
   tab_wissen: 'Mémo', sub_wissen: 'Formulaire et tableau périodique à consulter',
   wFormeln: 'Formules', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
   wPrint: 'Imprimer (A4)', wNone: 'Aucune formule trouvée.', wEx: 'Exemple', wCount: '{n} formules', wFach: 'Matière',
@@ -5408,9 +5414,21 @@ Object.assign(T.fr, {
   duRecent: 'Derniers duels', duOpen: 'en attente', duScore: '{s} sur {n} justes', duUnknown: 'Ce résultat n’appartient à aucun duel sur cet appareil.',
   duClose: 'Fermer', duQr: 'Code QR du duel', duTag: 'Duel', duMix: 'Mélangé', duVs: 'contre', duAgain: 'Nouveau duel', duDone: 'Terminé !'
 });
+ICONS.chat = '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>';
 ICONS.wissen = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>';
 ICONS.duel = '<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/>';
 ICONS.sketch = '<path d="M3 17c3-3 5-1 7-3s1-5 4-6 4 2 7 0"/><path d="M14 21l7-7-3-3-7 7v3z"/>';
+
+/* ---------- Feedback-Karte (Heute): gut sichtbar, öffnet das Google-Formular erst beim Tippen ---------- */
+function fbCardHtml() {
+  const url = feedbackFormUrl();
+  if (!url) return '';
+  return `<section class="card fb-card">
+    <div class="stat-icon t-red">${icon('chat')}</div>
+    <div class="grow"><div class="item-title">${t('fbCardT')}</div><div class="small muted">${t('fbCardX')}</div></div>
+    <a class="btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" id="fbCardBtn">${t('fbForm')} ${icon('arrow')}</a>
+  </section>`;
+}
 
 /* ---------- Countdown (Heute) ---------- */
 function countdownHtml(d) {
