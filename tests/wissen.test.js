@@ -113,3 +113,7 @@ test('Feedback-Formular: nur Google-Forms-Adressen', () => {
   assert.equal(L.feedbackFormUrl('https://forms.gle/a"><script>'), '');
   assert.equal(L.feedbackFormUrl(''), '');
 });
+
+test('Feedback-Formular: eingetragene Adresse ist gültig', () => {
+  assert.ok(L.feedbackFormUrl().startsWith('https://docs.google.com/forms/'));
+});
