@@ -102,7 +102,7 @@ svg { display: block; flex-shrink: 0; }
 /* ===== Seitenleiste ===== */
 .side {
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
-  background: var(--card); border-right: 1px solid var(--line);
+  background: var(--card); border-inline-end: 1px solid var(--line);
   padding: 20px 14px;
   display: grid; grid-template-areas: "brand" "nav" "tools"; grid-template-rows: auto 1fr auto; gap: 20px;
 }
@@ -998,8 +998,8 @@ details.more[open] > summary { margin-bottom: 6px; }
 :root.space-more body { line-height: 1.85; letter-spacing: .03em; word-spacing: .12em; }
 :root.space-more p, :root.space-more li { margin-bottom: .6em; }
 :root.contrast { --text: #000; --muted: #222; --line: #000; --bg: #fff; --card: #fff; --soft: #f0f0f0; --red: #b00012; --red-text: #8a000e; }
-:root.contrast[data-theme="dark"] { --text: #fff; --muted: #eee; --line: #fff; --bg: #000; --card: #000; --soft: #1c1c1c; --red: #ff5a6a; --red-text: #ff8a96; }
-@media (prefers-color-scheme: dark) { :root.contrast:not([data-theme="light"]) { --text: #fff; --muted: #eee; --line: #fff; --bg: #000; --card: #000; --soft: #1c1c1c; --red: #ff5a6a; --red-text: #ff8a96; } }
+:root.contrast[data-theme="dark"] { --text: #fff; --muted: #eee; --line: #fff; --bg: #000; --card: #000; --soft: #1c1c1c; --red-text: #ff8a96; }
+@media (prefers-color-scheme: dark) { :root.contrast:not([data-theme="light"]) { --text: #fff; --muted: #eee; --line: #fff; --bg: #000; --card: #000; --soft: #1c1c1c; --red-text: #ff8a96; } }
 :root.contrast .card, :root.contrast button.ghost, :root.contrast input, :root.contrast select { border-width: 2px; }
 :root.contrast a { text-decoration: underline; }
 :root.motion-less *, :root.motion-less *::before, :root.motion-less *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -1009,6 +1009,8 @@ details.more[open] > summary { margin-bottom: 6px; }
 .speak-btn { vertical-align: middle; width: 34px; height: 34px; min-height: 34px; padding: 0; margin-left: 4px; }
 @media (pointer: coarse) { .speak-btn { width: 44px; height: 44px; min-height: 44px; } }
 .seg-wrap { flex-wrap: wrap; }
+/* Arabisch (rechts nach links): Formeln, Schaltbilder, Graphen und Rätsel bleiben links nach rechts */
+[dir="rtl"] .lab-svg, [dir="rtl"] .equation, [dir="rtl"] .fx, [dir="rtl"] table.cw, [dir="rtl"] table.ws, [dir="rtl"] .pp-clock, [dir="rtl"] .lab-slider input { direction: ltr; }
 /* Probeprüfung */
 .pp-set label { flex: 1 1 150px; }
 .pp-kinds { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -1042,6 +1044,7 @@ details.more[open] > summary { margin-bottom: 6px; }
 .ab-preview { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #000; padding: 16px; }
 .ab-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 12px; font-size: .9rem; }
 .ab-head b { font-size: 1.15rem; }
+.ab-preview .muted { color: #555; }
 .ab-foot { margin-top: 14px; font-size: .75rem; color: #666; }
 table.cw, table.ws { border-collapse: collapse; margin: 0 auto 12px; }
 .cw td { width: 26px; height: 26px; border: 1px solid #000; position: relative; text-align: center; vertical-align: middle; font: 700 14px system-ui, sans-serif; padding: 0; }
@@ -1125,6 +1128,7 @@ table.atoms tr.eq td { color: var(--green-ink); } table.atoms tr.ne td { color: 
 <script src="kurse.js"></script>
 <script src="ueben.js"></script>
 <script src="vokabeln.js"></script>
+<script src="lang.js"></script>
 <script>
 /* =====================================================================
    LernWerk – Oberfläche
@@ -1680,6 +1684,10 @@ const T = {
 };
 
 // Text in der aktuellen Sprache holen und Platzhalter einsetzen
+// Weitere Sprachen (lang.js) dazunehmen; fehlende Texte kommen aus T.de
+Object.assign(T, LANG_EXTRA);
+// Sprache für Datum und Zahlen (Arabisch mit den gewohnten Ziffern 0–9)
+const LOC = () => (S.lang === 'ar' ? 'ar-u-nu-latn' : S.lang);
 function t(key, vars = {}) {
   // Einzahl: bei n = 1 gibt es manchmal einen eigenen Text (z. B. "1 Tag" statt "1 Tage")
   if (vars.n === 1 && T[S.lang][key + '1']) key = key + '1';
@@ -1697,7 +1705,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '31'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '32'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1865,7 +1873,7 @@ function delBtn(action, id, what) {
 }
 // Datum schön anzeigen, z. B. "Sonntag, 6. Dezember" (Sprache je nach Einstellung)
 function niceDate(iso, opts) {
-  return parseIso(iso).toLocaleDateString(S.lang, opts);
+  return parseIso(iso).toLocaleDateString(LOC(), opts);
 }
 
 const VIEWS = {
@@ -2481,7 +2489,7 @@ function calendarView() {
   const d = today();
   const days = monthGrid(cal.y, cal.m);
   const monthKey = cal.y + '-' + pad(cal.m + 1); // z. B. "2026-12"
-  const title = new Date(cal.y, cal.m, 1).toLocaleDateString(S.lang, { month: 'long', year: 'numeric' });
+  const title = new Date(cal.y, cal.m, 1).toLocaleDateString(LOC(), { month: 'long', year: 'numeric' });
   // Wochentags-Namen: die ersten 7 Tage des Rasters sind Montag bis Sonntag
   const names = days.slice(0, 7).map(x => `<div class="wd" aria-hidden="true">${niceDate(x, { weekday: 'short' })}</div>`).join('');
 
@@ -3162,6 +3170,7 @@ function render() {
 
   if (zen && !(tab === 'focus' || (tab === 'cards' && study && study.queue.length))) zenOff(); // z. B. Lernsitzung fertig
   document.documentElement.lang = S.lang;
+  document.documentElement.dir = UI_LANGS.some(l => l.id === S.lang && l.rtl) ? 'rtl' : 'ltr';
   document.documentElement.classList.toggle('big', S.big);
   document.documentElement.classList.toggle('zen-dark', zen && tab === 'focus');
   if (S.theme === 'auto') document.documentElement.removeAttribute('data-theme');
@@ -3199,7 +3208,7 @@ function render() {
               <div class="row">
                 <label>${t('name')}<input id="nameInput" data-c="name" value="${esc(S.name)}" maxlength="40" autocomplete="given-name"></label>
                 <label>${t('lang')}<select data-c="lang" id="langSel">
-                  ${['de', 'en', 'fr'].map(l => `<option value="${l}" ${l === S.lang ? 'selected' : ''}>${{ de: 'Deutsch', en: 'English', fr: 'Français' }[l]}</option>`).join('')}
+                  ${UI_LANGS.map(l => `<option value="${l.id}" lang="${l.id}" ${l.id === S.lang ? 'selected' : ''}>${l.name}</option>`).join('')}
                 </select></label>
               </div>
               <div class="row">
@@ -5819,7 +5828,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && sk) { e.pr
 let duelIn = null;   // empfangene Herausforderung: { duel } | { error } | { reply, unknown }
 let duelOut = null;  // nach dem Spiel: { link, role, entry }
 let duelDeck = '';
-const fmtSec = ms => (ms / 1000).toLocaleString(S.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s';
+const fmtSec = ms => (ms / 1000).toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s';
 function duelCardsFor(deck) { return deck ? S.cards.filter(c => c.deck === deck) : S.cards; }
 function duelStartHtml() {
   const ok = !!makeDuel(duelCardsFor(duelDeck));
@@ -6510,7 +6519,7 @@ function abPrintNow() {
 
 /* ---------- Labor (im Bereich „Wissen“) ---------- */
 let lab = { k: 'circ', mode: 'reihe', U: 12, R1: 20, R2: 40, fn: 'lin', m: 1, b: 2, a: 1, d: 1, e: -4, rx: 0, co: null };
-const numFmt = (x, d = 2) => Number(x).toLocaleString(S.lang, { maximumFractionDigits: d });
+const numFmt = (x, d = 2) => Number(x).toLocaleString(LOC(), { maximumFractionDigits: d });
 function slider(key, label, min, max, step, unit = '') {
   return `<label class="lab-slider">${label}: <output id="out-${key}">${numFmt(lab[key])}${unit}</output>
     <input type="range" id="lab-${key}" data-lab="${key}" min="${min}" max="${max}" step="${step}" value="${lab[key]}"></label>`;
@@ -6584,7 +6593,7 @@ function labChemHtml() {
   const side = (list, off) => list.map((f, k) => stepper(f, k + off)).join('<span class="plus">+</span>');
   return `<label style="max-width:360px">${t('labPick')}<select data-c="labRx" id="labRx">${REACTIONS.map((x, k) => `<option value="${k}" ${k === lab.rx ? 'selected' : ''}>${esc(x.n[LANG_I[S.lang] || 0])}</option>`).join('')}</select></label>
     <div class="equation">${side(r.l, 0)}<span class="arrow">→</span>${side(r.r, r.l.length)}</div>
-    <table class="atoms"><caption>${t('labAtoms')}</caption><thead><tr><th scope="col"></th><th scope="col">${t('labLeft')}</th><th scope="col">${t('labRight')}</th></tr></thead>
+    <table class="atoms"><caption>${t('labAtoms')}</caption><thead><tr><td></td><th scope="col">${t('labLeft')}</th><th scope="col">${t('labRight')}</th></tr></thead>
       <tbody>${els.map(el => `<tr class="${a[el] === b[el] ? 'eq' : 'ne'}"><th scope="row">${el}</th><td>${a[el] || 0}</td><td>${b[el] || 0}</td></tr>`).join('')}</tbody></table>
     <p class="feedback ${ok ? 'ok' : ''}" role="status">${ok ? t('labOk') : t('labNotYet')}</p>
     <div class="row"><button class="ghost" data-a="labSol" id="labSol">${t('labSol')}</button><button class="ghost" data-a="labReset" id="labReset">${t('labReset')}</button></div>`;

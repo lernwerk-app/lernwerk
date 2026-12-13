@@ -637,12 +637,15 @@ function cleanHefte(d) {
   return { hefte, konspekte };
 }
 
+// Sprachen der Oberfläche (Texte für uk/ru/tr/ar stehen in lang.js)
+const LANG_IDS = ['de', 'en', 'fr', 'uk', 'ru', 'tr', 'ar'];
+
 function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
     v: 12, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse, 11: Countdown, Duelle, Skizzen, 12: Probeprüfungen, Lesen & Sehen)
-    lang: ['de', 'en', 'fr'].includes(d.lang) ? d.lang : 'de',
+    lang: LANG_IDS.includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
     theme: ['auto', 'light', 'dark'].includes(d.theme) ? d.theme : 'auto',
@@ -1201,6 +1204,7 @@ function isFreshStart(s) {
 // Nur in Node (Tests): Funktionen exportieren. Im Browser gibt es "module" nicht.
 if (typeof module !== 'undefined') {
   module.exports = {
+    LANG_IDS,
     cleanKurse, PP_MAX, cleanPpLog, cleanA11y, EVENT_MAX, cleanEvents, nextOccurrence, countdown,
     DUEL_N, DUEL_TEXT, DUEL_MAX, makeDuel, duelId, cleanDuel, duelPack, cleanDuelReply, cleanDuels, duelWinner, upsertDuel,
     SKETCH_W, SKETCH_H, SKETCH_COLORS, SKETCH_MAX_STROKES, SKETCH_MAX_POINTS, cleanSketch, sketchSvg,

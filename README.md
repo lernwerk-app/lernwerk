@@ -22,7 +22,10 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 | `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
 | `manifest.webmanifest` | Macht die App installierbar (Name, Farben, Icons) |
 | `icons/` | App-Icon (rotes Quadrat mit weißem L) |
-| `fonts/` | Schrift Syne, lokal eingebunden (Lizenz: SIL OFL, siehe `OFL.txt`) |
+| `fonts/` | Schriften Syne und Atkinson Hyperlegible, lokal eingebunden (Lizenz: SIL OFL, siehe `OFL.txt` und `OFL-atkinson.txt`) |
+| `ueben.js` | Reine Funktionen fürs Üben: Antworten prüfen (mit Tippfehler-Toleranz), Probeprüfung und Notenschlüssel, Kreuzworträtsel, Wortsuche, Stromkreis, Funktionen, Reaktionsgleichungen |
+| `vokabeln.js` | Grundwortschatz Englisch/Französisch (8 Themen à 15 Wörter), 40 unregelmäßige Verben, französische Konjugation im Präsens |
+| `lang.js` | Weitere Sprachen der Oberfläche: Ukrainisch, Russisch, Türkisch, Arabisch (von rechts nach links) |
 | `tests/` | Automatische Tests |
 | `docs/screenshots/` | Bildschirmfotos für die Dokumentation (werden nicht gebraucht, um die App zu nutzen) |
 
@@ -92,6 +95,13 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
 - **Skizzen** in Notizen: Zeichenfläche mit sechs Farben (Weiß radiert), drei Strichstärken und Rückgängig. Die Striche werden als ganze Zahlen auf einer 600 × 400-Fläche im localStorage gespeichert.
 - **Duell** (Quiz): 10 Fragen aus einem Stapel. Wer zuerst spielt, zeigt danach einen QR-Code (oder schickt den Link). Das Gegenüber spielt dieselben Fragen und sieht sofort, wer gewonnen hat; der Antwort-Code zeigt das Ergebnis auch beim ersten Gerät. Mehr Punkte gewinnen, bei Gleichstand die kürzere Zeit. Alles steckt im Link nach „#“ – es gibt keinen Server.
 - **Erfolge** (Fortschritt): 14 Abzeichen, u. a. für Serien (bis 30 Tage), sichere Karten, bestandene Kurse, die erste Skizze und das erste gewonnene Duell; noch offene Abzeichen zeigen ihren Fortschritt.
+
+## Üben, Labor, Lesen & Sehen, Sprachen
+
+- **Üben** (früher „Quiz“): vier Bereiche – Quiz & Duell, **Probeprüfung** (Aufgaben aus Karten, einem Kurs oder Vokabeln; Auswahl, Eintippen, Richtig/Falsch; Zeitlimit mit automatischer Abgabe; Note 1–6 nach einem Beispiel-Notenschlüssel; Auswertung der Fehler; falsche Karten auf „heute fällig“ setzen), **Vokabeln** (Schreiben, Zuordnen, Hören; unregelmäßige Verben; französische Konjugation; Thema als Kartenstapel übernehmen) und **Arbeitsblatt** (Kreuzworträtsel, Wortsuche, Test, Zuordnen; Variante A/B; Druck auf A4 mit Lösungsblatt).
+- **Labor** (im Tab Wissen): Stromkreis (Reihe/parallel, Schieberegler für U, R₁, R₂, helle Lampen = mehr Leistung), Funktionen (Gerade und Parabel mit Nullstellen und Scheitelpunkt) und Reaktionsgleichungen ausgleichen (14 Reaktionen, Atome zählen).
+- **Lesen & Sehen** (Einstellungen): lesefreundliche Schrift, mehr Abstand, hoher Kontrast, weniger Bewegung, Vorlese-Knöpfe mit Tempo. Vorlesen nutzt nur Stimmen auf dem Gerät.
+- **Sprachen**: Die Oberfläche gibt es zusätzlich auf Ukrainisch, Russisch, Türkisch und Arabisch. Kurse, Formeln und Vokabeln bleiben Deutsch/Englisch/Französisch. Die Übersetzungen sollten noch von Muttersprachler:innen geprüft werden.
 
 ## Spiel-Elemente
 
