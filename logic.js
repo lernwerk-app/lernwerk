@@ -1039,6 +1039,7 @@ function feedbackMail(test, now, version) {
 /* Feedback-Formular (Google Forms): Link wird nur geöffnet, wenn man darauf tippt – vorher wird nichts geladen.
    Leer = Knopf wird nicht angezeigt. Nur echte Google-Forms-Adressen sind erlaubt. */
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScR8m-aRoriLzkuPvVFZ4-UjSggcJmtWH0bKjOitinTBY2Cuw/viewform';
+const KURS_FEEDBACK_FORM = ''; // eigenes Formular für die Kurse (leer = Knöpfe auf der Kurs-Seite ausgeblendet)
 function feedbackFormUrl(url = FEEDBACK_FORM) {
   const u = String(url || '').trim();
   return /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)[A-Za-z0-9_\-\/?=&.%]+$/.test(u) ? u : '';
@@ -1188,7 +1189,7 @@ if (typeof module !== 'undefined') {
     SKETCH_W, SKETCH_H, SKETCH_COLORS, SKETCH_MAX_STROKES, SKETCH_MAX_POINTS, cleanSketch, sketchSvg,
     CLOZE_GAP, hasCloze, clozeWords, clozeAnswer, clozeFront, clozeParts, cardFront,
     parseGrade, cleanGrades, gradeAvg, gradeStats, neededGrade, fold, snippet, searchAll, INTRO_STEPS, isFreshStart,
-    TEST_MIN, FEEDBACK_MAIL, FB_MAX, parseTestHash, cleanTest, testLeft, testUsed, feedbackMail, mailtoLink, FEEDBACK_FORM, feedbackFormUrl,
+    TEST_MIN, FEEDBACK_MAIL, FB_MAX, parseTestHash, cleanTest, testLeft, testUsed, feedbackMail, mailtoLink, FEEDBACK_FORM, KURS_FEEDBACK_FORM, feedbackFormUrl,
     AMBIENTS, STREAK_MILESTONES, SPRINT_SEC, cleanGame, cleanPetName, levelXp, petLevel, petStage, lastActive, petMood, hashStr, bossLook, weakCards, bossPick, bossHit, bossHeal, sprintLeft, sprintNext, recordKey,
     isoDate, parseIso, today, addDays, daysBetween, uid, INTERVALS,
     rateCard, dueCards, shuffle, makeQuiz, parseCSV, cardsFromCSV, cardsToCSV,

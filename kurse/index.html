@@ -151,6 +151,10 @@ footer { max-width: 960px; margin: 0 auto; padding: 0 20px 32px; }
   main { padding-top: 20px; }
   .hero { padding: 22px; }
 }
+/* Feedback-Karte */
+.kfb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-left: 4px solid var(--red); }
+.kfb-text { flex: 1 1 220px; }
+@media (max-width: 600px) { .kfb .btn { width: 100%; } }
 /* Kompakte Darstellung der Kursliste */
 main { padding-top: 20px; }
 .hero { padding: 18px 22px; margin-bottom: 14px; }
@@ -218,6 +222,8 @@ const T = {
   de: {
     brandSub: 'Kurse', toApp: 'Zur App', lang: 'Sprache', skip: 'Zum Inhalt springen',
     heroTitle: 'Kurse', heroSub: 'Lerne ein Schulthema Schritt für Schritt: kurze Lektionen, Mini-Tests und am Ende ein Abschlusstest. Wer besteht, bekommt ein Zertifikat zum Ausdrucken.',
+    kfbBtn: 'Feedback geben', kfbShort: 'Feedback zu den Kursen', kfbHomeT: 'Wie findest du die Kurse?', kfbHomeX: 'Sag uns, was gut ist und was fehlt – ca. 2 Minuten, anonym (Google-Formular).',
+    kfbDoneT: 'Wie war der Kurs „{k}“?', kfbDoneX: 'Dein Feedback hilft, die Kurse besser zu machen – ca. 2 Minuten, anonym (Google-Formular).',
     kLessons: '{n} Lektionen', kStart: 'Kurs starten', kGo: 'Weiter lernen', kOpen: 'Öffnen', kStartL: 'Starten',
     kDoneN: '{d} von {n} Lektionen', kBack: 'Alle Kurse', kBackKurs: 'Zurück zum Kurs', kLesson: 'Lektion {n}',
     kVideo: 'Erklärvideo', kVideoNote: 'Gesprochen auf Deutsch. Untertitel (Deutsch, Englisch, Französisch) kannst du im Player einschalten.', kVoices: 'Stimmen: „Thorsten“ (CC0) und „Alba“ (CC BY 4.0, University of Edinburgh), erzeugt mit Piper.',
@@ -242,6 +248,8 @@ const T = {
   en: {
     brandSub: 'Courses', toApp: 'Open the app', lang: 'Language', skip: 'Skip to content',
     heroTitle: 'Courses', heroSub: 'Learn a school topic step by step: short lessons, mini tests and a final test at the end. Pass it and you get a certificate to print.',
+    kfbBtn: 'Give feedback', kfbShort: 'Feedback on courses', kfbHomeT: 'What do you think of the courses?', kfbHomeX: 'Tell us what works and what is missing – about 2 minutes, anonymous (Google form).',
+    kfbDoneT: 'How was the course “{k}”?', kfbDoneX: 'Your feedback helps improve the courses – about 2 minutes, anonymous (Google form).',
     kLessons: '{n} lessons', kStart: 'Start course', kGo: 'Continue', kOpen: 'Open', kStartL: 'Start',
     kDoneN: '{d} of {n} lessons', kBack: 'All courses', kBackKurs: 'Back to the course', kLesson: 'Lesson {n}',
     kVideo: 'Explainer video', kVideoNote: 'Narrated in German. English subtitles are switched on; you can change them in the player.', kVoices: 'Voices: “Thorsten” (CC0) and “Alba” (CC BY 4.0, University of Edinburgh), generated with Piper.',
@@ -266,6 +274,8 @@ const T = {
   fr: {
     brandSub: 'Cours', toApp: 'Ouvrir l’appli', lang: 'Langue', skip: 'Aller au contenu',
     heroTitle: 'Cours', heroSub: 'Apprends un thème scolaire pas à pas : des leçons courtes, des mini-tests et un test final. Si tu le réussis, tu obtiens un certificat à imprimer.',
+    kfbBtn: 'Donner mon avis', kfbShort: 'Avis sur les cours', kfbHomeT: 'Que penses-tu des cours ?', kfbHomeX: 'Dis-nous ce qui marche et ce qui manque – environ 2 minutes, anonyme (formulaire Google).',
+    kfbDoneT: 'Comment était le cours « {k} » ?', kfbDoneX: 'Ton avis aide à améliorer les cours – environ 2 minutes, anonyme (formulaire Google).',
     kLessons: '{n} leçons', kStart: 'Commencer le cours', kGo: 'Continuer', kOpen: 'Ouvrir', kStartL: 'Commencer',
     kDoneN: '{d} leçons sur {n}', kBack: 'Tous les cours', kBackKurs: 'Retour au cours', kLesson: 'Leçon {n}',
     kVideo: 'Vidéo explicative', kVideoNote: 'Commentée en allemand. Les sous-titres français sont activés ; tu peux les changer dans le lecteur.', kVoices: 'Voix : « Thorsten » (CC0) et « Alba » (CC BY 4.0, University of Edinburgh), générées avec Piper.',
@@ -351,6 +361,18 @@ const ICONS = {
   play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
   lockSmall: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
+ICONS.chat = '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>';
+// Feedback zu den Kursen: eigenes Google-Formular, öffnet sich erst beim Tippen in einem neuen Tab
+const kfbUrl = () => feedbackFormUrl(KURS_FEEDBACK_FORM);
+function kfbCard(titleKey, textKey, kurs = '') {
+  const url = kfbUrl();
+  if (!url) return '';
+  return `<section class="card kfb">
+    <div class="stat-icon t-red">${icon('chat')}</div>
+    <div class="kfb-text"><b>${t(titleKey, { k: esc(kurs) })}</b><div class="small muted">${t(textKey)}</div></div>
+    <a class="btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t('kfbBtn')} ${icon('arrow')}</a>
+  </section>`;
+}
 function icon(name) {
   return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
@@ -383,6 +405,7 @@ function homeView() {
     </section>`;
   }).join('');
   return `<section class="hero"><h1 id="pageTitle" tabindex="-1">${t('heroTitle')}</h1><p>${t('heroSub')}</p></section>
+    ${kfbCard('kfbHomeT', 'kfbHomeX')}
     <div class="grid">${list}</div>
     <section class="card" id="check">
       <h2>${t('kCheckTitle')}</h2>
@@ -491,6 +514,7 @@ function resultView(k) {
       <p><b>${ok ? t('kPassed') : t('kFailed')}</b></p>
       ${ok ? '' : `<button data-a="final" id="again">${t('kAgain')}</button>`}
     </section>
+    ${kfbCard('kfbDoneT', 'kfbDoneX', kt(k.title, st.lang))}
     ${ok ? `<section class="card"><h2>${t('cTitle')}</h2>
       <form data-f="cert" class="row">
         <label style="flex:1 1 240px">${t('kCertName')}<input name="name" id="certName" maxlength="60" autocomplete="name" required value="${esc(s && s.cert ? s.cert.name : st.name)}"></label>
@@ -540,7 +564,7 @@ function render() {
       <a class="btn ghost" href="../">${t('toApp')}</a>
     </div></header>
     <main id="main" tabindex="-1">${html}</main>
-    <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html" hreflang="de">${t('impressum')}</a> · <a href="../datenschutz.html" hreflang="de">${t('datenschutz')}</a></span></p>
+    <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html" hreflang="de">${t('impressum')}</a> · <a href="../datenschutz.html" hreflang="de">${t('datenschutz')}</a>${kfbUrl() ? ` · <a href="${esc(kfbUrl())}" target="_blank" rel="noopener noreferrer">${t('kfbShort')}</a>` : ''}</span></p>
     <p class="small muted">${t('kVoices')}</p></footer>`;
   if (pendingFocus) {
     const el = document.getElementById(pendingFocus) || document.getElementById('pageTitle');
