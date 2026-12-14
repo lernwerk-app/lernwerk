@@ -1110,7 +1110,14 @@ table.atoms tr.eq td { color: var(--green-ink); } table.atoms tr.ne td { color: 
 </head>
 <body>
 <!-- Die App zeichnet alles in #app. Ohne JavaScript erscheint dieser Hinweis. -->
-<div id="app"><noscript><p class="wrap">LernWerk braucht JavaScript.</p></noscript></div>
+<div id="app"><noscript><p class="wrap">LernWerk braucht JavaScript.</p></noscript>
+  <!-- Ladeanzeige: sichtbar, bis die App sich selbst zeichnet (statt einer weißen Seite) -->
+  <div id="boot" style="padding:48px 24px;text-align:center;font:16px/1.5 system-ui,sans-serif;color:#444">
+    <p style="font-weight:700;font-size:1.3rem;margin:0 0 8px">LernWerk</p>
+    <p style="margin:0">LernWerk wird geladen …</p>
+    <p id="bootSlow" hidden style="margin-top:16px">Das dauert gerade lange (langsames Internet?). Deine Daten bleiben erhalten.<br>
+      <button type="button" onclick="location.reload()" style="margin-top:12px;min-height:44px;padding:8px 20px;font:inherit">Neu laden</button></p>
+  </div></div>
 <!-- Unsichtbarer Bereich: Screenreader lesen hier Meldungen vor (z. B. "Richtig!") -->
 <div id="live" class="sr" aria-live="polite"></div>
 <!-- Druck-Bereich für „Stapel drucken“ (wird nur kurz beim Drucken gefüllt) -->
@@ -1135,6 +1142,11 @@ table.atoms tr.eq td { color: var(--green-ink); } table.atoms tr.ne td { color: 
       '<h1>LernWerk</h1><p>Die App konnte nicht starten. Bitte lade die Seite neu. Deine Daten bleiben erhalten.</p>' +
       '<button type="button" onclick="location.reload()">Neu laden</button></div>';
   }
+  // Hängt das Laden (z. B. schwaches Handynetz), nach 12 s einen Knopf zum Neuladen zeigen
+  setTimeout(function () {
+    var slow = document.getElementById('bootSlow');
+    if (!window.lwOk && slow) slow.hidden = false;
+  }, 12000);
   window.addEventListener('error', function (e) {
     // nur Skript-Fehler und nicht geladene Skripte zählen, keine Bilder
     if (e.target && e.target.tagName && e.target.tagName !== 'SCRIPT') return;
@@ -1727,7 +1739,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '33'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '34'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {

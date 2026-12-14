@@ -5,9 +5,11 @@
    - Mit Internet wird immer die neueste Datei geladen (und im Cache gespeichert).
    - Ohne Internet kommt die zuletzt gespeicherte Datei aus dem Cache.
    So sehen alle sofort die neue Version, sobald sie online sind.
+   - Bei sehr langsamem Netz (z. B. schwaches Handynetz) wird höchstens 3 Sekunden gewartet,
+     dann kommt die gespeicherte Datei. Die neue Datei wird im Hintergrund trotzdem gespeichert.
 
    Bei jeder neuen Version die Nummer in CACHE erhöhen (dann werden alte Caches gelöscht). */
-const CACHE = 'lernwerk-v33';
+const CACHE = 'lernwerk-v34';
 const FILES = [
   './',
   'index.html',
@@ -59,15 +61,21 @@ self.addEventListener('fetch', e => {
   const pfad = new URL(e.request.url).pathname;
   // Töne und Kurs-Videos nicht zwischenspeichern (groß, Videos laden in Teilen)
   if (pfad.includes('/sounds/') || pfad.includes('/kurse/videos/')) return;
+  const netz = fetch(e.request, { cache: 'no-cache' }) // no-cache: beim Server nachfragen, ob es Neues gibt
+    .then(response => {
+      if (response.ok) {
+        const copy = response.clone(); // Kopie für den Cache (eine Antwort kann nur einmal gelesen werden)
+        return caches.open(CACHE).then(c => c.put(e.request, copy)).then(() => response, () => response);
+      }
+      return response;
+    });
+  e.waitUntil(netz.catch(() => {})); // Speichern im Hintergrund zu Ende bringen
   e.respondWith(
-    fetch(e.request, { cache: 'no-cache' }) // no-cache: beim Server nachfragen, ob es Neues gibt
-      .then(response => {
-        if (response.ok) {
-          const copy = response.clone(); // Kopie für den Cache (eine Antwort kann nur einmal gelesen werden)
-          caches.open(CACHE).then(c => c.put(e.request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true })) // offline → gespeicherte Version
+    caches.match(e.request, { ignoreSearch: true }).then(alt => {
+      if (!alt) return netz; // noch nichts gespeichert → auf das Netz warten
+      // Gespeicherte Version vorhanden: höchstens 3 s aufs Netz warten, offline sofort die gespeicherte
+      const warten = new Promise(ok => setTimeout(() => ok(alt), 3000));
+      return Promise.race([netz.catch(() => alt), warten]);
+    })
   );
 });
