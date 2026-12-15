@@ -1,6 +1,6 @@
-// Visitenkarte für die Druckerei (eine Karte, Vorder- und Rückseite)
-//   material/visitenkarte-druck.pdf – 2 Seiten, je 91 × 61 mm (85 × 55 mm + 3 mm Beschnitt rundum)
-//   material/build/visitenkarte-vorne.png / -hinten.png – Vorschau mit Schnittlinie
+// Visitenkarte für die Druckerei (eine Karte, nur Vorderseite bedruckt)
+//   material/visitenkarte-druck.pdf – 1 Seite (einseitig), 91 × 61 mm (85 × 55 mm + 3 mm Beschnitt rundum)
+//   material/build/visitenkarte-einseitig.png – Vorschau mit Schnittlinie
 // Aufruf: node material/make_visitenkarte.mjs
 import { createRequire } from 'module';
 import { readFileSync } from 'fs';
@@ -43,18 +43,25 @@ body { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-pr
 .front .card { position: absolute; width: 30mm; height: 20mm; border-radius: 2mm; background: rgba(255,255,255,.12); border: .35mm solid rgba(255,255,255,.35); }
 .c1 { right: -4mm; top: 3mm; transform: rotate(14deg); }
 .c2 { right: 14mm; top: -9mm; transform: rotate(-9deg); }
-.c3 { left: -8mm; bottom: -6mm; transform: rotate(18deg); }
+.c3 { left: -12mm; bottom: -12mm; transform: rotate(18deg); }
 .front .brand { display: flex; align-items: center; gap: 2.2mm; font-size: 7.2mm; letter-spacing: -.1mm; }
 .front .logo { width: 8mm; height: 8mm; border-radius: 2.2mm; background: #fff; color: var(--red); display: grid; place-items: center; font: 700 5.4mm 'Syne'; }
-.front h2 { font-size: 4.6mm; line-height: 1.12; margin-top: 4.5mm; }
+.front h2 { font-size: 3.4mm; line-height: 1.2; margin-top: 3mm; }
 .front h2 span { background: var(--yel); color: var(--ink); padding: 0 1mm; border-radius: .8mm; }
 .front .tags { position: absolute; left: 0; bottom: 0; display: flex; gap: 1.2mm; }
 .front .tags b { font-size: 2.3mm; font-weight: 700; border: .3mm solid #fff; border-radius: 3mm; padding: .5mm 1.8mm; }
-.pet { position: absolute; width: 30mm; height: 30mm; right: ${B + 3}mm; bottom: -9mm; transform: rotate(-8deg); }
+.pet { position: absolute; width: 24mm; height: 24mm; right: ${B + 22}mm; bottom: -7mm; transform: rotate(-8deg); }
 .bubble { position: absolute; right: ${B + 25}mm; bottom: ${B + 18}mm; background: #fff; color: var(--red); font: 700 2.6mm 'Syne';
           padding: 1.2mm 2mm; border-radius: 2mm 2mm .4mm 2mm; transform: rotate(-4deg); white-space: nowrap; }
 
-/* ---------- Rückseite: hell, Name, Lernleiter als Deko, QR ---------- */
+/* ---------- Einseitige Karte: Name, Adresse, QR ---------- */
+.front .who { position: absolute; left: 0; top: 23mm; }
+.front .who b { display: block; font-size: 4.4mm; }
+.front .who span { display: block; font-size: 2.3mm; margin-top: .8mm; opacity: .95; }
+.front .url { position: absolute; left: 0; bottom: 0; font-size: 3.2mm; }
+.front .qrbox { position: absolute; right: 0; top: 0; background: #fff; padding: 1.2mm; border-radius: 1.6mm; transform: rotate(3deg); }
+.front .qr { width: 17mm; height: 17mm; } .front .qr svg { width: 100%; height: 100%; display: block; }
+/* ---------- alte Rückseite (nicht mehr benutzt): hell, Name, Lernleiter als Deko, QR ---------- */
 .back { background: #fff; color: var(--ink); }
 .back .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: ${B + 3}mm; background: var(--red); }
 .back .steps { position: absolute; right: ${B}mm; top: ${B}mm; display: flex; align-items: flex-start; gap: .8mm; }
@@ -70,28 +77,21 @@ body { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-pr
 .back .url small { display: block; font: 400 2.2mm system-ui; color: var(--ink2); margin-bottom: .8mm; }
 `;
 
+// Einseitig: alles auf der roten Vorderseite, Rückseite bleibt weiß
 const front = `<div class="side front">
   <i class="card c1"></i><i class="card c2"></i><i class="card c3"></i>
   <div class="safe">
     <div class="brand d"><span class="logo">L</span>LernWerk</div>
-    <h2 class="d">Lernen, das<br><span>hängen bleibt.</span></h2>
-    <div class="tags"><b>kostenlos</b><b>offline</b><b>ohne Konto</b></div>
-  </div>
-  <div class="bubble">Hi, ich bin Lernie!</div>${lernie}</div>`;
-
-const steps = [4, 7, 10, 13, 16, 19].map(h => `<i style="height:${h}mm;opacity:${(.25 + h / 26).toFixed(2)}"></i>`).join('');
-const back = `<div class="side back"><div class="stripe"></div><div class="steps">${steps}</div>
-  <div class="safe">
-    <div class="who"><b class="d">Denys Hlahazin</b><span>Entwickler von LernWerk</span>
-      <small>Halbjahresarbeit, Klasse 9<br>Goetheschule – Freie Waldorfschule Pforzheim</small></div>
-    <div class="url d"><small>Gleich ausprobieren:</small>${SHOW_URL}</div>
-    <div class="qrbox"><div class="qr">${QR}</div><em>scannen</em></div>
-  </div></div>`;
+    <h2 class="d">Lernen, das <span>hängen bleibt.</span></h2>
+    <div class="who"><b class="d">Denys Hlahazin</b><span>Entwickler · Klasse 9 · Goetheschule Pforzheim</span></div>
+    <div class="url d">${SHOW_URL}</div>
+    <div class="qrbox"><div class="qr">${QR}</div></div>
+  </div>${lernie}</div>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ deviceScaleFactor: 4 });
 await page.route(/^(?!file:|data:|about:)/, r => r.abort()); // nichts aus dem Netz
-await page.setContent(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${css}</style></head><body>${front}${back}</body></html>`, { waitUntil: 'load' });
+await page.setContent(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${css}</style></head><body>${front}</body></html>`, { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
 await page.pdf({ path: path.join(OUT, 'visitenkarte-druck.pdf'), printBackground: true, preferCSSPageSize: true });
 console.log('fertig: material/visitenkarte-druck.pdf');
@@ -100,7 +100,7 @@ console.log('fertig: material/visitenkarte-druck.pdf');
 const px = mm => mm * 96 / 25.4;
 await page.setViewportSize({ width: Math.ceil(px(W)), height: Math.ceil(px(H) * 2) + 4 });
 await page.addStyleTag({ content: `.side::after { content: ''; position: absolute; inset: ${B}mm; border: .25mm dashed rgba(0,200,255,.9); pointer-events: none; }` });
-for (const [i, name] of [[0, 'vorne'], [1, 'hinten']]) {
+for (const [i, name] of [[0, 'einseitig']]) {
   const el = (await page.$$('.side'))[i];
   await el.screenshot({ path: path.join(OUT, 'build', `visitenkarte-${name}.png`) });
 }
