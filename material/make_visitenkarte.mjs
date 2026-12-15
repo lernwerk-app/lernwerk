@@ -48,15 +48,15 @@ body { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-pr
 .front .logo { width: 8mm; height: 8mm; border-radius: 2.2mm; background: #fff; color: var(--red); display: grid; place-items: center; font: 700 5.4mm 'Syne'; }
 .front h2 { font-size: 3.4mm; line-height: 1.2; margin-top: 3mm; }
 .front h2 span { background: var(--yel); color: var(--ink); padding: 0 1mm; border-radius: .8mm; }
-.front .tags { position: absolute; left: 0; bottom: 0; display: flex; gap: 1.2mm; }
+.front .tags { display: flex; gap: 1.2mm; margin-top: 2.2mm; }
 .front .tags b { font-size: 2.3mm; font-weight: 700; border: .3mm solid #fff; border-radius: 3mm; padding: .5mm 1.8mm; }
 .pet { position: absolute; width: 24mm; height: 24mm; right: ${B + 22}mm; bottom: -7mm; transform: rotate(-8deg); }
 .bubble { position: absolute; right: ${B + 25}mm; bottom: ${B + 18}mm; background: #fff; color: var(--red); font: 700 2.6mm 'Syne';
           padding: 1.2mm 2mm; border-radius: 2mm 2mm .4mm 2mm; transform: rotate(-4deg); white-space: nowrap; }
 
 /* ---------- Einseitige Karte: Name, Adresse, QR ---------- */
-.front .who { position: absolute; left: 0; top: 23mm; }
-.front .who b { display: block; font-size: 4.4mm; }
+.front .who { position: absolute; left: 0; top: 20mm; }
+.front .who > b { display: block; font-size: 4mm; }
 .front .who span { display: block; font-size: 2.3mm; margin-top: .8mm; opacity: .95; }
 .front .url { position: absolute; left: 0; bottom: 0; font-size: 3.2mm; }
 .front .qrbox { position: absolute; right: 0; top: 0; background: #fff; padding: 1.2mm; border-radius: 1.6mm; transform: rotate(3deg); }
@@ -83,7 +83,7 @@ const front = `<div class="side front">
   <div class="safe">
     <div class="brand d"><span class="logo">L</span>LernWerk</div>
     <h2 class="d">Lernen, das <span>hängen bleibt.</span></h2>
-    <div class="who"><b class="d">Denys Hlahazin</b><span>Entwickler · Klasse 9 · Goetheschule Pforzheim</span></div>
+    <div class="who"><b class="d">Die kostenlose Lern-App.</b><span>Karteikarten · Notizen · Fokus-Timer · Lernplan</span><div class="tags"><b>ohne Konto</b><b>ohne Werbung</b><b>offline</b></div></div>
     <div class="url d">${SHOW_URL}</div>
     <div class="qrbox"><div class="qr">${QR}</div></div>
   </div>${lernie}</div>`;
