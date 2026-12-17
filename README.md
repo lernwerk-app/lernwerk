@@ -1,4 +1,86 @@
-# LernWerk – Lern-App (Halbjahresarbeit)
+<p align="center">
+  <img src="icons/icon-192.png" width="88" alt="LernWerk-Logo">
+</p>
+
+<h1 align="center">LernWerk</h1>
+
+<p align="center">
+  <b>Die kostenlose Lern-App für die Schule – ohne Konto, ohne Werbung, auch offline.</b><br>
+  Karteikarten · Notizen · Kurse · Fokus-Timer · Lernplan – alles an einem Ort.
+</p>
+
+<p align="center">
+  👉 <a href="https://lernwerk-fwspf.de"><b>lernwerk-fwspf.de</b></a> öffnen – im Browser, am Handy, Tablet oder Computer.
+</p>
+
+![Startseite „Heute“ von LernWerk](docs/readme/heute.jpg)
+
+## Warum LernWerk?
+
+Viele Lern-Apps verlangen ein Benutzerkonto, zeigen Werbung oder kosten nach kurzer Zeit Geld.
+LernWerk ist anders:
+
+- **Kostenlos** – alle Lernfunktionen, ohne Abo und ohne versteckte Kosten.
+- **Ohne Konto** – keine E-Mail-Adresse, kein Passwort, keine Anmeldung.
+- **Privat** – alle Lerndaten bleiben im Browser auf dem eigenen Gerät. Kein eigener Server, kein Tracking, keine Analyse-Dienste.
+- **Offline** – einmal geöffnet, funktioniert die App auch ohne Internet und lässt sich wie eine App installieren (PWA).
+- **Viele Werkzeuge in einer App** – statt fünf verschiedener Apps.
+
+## Was kann LernWerk?
+
+| | |
+|---|---|
+| 🗂️ **Karteikarten** | Wiederholungssystem nach Leitner (6 Fächer, 0–30 Tage), Lückenkarten, Bilder, Boss-Kampf und Zeitrunde |
+| ✏️ **Üben** | Quiz, Duell mit Freunden per QR-Code, Probeprüfung mit Note, Vokabeltrainer, Arbeitsblätter zum Ausdrucken |
+| 🎓 **Kurse** | 12 Kurse mit 38 Lektionen, Erklärvideos, Mini-Tests, Abschlusstest und Zertifikat |
+| 🔬 **Wissen** | Formelsammlung Klasse 9 (52 Formeln), interaktives Periodensystem (118 Elemente), Labor: Stromkreis, Funktionen, Reaktionsgleichungen |
+| 📝 **Notizen** | Cornell-Notizen, Mindmaps, Skizzen, handschriftliche Hefte, Erklär-Modus nach Feynman |
+| ⏱️ **Fokus** | Pomodoro-Timer mit echten Hintergrundgeräuschen (Regen, Wellen, Café) |
+| 📅 **Planen** | Plan für heute, Kalender, Prüfungen mit Countdown, Notenrechner, Epochen |
+| 🐣 **Lernie** | Das Maskottchen wächst mit: Baby → Teen → Pro → Legend |
+| 🔄 **Gerät wechseln** | Lerndaten per QR-Code auf ein anderes Gerät übertragen – ganz ohne Server |
+| ♿ **Lesen & Sehen** | Lesefreundliche Schrift, mehr Abstand, hoher Kontrast, weniger Bewegung, Vorlesen |
+| 🌍 **7 Sprachen** | Deutsch, Englisch, Französisch, Ukrainisch, Russisch, Türkisch, Arabisch |
+
+<p align="center">
+  <img src="docs/readme/handy.jpg" width="230" alt="LernWerk auf dem Handy">
+  &nbsp;
+  <img src="docs/readme/handy-ueben.jpg" width="230" alt="Üben auf dem Handy">
+</p>
+
+| Karteikarten lernen | Kurse |
+|---|---|
+| ![Karteikarten](docs/readme/karten.jpg) | ![Kurse](docs/readme/kurse.jpg) |
+| **Periodensystem** | **Fokus-Modus** |
+| ![Periodensystem](docs/readme/periodensystem.jpg) | ![Fokus-Modus](docs/readme/fokus.jpg) |
+
+![Lernie in vier Stufen](docs/readme/lernie.jpg)
+
+## Datenschutz zuerst
+
+![So ist LernWerk aufgebaut](docs/readme/aufbau.jpg)
+
+- Lernkarten, Fortschritt und Einstellungen liegen im `localStorage`, Bilder und Handschrift in `IndexedDB` – nur auf dem eigenen Gerät.
+- Beim „Gerät wechseln“ stehen die Daten im Link nach dem Zeichen `#`. Diesen Teil schickt der Browser nie an einen Server.
+- Schriften, Geräusche und Programmcode liegen alle direkt bei der App. Es werden keine fremden Dienste geladen.
+- Sicherung als Datei und Export als CSV jederzeit über „Einstellungen & Daten“.
+
+Mehr dazu in der [Datenschutzerklärung](https://lernwerk-fwspf.de/datenschutz.html).
+
+## LernWerk in Zahlen
+
+![LernWerk in Zahlen](docs/readme/zahlen.jpg)
+
+## Über das Projekt
+
+LernWerk ist als **Halbjahresarbeit in der 9. Klasse** an der Goetheschule – Freie Waldorfschule Pforzheim (Schuljahr 2026/27) entstanden.
+Idee, Planung, Auswahl der Funktionen, Gestaltung und Tests stammen von mir. Der Programmcode wurde größtenteils mit dem KI-Assistenten Claude (Anthropic) nach meinen Vorgaben geschrieben.
+
+Ideen, Fehler oder Wünsche? Gern als [Issue](../../issues) melden.
+
+---
+
+# Technische Dokumentation
 
 Lernkarten mit Wiederholungssystem, Quiz, Notizen, Prüfungsplan, Aufgabenplaner,
 Fortschritt, Fokus-Timer, Kalender, Epochen, Cornell-Notizen, Erklär-Modus, Mindmaps und handschriftliche Hefte. Ohne Server, ohne Konto, ohne externe Dienste:
