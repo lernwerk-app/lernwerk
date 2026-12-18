@@ -3,7 +3,7 @@
   "short_name": "LernWerk",
   "description": "Lernkarten, Quiz, Notizen und Lernplaner – alle Daten bleiben auf deinem Gerät.",
   "lang": "de",
-  "start_url": "./",
+  "start_url": "app.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f5f3",

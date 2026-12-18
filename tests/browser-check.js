@@ -1,11 +1,11 @@
 /* Browser-Test (optional, braucht Playwright):
    1. Server starten:   python3 -m http.server 8765
    2. Test starten:     node tests/browser-check.js
-   Ohne Server:         BASE=file:///pfad/zu/lernwerk/index.html node tests/browser-check.js
+   Ohne Server:         BASE=file:///pfad/zu/lernwerk/app.html node tests/browser-check.js
                         (dann wird der Offline-Test übersprungen)
    Klickt sich einmal durch alle Bereiche und meldet Fehler. */
 const { chromium } = require('playwright');
-const URL = process.env.BASE || 'http://localhost:8765/';
+const URL = process.env.BASE || 'http://localhost:8765/app.html';
 const OUT = process.argv[2] || '.'; // Ordner für Screenshots
 
 (async () => {

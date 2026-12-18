@@ -90,7 +90,9 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Oberfläche: HTML, CSS (Design) und JavaScript (Ansichten, Klicks, Timer) |
+| `index.html` | Startseite: erklärt, was LernWerk ist und wie es funktioniert. Links mit `#…` (Gerät wechseln, Tester, geteilte Stapel, Duell) und die installierte App leiten sofort zu `app.html` weiter |
+| `app.html` | Die App: HTML, CSS (Design) und JavaScript (Ansichten, Klicks, Timer) |
+| `start/` | Bilder der Startseite |
 | `logic.js` | Reine Logik ohne HTML: Lernkartei, Quiz, CSV, Serie, Prüfungsplan, Mindmap, Daten-Migration |
 | `datenschutz.html` | Datenschutzerklärung (eigene Seite ohne JavaScript, im Fuß der App verlinkt) |
 | `impressum.html` | Impressum (eigene Seite, im Fuß der App verlinkt) |
@@ -104,7 +106,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 | `sw.js` | Service Worker: speichert die App für die Offline-Nutzung |
 | `manifest.webmanifest` | Macht die App installierbar (Name, Farben, Icons) |
 | `icons/` | App-Icon (rotes Quadrat mit weißem L) |
-| `fonts/` | Schriften Syne und Atkinson Hyperlegible, lokal eingebunden (Lizenz: SIL OFL, siehe `OFL.txt` und `OFL-atkinson.txt`) |
+| `fonts/` | Schriften Syne, Atkinson Hyperlegible und Inter (Startseite), lokal eingebunden (Lizenz: SIL OFL, siehe `OFL.txt`, `OFL-atkinson.txt` und `OFL-inter.txt`) |
 | `ueben.js` | Reine Funktionen fürs Üben: Antworten prüfen (mit Tippfehler-Toleranz), Probeprüfung und Notenschlüssel, Kreuzworträtsel, Wortsuche, Stromkreis, Funktionen, Reaktionsgleichungen |
 | `vokabeln.js` | Grundwortschatz Englisch/Französisch (8 Themen à 15 Wörter), 40 unregelmäßige Verben, französische Konjugation im Präsens |
 | `lang.js` | Weitere Sprachen der Oberfläche: Ukrainisch, Russisch, Türkisch, Arabisch (von rechts nach links) |
@@ -113,7 +115,7 @@ alle Daten bleiben im Browser (localStorage, Schlüssel `lernapp`; Inhalte der H
 
 ## Starten
 
-Zum Ausprobieren `index.html` im Browser öffnen. Offline-Modus und Installation
+Zum Ausprobieren `app.html` (App) oder `index.html` (Startseite) im Browser öffnen. Offline-Modus und Installation
 funktionieren nur über eine Webadresse (http/https), zum Beispiel lokal mit
 
 ```

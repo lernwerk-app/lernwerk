@@ -40,7 +40,7 @@ async function shoot(url, w, h, scale, steps, extra = {}) {
 const top = p => p.evaluate(() => window.scrollTo(0, 0));
 const to = (p, sel, off = 90) => p.evaluate(([s, o]) => { const e = document.querySelector(s); window.scrollTo(0, e.getBoundingClientRect().top + scrollY - o); }, [sel, off]);
 
-await shoot('', 1280, 800, 2, [
+await shoot('app.html', 1280, 800, 2, [
   ['01-heute', async p => {}],
   ['02-karten-lernen', async p => { await p.click('#tab-cards'); await p.click('[data-a=startStudy]'); await p.click('#showBtn'); }],
   ['03-quiz-duell', async p => { await p.click('[data-a=stopStudy]'); await p.click('#tab-quiz'); }],
@@ -75,8 +75,8 @@ await shoot('', 1280, 800, 2, [
   }]
 ]);
 // Arabisch (von rechts nach links) und Handy
-await shoot('', 1280, 800, 2, [['22-arabisch', async p => {}]], { lang: 'ar' });
-await shoot('', 390, 844, 3, [
+await shoot('app.html', 1280, 800, 2, [['22-arabisch', async p => {}]], { lang: 'ar' });
+await shoot('app.html', 390, 844, 3, [
   ['23-handy-heute', async p => {}],
   ['24-handy-ueben', async p => { await p.click('#tab-quiz'); await p.click('#ueb-vok'); }]
 ]);

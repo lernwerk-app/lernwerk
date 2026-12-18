@@ -3,7 +3,7 @@
 // Ablauf:
 //   0. Stimme: Piper (lokal, Stimme „Thorsten“) spricht jeden Satz des Sprechertexts als WAV.
 //      Die Länge jedes Satzes bestimmt, wie lange eine Szene dauert.
-//   1. Aufnahme: Playwright öffnet index.html mit erfundenen Demo-Daten und fester Uhrzeit,
+//   1. Aufnahme: Playwright öffnet app.html mit erfundenen Demo-Daten und fester Uhrzeit,
 //      klickt das Drehbuch durch und speichert nach jeder Änderung einen Screenshot.
 //      Dabei entsteht eine Zeitleiste (Bilder, Mauszeiger, Klicks, gesprochene Sätze).
 //   2. Zusammensetzen: compose.html baut jedes Videobild (Fenster, Zeiger, Klick-Welle,
@@ -26,7 +26,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const APP = pathToFileURL(path.join(HERE, '..', 'index.html')).href;
+const APP = pathToFileURL(path.join(HERE, '..', 'app.html')).href;
 const BUILD = path.join(HERE, 'build');
 const MODEL = path.join(HERE, 'voice', 'de_DE-thorsten-high.onnx');
 const FPS = 30;

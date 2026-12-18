@@ -18,7 +18,7 @@ const { qrMatrix, qrSvg } = require('../qr.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'material');
 const APP_URL = 'https://lernwerk-fwspf.de/';
-const APP = pathToFileURL(path.join(ROOT, 'index.html')).href;
+const APP = pathToFileURL(path.join(ROOT, 'app.html')).href;
 
 // Angaben wie im Abspann des Videos
 const WHO = { name: 'Denys Hlahazin', klasse: '9. Klasse', klasseKurz: '9a', teacher: 'Frau Schwarz', school: 'Goetheschule – Freie Waldorfschule Pforzheim', year: 'Schuljahr 2026/27' };
@@ -26,7 +26,7 @@ const WHO = { name: 'Denys Hlahazin', klasse: '9. Klasse', klasseKurz: '9a', tea
 const pruefFile = path.join(OUT, 'build/pruefung.json');
 if (!existsSync(pruefFile)) { console.error('Zuerst ausführen: node material/pruefen.mjs'); process.exit(1); }
 const P = JSON.parse(readFileSync(pruefFile, 'utf8'));
-const VERSION = (/APP_VERSION = '(\d+)'/.exec(readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1];
+const VERSION = (/APP_VERSION = '(\d+)'/.exec(readFileSync(path.join(ROOT, 'app.html'), 'utf8')) || [])[1];
 
 const b64 = f => readFileSync(path.join(ROOT, f)).toString('base64');
 const SYNE = b64('fonts/syne-700.woff2');

@@ -1,5 +1,5 @@
 /* Prüft die Dateien der App: Service Worker nicht leer, alle Offline-Dateien vorhanden,
-   Versionsnummer in sw.js und index.html gleich. */
+   Versionsnummer in sw.js und app.html gleich. */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -17,8 +17,8 @@ test('Service Worker: alle Offline-Dateien existieren', () => {
   for (const f of list.filter(f => f !== './')) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
-test('Version in sw.js und index.html stimmt überein', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+test('Version in sw.js und app.html stimmt überein', () => {
+  const html = fs.readFileSync(path.join(root, 'app.html'), 'utf8');
   const v1 = sw.match(/lernwerk-v(\d+)/)[1];
   const v2 = html.match(/const APP_VERSION = '(\d+)'/)[1];
   assert.equal(v1, v2);

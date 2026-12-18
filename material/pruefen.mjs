@@ -15,7 +15,7 @@ const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'material/build');
 mkdirSync(OUT, { recursive: true });
-const APP = pathToFileURL(path.join(ROOT, 'index.html')).href;
+const APP = pathToFileURL(path.join(ROOT, 'app.html')).href;
 const r = { date: new Date().toISOString().slice(0, 10) };
 
 // 1. Automatische Tests (npm test)
@@ -27,7 +27,7 @@ const r = { date: new Date().toISOString().slice(0, 10) };
 }
 
 // 2. Größe der App-Dateien
-const FILES = ['index.html', 'logic.js', 'qr.js', 'hefte.js', 'samples.js', 'sw.js', 'manifest.webmanifest', 'fonts/syne-700.woff2'];
+const FILES = ['app.html', 'index.html', 'logic.js', 'qr.js', 'hefte.js', 'samples.js', 'sw.js', 'manifest.webmanifest', 'fonts/syne-700.woff2'];
 r.size = FILES.map(f => { const b = readFileSync(path.join(ROOT, f)); return { f, kb: b.length / 1024, gz: gzipSync(b).length / 1024 }; });
 
 // 3. Browser: Barrierefreiheit (axe-core, WCAG 2.2 A/AA), Ladezeit, Netz, Speicher
@@ -102,7 +102,7 @@ for (const [w, h, label] of [[1280, 860, 'Computer'], [390, 844, 'Handy']]) {
   const BASE = 'http://localhost:8799/';
   const ctx = await browser.newContext({ serviceWorkers: 'allow' });
   await ctx.route(BASE + '**', q => {
-    const f = new URL(q.request().url()).pathname.replace(/^\//, '') || 'index.html';
+    const f = new URL(q.request().url()).pathname.replace(/^\//, '') || 'app.html';
     const file = path.join(ROOT, f);
     let body = null;
     try { if (file.startsWith(ROOT)) body = readFileSync(file); } catch (e) { /* fehlt */ }
@@ -126,7 +126,7 @@ await browser.close();
 const mf = JSON.parse(readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
 r.manifest = { name: mf.name, display: mf.display, icons: (mf.icons || []).map(i => i.sizes), start: mf.start_url };
 // Inhalt der App-Datei: keine fremden Adressen für Skripte, Schriften, Stile?
-const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const html = readFileSync(path.join(ROOT, 'app.html'), 'utf8');
 r.net.srcExternal = [...html.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)/g)].map(m => m[1]).filter(u => !u.includes('lernwerk-app.github.io') && !u.includes('lernwerk-fwspf.de'));
 r.net.fetchCalls = (html.match(/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket/g) || []).length;
 writeFileSync(path.join(OUT, 'pruefung.json'), JSON.stringify(r, null, 2));

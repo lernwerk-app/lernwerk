@@ -573,7 +573,7 @@ function render() {
         <div><div class="brand-name">LernWerk</div><div class="brand-sub">${t('brandSub')}</div></div></a>
       <label class="sr" for="langSel">${t('lang')}</label>
       <select id="langSel" data-c="lang">${['de', 'en', 'fr'].map(l => `<option value="${l}" ${l === st.lang ? 'selected' : ''}>${{ de: 'Deutsch', en: 'English', fr: 'Français' }[l]}</option>`).join('')}</select>
-      <a class="btn ghost" href="../">${t('toApp')}</a>
+      <a class="btn ghost" href="../app.html">${t('toApp')}</a>
     </div></header>
     <main id="main" tabindex="-1">${html}</main>
     <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html" hreflang="de">${t('impressum')}</a> · <a href="../datenschutz.html" hreflang="de">${t('datenschutz')}</a>${kfbUrl() ? ` · <a href="${esc(kfbUrl())}" target="_blank" rel="noopener noreferrer">${t('kfbShort')}</a>` : ''}</span></p>
