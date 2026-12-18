@@ -33,6 +33,10 @@ LernWerk ist anders:
 | 🗂️ **Karteikarten** | Wiederholungssystem nach Leitner (6 Fächer, 0–30 Tage), Lückenkarten, Bilder, Boss-Kampf und Zeitrunde |
 | ✏️ **Üben** | Quiz, Duell mit Freunden per QR-Code, Probeprüfung mit Note, Vokabeltrainer, Arbeitsblätter zum Ausdrucken |
 | 🎓 **Kurse** | 16 Kurse mit 50 Lektionen, Erklärvideos, Mini-Tests, Abschlusstest und Zertifikat |
+| 🧪 **Labor** | Eigene Seite mit vier Versuchen: Säure und Lauge, schräger Wurf, Fadenpendel, Mendels Erbsen |
+| 📐 **Formeln** | Eigene Seite mit 52 Formeln (Mathe, Physik, Chemie), Suche und Spickzettel zum Drucken |
+| 💡 **Lerntipps** | Zehn Methoden aus der Lernforschung und ein Lern-Check |
+| 🧑‍🏫 **Material für Lehrkräfte** | Zu jedem Kurs: Arbeitsblatt mit Lösung, Test A/B, Stundenverlauf, QR-Aushang |
 | 🔬 **Wissen** | Formelsammlung Klasse 9 (52 Formeln), interaktives Periodensystem (118 Elemente), Labor: Stromkreis, Funktionen, Reaktionsgleichungen |
 | 📝 **Notizen** | Cornell-Notizen, Mindmaps, Skizzen, handschriftliche Hefte, Erklär-Modus nach Feynman |
 | ⏱️ **Fokus** | Pomodoro-Timer mit echten Hintergrundgeräuschen (Regen, Wellen, Café) |
@@ -165,6 +169,11 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
   „Die Hauptstadt von Frankreich ist {{Paris}}.“ Vorne steht „[…]“, hinten ist das Wort markiert.
   Die Antwort füllt sich selbst aus; Quiz, Boss-Kampf, Zeitrunde, Drucken und CSV funktionieren damit.
 - **Kurse** (eigene Seite **lernwerk-fwspf.de/kurse**, Datei `kurse/index.html`; der Tab „Kurse“ in der App führt dorthin): 16 Kurse (Prozentrechnung, Photosynthese, Satz des Pythagoras, Lineare Funktionen, Die Zelle, Atombau und Periodensystem, Stromkreis und ohmsches Gesetz, Französische Revolution, Plattentektonik, Simple Past und Present Perfect, Kommasetzung, Binärsystem, Lineare Gleichungen, Genetik und Vererbung, Säuren, Laugen und pH-Wert, Die Industrialisierung) – je 3 oder 4 Lektionen mit Erklärvideo, Merke-Kasten und Mini-Test, dann ein Abschlusstest (10 Fragen, ab 80 % bestanden). Danach kann man ein Zertifikat drucken oder als PDF speichern. Die Prüfnummer zeigt, ob Name, Kurs, Datum und Ergebnis zusammenpassen; sie ist kein Fälschungsschutz und das Zertifikat kein amtliches Zeugnis. Die Fragen lassen sich über einen Link als Karteikarten-Stapel in die App übernehmen. Der Fortschritt steht im localStorage unter `lernwerk-kurse`. Die Videos sind auf Deutsch gesprochen (Piper, Stimmen „Thorsten“, CC0, und für englische Beispiele „Alba“, CC BY 4.0, University of Edinburgh) und haben Untertitel in drei Sprachen; der Service Worker speichert sie nicht zwischen.
+- **Eigene Seiten** neben den Kursen, alle mit derselben Leiste oben (Kurse · Formeln · Labor · Lerntipps · Für Lehrkräfte), Deutsch/Englisch/Französisch, gemeinsamer Rahmen in `seiten/seite.js` und `seiten/seite.css`:
+  - **/formeln/** – die Formelsammlung aus `wissen.js` mit Suche, Fach-Filter und Spickzettel zum Drucken.
+  - **/labor/** – vier Versuche mit Reglern; die Rechnungen stehen in `labor.js` (getestet in `tests/labor.test.js`). Vereinfachte Schulmodelle: ohne Luftwiderstand, kleine Pendelausschläge, starke Säure und Lauge.
+  - **/tipps/** – zehn Lerntipps (u. a. Abfragen, verteiltes Lernen, Mischen, Schlaf; Mythos „Lerntypen“) mit Lern-Check (wird nicht gespeichert) und Merkblatt zum Drucken.
+  - **/lehrer/** – Unterrichtsmaterial zu jedem Kurs, im Browser aus `kurse.js` erzeugt: Arbeitsblatt mit Lösung, Test in Version A und B (feste Reihenfolge, damit jeder Druck gleich ist), Stundenverlauf für 45 Minuten und QR-Aushang.
 - **Notenrechner** (im Tab „Prüfung“): Noten 1–6 je Fach, auch „2+“, „2-“, „2,5“. Schriftliche Noten zählen doppelt.
   Zeigt den Schnitt je Fach, den Gesamtschnitt und „Was brauche ich?“ für einen Wunsch-Schnitt.
   Gespeichert in `S.grades` (Datenformat Version 9, alte Daten werden automatisch übernommen).

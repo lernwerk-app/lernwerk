@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LernWerk Formeln</title>
+<meta name="description" content="LernWerk Formelsammlung Klasse 9 – Mathe, Physik und Chemie mit Erklärung und Beispiel. Durchsuchen und als Spickzettel drucken.">
+<meta name="theme-color" content="#E2001A">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../seiten/seite.css">
+<style>
+.fgrid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.fcard h2 { font-family: var(--sans); font-size: 1.02rem; font-weight: 700; margin: 6px 0 8px; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.tools label { flex: 1 1 240px; }
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:20px">Diese Seite braucht JavaScript.</p></noscript></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="pr"></div>
+<script src="../wissen.js"></script>
+<script src="../seiten/seite.js"></script>
+<script>
+/* LernWerk Formeln – die Daten stehen in ../wissen.js (dieselben wie in der App). */
+const FACH = { m: 'fM', p: 'fP', c: 'fC' };
+let q = '', fach = 'all';
+function cardHtml(f) {
+  const ft = formelText(f, LANG);
+  return `<section class="card fcard">
+    <span class="pill ${f.f}">${t(FACH[f.f])}</span>
+    <h2>${esc(ft.name)}</h2>
+    <p class="fx">${esc(ft.x)}</p>
+    <dl class="vars">${ft.v.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${ft.e ? `<p class="ex"><b>${t('ex')}:</b> ${esc(ft.e)}</p>` : ''}
+  </section>`;
+}
+function listHtml() {
+  const list = formelSuche(q, fach, LANG);
+  return `<p class="small muted" style="margin:0 0 10px" id="count">${t('count', { n: list.length })}</p>
+    ${list.length ? `<div class="grid fgrid">${list.map(cardHtml).join('')}</div>` : `<div class="card empty">${t('none')}</div>`}`;
+}
+seite({
+  id: 'formeln',
+  T: {
+    de: { docTitle: 'LernWerk Formeln', brandSub: 'Formeln', title: 'Formelsammlung Klasse 9', sub: 'Mathe, Physik und Chemie – jede Formel mit Erklärung der Größen und einem Beispiel. Such dir die Formeln heraus und drucke sie als Spickzettel.',
+      search: 'Suchen', ph: 'z. B. Kreis, Dichte, pH', all: 'Alle', fM: 'Mathe', fP: 'Physik', fC: 'Chemie', fachL: 'Fach', count: '{n} Formeln', none: 'Keine Formel gefunden.',
+      ex: 'Beispiel', printBtn: 'Spickzettel drucken', printHint: 'Gedruckt werden genau die Formeln, die gerade angezeigt werden.',
+      pTitle: 'Spickzettel', pFoot: 'LernWerk Formeln · lernwerk-fwspf.de/formeln', inApp: 'Das Periodensystem findest du in der App unter „Wissen“.' },
+    en: { docTitle: 'LernWerk Formulas', brandSub: 'Formulas', title: 'Formulas for year 9', sub: 'Maths, physics and chemistry – every formula with its quantities explained and an example. Pick the ones you need and print them as a cheat sheet.',
+      search: 'Search', ph: 'e.g. circle, density, pH', all: 'All', fM: 'Maths', fP: 'Physics', fC: 'Chemistry', fachL: 'Subject', count: '{n} formulas', none: 'No formula found.',
+      ex: 'Example', printBtn: 'Print cheat sheet', printHint: 'Exactly the formulas shown right now will be printed.',
+      pTitle: 'Cheat sheet', pFoot: 'LernWerk formulas · lernwerk-fwspf.de/formeln', inApp: 'The periodic table is in the app under “Reference”.' },
+    fr: { docTitle: 'LernWerk Formules', brandSub: 'Formules', title: 'Formulaire de 3e', sub: 'Maths, physique et chimie – chaque formule avec ses grandeurs expliquées et un exemple. Choisis celles qu’il te faut et imprime-les comme antisèche.',
+      search: 'Rechercher', ph: 'p. ex. cercle, masse volumique, pH', all: 'Toutes', fM: 'Maths', fP: 'Physique', fC: 'Chimie', fachL: 'Matière', count: '{n} formules', none: 'Aucune formule trouvée.',
+      ex: 'Exemple', printBtn: 'Imprimer l’antisèche', printHint: 'Seules les formules affichées maintenant seront imprimées.',
+      pTitle: 'Antisèche', pFoot: 'LernWerk Formules · lernwerk-fwspf.de/formeln', inApp: 'Le tableau périodique est dans l’appli, rubrique « Mémo ».' }
+  },
+  view() {
+    return `<section class="hero"><h1>${t('title')}</h1><p>${t('sub')}</p></section>
+      <section class="card">
+        <div class="tools">
+          <label>${t('search')}<input type="search" id="fq" data-i="q" value="${esc(q)}" placeholder="${t('ph')}" autocomplete="off"></label>
+          <button data-a="print" id="printBtn">${icon('printer')} ${t('printBtn')}</button>
+        </div>
+        <div class="seg" role="group" aria-label="${t('fachL')}" style="margin-top:12px">
+          ${['all', 'm', 'p', 'c'].map(k => `<button data-a="fach" data-k="${k}" id="fach-${k}" aria-pressed="${fach === k}">${t(k === 'all' ? 'all' : FACH[k])}</button>`).join('')}
+        </div>
+        <p class="small muted" style="margin:10px 0 0">${t('printHint')} ${t('inApp')}</p>
+      </section>
+      <div id="flist">${listHtml()}</div>`;
+  },
+  A: {
+    fach(el) { fach = el.dataset.k; focusAfter(el.id); },
+    print() {
+      const list = formelSuche(q, fach, LANG);
+      if (!list.length) return false;
+      printHtml(`<div class="ph"><b>${t('pTitle')} · ${fach === 'all' ? t('fM') + ' · ' + t('fP') + ' · ' + t('fC') : t(FACH[fach])}</b><span>${t('count', { n: list.length })}</span></div>
+        <div class="pcols">${list.map(f => { const ft = formelText(f, LANG); return `<div class="pf"><b>${esc(ft.name)}</b><pre>${esc(ft.x)}</pre>
+          <small>${ft.v.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' · ')}</small>${ft.e ? `<small><i>${t('ex')}:</i> ${esc(ft.e)}</small>` : ''}</div>`; }).join('')}</div>
+        <p class="pfoot">${t('pFoot')}</p>`);
+      return false;
+    }
+  },
+  I: {
+    q(el) { q = el.value.slice(0, 60); document.getElementById('flist').innerHTML = listHtml(); announce(t('count', { n: formelSuche(q, fach, LANG).length })); }
+  }
+});
+</script>
+</body>
+</html>

@@ -70,6 +70,7 @@ de: {
   'e.h2': 'Fang heute an.', 'e.sub': 'Kostenlos. Ohne Konto. In zehn Sekunden startklar.', 'e.btn': 'LernWerk öffnen',
   'ft.tag': 'Die kostenlose Lern-App für die Schule.', 'ft.tag2': 'Eine Halbjahresarbeit an der Goetheschule – Freie Waldorfschule Pforzheim.',
   'ft.app': 'App', 'ft.kurse': 'Kurse', 'ft.legal': 'Rechtliches', 'ft.proj': 'Projekt', 'ft.code': 'Quellcode auf GitHub', 'ft.faq': 'Häufige Fragen',
+  'x.kick': "Mehr als eine App", 'x.h2': "Vier Seiten zum Lernen und Unterrichten", 'x.sub': "Frei im Browser, ohne Installation und ohne Konto.", 'x.1t': "Formeln", 'x.1d': "Die Formelsammlung für Klasse 9 – Mathe, Physik, Chemie. Mit Suche und als Spickzettel zum Drucken.", 'x.2t': "Labor", 'x.2d': "Virtuelle Versuche: Säure und Lauge, schräger Wurf, Fadenpendel und Mendels Erbsen.", 'x.3t': "Lerntipps", 'x.3d': "Zehn Methoden aus der Lernforschung und ein Lern-Check, der zeigt, womit man anfangen sollte.", 'x.4t': "Für Lehrkräfte", 'x.4d': "Zu jedem Kurs: Arbeitsblatt mit Lösung, Test in zwei Versionen, Stundenverlauf und QR-Aushang.", 'x.go': "Öffnen", 'ft.formeln': "Formeln", 'ft.labor': "Labor", 'ft.tipps': "Lerntipps", 'ft.lehrer': "Unterrichtsmaterial",
   'ft.bottom': 'Ohne Konto · Ohne Werbung · Ohne Tracking', 'egg': 'Du hast Lernie gekrönt! 👑'
 },
 en: {
@@ -139,6 +140,7 @@ en: {
   'e.h2': 'Start today.', 'e.sub': 'Free. No account. Ready in ten seconds.', 'e.btn': 'Open LernWerk',
   'ft.tag': 'The free study app for school.', 'ft.tag2': 'A half-year project at the Goetheschule – Freie Waldorfschule Pforzheim.',
   'ft.app': 'App', 'ft.kurse': 'Courses', 'ft.legal': 'Legal', 'ft.proj': 'Project', 'ft.code': 'Source code on GitHub', 'ft.faq': 'FAQ',
+  'x.kick': "More than an app", 'x.h2': "Four pages for learning and teaching", 'x.sub': "Free in the browser, no installation and no account.", 'x.1t': "Formulas", 'x.1d': "The formula collection for year 9 – maths, physics, chemistry. Searchable and printable as a cheat sheet.", 'x.2t': "Lab", 'x.2d': "Virtual experiments: acid and base, projectile motion, pendulum and Mendel’s peas.", 'x.3t': "Study tips", 'x.3d': "Ten methods from learning research and a study check that shows where to start.", 'x.4t': "For teachers", 'x.4d': "For every course: worksheet with answers, test in two versions, lesson plan and QR poster.", 'x.go': "Open", 'ft.formeln': "Formulas", 'ft.labor': "Lab", 'ft.tipps': "Study tips", 'ft.lehrer': "Teaching materials",
   'ft.bottom': 'No account · No ads · No tracking', 'egg': 'You crowned Lernie! 👑'
 },
 fr: {
@@ -208,6 +210,7 @@ fr: {
   'e.h2': 'Commence aujourd’hui.', 'e.sub': 'Gratuit. Sans compte. Prêt en dix secondes.', 'e.btn': 'Ouvrir LernWerk',
   'ft.tag': 'L’appli d’apprentissage gratuite pour l’école.', 'ft.tag2': 'Un projet semestriel à la Goetheschule – Freie Waldorfschule Pforzheim.',
   'ft.app': 'Appli', 'ft.kurse': 'Cours', 'ft.legal': 'Mentions légales', 'ft.proj': 'Projet', 'ft.code': 'Code source sur GitHub', 'ft.faq': 'Questions fréquentes',
+  'x.kick': "Plus qu’une appli", 'x.h2': "Quatre pages pour apprendre et enseigner", 'x.sub': "Gratuit dans le navigateur, sans installation ni compte.", 'x.1t': "Formules", 'x.1d': "Le formulaire de 3e – maths, physique, chimie. Avec recherche et en antisèche à imprimer.", 'x.2t': "Labo", 'x.2d': "Expériences virtuelles : acide et base, lancer oblique, pendule et pois de Mendel.", 'x.3t': "Conseils", 'x.3d': "Dix méthodes issues de la recherche et un bilan qui montre par où commencer.", 'x.4t': "Enseignants", 'x.4d': "Pour chaque cours : fiche avec corrigé, test en deux versions, déroulé de séance et affiche QR.", 'x.go': "Ouvrir", 'ft.formeln': "Formules", 'ft.labor': "Labo", 'ft.tipps': "Conseils", 'ft.lehrer': "Matériel pédagogique",
   'ft.bottom': 'Sans compte · Sans pub · Sans pistage', 'egg': 'Tu as couronné Lernie ! 👑'
 },
 uk: {
@@ -277,6 +280,7 @@ uk: {
   'e.h2': 'Почни сьогодні.', 'e.sub': 'Безкоштовно. Без акаунта. Готово за десять секунд.', 'e.btn': 'Відкрити LernWerk',
   'ft.tag': 'Безкоштовний застосунок для навчання в школі.', 'ft.tag2': 'Піврічна робота в Goetheschule – Freie Waldorfschule Pforzheim.',
   'ft.app': 'Застосунок', 'ft.kurse': 'Курси', 'ft.legal': 'Правова інформація', 'ft.proj': 'Проєкт', 'ft.code': 'Код на GitHub', 'ft.faq': 'Часті питання',
+  'x.kick': "Більше, ніж застосунок", 'x.h2': "Чотири сторінки для навчання й викладання", 'x.sub': "Безкоштовно в браузері, без встановлення й облікового запису.", 'x.1t': "Формули", 'x.1d': "Збірка формул для 9 класу – математика, фізика, хімія. З пошуком і для друку як шпаргалка.", 'x.2t': "Лабораторія", 'x.2d': "Віртуальні досліди: кислота й луг, кидок під кутом, маятник і горох Менделя.", 'x.3t': "Поради з навчання", 'x.3d': "Десять методів із досліджень навчання і тест, який показує, з чого почати.", 'x.4t': "Для вчителів", 'x.4d': "До кожного курсу: робочий аркуш із відповідями, тест у двох варіантах, план уроку і QR-плакат.", 'x.go': "Відкрити", 'ft.formeln': "Формули", 'ft.labor': "Лабораторія", 'ft.tipps': "Поради з навчання", 'ft.lehrer': "Матеріали для уроків",
   'ft.bottom': 'Без акаунта · Без реклами · Без стеження', 'egg': 'Ти коронував Лерні! 👑'
 },
 ru: {
@@ -346,6 +350,7 @@ ru: {
   'e.h2': 'Начни сегодня.', 'e.sub': 'Бесплатно. Без аккаунта. Готово за десять секунд.', 'e.btn': 'Открыть LernWerk',
   'ft.tag': 'Бесплатное приложение для учёбы в школе.', 'ft.tag2': 'Полугодовая работа в Goetheschule – Freie Waldorfschule Pforzheim.',
   'ft.app': 'Приложение', 'ft.kurse': 'Курсы', 'ft.legal': 'Правовая информация', 'ft.proj': 'Проект', 'ft.code': 'Код на GitHub', 'ft.faq': 'Частые вопросы',
+  'x.kick': "Больше, чем приложение", 'x.h2': "Четыре страницы для учёбы и преподавания", 'x.sub': "Бесплатно в браузере, без установки и без аккаунта.", 'x.1t': "Формулы", 'x.1d': "Сборник формул для 9 класса – математика, физика, химия. С поиском и для печати как шпаргалка.", 'x.2t': "Лаборатория", 'x.2d': "Виртуальные опыты: кислота и щёлочь, бросок под углом, маятник и горох Менделя.", 'x.3t': "Советы по учёбе", 'x.3d': "Десять методов из исследований обучения и тест, который показывает, с чего начать.", 'x.4t': "Для учителей", 'x.4d': "К каждому курсу: рабочий лист с ответами, тест в двух вариантах, план урока и QR-плакат.", 'x.go': "Открыть", 'ft.formeln': "Формулы", 'ft.labor': "Лаборатория", 'ft.tipps': "Советы по учёбе", 'ft.lehrer': "Материалы для уроков",
   'ft.bottom': 'Без аккаунта · Без рекламы · Без слежки', 'egg': 'Ты короновал Лерни! 👑'
 },
 tr: {
@@ -415,6 +420,7 @@ tr: {
   'e.h2': 'Bugün başla.', 'e.sub': 'Ücretsiz. Hesapsız. On saniyede hazır.', 'e.btn': 'LernWerk’i aç',
   'ft.tag': 'Okul için ücretsiz öğrenme uygulaması.', 'ft.tag2': 'Goetheschule – Freie Waldorfschule Pforzheim’da bir dönem projesi.',
   'ft.app': 'Uygulama', 'ft.kurse': 'Kurslar', 'ft.legal': 'Yasal', 'ft.proj': 'Proje', 'ft.code': 'GitHub’da kaynak kodu', 'ft.faq': 'Sık sorulanlar',
+  'x.kick': "Bir uygulamadan fazlası", 'x.h2': "Öğrenmek ve öğretmek için dört sayfa", 'x.sub': "Tarayıcıda ücretsiz, kurulum ve hesap gerekmez.", 'x.1t': "Formüller", 'x.1d': "9. sınıf formül koleksiyonu – matematik, fizik, kimya. Aranabilir ve kopya kâğıdı olarak yazdırılabilir.", 'x.2t': "Laboratuvar", 'x.2d': "Sanal deneyler: asit ve baz, eğik atış, sarkaç ve Mendel’in bezelyeleri.", 'x.3t': "Çalışma ipuçları", 'x.3d': "Öğrenme araştırmalarından on yöntem ve nereden başlanacağını gösteren bir test.", 'x.4t': "Öğretmenler için", 'x.4d': "Her kurs için: cevaplı çalışma kâğıdı, iki sürümlü test, ders planı ve QR afişi.", 'x.go': "Aç", 'ft.formeln': "Formüller", 'ft.labor': "Laboratuvar", 'ft.tipps': "Çalışma ipuçları", 'ft.lehrer': "Ders materyali",
   'ft.bottom': 'Hesap yok · Reklam yok · Takip yok', 'egg': 'Lernie’yi taçlandırdın! 👑'
 },
 ar: {
@@ -484,6 +490,7 @@ ar: {
   'e.h2': 'ابدأ اليوم.', 'e.sub': 'مجاني. بدون حساب. جاهز خلال عشر ثوانٍ.', 'e.btn': 'افتح LernWerk',
   'ft.tag': 'تطبيق التعلّم المجاني للمدرسة.', 'ft.tag2': 'مشروع نصف سنوي في Goetheschule – Freie Waldorfschule Pforzheim.',
   'ft.app': 'التطبيق', 'ft.kurse': 'الدورات', 'ft.legal': 'معلومات قانونية', 'ft.proj': 'المشروع', 'ft.code': 'الشيفرة على GitHub', 'ft.faq': 'أسئلة شائعة',
+  'x.kick': "أكثر من تطبيق", 'x.h2': "أربع صفحات للتعلّم والتدريس", 'x.sub': "مجانًا في المتصفح، بلا تثبيت وبلا حساب.", 'x.1t': "القوانين", 'x.1d': "مجموعة القوانين للصف التاسع – رياضيات وفيزياء وكيمياء. مع بحث وطباعة كورقة مراجعة.", 'x.2t': "المختبر", 'x.2d': "تجارب افتراضية: الحمض والقاعدة، والقذف المائل، والبندول، وبازلاء مندل.", 'x.3t': "نصائح للتعلّم", 'x.3d': "عشر طرق من أبحاث التعلّم واختبار يبيّن من أين تبدأ.", 'x.4t': "للمعلّمين", 'x.4d': "لكل دورة: ورقة عمل مع الحلول، واختبار بنسختين، وخطة درس، وملصق QR.", 'x.go': "فتح", 'ft.formeln': "القوانين", 'ft.labor': "المختبر", 'ft.tipps': "نصائح للتعلّم", 'ft.lehrer': "مواد للتدريس",
   'ft.bottom': 'بدون حساب · بدون إعلانات · بدون تتبّع', 'egg': 'لقد توّجت ليرني! 👑'
 }
 };

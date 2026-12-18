@@ -873,6 +873,7 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
 .badge-bar { display: flex; flex-direction: column; gap: 3px; width: 100%; }
 .badge-bar .bar { height: 6px; }
 .badge-bar small { font-size: .74rem; }
+.wiss-more { margin: -6px 0 14px; }
 .wiss-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .wiss-bar label { margin: 0; }
 .formeln { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
@@ -1797,7 +1798,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '36'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '37'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -5829,7 +5830,7 @@ document.getElementById('fbRoot').addEventListener('keydown', e => {
    ===================================================================== */
 Object.assign(T.de, {
   fbForm: 'Feedback geben', fbFormShort: 'Feedback', fbCardT: 'Wie gefällt dir LernWerk?', fbCardX: 'Dein Feedback macht die App besser – ca. 2 Minuten, anonym (Google-Formular).', fbFormHint: 'Öffnet ein Google-Formular in einem neuen Tab. Dort gelten die Datenschutzbestimmungen von Google.',
-  tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung, Periodensystem und Labor zum Ausprobieren',
+  wSeiten: "Mehr:", wMoreLab: "Labor-Seite mit 4 weiteren Versuchen", wMoreTips: "Lerntipps", wMoreLk: "Material für Lehrkräfte", tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung, Periodensystem und Labor zum Ausprobieren',
   wFormeln: 'Formeln', wMore: 'Größen und Beispiel', moreOpts: 'Mehr: Bild, Kernpunkte', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
   wPrint: 'Drucken (A4)', wNone: 'Keine Formel gefunden.', wEx: 'Beispiel', wCount: '{n} Formeln', wFach: 'Fach',
   wPrintTitle: 'Formelsammlung Klasse 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5861,7 +5862,7 @@ Object.assign(T.de, {
 });
 Object.assign(T.en, {
   fbForm: 'Give feedback', fbFormShort: 'Feedback', fbCardT: 'How do you like LernWerk?', fbCardX: 'Your feedback makes the app better – about 2 minutes, anonymous (Google form).', fbFormHint: 'Opens a Google form in a new tab. Google’s privacy policy applies there.',
-  tab_wissen: 'Reference', sub_wissen: 'Formulas, periodic table and a lab to try things out',
+  wSeiten: "More:", wMoreLab: "Lab page with 4 more experiments", wMoreTips: "Study tips", wMoreLk: "Materials for teachers", tab_wissen: 'Reference', sub_wissen: 'Formulas, periodic table and a lab to try things out',
   wFormeln: 'Formulas', wMore: 'Quantities and example', moreOpts: 'More: image, key points', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
   wPrint: 'Print (A4)', wNone: 'No formula found.', wEx: 'Example', wCount: '{n} formulas', wFach: 'Subject',
   wPrintTitle: 'Formula sheet, year 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5893,7 +5894,7 @@ Object.assign(T.en, {
 });
 Object.assign(T.fr, {
   fbForm: 'Donner mon avis', fbFormShort: 'Avis', fbCardT: 'Comment trouves-tu LernWerk ?', fbCardX: 'Ton avis améliore l’appli – environ 2 minutes, anonyme (formulaire Google).', fbFormHint: 'Ouvre un formulaire Google dans un nouvel onglet. La politique de confidentialité de Google s’y applique.',
-  tab_wissen: 'Mémo', sub_wissen: 'Formulaire, tableau périodique et labo pour expérimenter',
+  wSeiten: "Plus :", wMoreLab: "Page labo avec 4 autres expériences", wMoreTips: "Conseils", wMoreLk: "Matériel pour enseignants", tab_wissen: 'Mémo', sub_wissen: 'Formulaire, tableau périodique et labo pour expérimenter',
   wFormeln: 'Formules', wMore: 'Grandeurs et exemple', moreOpts: 'Plus : image, points clés', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
   wPrint: 'Imprimer (A4)', wNone: 'Aucune formule trouvée.', wEx: 'Exemple', wCount: '{n} formules', wFach: 'Matière',
   wPrintTitle: 'Formulaire, 3e', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5994,7 +5995,8 @@ function wissenView() {
       <button class="${wiss.sub === 'f' ? 'on' : ''}" data-a="wissSub" data-v="f" id="wissF" aria-pressed="${wiss.sub === 'f'}">${t('wFormeln')}</button>
       <button class="${wiss.sub === 'p' ? 'on' : ''}" data-a="wissSub" data-v="p" id="wissP" aria-pressed="${wiss.sub === 'p'}">${t('wPse')}</button>
       <button class="${wiss.sub === 'l' ? 'on' : ''}" data-a="wissSub" data-v="l" id="wissL" aria-pressed="${wiss.sub === 'l'}">${t('wLab')}</button></div>`;
-  const head = pageHead(t('tab_wissen'), t('sub_wissen'), seg);
+  const head = pageHead(t('tab_wissen'), t('sub_wissen'), seg) + // Links zu den eigenen Seiten
+    `<p class="small muted wiss-more">${t('wSeiten')} <a href="labor/">${t('wMoreLab')}</a> · <a href="tipps/">${t('wMoreTips')}</a> · <a href="lehrer/">${t('wMoreLk')}</a></p>`;
   if (wiss.sub === 'p') return head + pseHtml();
   if (wiss.sub === 'l') return head + labHtml();
   const fach = ['all', 'm', 'p', 'c'].map(k => `<button class="${wiss.fach === k ? 'on' : ''}" data-a="wissFach" data-v="${k}" id="wf-${k}" aria-pressed="${wiss.fach === k}">${t(k === 'all' ? 'wAll' : FACH_KEY[k])}</button>`).join('');

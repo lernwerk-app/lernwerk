@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LernWerk für Lehrkräfte – Material</title>
+<meta name="description" content="Kostenloses Unterrichtsmaterial zu allen LernWerk-Kursen: Arbeitsblätter mit Lösung, Tests in zwei Versionen, Stundenverlauf und QR-Aushang – zum Drucken oder als PDF.">
+<meta name="theme-color" content="#E2001A">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../seiten/seite.css">
+<style>
+.mgrid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.mat { display: flex; flex-direction: column; }
+.mat h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin: 10px 0 4px; }
+.mat p { flex: 1; margin: 0 0 12px; }
+.mat .btn, .mat button { align-self: flex-start; }
+.qlist { margin: 8px 0 0; padding-left: 22px; }
+.qlist li { margin: 0 0 8px; }
+.qlist .a { color: var(--green-ink); font-weight: 600; }
+.links li { padding: 10px 0; }
+.links a { font-weight: 600; }
+@media print {
+  .ptable { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .ptable th, .ptable td { border: .25mm solid #999; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
+  .ptable th { background: #f1f1f1; }
+  .poster { text-align: center; padding-top: 10mm; }
+  .poster h1 { font: 700 30pt 'Syne', system-ui, sans-serif; margin: 0 0 4mm; color: #E2001A; }
+  .poster p { font-size: 14pt; margin: 0 0 8mm; }
+  .poster svg { width: 120mm; height: 120mm; }
+  .poster .url { font: 600 13pt ui-monospace, Menlo, monospace; margin-top: 6mm; }
+}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:20px">Diese Seite braucht JavaScript.</p></noscript></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="pr"></div>
+<script src="../logic.js"></script>
+<script src="../kurse.js"></script>
+<script src="../qr.js"></script>
+<script src="../seiten/seite.js"></script>
+<script>
+/* LernWerk – Material für Lehrkräfte. Alles wird aus den Kursen (../kurse.js) im Browser erzeugt. */
+let kid = KURSE[0].id;
+const SITE = 'https://lernwerk-fwspf.de';
+const K = () => kursById(kid) || KURSE[0];
+const kx = o => esc(kt(o, LANG));
+const ABC = 'ABCD';
+// Fester Zufall: gleiche Version A/B bei jedem Druck
+function seeded(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+function head(title, sub) {
+  return `<div class="ph"><b>${esc(title)}</b><span>${esc(sub)}</span></div>
+    <div class="pfields"><span>${t('fName')}:</span><span>${t('fClass')}:</span><span>${t('fDate')}:</span></div>`;
+}
+const foot = () => `<p class="pfoot">${t('pFoot')} · ${esc(SITE.replace('https://', ''))}/kurse/#${esc(kid)}</p>`;
+function mcHtml(q, ord) {
+  return `<li><b>${kx(q.q)}</b><div class="popts">${ord.map((o, j) => `<span>${ABC[j]}) ${kx(q.o[o])}</span>`).join('')}</div></li>`;
+}
+const right = ord => ABC[ord.indexOf(0)]; // Antwort 0 ist immer die richtige
+function qrBlock(url, size = '') {
+  const ecl = qrFitEcl(url, 10);
+  return ecl ? qrSvg(qrMatrix(url, ecl), 2).replace('<svg', `<svg aria-hidden="true" ${size}`) : '';
+}
+
+/* ----- Arbeitsblatt + Lösung ----- */
+function arbeitsblatt() {
+  const k = K(), rnd = seeded(k.nr * 101);
+  const lessons = k.lessons.map(l => ({ l, qs: l.quiz.map(q => ({ q, ord: kursOrder(q.o.length, rnd) })) }));
+  let n = 0;
+  const page1 = `<div class="page">${head(t('mWs') + ': ' + kt(k.title, LANG), kt(k.fach, LANG))}
+    <div class="pqr">${qrBlock(SITE + '/kurse/#' + k.id)}${t('qrHint')}</div>
+    <p>${t('wsIntro')}</p>
+    ${lessons.map(({ l, qs }, i) => `<h2>${i + 1}. ${kx(l.title)}</h2>
+      <div class="pmerke"><b>${t('merke')}:</b><ul>${l.points.map(p => `<li>${kx(p)}</li>`).join('')}</ul></div>
+      <ol start="${n + 1}">${qs.map(({ q, ord }) => { n++; return mcHtml(q, ord); }).join('')}</ol>
+      <p style="margin:2mm 0 1mm"><b>${t('own', { x: kx(l.title) })}</b></p><div class="lines"></div>`).join('')}
+    ${foot()}</div>`;
+  n = 0;
+  const page2 = `<div class="page"><div class="ph"><b>${t('solution')}: ${kx(k.title)}</b><span>${t('mWs')}</span></div>
+    ${lessons.map(({ l, qs }, i) => `<h2>${i + 1}. ${kx(l.title)}</h2><ol start="${n + 1}">${qs.map(({ q, ord }) => { n++; return `<li><b>${right(ord)})</b> ${kx(q.o[0])} – <i>${kx(q.w)}</i></li>`; }).join('')}</ol>`).join('')}
+    ${foot()}</div>`;
+  return page1 + page2;
+}
+/* ----- Test in Version A und B ----- */
+function testVersion(seed) {
+  const k = K(), rnd = seeded(seed);
+  return kursFinalQs(k, KURS_FINAL_N, rnd);
+}
+function test() {
+  const k = K(), A = testVersion(k.nr * 7919), B = testVersion(k.nr * 7919 + 1);
+  const sheet = (qs, v) => `<div class="page">${head(t('mTest') + ' ' + v + ': ' + kt(k.title, LANG), kt(k.fach, LANG))}
+    <p>${t('testIntro', { n: qs.length })} <b style="float:right">${t('points')}: ____ / ${qs.length}</b></p>
+    <ol>${qs.map(q => mcHtml(q, q.ord)).join('')}</ol>${foot()}</div>`;
+  const key = (qs, v) => `<h2>${t('mTest')} ${v}</h2><div class="key"><ol>${qs.map(q => `<li><b>${right(q.ord)}</b> – ${kx(q.o[0])}</li>`).join('')}</ol></div>`;
+  return sheet(A, 'A') + sheet(B, 'B') + `<div class="page"><div class="ph"><b>${t('key')}: ${kx(k.title)}</b><span>${t('mTest')} A / B</span></div>${key(A, 'A')}${key(B, 'B')}
+    <p class="small">${t('passNote', { p: KURS_PASS })}</p>${foot()}</div>`;
+}
+/* ----- Stundenverlauf (45 Minuten je Lektion) ----- */
+function stunde() {
+  const k = K();
+  return k.lessons.map((l, i) => `<div class="page">
+    <div class="ph"><b>${t('mPlan')}: ${kx(l.title)}</b><span>${kx(k.title)} · ${t('lesson', { n: i + 1 })} · 45 min</span></div>
+    <div class="pqr">${qrBlock(SITE + '/kurse/#' + k.id)}${t('qrHint')}</div>
+    <p><b>${t('goals')}:</b></p><ul>${l.points.map(p => `<li>${kx(p)}</li>`).join('')}</ul>
+    <table class="ptable" style="margin-top:4mm"><tr><th>${t('phase')}</th><th>${t('min')}</th><th>${t('what')}</th><th>${t('material')}</th></tr>
+      <tr><td>${t('ph1')}</td><td>5</td><td>${t('ph1x', { x: kx(l.title) })}</td><td>${t('ph1m')}</td></tr>
+      <tr><td>${t('ph2')}</td><td>8</td><td>${t('ph2x')}</td><td>${t('ph2m', { n: i + 1 })}</td></tr>
+      <tr><td>${t('ph3')}</td><td>15</td><td>${t('ph3x')}</td><td>${t('ph3m')}</td></tr>
+      <tr><td>${t('ph4')}</td><td>10</td><td>${t('ph4x')}</td><td>${t('ph4m')}</td></tr>
+      <tr><td>${t('ph5')}</td><td>7</td><td>${t('ph5x')}</td><td>${t('ph5m')}</td></tr></table>
+    <p style="margin-top:4mm"><b>${t('quizQs')}:</b></p><ol>${l.quiz.map(q => `<li>${kx(q.q)} <i>(${kx(q.o[0])})</i></li>`).join('')}</ol>
+    ${foot()}</div>`).join('');
+}
+/* ----- QR-Aushang ----- */
+function aushang() {
+  const k = K(), url = SITE + '/kurse/#' + k.id;
+  return `<div class="poster"><div class="ph"><b>LernWerk</b><span>${kx(k.fach)}</span></div>
+    <h1>${kx(k.title)}</h1><p>${t('posterX', { n: k.lessons.length })}</p>${qrBlock(url)}<p class="url">${esc(url.replace('https://', ''))}</p>
+    <p class="small">${t('posterFree')}</p></div>`;
+}
+const MATS = [['ws', 'mWs', 'dWs', arbeitsblatt], ['test', 'mTest', 'dTest', test], ['plan', 'mPlan', 'dPlan', stunde], ['qr', 'mQr', 'dQr', aushang]];
+
+seite({
+  id: 'lehrer',
+  T: {
+    de: { docTitle: 'LernWerk für Lehrkräfte – Material', brandSub: 'Für Lehrkräfte', title: 'Material für den Unterricht', sub: 'Zu jedem der {n} Kurse: Arbeitsblatt mit Lösung, Test in zwei Versionen, Stundenverlauf und QR-Aushang. Kostenlos, ohne Anmeldung – drucken oder als PDF speichern.',
+      course: 'Kurs', mWs: 'Arbeitsblatt', mTest: 'Test', mPlan: 'Stundenverlauf', mQr: 'QR-Aushang',
+      dWs: 'Merksätze und Fragen zu jeder Lektion, dazu eine offene Aufgabe. Mit Lösungsblatt.', dTest: '{n} Fragen, Version A und B (andere Reihenfolge, gleiche Fragen), mit Lösungsschlüssel.',
+      dPlan: 'Ein Vorschlag für 45 Minuten pro Lektion: Einstieg mit Video, Erarbeitung, Mini-Test, Sicherung.', dQr: 'Ein A4-Blatt mit großem QR-Code zum Kurs – zum Aufhängen oder für den Beamer.',
+      printOne: 'Drucken / PDF', allQs: 'Alle {n} Fragen mit Lösung ansehen', more: 'Mehr für Lehrkräfte',
+      lRes: 'Ergebnisse der Klasse per QR-Code sammeln', lInfo: 'Wie LernWerk im Unterricht hilft', lParents: 'Elternbrief (PDF)', lData: 'Datenschutz-Merkblatt (PDF)', lKurs: 'Kurs selbst ansehen',
+      langNote: 'Das Material wird in der gewählten Sprache erstellt (Deutsch, Englisch oder Französisch).',
+      fName: 'Name', fClass: 'Klasse', fDate: 'Datum', pFoot: 'Erstellt mit LernWerk – kostenloses Material', qrHint: 'Kurs mit Video', wsIntro: 'Lies die Merksätze. Kreuze bei jeder Frage die richtige Antwort an.',
+      merke: 'Merke', own: 'Erkläre in eigenen Worten: {x}', solution: 'Lösung', testIntro: 'Kreuze jeweils eine Antwort an. Jede richtige Antwort gibt 1 Punkt ({n} Punkte).', points: 'Punkte',
+      key: 'Lösungsschlüssel', passNote: 'Hinweis: Im Online-Kurs gilt der Abschlusstest ab {p} % als bestanden. Für die Notengebung gilt der Maßstab Ihrer Schule.',
+      lesson: 'Lektion {n}', goals: 'Lernziele', phase: 'Phase', min: 'Min.', what: 'Ablauf', material: 'Material',
+      ph1: 'Einstieg', ph1x: 'Frage an die Klasse: Was wisst ihr schon über „{x}“? Stichworte an der Tafel sammeln.', ph1m: 'Tafel',
+      ph2: 'Video', ph2x: 'Erklärvideo gemeinsam ansehen, danach zwei Verständnisfragen.', ph2m: 'Beamer, Kurs → Lektion {n}',
+      ph3: 'Erarbeitung', ph3x: 'Text der Lektion in Partnerarbeit lesen, Merksätze ins Heft übertragen, Beispiel selbst rechnen oder erklären.', ph3m: 'Kurs oder Arbeitsblatt',
+      ph4: 'Mini-Test', ph4x: 'Mini-Test einzeln am Handy oder auf Papier, dann gemeinsam besprechen.', ph4m: 'Handy / Arbeitsblatt',
+      ph5: 'Sicherung', ph5x: 'Jede:r formuliert einen Satz „Heute habe ich gelernt …“. Hausaufgabe: Fragen als Karteikarten in LernWerk wiederholen.', ph5m: 'Heft, LernWerk',
+      quizQs: 'Fragen des Mini-Tests (Lösung in Klammern)',
+      posterX: '{n} Lektionen mit Erklärvideo, Mini-Tests und Zertifikat. QR-Code scannen und loslegen.', posterFree: 'Kostenlos · ohne Konto · ohne Werbung · alle Daten bleiben auf dem Handy' },
+    en: { docTitle: 'LernWerk for teachers – materials', brandSub: 'For teachers', title: 'Materials for your lessons', sub: 'For each of the {n} courses: worksheet with answers, test in two versions, lesson plan and QR poster. Free, no sign-up – print or save as PDF.',
+      course: 'Course', mWs: 'Worksheet', mTest: 'Test', mPlan: 'Lesson plan', mQr: 'QR poster',
+      dWs: 'Key points and questions for every lesson plus an open task. With an answer sheet.', dTest: '{n} questions, version A and B (different order, same questions), with answer key.',
+      dPlan: 'A suggestion for 45 minutes per lesson: warm-up with video, working phase, mini test, wrap-up.', dQr: 'An A4 sheet with a large QR code to the course – for the wall or the projector.',
+      printOne: 'Print / PDF', allQs: 'See all {n} questions with answers', more: 'More for teachers',
+      lRes: 'Collect class results via QR code', lInfo: 'How LernWerk helps in class (German)', lParents: 'Letter to parents (PDF, German)', lData: 'Data protection sheet (PDF, German)', lKurs: 'View the course',
+      langNote: 'Materials are created in the selected language (German, English or French).',
+      fName: 'Name', fClass: 'Class', fDate: 'Date', pFoot: 'Made with LernWerk – free materials', qrHint: 'Course with video', wsIntro: 'Read the key points. Tick the correct answer for each question.',
+      merke: 'Remember', own: 'Explain in your own words: {x}', solution: 'Answers', testIntro: 'Tick one answer each. Every correct answer scores 1 point ({n} points).', points: 'Points',
+      key: 'Answer key', passNote: 'Note: in the online course the final test is passed from {p} %. For grading, please use your school’s scale.',
+      lesson: 'Lesson {n}', goals: 'Learning goals', phase: 'Phase', min: 'Min.', what: 'Procedure', material: 'Materials',
+      ph1: 'Warm-up', ph1x: 'Ask the class: what do you already know about “{x}”? Collect keywords on the board.', ph1m: 'Board',
+      ph2: 'Video', ph2x: 'Watch the explainer video together, then ask two comprehension questions.', ph2m: 'Projector, course → lesson {n}',
+      ph3: 'Working phase', ph3x: 'Read the lesson text in pairs, copy the key points into exercise books, work through or explain the example.', ph3m: 'Course or worksheet',
+      ph4: 'Mini test', ph4x: 'Students take the mini test alone on a phone or on paper, then discuss it together.', ph4m: 'Phone / worksheet',
+      ph5: 'Wrap-up', ph5x: 'Everyone writes one sentence: “Today I learned …”. Homework: review the questions as flashcards in LernWerk.', ph5m: 'Exercise book, LernWerk',
+      quizQs: 'Mini test questions (answer in brackets)',
+      posterX: '{n} lessons with explainer videos, mini tests and a certificate. Scan the QR code and start.', posterFree: 'Free · no account · no ads · all data stays on the phone' },
+    fr: { docTitle: 'LernWerk pour les enseignants – matériel', brandSub: 'Enseignants', title: 'Matériel pour vos cours', sub: 'Pour chacun des {n} cours : fiche d’exercices avec corrigé, test en deux versions, déroulé de séance et affiche QR. Gratuit, sans inscription – à imprimer ou en PDF.',
+      course: 'Cours', mWs: 'Fiche d’exercices', mTest: 'Test', mPlan: 'Déroulé de séance', mQr: 'Affiche QR',
+      dWs: 'Points clés et questions pour chaque leçon, plus une question ouverte. Avec corrigé.', dTest: '{n} questions, version A et B (ordre différent, mêmes questions), avec corrigé.',
+      dPlan: 'Une proposition de 45 minutes par leçon : accroche avec vidéo, travail, mini-test, bilan.', dQr: 'Une feuille A4 avec un grand QR code vers le cours – à afficher ou à projeter.',
+      printOne: 'Imprimer / PDF', allQs: 'Voir les {n} questions avec réponses', more: 'Plus pour les enseignants',
+      lRes: 'Recueillir les résultats de la classe par QR code', lInfo: 'LernWerk en classe (en allemand)', lParents: 'Lettre aux parents (PDF, en allemand)', lData: 'Fiche protection des données (PDF, en allemand)', lKurs: 'Voir le cours',
+      langNote: 'Le matériel est créé dans la langue choisie (allemand, anglais ou français).',
+      fName: 'Nom', fClass: 'Classe', fDate: 'Date', pFoot: 'Créé avec LernWerk – matériel gratuit', qrHint: 'Cours avec vidéo', wsIntro: 'Lis les points clés. Coche la bonne réponse à chaque question.',
+      merke: 'À retenir', own: 'Explique avec tes mots : {x}', solution: 'Corrigé', testIntro: 'Coche une réponse à chaque fois. Chaque bonne réponse vaut 1 point ({n} points).', points: 'Points',
+      key: 'Corrigé', passNote: 'Remarque : dans le cours en ligne, le test final est réussi à partir de {p} %. Pour la notation, appliquez le barème de votre établissement.',
+      lesson: 'Leçon {n}', goals: 'Objectifs', phase: 'Phase', min: 'Min.', what: 'Déroulement', material: 'Matériel',
+      ph1: 'Accroche', ph1x: 'Demander à la classe : que savez-vous déjà sur « {x} » ? Noter les mots-clés au tableau.', ph1m: 'Tableau',
+      ph2: 'Vidéo', ph2x: 'Regarder la vidéo ensemble, puis poser deux questions de compréhension.', ph2m: 'Vidéoprojecteur, cours → leçon {n}',
+      ph3: 'Travail', ph3x: 'Lire le texte de la leçon en binôme, recopier les points clés, refaire ou expliquer l’exemple.', ph3m: 'Cours ou fiche',
+      ph4: 'Mini-test', ph4x: 'Mini-test individuel sur téléphone ou papier, puis correction commune.', ph4m: 'Téléphone / fiche',
+      ph5: 'Bilan', ph5x: 'Chacun écrit une phrase : « Aujourd’hui j’ai appris … ». Devoir : réviser les questions en cartes dans LernWerk.', ph5m: 'Cahier, LernWerk',
+      quizQs: 'Questions du mini-test (réponse entre parenthèses)',
+      posterX: '{n} leçons avec vidéo, mini-tests et certificat. Scanne le QR code et commence.', posterFree: 'Gratuit · sans compte · sans pub · les données restent sur le téléphone' }
+  },
+  view() {
+    const k = K(), pool = [...k.lessons.flatMap(l => l.quiz), ...k.final];
+    return `<section class="hero"><h1>${t('title')}</h1><p>${t('sub', { n: KURSE.length })}</p></section>
+      <section class="card">
+        <label>${t('course')}<select id="kursSel" data-c="kurs">${KURSE.map(x => `<option value="${x.id}" ${x.id === kid ? 'selected' : ''}>${kx(x.fach)} – ${kx(x.title)}</option>`).join('')}</select></label>
+        <p class="small muted" style="margin:8px 0 0">${t('langNote')}</p>
+      </section>
+      <div class="grid mgrid">${MATS.map(([id, n, d], i) => `<section class="card mat">
+        <div class="stat-icon ${['t-red', 't-green', 't-blue', ''][i]}">${icon(['lehrer', 'check', 'formel', 'app'][i])}</div>
+        <h2>${t(n)}</h2><p class="small">${t(d, { n: KURS_FINAL_N })}</p>
+        <button data-a="print" data-m="${id}" id="pr-${id}">${icon('printer')} ${t('printOne')}</button></section>`).join('')}</div>
+      <section class="card"><details class="more"><summary>${t('allQs', { n: pool.length })}</summary>
+        <ol class="qlist">${pool.map(q => `<li>${kx(q.q)}<br><span class="a">${icon('check').replace('width="20" height="20"', 'width="14" height="14" style="display:inline;vertical-align:-2px"')} ${kx(q.o[0])}</span> <span class="small muted">– ${kx(q.w)}</span></li>`).join('')}</ol>
+      </details></section>
+      <section class="card"><h2>${t('more')}</h2><ul class="list links">
+        <li><a href="../kurse/#${esc(k.id)}">${t('lKurs')}: ${kx(k.title)}</a></li>
+        <li><a href="../lehrkraefte.html#ergebnisse">${t('lRes')}</a></li>
+        <li><a href="../lehrkraefte.html">${t('lInfo')}</a></li>
+        <li><a href="../start/elternbrief.pdf">${t('lParents')}</a></li>
+        <li><a href="../start/datenschutz-merkblatt.pdf">${t('lData')}</a></li></ul></section>`;
+  },
+  A: {
+    print(el) {
+      const m = MATS.find(x => x[0] === el.dataset.m);
+      if (m) printHtml(m[3]());
+      return false;
+    }
+  },
+  C: { kurs(el) { kid = kursById(el.value) ? el.value : KURSE[0].id; focusAfter('kursSel'); } }
+});
+</script>
+</body>
+</html>

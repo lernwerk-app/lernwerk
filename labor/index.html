@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LernWerk Labor</title>
+<meta name="description" content="LernWerk Labor – virtuelle Versuche für Klasse 9: Säure und Lauge, schräger Wurf, Fadenpendel und Mendels Kreuzung. Ausprobieren statt auswendig lernen.">
+<meta name="theme-color" content="#E2001A">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../seiten/seite.css">
+<style>
+.lab-svg text { font: 600 11px system-ui, sans-serif; fill: currentColor; }
+.lab-svg .g { stroke: var(--line); stroke-width: 1; }
+.lab-svg .ax { stroke: var(--muted); stroke-width: 1.5; }
+.lab-svg .curve { fill: none; stroke: var(--red); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.swing { animation: swing var(--half) ease-in-out infinite alternate; transform-origin: 200px 24px; }
+@keyframes swing { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) { .swing { animation: none; transform: rotate(-18deg); } }
+.punnett { border-collapse: collapse; margin: 0 auto; }
+.punnett th, .punnett td { border: 1px solid var(--line); width: 92px; height: 78px; text-align: center; font-weight: 700; }
+.punnett th { background: var(--soft); height: 44px; width: 60px; font-family: ui-monospace, Menlo, monospace; }
+.punnett td svg { margin: 0 auto 2px; }
+.punnett td span { display: block; font: 700 .95rem ui-monospace, Menlo, monospace; }
+.exp-head h2 { margin: 0; }
+.task { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 14px 0 0; }
+.task b { color: var(--red-text); }
+select.inline { width: auto; display: inline-block; }
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:20px">Diese Seite braucht JavaScript.</p></noscript></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="pr"></div>
+<script src="../labor.js"></script>
+<script src="../seiten/seite.js"></script>
+<script>
+/* LernWerk Labor – Rechnungen in ../labor.js, hier nur Zeichnung und Bedienung. */
+let exp = 'ph';
+const lab = { vb: 10, ca: 0.1, cb: 0.1, v: 15, w: 45, h0: 0, pl: 'erde', L: 1, m: 1, pl2: 'erde', p1: 'Aa', p2: 'Aa' };
+const VA = 20; // mL Säure im Becherglas
+let flight = null; // laufende Wurf-Animation
+
+function slider(key, label, min, max, step, unit) {
+  return `<label class="slider">${label}: <output id="o-${key}">${num(lab[key])} ${unit}</output>
+    <input type="range" id="s-${key}" data-i="${key}" min="${min}" max="${max}" step="${step}" value="${lab[key]}"></label>`;
+}
+function planetSel(key) {
+  return `<label>${t('planet')}<select id="sel-${key}" data-c="${key}">${Object.keys(LAB_G).map(p =>
+    `<option value="${p}" ${lab[key] === p ? 'selected' : ''}>${t('pl_' + p)} (${num(LAB_G[p])} m/s²)</option>`).join('')}</select></label>`;
+}
+const dd = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+
+/* ----- Säure + Lauge ----- */
+function phParts() {
+  const ph = phMix(VA, lab.ca, lab.vb, lab.cb), col = indicatorColor(ph), eq = phEquiv(VA, lab.ca, lab.cb);
+  const X = v => 200 + v * 4.5, Y = p => 230 - p * 15;
+  let path = '';
+  for (let v = 0; v <= 40; v += 0.25) path += (v ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(phMix(VA, lab.ca, v, lab.cb)).toFixed(1);
+  let grid = '';
+  for (let p = 0; p <= 14; p += 2) grid += `<path d="M200 ${Y(p)}H380" class="g"/><text x="186" y="${Y(p) + 4}" text-anchor="end">${p}</text>`;
+  for (let v = 0; v <= 40; v += 10) grid += `<text x="${X(v)}" y="248" text-anchor="middle">${v}</text>`;
+  const level = 150 - Math.min(lab.vb, 40) * 1.2; // Flüssigkeit steigt mit der Lauge
+  const svg = `<svg viewBox="0 0 400 260" class="lab-svg" role="img" aria-label="${esc(t('phSvg', { v: num(lab.vb, 1), p: num(ph, 1) }))}">
+    <rect x="66" y="10" width="14" height="70" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="68" y="${12 + lab.vb * 1.6}" width="10" height="${Math.max(0, 66 - lab.vb * 1.6)}" fill="#89B4E0"/>
+    <path d="M73 80v14" stroke="currentColor" stroke-width="2"/><text x="90" y="30">NaOH</text>
+    <path d="M28 110v108a10 10 0 0 0 10 10h70a10 10 0 0 0 10-10V110" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M30 ${level}H116V218a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="${col}" opacity=".85"/>
+    <text x="73" y="248" text-anchor="middle">HCl + ${t('ind')}</text>
+    ${grid}<path d="M200 ${Y(7)}H380" stroke="var(--green)" stroke-dasharray="4 4"/><path d="M200 20V230H380" class="ax" fill="none"/>
+    <path d="${path}" class="curve"/><circle cx="${X(lab.vb)}" cy="${Y(ph)}" r="7" fill="${col}" stroke="currentColor" stroke-width="2"/>
+    <text x="206" y="18">pH</text><text x="380" y="222" text-anchor="end">mL NaOH</text></svg>`;
+  const out = dd('pH', num(ph, 2)) + dd(t('state'), t('w_' + phWord(ph))) + dd(t('eqP'), num(eq, 1) + ' mL');
+  return { svg, out };
+}
+/* ----- Schräger Wurf ----- */
+function wurfParts(tNow = null) {
+  const g = LAB_G[lab.pl], r = wurf(lab.v, lab.w, lab.h0, g);
+  const maxX = Math.max(r.weite, 1), maxY = Math.max(r.hoehe, 1), k = Math.min(340 / maxX, 190 / maxY);
+  const X = x => 40 + x * k, Y = y => 220 - y * k;
+  const path = r.pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+  let ball = r.pts.at(-1);
+  if (tNow !== null) { const a = lab.w * Math.PI / 180, s = Math.min(tNow, r.t); ball = [lab.v * Math.cos(a) * s, Math.max(0, lab.h0 + lab.v * Math.sin(a) * s - g * s * s / 2)]; }
+  const svg = `<svg viewBox="0 0 400 250" class="lab-svg" role="img" aria-label="${esc(t('wSvg', { x: num(r.weite, 1), h: num(r.hoehe, 1) }))}">
+    <path d="M10 220H390" class="ax"/><rect x="${X(0) - 8}" y="${Y(lab.h0)}" width="8" height="${220 - Y(lab.h0)}" fill="var(--muted)" opacity=".4"/>
+    <path d="${path}" class="curve" stroke-dasharray="${tNow === null ? 'none' : '5 5'}"/>
+    <path d="M${X(r.weite)} 214v12" stroke="currentColor" stroke-width="2"/><text x="${Math.min(X(r.weite), 370)}" y="242" text-anchor="middle">${num(r.weite, 1)} m</text>
+    <circle cx="${X(ball[0]).toFixed(1)}" cy="${(Y(ball[1]) - 6).toFixed(1)}" r="7" fill="var(--red)" stroke="currentColor" stroke-width="1.5" id="ball"/></svg>`;
+  const out = dd(t('range'), num(r.weite, 2) + ' m') + dd(t('height'), num(r.hoehe, 2) + ' m') + dd(t('time'), num(r.t, 2) + ' s');
+  return { svg, out, r };
+}
+/* ----- Fadenpendel ----- */
+function pendelParts() {
+  const g = LAB_G[lab.pl2], r = pendel(lab.L, g), len = 40 + lab.L * 60, rad = 8 + Math.cbrt(lab.m) * 6;
+  const svg = `<svg viewBox="0 0 400 260" class="lab-svg" role="img" aria-label="${esc(t('pSvg', { T: num(r.T, 2) }))}">
+    <path d="M140 24H260" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    <path d="M200 24V${24 + len}" stroke="var(--muted)" stroke-dasharray="3 5"/>
+    <g class="swing" style="--half:${(r.T / 2).toFixed(3)}s"><path d="M200 24V${24 + len}" stroke="currentColor" stroke-width="2"/>
+      <circle cx="200" cy="${24 + len + rad}" r="${rad.toFixed(1)}" fill="var(--red)" stroke="currentColor" stroke-width="2"/></g>
+    <text x="210" y="${24 + len / 2}">L = ${num(lab.L)} m</text></svg>`;
+  const out = dd(t('period'), num(r.T, 2) + ' s') + dd(t('freq'), num(r.f, 2) + ' Hz') + dd(t('perMin'), num(60 / r.T, 1));
+  return { svg, out };
+}
+/* ----- Mendel ----- */
+const flower = dom => `<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">${[0, 72, 144, 216, 288].map(a =>
+  `<circle cx="${(20 + 9 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(20 + 9 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="8" fill="${dom ? '#8E5CC9' : '#fff'}" stroke="#555" stroke-width="1.2"/>`).join('')}
+  <circle cx="20" cy="20" r="5" fill="#F5CF4B" stroke="#555"/></svg>`;
+function mendelParts() {
+  const r = punnett(lab.p1, lab.p2);
+  const cell = f => `<td>${flower(f !== 'aa')}<span>${f}</span><span class="sr">${t(f !== 'aa' ? 'purple' : 'white')}</span></td>`;
+  const svg = `<table class="punnett"><caption class="sr">${t('mTable')}</caption>
+    <tr><th scope="col"><span class="sr">${t('gam')}</span></th>${lab.p1.split('').map(x => `<th scope="col">${x}</th>`).join('')}</tr>
+    ${lab.p2.split('').map((x, i) => `<tr><th scope="row">${x}</th>${cell(r.felder[i * 2])}${cell(r.felder[i * 2 + 1])}</tr>`).join('')}</table>`;
+  const pct = n => num(n * 25, 0) + ' %';
+  const out = dd('AA : Aa : aa', `${r.geno.AA} : ${r.geno.Aa} : ${r.geno.aa}`) + dd(t('purple'), pct(r.dom)) + dd(t('white'), pct(r.rez));
+  return { svg, out };
+}
+const PARTS = { ph: phParts, wurf: wurfParts, pendel: pendelParts, mendel: mendelParts };
+function controls() {
+  if (exp === 'ph') return slider('vb', t('naoh'), 0, 40, 0.5, 'mL') +
+    `<label>${t('cAcid')}<select id="sel-ca" data-c="ca">${[0.1, 0.01].map(c => `<option value="${c}" ${lab.ca === c ? 'selected' : ''}>${num(c)} mol/L</option>`).join('')}</select></label>
+     <label style="margin-top:10px">${t('cBase')}<select id="sel-cb" data-c="cb">${[0.1, 0.2, 0.05].map(c => `<option value="${c}" ${lab.cb === c ? 'selected' : ''}>${num(c)} mol/L</option>`).join('')}</select></label>`;
+  if (exp === 'wurf') return slider('v', t('speed'), 1, 30, 0.5, 'm/s') + slider('w', t('angle'), 5, 85, 1, '°') + slider('h0', t('h0'), 0, 10, 0.5, 'm') + planetSel('pl') +
+    `<button data-a="throw" id="throwBtn" style="margin-top:12px">${icon('play')} ${t('throw')}</button>`;
+  if (exp === 'pendel') return slider('L', t('length'), 0.1, 3, 0.05, 'm') + slider('m', t('mass'), 0.1, 5, 0.1, 'kg') + planetSel('pl2');
+  const gSel = k => `<label>${t(k)}<select id="sel-${k}" data-c="${k}">${['AA', 'Aa', 'aa'].map(g => `<option ${lab[k] === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>`;
+  return `${gSel('p1')}<div style="height:10px"></div>${gSel('p2')}<p class="small muted" style="margin:10px 0 0">${t('mKey')}</p>`;
+}
+function updateExp() {
+  const p = PARTS[exp]();
+  document.getElementById('labSvg').innerHTML = p.svg;
+  document.getElementById('labOut').innerHTML = p.out;
+}
+const EXPS = [['ph', 'eph'], ['wurf', 'ewurf'], ['pendel', 'ependel'], ['mendel', 'emendel']];
+
+seite({
+  id: 'labor',
+  T: {
+    de: { docTitle: 'LernWerk Labor', brandSub: 'Labor', title: 'Virtuelles Labor', sub: 'Vier Versuche zum Ausprobieren: Regler bewegen, beobachten, eine Vermutung prüfen. Gerechnet wird mit den Formeln aus dem Unterricht.',
+      expL: 'Versuch', eph: 'Säure + Lauge', ewurf: 'Schräger Wurf', ependel: 'Fadenpendel', emendel: 'Mendels Erbsen', result: 'Ergebnis',
+      dph: 'Natronlauge tropft in Salzsäure mit Universalindikator. Die Kurve zeigt, wie sich der pH-Wert ändert (Titration).',
+      dwurf: 'Ein Ball wird schräg nach oben geworfen. Ohne Luftwiderstand fliegt er auf einer Parabel.',
+      dpendel: 'Ein Gewicht schwingt an einem Faden. Wovon hängt die Schwingungsdauer ab?',
+      dmendel: 'Erbsen mit violetten (A, dominant) oder weißen Blüten (a, rezessiv) werden gekreuzt. Das Kreuzungsquadrat zeigt alle Möglichkeiten.',
+      tph: 'Bei wie viel mL springt die Farbe auf Grün? Warum ist die Kurve genau dort so steil?',
+      twurf: 'Welcher Winkel ergibt die größte Weite? Vergleiche 30° und 60°. Was ändert sich auf dem Mond?',
+      tpendel: 'Ändere nur die Masse – was passiert? Wie lang muss das Pendel für genau 2 s sein?',
+      tmendel: 'Kreuze zwei mischerbige Pflanzen (Aa × Aa). Warum blüht etwa jede vierte Pflanze weiß?',
+      task: 'Aufgabe', naoh: 'Zugegebene Natronlauge', cAcid: 'Salzsäure (20 mL)', cBase: 'Natronlauge', ind: 'Indikator', state: 'Die Lösung ist', eqP: 'Neutral bei',
+      w_sauer: 'sauer', w_neutral: 'neutral', w_basisch: 'basisch', phSvg: 'Titration: {v} mL Natronlauge zugegeben, pH {p}',
+      speed: 'Geschwindigkeit', angle: 'Winkel', h0: 'Abwurfhöhe', planet: 'Ort', pl_erde: 'Erde', pl_mond: 'Mond', pl_mars: 'Mars', pl_jupiter: 'Jupiter',
+      throw: 'Werfen', range: 'Weite', height: 'Größte Höhe', time: 'Flugzeit', wSvg: 'Flugbahn: Weite {x} m, größte Höhe {h} m',
+      length: 'Fadenlänge', mass: 'Masse', period: 'Schwingungsdauer T', freq: 'Frequenz', perMin: 'Schwingungen pro Minute', pSvg: 'Pendel mit Schwingungsdauer {T} s',
+      p1: 'Elternpflanze 1', p2: 'Elternpflanze 2', mKey: 'AA = reinerbig violett, Aa = mischerbig (violett), aa = weiß.', purple: 'violett', white: 'weiß', gam: 'Keimzellen', mTable: 'Kreuzungsquadrat',
+      model: 'Vereinfachte Modelle aus dem Unterricht: ohne Luftwiderstand, kleine Pendelausschläge, starke Säure und Lauge bei 25 °C.',
+      inApp: 'Stromkreis, Funktionen und Reaktionsgleichungen gibt es im Labor in der App (Bereich „Wissen“).', formula: 'Formel' },
+    en: { docTitle: 'LernWerk Lab', brandSub: 'Lab', title: 'Virtual lab', sub: 'Four experiments to try: move the sliders, observe, test a guess. Everything is calculated with the formulas from class.',
+      expL: 'Experiment', eph: 'Acid + base', ewurf: 'Projectile', ependel: 'Pendulum', emendel: 'Mendel’s peas', result: 'Result',
+      dph: 'Sodium hydroxide drips into hydrochloric acid with universal indicator. The curve shows how the pH changes (titration).',
+      dwurf: 'A ball is thrown upwards at an angle. Without air resistance it flies along a parabola.',
+      dpendel: 'A weight swings on a string. What does the period depend on?',
+      dmendel: 'Peas with purple (A, dominant) or white flowers (a, recessive) are crossed. The Punnett square shows every possibility.',
+      tph: 'At how many mL does the colour turn green? Why is the curve so steep right there?',
+      twurf: 'Which angle gives the longest range? Compare 30° and 60°. What changes on the Moon?',
+      tpendel: 'Change only the mass – what happens? How long must the pendulum be for exactly 2 s?',
+      tmendel: 'Cross two heterozygous plants (Aa × Aa). Why does about one plant in four have white flowers?',
+      task: 'Task', naoh: 'Sodium hydroxide added', cAcid: 'Hydrochloric acid (20 mL)', cBase: 'Sodium hydroxide', ind: 'indicator', state: 'The solution is', eqP: 'Neutral at',
+      w_sauer: 'acidic', w_neutral: 'neutral', w_basisch: 'basic', phSvg: 'Titration: {v} mL sodium hydroxide added, pH {p}',
+      speed: 'Speed', angle: 'Angle', h0: 'Launch height', planet: 'Place', pl_erde: 'Earth', pl_mond: 'Moon', pl_mars: 'Mars', pl_jupiter: 'Jupiter',
+      throw: 'Throw', range: 'Range', height: 'Max. height', time: 'Flight time', wSvg: 'Trajectory: range {x} m, max. height {h} m',
+      length: 'String length', mass: 'Mass', period: 'Period T', freq: 'Frequency', perMin: 'Swings per minute', pSvg: 'Pendulum with period {T} s',
+      p1: 'Parent plant 1', p2: 'Parent plant 2', mKey: 'AA = homozygous purple, Aa = heterozygous (purple), aa = white.', purple: 'purple', white: 'white', gam: 'Gametes', mTable: 'Punnett square',
+      model: 'Simplified school models: no air resistance, small pendulum swings, strong acid and base at 25 °C.',
+      inApp: 'Circuits, functions and chemical equations are in the lab in the app (section “Reference”).', formula: 'Formula' },
+    fr: { docTitle: 'LernWerk Labo', brandSub: 'Labo', title: 'Labo virtuel', sub: 'Quatre expériences à essayer : bouge les curseurs, observe, vérifie une hypothèse. Tout est calculé avec les formules vues en cours.',
+      expL: 'Expérience', eph: 'Acide + base', ewurf: 'Lancer oblique', ependel: 'Pendule', emendel: 'Les pois de Mendel', result: 'Résultat',
+      dph: 'De la soude tombe goutte à goutte dans de l’acide chlorhydrique avec un indicateur universel. La courbe montre l’évolution du pH (titrage).',
+      dwurf: 'Une balle est lancée vers le haut en biais. Sans frottement de l’air, elle suit une parabole.',
+      dpendel: 'Une masse oscille au bout d’un fil. De quoi dépend la période ?',
+      dmendel: 'On croise des pois à fleurs violettes (A, dominant) ou blanches (a, récessif). L’échiquier de croisement montre toutes les possibilités.',
+      tph: 'À combien de mL la couleur passe-t-elle au vert ? Pourquoi la courbe est-elle si raide à cet endroit ?',
+      twurf: 'Quel angle donne la plus grande portée ? Compare 30° et 60°. Qu’est-ce qui change sur la Lune ?',
+      tpendel: 'Change seulement la masse – que se passe-t-il ? Quelle longueur faut-il pour exactement 2 s ?',
+      tmendel: 'Croise deux plantes hétérozygotes (Aa × Aa). Pourquoi environ une plante sur quatre a-t-elle des fleurs blanches ?',
+      task: 'Défi', naoh: 'Soude ajoutée', cAcid: 'Acide chlorhydrique (20 mL)', cBase: 'Soude', ind: 'indicateur', state: 'La solution est', eqP: 'Neutre à',
+      w_sauer: 'acide', w_neutral: 'neutre', w_basisch: 'basique', phSvg: 'Titrage : {v} mL de soude ajoutés, pH {p}',
+      speed: 'Vitesse', angle: 'Angle', h0: 'Hauteur de lancer', planet: 'Lieu', pl_erde: 'Terre', pl_mond: 'Lune', pl_mars: 'Mars', pl_jupiter: 'Jupiter',
+      throw: 'Lancer', range: 'Portée', height: 'Hauteur max.', time: 'Durée du vol', wSvg: 'Trajectoire : portée {x} m, hauteur max. {h} m',
+      length: 'Longueur du fil', mass: 'Masse', period: 'Période T', freq: 'Fréquence', perMin: 'Oscillations par minute', pSvg: 'Pendule de période {T} s',
+      p1: 'Plante parent 1', p2: 'Plante parent 2', mKey: 'AA = homozygote violette, Aa = hétérozygote (violette), aa = blanche.', purple: 'violette', white: 'blanche', gam: 'Gamètes', mTable: 'Échiquier de croisement',
+      model: 'Modèles simplifiés du cours : sans frottement de l’air, petites oscillations, acide et base forts à 25 °C.',
+      inApp: 'Circuits, fonctions et équations chimiques sont dans le labo de l’appli (rubrique « Mémo »).', formula: 'Formule' }
+  },
+  view() {
+    const p = PARTS[exp]();
+    const formula = { ph: 'pH = −lg c(H₃O⁺)', wurf: 'x = v·cos α·t   y = h₀ + v·sin α·t − ½·g·t²', pendel: 'T = 2π · √(L / g)', mendel: 'Aa × Aa → 1 AA : 2 Aa : 1 aa' }[exp];
+    return `<section class="hero"><h1>${t('title')}</h1><p>${t('sub')}</p></section>
+      <div class="seg" role="group" aria-label="${t('expL')}" style="margin-bottom:14px">
+        ${EXPS.map(([k, n]) => `<button data-a="exp" data-k="${k}" id="exp-${k}" aria-pressed="${exp === k}">${t(n)}</button>`).join('')}</div>
+      <section class="card" aria-labelledby="expH">
+        <div class="exp-head"><h2 id="expH">${t('e' + exp)}</h2><p class="small muted" style="margin:4px 0 14px">${t('d' + exp)}</p></div>
+        <div class="lab-grid"><div id="labSvg">${p.svg}</div><div>${controls()}</div></div>
+        <h3 class="sr">${t('result')}</h3><dl class="out" id="labOut" aria-live="polite">${p.out}</dl>
+        <p class="small muted" style="margin:10px 0 0">${t('formula')}: <span class="fx" style="font-size:.9rem">${formula}</span></p>
+        <p class="task"><b>${t('task')}:</b> ${t('t' + exp)}</p>
+      </section>
+      <p class="small muted">${t('model')} ${t('inApp')}</p>`;
+  },
+  A: {
+    exp(el) { exp = el.dataset.k; if (flight) { cancelAnimationFrame(flight); flight = null; } focusAfter(el.id); },
+    throw() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      if (flight) cancelAnimationFrame(flight);
+      const r = wurf(lab.v, lab.w, lab.h0, LAB_G[lab.pl]), dur = Math.min(Math.max(r.t, 0.6), 3) * 1000, t0 = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur);
+        const el = document.getElementById('labSvg');
+        if (!el || exp !== 'wurf') { flight = null; return; }
+        el.innerHTML = wurfParts(k * r.t).svg;
+        flight = k < 1 ? requestAnimationFrame(step) : null;
+      };
+      flight = requestAnimationFrame(step);
+      return false;
+    }
+  },
+  C: {
+    ca(el) { lab.ca = Number(el.value) === 0.01 ? 0.01 : 0.1; focusAfter(el.id); },
+    cb(el) { const v = Number(el.value); lab.cb = [0.1, 0.2, 0.05].includes(v) ? v : 0.1; focusAfter(el.id); },
+    pl(el) { lab.pl = LAB_G[el.value] ? el.value : 'erde'; focusAfter(el.id); },
+    pl2(el) { lab.pl2 = LAB_G[el.value] ? el.value : 'erde'; focusAfter(el.id); },
+    p1(el) { lab.p1 = ['AA', 'Aa', 'aa'].includes(el.value) ? el.value : 'Aa'; focusAfter(el.id); },
+    p2(el) { lab.p2 = ['AA', 'Aa', 'aa'].includes(el.value) ? el.value : 'Aa'; focusAfter(el.id); }
+  },
+  I: Object.fromEntries(['vb', 'v', 'w', 'h0', 'L', 'm'].map(k => [k, el => {
+    lab[k] = Number(el.value);
+    const o = document.getElementById('o-' + k);
+    if (o) o.textContent = num(lab[k]) + ' ' + o.textContent.split(' ').pop();
+    if (flight) { cancelAnimationFrame(flight); flight = null; }
+    updateExp();
+  }]))
+});
+</script>
+</body>
+</html>

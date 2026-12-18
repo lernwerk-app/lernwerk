@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LernWerk Lerntipps</title>
+<meta name="description" content="LernWerk Lerntipps – zehn Methoden, die beim Lernen nachweislich helfen, ein Lern-Check mit persönlichen Tipps und ein Merkblatt zum Ausdrucken.">
+<meta name="theme-color" content="#E2001A">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../seiten/seite.css">
+<style>
+.tgrid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tip h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin: 0; }
+.tip .nr { font: 700 1.4rem var(--display); color: var(--red-text); width: 44px; height: 44px; border-radius: 10px; background: var(--red-soft); display: grid; place-items: center; flex: none; }
+.tip p { margin: 8px 0 0; }
+.tip ol { margin: 8px 0 0; padding-left: 20px; }
+.tip li { margin: 3px 0; }
+.tip .inapp { margin-top: 10px; font-size: .88rem; color: var(--green-ink); background: var(--green-soft); border-radius: 8px; padding: 6px 10px; }
+.tip.myth { border-left: 4px solid var(--blue-ink); }
+fieldset.q { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 12px 0; }
+fieldset.q legend { font-weight: 600; padding: 0; margin-bottom: 8px; float: left; width: 100%; }
+fieldset.q .seg { clear: both; }
+.res-score { font: 700 2.6rem/1 var(--display); margin: 4px 0; }
+.tipnav { display: flex; flex-wrap: wrap; gap: 6px; }
+.tipnav a { font-size: .88rem; }
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:20px">Diese Seite braucht JavaScript.</p></noscript></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="pr"></div>
+<script src="../seiten/seite.js"></script>
+<script>
+/* LernWerk Lerntipps – Inhalte hier in der Datei (DE/EN/FR).
+   Die Tipps beruhen auf gut belegten Ergebnissen der Lernforschung (z. B. Dunlosky u. a. 2013). */
+function L3(de, en, fr) { return { de, en, fr }; }
+const TIPPS = [
+  { id: 'abfragen', app: L3('Karteikarten und Quiz', 'Flashcards and quiz', 'Cartes et quiz'),
+    t: L3('Abfragen statt nochmal lesen', 'Test yourself instead of re-reading', 'S’interroger au lieu de relire'),
+    w: L3('Wer sich selbst abfragt, merkt sich mehr als jemand, der dieselbe Zeit mit Lesen verbringt. Das Erinnern selbst stärkt das Gedächtnis (Testeffekt).',
+      'Testing yourself makes you remember more than spending the same time re-reading. The act of recalling strengthens memory (testing effect).',
+      'S’interroger fait retenir davantage que relire pendant le même temps. L’effort de se rappeler renforce la mémoire (effet de test).'),
+    h: [L3('Buch zu, dann aufschreiben, was du noch weißt.', 'Close the book, then write down what you still know.', 'Ferme le livre et note ce que tu sais encore.'),
+      L3('Aus jeder Seite 2–3 Fragen machen.', 'Turn every page into 2–3 questions.', 'Fais 2–3 questions par page.'),
+      L3('Erst antworten, dann nachschauen.', 'Answer first, then check.', 'Réponds d’abord, vérifie ensuite.')] },
+  { id: 'verteilen', app: L3('Wiederholung nach Plan (Karten)', 'Scheduled review (cards)', 'Révision planifiée (cartes)'),
+    t: L3('Verteilt lernen', 'Spread your learning out', 'Répartir son travail'),
+    w: L3('Viermal 20 Minuten an verschiedenen Tagen bringen mehr als 80 Minuten am Stück. Zwischen den Wiederholungen darf man ruhig etwas vergessen.',
+      'Four sessions of 20 minutes on different days beat 80 minutes in one go. It is fine to forget a little between reviews.',
+      'Quatre fois 20 minutes sur plusieurs jours valent mieux que 80 minutes d’un coup. Oublier un peu entre deux révisions, c’est normal.'),
+    h: [L3('Neuen Stoff am selben Tag einmal wiederholen.', 'Review new material once on the same day.', 'Revois la nouvelle leçon le jour même.'),
+      L3('Dann nach 2–3 Tagen, dann nach einer Woche.', 'Then after 2–3 days, then after a week.', 'Puis après 2–3 jours, puis après une semaine.'),
+      L3('Früh anfangen – nicht erst am Abend vor der Arbeit.', 'Start early – not the night before the test.', 'Commence tôt – pas la veille du contrôle.')] },
+  { id: 'mischen', app: L3('Gemischtes Quiz und Probeprüfung', 'Mixed quiz and practice exam', 'Quiz mélangé et examen blanc'),
+    t: L3('Aufgaben mischen', 'Mix up problem types', 'Mélanger les exercices'),
+    w: L3('Wenn verschiedene Aufgabentypen durcheinander kommen, lernst du zu erkennen, welcher Lösungsweg passt – genau wie in der Klassenarbeit.',
+      'When different problem types are mixed, you learn to recognise which method fits – just like in a real test.',
+      'Quand les types d’exercices sont mélangés, tu apprends à reconnaître la bonne méthode – comme en contrôle.'),
+    h: [L3('Nicht 20 gleiche Aufgaben hintereinander.', 'Not 20 identical problems in a row.', 'Pas 20 exercices identiques à la suite.'),
+      L3('Alte Themen in neue Übungen einstreuen.', 'Sprinkle old topics into new practice.', 'Glisse d’anciens thèmes dans les nouveaux exercices.'),
+      L3('Vor jeder Aufgabe fragen: Welche Methode ist das?', 'Before each problem ask: which method is this?', 'Avant chaque exercice : quelle méthode ?')] },
+  { id: 'pomodoro', app: L3('Fokus-Timer', 'Focus timer', 'Minuteur de concentration'),
+    t: L3('In kurzen Blöcken arbeiten', 'Work in short blocks', 'Travailler par courts blocs'),
+    w: L3('Die Pomodoro-Technik: 25 Minuten konzentriert, dann 5 Minuten Pause. Ein fester Block macht das Anfangen leichter, und Pausen halten dich frisch.',
+      'The Pomodoro technique: 25 focused minutes, then a 5-minute break. A fixed block makes starting easier, and breaks keep you fresh.',
+      'La méthode Pomodoro : 25 minutes de concentration, puis 5 minutes de pause. Un bloc fixe aide à commencer et les pauses gardent l’esprit frais.'),
+    h: [L3('Vorher eine kleine Aufgabe festlegen.', 'Pick one small task beforehand.', 'Choisis d’abord une petite tâche.'),
+      L3('Timer starten, bis zum Klingeln nur das machen.', 'Start the timer, do only that until it rings.', 'Lance le minuteur et ne fais que ça.'),
+      L3('In der Pause aufstehen, trinken, nicht aufs Handy.', 'In the break: stand up, drink, no phone.', 'À la pause : lève-toi, bois, pas de téléphone.')] },
+  { id: 'handy', app: L3('Fokus-Modus', 'Focus mode', 'Mode concentration'),
+    t: L3('Eins nach dem anderen', 'One thing at a time', 'Une chose à la fois'),
+    w: L3('Das Gehirn kann sich nicht auf zwei Dinge gleichzeitig konzentrieren. Jede Nachricht reißt dich raus, und das Zurückfinden kostet Zeit.',
+      'Your brain cannot focus on two things at once. Every message pulls you out, and getting back into the task takes time.',
+      'Le cerveau ne peut pas se concentrer sur deux choses à la fois. Chaque message te fait décrocher, et s’y remettre prend du temps.'),
+    h: [L3('Handy in einen anderen Raum oder lautlos umgedreht.', 'Phone in another room, or silent and face down.', 'Téléphone dans une autre pièce ou en silencieux, retourné.'),
+      L3('Nur die Tabs offen lassen, die du brauchst.', 'Keep only the tabs you need open.', 'Garde seulement les onglets utiles.'),
+      L3('Musik ohne Text stört weniger als Songs mit Text.', 'Music without lyrics distracts less than songs with lyrics.', 'La musique sans paroles distrait moins que les chansons.')] },
+  { id: 'schlaf', app: L3('Planer und Prüfungs-Countdown', 'Planner and exam countdown', 'Planning et compte à rebours'),
+    t: L3('Genug schlafen', 'Get enough sleep', 'Dormir suffisamment'),
+    w: L3('Im Schlaf festigt das Gehirn, was du tagsüber gelernt hast. Eine Nacht durchlernen vor der Arbeit schadet meist mehr, als sie nützt.',
+      'During sleep your brain consolidates what you learned during the day. Staying up all night before a test usually does more harm than good.',
+      'Pendant le sommeil, le cerveau consolide ce que tu as appris. Réviser toute la nuit avant un contrôle fait souvent plus de mal que de bien.'),
+    h: [L3('Für Jugendliche werden 8–10 Stunden Schlaf empfohlen.', 'Teenagers are advised to sleep 8–10 hours.', 'On conseille 8 à 10 heures de sommeil aux ados.'),
+      L3('Am Abend kurz wiederholen, dann schlafen.', 'Do a short review in the evening, then sleep.', 'Petite révision le soir, puis dodo.'),
+      L3('Bildschirm vor dem Schlafen früher weglegen.', 'Put screens away earlier before bed.', 'Lâche les écrans plus tôt avant de dormir.')] },
+  { id: 'erklaeren', app: L3('Erklär-Modus', 'Explain mode', 'Mode explication'),
+    t: L3('Erklären, als wärst du die Lehrkraft', 'Explain it like a teacher', 'Expliquer comme un prof'),
+    w: L3('Wenn du etwas in eigenen, einfachen Worten erklärst, merkst du sofort, wo noch Lücken sind. Genau dort lohnt es sich nachzulesen.',
+      'When you explain something in your own simple words, you immediately notice the gaps. That is exactly where it pays to look things up again.',
+      'Quand tu expliques avec tes propres mots simples, tu vois tout de suite où sont les trous. C’est là qu’il faut relire.'),
+    h: [L3('Thema laut erklären – einem Freund, den Eltern oder dir selbst.', 'Explain the topic out loud – to a friend, your parents or yourself.', 'Explique le thème à voix haute – à un ami, tes parents ou toi-même.'),
+      L3('Bei jedem Stocken: Notiz machen.', 'Every time you get stuck: make a note.', 'À chaque blocage : note-le.'),
+      L3('Lücke nachlesen, dann noch einmal erklären.', 'Fill the gap, then explain again.', 'Comble le trou, puis réexplique.')] },
+  { id: 'bilder', app: L3('Mindmap und Cornell-Notizen', 'Mind map and Cornell notes', 'Carte mentale et notes Cornell'),
+    t: L3('Worte und Bilder verbinden', 'Combine words and pictures', 'Associer mots et images'),
+    w: L3('Eine Skizze, ein Diagramm oder eine Mindmap zum Text gibt dem Gedächtnis einen zweiten Weg zur Information.',
+      'A sketch, diagram or mind map next to the text gives your memory a second route to the information.',
+      'Un croquis, un schéma ou une carte mentale à côté du texte donne à la mémoire un deuxième chemin vers l’information.'),
+    h: [L3('Zu jedem Absatz ein kleines Bild oder Symbol zeichnen.', 'Draw a small picture or symbol for each paragraph.', 'Dessine un petit symbole pour chaque paragraphe.'),
+      L3('Zusammenhänge als Mindmap darstellen.', 'Show connections as a mind map.', 'Montre les liens avec une carte mentale.'),
+      L3('Die Zeichnung später aus dem Kopf nachzeichnen.', 'Later, redraw the sketch from memory.', 'Plus tard, redessine le schéma de mémoire.')] },
+  { id: 'planen', app: L3('Prüfungsplan und Probeprüfung', 'Exam plan and practice exam', 'Plan d’examen et examen blanc'),
+    t: L3('Rückwärts planen', 'Plan backwards', 'Planifier à rebours'),
+    w: L3('Vom Prüfungstag aus rückwärts planen: Was muss bis wann sitzen? So verteilt sich der Stoff von selbst, und am Ende bleibt Zeit für eine Probe.',
+      'Plan backwards from the exam day: what must you know by when? The material spreads out naturally, and there is time for a practice run at the end.',
+      'Planifie à partir du jour de l’examen : que dois-tu savoir et pour quand ? La matière se répartit toute seule, et il reste du temps pour un essai.'),
+    h: [L3('Termin eintragen und alle Themen auflisten.', 'Enter the date and list all topics.', 'Note la date et liste tous les thèmes.'),
+      L3('Themen auf die Tage davor verteilen.', 'Spread the topics over the days before.', 'Répartis les thèmes sur les jours d’avant.'),
+      L3('2–3 Tage vorher eine Probeprüfung unter echten Bedingungen.', '2–3 days before: a practice exam under real conditions.', '2–3 jours avant : un examen blanc en conditions réelles.')] },
+  { id: 'mythos', myth: true, app: L3('Alles darfst du ausprobieren', 'You can try it all', 'Tu peux tout essayer'),
+    t: L3('Mythos: „Ich bin ein visueller Lerntyp“', 'Myth: “I am a visual learner”', 'Mythe : « Je suis visuel »'),
+    w: L3('Es gibt keine guten Belege dafür, dass man besser lernt, wenn der Unterricht zum eigenen „Lerntyp“ passt. Viel wichtiger ist, wie du lernst: abfragen, verteilen, erklären.',
+      'There is no good evidence that people learn better when teaching matches their “learning style”. What matters much more is how you learn: test yourself, spread it out, explain.',
+      'Aucune preuve solide ne montre qu’on apprend mieux quand l’enseignement correspond à son « style d’apprentissage ». Ce qui compte, c’est comment tu apprends : s’interroger, répartir, expliquer.'),
+    h: [L3('Nicht auf einen Weg festlegen.', 'Do not lock yourself into one way.', 'Ne t’enferme pas dans une seule méthode.'),
+      L3('Lesen, hören, zeichnen und abfragen kombinieren.', 'Combine reading, listening, drawing and testing.', 'Combine lire, écouter, dessiner et s’interroger.'),
+      L3('Prüfen, was wirklich hilft: Was weißt du nach einer Woche noch?', 'Check what really helps: what do you still know after a week?', 'Vérifie ce qui marche : que sais-tu encore une semaine après ?')] }
+];
+// Lern-Check: Aussage → passender Tipp. Antwort 2 = oft, 1 = manchmal, 0 = selten
+const CHECK = [
+  ['abfragen', L3('Ich frage mich selbst ab, statt nur zu lesen.', 'I test myself instead of just reading.', 'Je m’interroge au lieu de seulement lire.')],
+  ['verteilen', L3('Ich fange mehrere Tage vor einer Arbeit an.', 'I start several days before a test.', 'Je commence plusieurs jours avant un contrôle.')],
+  ['mischen', L3('Ich übe verschiedene Aufgabentypen gemischt.', 'I practise different problem types mixed together.', 'Je m’entraîne sur des exercices variés et mélangés.')],
+  ['pomodoro', L3('Ich lerne in festen Blöcken mit Pausen.', 'I study in fixed blocks with breaks.', 'J’apprends par blocs fixes avec des pauses.')],
+  ['handy', L3('Beim Lernen ist mein Handy weg.', 'My phone is away while I study.', 'Mon téléphone est loin quand j’apprends.')],
+  ['schlaf', L3('Vor einer Arbeit schlafe ich genug.', 'I sleep enough before a test.', 'Je dors assez avant un contrôle.')],
+  ['erklaeren', L3('Ich erkläre den Stoff in eigenen Worten.', 'I explain the material in my own words.', 'J’explique la leçon avec mes mots.')],
+  ['bilder', L3('Ich mache Skizzen oder Mindmaps.', 'I make sketches or mind maps.', 'Je fais des croquis ou des cartes mentales.')]
+];
+const lt = o => esc(o[LANG] || o.de);
+let ans = {};      // Frage-Index → 0 | 1 | 2
+let showRes = false;
+
+function tipCard(tp, i) {
+  return `<section class="card tip ${tp.myth ? 'myth' : ''}" id="tip-${tp.id}" aria-labelledby="th-${tp.id}">
+    <div class="row" style="align-items:center;flex-wrap:nowrap"><span class="nr" aria-hidden="true">${tp.myth ? '?' : i + 1}</span><h2 id="th-${tp.id}">${lt(tp.t)}</h2></div>
+    <p>${lt(tp.w)}</p>
+    <ol>${tp.h.map(x => `<li>${lt(x)}</li>`).join('')}</ol>
+    <div class="inapp">${icon('app')} <b>${t(tp.myth ? 'tryAll' : 'inApp')}:</b> ${lt(tp.app)}</div>
+  </section>`;
+}
+function resultHtml() {
+  const score = CHECK.reduce((s, _, i) => s + (ans[i] || 0), 0), max = CHECK.length * 2;
+  const weak = CHECK.map(([id], i) => [id, ans[i] || 0]).filter(([, a]) => a < 2).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  const level = score >= 13 ? 'r3' : score >= 8 ? 'r2' : 'r1';
+  return `<div class="card note" role="status" id="res" tabindex="-1">
+    <h2>${t('resT')}</h2><p class="res-score">${score} / ${max}</p><p style="margin:0 0 8px">${t(level)}</p>
+    ${weak.length ? `<p style="margin:0 0 6px"><b>${t('tryThese')}</b></p><ul>${weak.map(([id]) => { const tp = TIPPS.find(x => x.id === id); return `<li><a href="#tip-${id}">${lt(tp.t)}</a></li>`; }).join('')}</ul>` : `<p>${t('allGood')}</p>`}
+  </div>`;
+}
+seite({
+  id: 'tipps',
+  T: {
+    de: { docTitle: 'LernWerk Lerntipps', brandSub: 'Lerntipps', title: 'Besser lernen – nicht länger', sub: 'Zehn Tipps aus der Lernforschung, die wirklich helfen. Mach zuerst den Lern-Check: Er zeigt dir, womit du anfangen solltest.',
+      checkT: 'Lern-Check', checkSub: 'Acht Fragen, eine Minute. Deine Antworten bleiben auf diesem Gerät und werden nicht gespeichert.', o2: 'oft', o1: 'manchmal', o0: 'selten',
+      show: 'Auswertung zeigen', missing: 'Bitte beantworte zuerst alle Fragen.', resT: 'Deine Auswertung', r3: 'Stark! Du nutzt schon viele gute Methoden.', r2: 'Guter Anfang – mit ein paar Änderungen geht noch mehr.', r1: 'Da ist viel Luft nach oben. Fang mit einem Tipp an, nicht mit allen.',
+      tryThese: 'Probier zuerst diese Tipps:', allGood: 'Du machst alles richtig – bleib dran!', again: 'Neu starten', tipsT: 'Die zehn Tipps', inApp: 'In LernWerk', tryAll: 'In LernWerk',
+      printBtn: 'Merkblatt drucken', pTitle: 'Besser lernen – 10 Tipps', pFoot: 'LernWerk Lerntipps · lernwerk-fwspf.de/tipps · Grundlage: Ergebnisse der Lernforschung, z. B. Dunlosky u. a. (2013)', src: 'Grundlage: gut belegte Ergebnisse der Lernforschung, zum Beispiel die Übersicht von Dunlosky und anderen (2013) über zehn Lernmethoden.' },
+    en: { docTitle: 'LernWerk Study tips', brandSub: 'Study tips', title: 'Study smarter – not longer', sub: 'Ten tips from learning research that really help. Take the study check first: it shows you where to start.',
+      checkT: 'Study check', checkSub: 'Eight questions, one minute. Your answers stay on this device and are not stored.', o2: 'often', o1: 'sometimes', o0: 'rarely',
+      show: 'Show my result', missing: 'Please answer all questions first.', resT: 'Your result', r3: 'Great! You already use many good methods.', r2: 'Good start – a few changes will take you further.', r1: 'Lots of room to grow. Start with one tip, not all of them.',
+      tryThese: 'Try these tips first:', allGood: 'You are doing everything right – keep it up!', again: 'Start again', tipsT: 'The ten tips', inApp: 'In LernWerk', tryAll: 'In LernWerk',
+      printBtn: 'Print the tip sheet', pTitle: 'Study smarter – 10 tips', pFoot: 'LernWerk study tips · lernwerk-fwspf.de/tipps · Based on learning research, e.g. Dunlosky et al. (2013)', src: 'Based on well-supported findings from learning research, for example the review of ten learning techniques by Dunlosky and colleagues (2013).' },
+    fr: { docTitle: 'LernWerk Conseils', brandSub: 'Conseils', title: 'Apprendre mieux – pas plus longtemps', sub: 'Dix conseils issus de la recherche qui aident vraiment. Fais d’abord le bilan : il te montre par où commencer.',
+      checkT: 'Bilan d’apprentissage', checkSub: 'Huit questions, une minute. Tes réponses restent sur cet appareil et ne sont pas enregistrées.', o2: 'souvent', o1: 'parfois', o0: 'rarement',
+      show: 'Voir mon résultat', missing: 'Réponds d’abord à toutes les questions.', resT: 'Ton résultat', r3: 'Bravo ! Tu utilises déjà beaucoup de bonnes méthodes.', r2: 'Bon début – quelques changements et tu iras plus loin.', r1: 'Il y a de la marge. Commence par un seul conseil, pas tous.',
+      tryThese: 'Essaie d’abord ces conseils :', allGood: 'Tu fais tout bien – continue !', again: 'Recommencer', tipsT: 'Les dix conseils', inApp: 'Dans LernWerk', tryAll: 'Dans LernWerk',
+      printBtn: 'Imprimer la fiche', pTitle: 'Apprendre mieux – 10 conseils', pFoot: 'LernWerk Conseils · lernwerk-fwspf.de/tipps · D’après la recherche, p. ex. Dunlosky et al. (2013)', src: 'D’après des résultats solides de la recherche sur l’apprentissage, par exemple la synthèse de Dunlosky et ses collègues (2013) sur dix méthodes.' }
+  },
+  view() {
+    const qs = CHECK.map(([, s], i) => `<fieldset class="q"><legend>${i + 1}. ${lt(s)}</legend>
+      <div class="seg">${[2, 1, 0].map(v => `<button data-a="ans" data-q="${i}" data-v="${v}" id="a${i}-${v}" aria-pressed="${ans[i] === v}">${t('o' + v)}</button>`).join('')}</div></fieldset>`).join('');
+    return `<section class="hero"><h1>${t('title')}</h1><p>${t('sub')}</p></section>
+      <section class="card" aria-labelledby="checkH">
+        <h2 id="checkH">${t('checkT')}</h2><p class="small muted" style="margin:0">${t('checkSub')}</p>
+        ${qs}
+        <div class="row" style="margin-top:14px"><button data-a="show" id="showBtn">${t('show')}</button>
+          ${Object.keys(ans).length ? `<button class="ghost" data-a="reset" id="resetBtn">${icon('reset')} ${t('again')}</button>` : ''}</div>
+      </section>
+      ${showRes ? resultHtml() : ''}
+      <div class="card-head" style="margin-top:24px"><h2 style="font-size:1.4rem">${t('tipsT')}</h2>
+        <button class="ghost" data-a="print" id="printBtn">${icon('printer')} ${t('printBtn')}</button></div>
+      <div class="grid tgrid">${TIPPS.map(tipCard).join('')}</div>
+      <p class="small muted">${t('src')}</p>`;
+  },
+  A: {
+    ans(el) { ans[el.dataset.q] = Number(el.dataset.v); focusAfter(el.id); },
+    show() {
+      if (Object.keys(ans).length < CHECK.length) { announce(t('missing')); alert(t('missing')); return false; }
+      showRes = true; focusAfter('res');
+    },
+    reset() { ans = {}; showRes = false; focusAfter('a0-2'); },
+    print() {
+      printHtml(`<div class="ph"><b>${t('pTitle')}</b><span>LernWerk</span></div><div class="pcols">
+        ${TIPPS.map((tp, i) => `<div class="pf"><b>${tp.myth ? '?' : i + 1}. ${lt(tp.t)}</b><small>${lt(tp.w)}</small>
+          <small>${tp.h.map(x => '→ ' + lt(x)).join('<br>')}</small></div>`).join('')}</div><p class="pfoot">${t('pFoot')}</p>`);
+      return false;
+    }
+  }
+});
+</script>
+</body>
+</html>
