@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="stylesheet" href="../seiten/seite.css">
 <style>
-.mgrid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.mgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .mat { display: flex; flex-direction: column; }
 .mat h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin: 10px 0 4px; }
 .mat p { flex: 1; margin: 0 0 12px; }
@@ -187,7 +187,7 @@ seite({
         <p class="small muted" style="margin:8px 0 0">${t('langNote')}</p>
       </section>
       <div class="grid mgrid">${MATS.map(([id, n, d], i) => `<section class="card mat">
-        <div class="stat-icon ${['t-red', 't-green', 't-blue', ''][i]}">${icon(['lehrer', 'check', 'formel', 'app'][i])}</div>
+        <div class="stat-icon ${['t-red', 't-green', 't-blue', ''][i]}">${icon(['sheet', 'check', 'clock', 'qr'][i])}</div>
         <h2>${t(n)}</h2><p class="small">${t(d, { n: KURS_FINAL_N })}</p>
         <button data-a="print" data-m="${id}" id="pr-${id}">${icon('printer')} ${t('printOne')}</button></section>`).join('')}</div>
       <section class="card"><details class="more"><summary>${t('allQs', { n: pool.length })}</summary>
