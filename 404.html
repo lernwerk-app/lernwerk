@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden – LernWerk</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E2001A">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<style>
+/* Eigene Fehlerseite (GitHub Pages zeigt sie bei unbekannten Adressen). Absolute Pfade, weil sie unter jeder Adresse erscheinen kann. */
+@font-face { font-family: 'Syne'; src: url('/fonts/syne-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --red: #E2001A; --bg: #F5F4F2; --card: #fff; --text: #1C1B1A; --muted: #6B6966; --line: #E7E4E0; --focus: #1C1B1A; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121212; --card: #1C1C1C; --text: #F2F2F2; --muted: #A3A3A3; --line: #2E2E2E; --focus: #FFEC00; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+main { max-width: 560px; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px 28px; text-align: center; }
+.logo { width: 52px; height: 52px; margin: 0 auto 14px; background: var(--red); color: #fff; border-radius: 6px; display: grid; place-items: center; font: 700 1.8rem 'Syne', Arial, sans-serif; }
+h1 { font: 700 1.7rem/1.2 'Syne', 'Arial Black', Arial, sans-serif; margin: 0 0 8px; }
+p { margin: 0 0 6px; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; }
+.legal { margin-top: 18px; }
+.legal a { border: 0; font-weight: 500; font-size: .9rem; color: var(--muted); text-decoration: underline; }
+a.main { background: var(--red); border-color: var(--red); color: #fff; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">L</div>
+  <h1>Seite nicht gefunden</h1>
+  <p>Diese Adresse gibt es bei LernWerk nicht – vielleicht ein Tippfehler im Link.</p>
+  <p lang="en">Page not found. This address does not exist on LernWerk.</p>
+  <nav aria-label="LernWerk">
+    <a class="main" href="/app.html">Zur App</a>
+    <a href="/">Startseite</a>
+    <a href="/kurse/">Kurse</a>
+    <a href="/formeln/">Formeln</a>
+    <a href="/labor/">Labor</a>
+    <a href="/tipps/">Lerntipps</a>
+    <a href="/lehrer/">Für Lehrkräfte</a>
+  </nav>
+  <p class="legal"><a href="/impressum.html">Impressum</a> <a href="/datenschutz.html">Datenschutz</a></p>
+</main>
+</body>
+</html>

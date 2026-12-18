@@ -89,7 +89,7 @@ node video/make_kursvideos.mjs            # alle Kurse
 node video/make_kursvideos.mjs prozent    # nur ein Kurs
 ```
 
-Jede Lektion ist mindestens 5 Minuten lang (38 Videos, zusammen etwa 110 MB). Die Drehbücher stehen in
+In den ersten 12 Kursen ist jede Lektion mindestens 5 Minuten lang (38 Videos, zusammen etwa 110 MB). Die 4 neuen Kurse (Lineare Gleichungen, Genetik, Säuren und Laugen, Industrialisierung) haben noch kein eigenes Drehbuch; ihre 12 Videos lesen nur den Lektionstext vor und sind etwa 1 Minute lang. Die Drehbücher stehen in
 `video/kursvideos/<kurs>.mjs`: `P(i)` liest Absatz i der Lektion vor, `S(…)` ist eine eigene Szene mit
 Überschrift, Folienzeilen, deutschem Sprechtext und englischen und französischen Untertiteln.
 `NARR_ONLY=len node video/make_kursvideos.mjs <kurs>` zeigt die Länge jeder Lektion vorab
