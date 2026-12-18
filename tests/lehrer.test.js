@@ -64,3 +64,8 @@ test('Text einfügen: Trenner, Aufzählungen, Fehler', () => {
   assert.deepEqual(bad, [7, 8]);
   assert.deepEqual(L.parseCardLines('').cards, []);
 });
+test('migrate: Lehrkraft-Schalter nur bei echtem true', () => {
+  assert.equal(L.migrate({}).teacher, false);
+  assert.equal(L.migrate({ teacher: 'ja' }).teacher, false);
+  assert.equal(L.migrate({ teacher: true }).teacher, true);
+});

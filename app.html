@@ -743,6 +743,7 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
 .overlay .q-name { font-weight: 700; margin: 12px 0; overflow-wrap: anywhere; }
 /* Quiz: Stapel wählen, Ergebnis für die Lehrkraft */
 .quiz-deck { max-width: 280px; margin: 0 auto 12px; text-align: start; }
+.tch-box { margin: 4px 0 12px; }
 .rs-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .rs-table { overflow-x: auto; }
 .rs-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
@@ -3291,6 +3292,8 @@ function render() {
                 <label class="btn ghost file-label">${t('importC')}<input type="file" accept=".csv,text/csv,text/plain" data-c="importCSV"></label>
                 <label class="btn ghost file-label">${t('simp')}<input type="file" id="fd" accept=".json,application/json" data-c="importDeck"></label>
               </div>
+              <div class="tch-box"><label class="check"><input type="checkbox" data-c="teacher" id="teacherOn" aria-describedby="teacherHint" ${S.teacher ? 'checked' : ''}> ${t('tchOn')}</label>
+                <p class="small muted" id="teacherHint" style="margin:4px 0 0">${t('tchHint')}</p></div>
               ${a11yHtml()}
               <div class="row"><button class="ghost" data-a="introOpen" id="introAgain">${t('inAgain')}</button></div>
               ${feedbackFormUrl() ? `<div class="row"><a class="btn ghost" href="${esc(feedbackFormUrl())}" target="_blank" rel="noopener noreferrer" id="fbForm">${icon('edit')} ${t('fbForm')}</a>
@@ -3980,7 +3983,7 @@ function gameButtonsHtml() {
   return `<div class="row game-row">
       <button class="ghost" data-a="bossStart" id="bossBtn">${t('boss')}</button>
       <button class="ghost" data-a="sprintStart" id="sprintBtn">${t('sprint')}</button>
-      <button class="ghost" data-a="projOpen" id="projBtn">${icon('screen')} ${t('pjBtn')}</button>
+      ${S.teacher ? `<button class="ghost" data-a="projOpen" id="projBtn">${icon('screen')} ${t('pjBtn')}</button>` : ''}
     </div>
     <p class="small" id="gameMsg" role="status">${gameMsg}</p>`;
 }
@@ -6057,6 +6060,12 @@ window.addEventListener('hashchange', duelReceive);
 
 /* Texte: Ergebnis an die Lehrkraft, Projektor-Modus, Stapel aus Text (uk/ru/tr/ar in lang.js) */
 Object.assign(T.de, {
+  tchOn: "Ich bin Lehrkraft",
+  tchHint: "Zeigt den Projektor-Modus und sammelt Quiz-Ergebnisse der Klasse auf diesem Gerät. Nur eine Ansicht – kein Konto, nichts wird übertragen.",
+  tchSaid: "Lehrkraft-Ansicht an",
+  tchOff: "Lehrkraft-Ansicht aus",
+  rsForT: "Dieser QR-Code enthält ein Quiz-Ergebnis für die Lehrkraft: {n}, {s} von {c} richtig.",
+  rsBeT: "Ich bin Lehrkraft – speichern",
   rsSend: "Ergebnis an Lehrkraft",
   rsTitle: "Ergebnis für die Lehrkraft",
   rsHint: "Deine Lehrkraft scannt diesen Code mit der Handy-Kamera. Übertragen werden nur dein Name, der Stapel, die Punkte und die falsch beantworteten Fragen.",
@@ -6096,6 +6105,12 @@ Object.assign(T.de, {
   psNone: "Keine Karte erkannt. Steht in jeder Zeile ein Trenner wie „ – “ zwischen Frage und Antwort?"
 });
 Object.assign(T.en, {
+  tchOn: "I am a teacher",
+  tchHint: "Shows projector mode and collects the class’s quiz results on this device. Just a view – no account, nothing is sent.",
+  tchSaid: "Teacher view on",
+  tchOff: "Teacher view off",
+  rsForT: "This QR code contains a quiz result for the teacher: {n}, {s} of {c} correct.",
+  rsBeT: "I am a teacher – save",
   rsSend: "Send result to teacher",
   rsTitle: "Result for your teacher",
   rsHint: "Your teacher scans this code with their phone camera. Only your name, the deck, your score and the questions you got wrong are included.",
@@ -6135,6 +6150,12 @@ Object.assign(T.en, {
   psNone: "No cards recognised. Does each line have a separator like “ – ” between question and answer?"
 });
 Object.assign(T.fr, {
+  tchOn: "Je suis enseignant·e",
+  tchHint: "Affiche le mode projecteur et rassemble les résultats de quiz de la classe sur cet appareil. Simple affichage – pas de compte, rien n’est envoyé.",
+  tchSaid: "Vue enseignant activée",
+  tchOff: "Vue enseignant désactivée",
+  rsForT: "Ce code QR contient un résultat de quiz pour l’enseignant·e : {n}, {s} sur {c} correctes.",
+  rsBeT: "Je suis enseignant·e – enregistrer",
   rsSend: "Résultat au professeur",
   rsTitle: "Résultat pour ton professeur",
   rsHint: "Ton professeur scanne ce code avec l’appareil photo de son téléphone. Seuls ton nom, le paquet, tes points et les questions ratées sont transmis.",
@@ -6216,6 +6237,10 @@ function rsReceive() {
   decodeTransfer(code).then(obj => {
     const r = cleanResult(obj);
     if (!r) return fail();
+    if (!S.teacher) { // Kein Lehrkraft-Gerät: erst fragen, noch nichts speichern
+      rsIn = { r, ask: true }; quiz = null; duelIn = null; duelOut = null; tab = 'quiz';
+      render(); focusOn('rsBeT'); return;
+    }
     const dup = S.results.some(x => x.id === r.id);
     S.results = addResult(S.results, r);
     save();
@@ -6230,6 +6255,11 @@ function rsInHtml() {
   if (rsIn.error) return `<section class="card deck-in"><p class="feedback bad" style="margin-top:0">${t('rsBad')}</p>
     <button class="ghost" data-a="rsInClose" id="rsInClose">${t('duClose')}</button></section>`;
   const r = rsIn.r;
+  if (rsIn.ask) return `<section class="card deck-in" aria-labelledby="rsAsk">
+    <p class="q" id="rsAsk" style="margin:0">${esc(t('rsForT', { n: r.by, s: r.s, c: r.n }))}</p>
+    <p class="small muted">${t('tchHint')}</p>
+    <div class="row"><button data-a="rsBeT" id="rsBeT">${t('rsBeT')}</button>
+      <button class="ghost" data-a="rsInClose" id="rsInClose">${t('duClose')}</button></div></section>`;
   return `<section class="card deck-in" aria-live="polite">
     <p class="feedback ok" style="margin-top:0">${rsIn.dup ? t('rsDup') : esc(t('rsGot', { n: r.by, s: r.s, c: r.n }))}</p>
     <div class="row"><button data-a="rsInClose" id="rsInClose">${t('rsOk')}</button>
@@ -6237,7 +6267,7 @@ function rsInHtml() {
 }
 // Liste für die Lehrkraft (nur sichtbar, wenn schon Ergebnisse gesammelt wurden)
 function rsClassHtml() {
-  if (!S.results.length) return '';
+  if (!S.teacher || !S.results.length) return '';
   const st = resultStats(S.results);
   const rows = S.results.slice().reverse().slice(0, 60).map(r => {
     const pct = Math.round(r.s / r.n * 100);
@@ -6361,6 +6391,15 @@ Object.assign(A, {
     copyText(quiz.rs.link).then(() => { if (quiz && quiz.rs) { quiz.rs.copied = true; render(); focusOn('rsCopy'); } });
   },
   rsInClose() { rsIn = null; focusAfter('startQuiz'); },
+  // „Ich bin Lehrkraft“ direkt beim ersten Scan bestätigen → Schalter an, Ergebnis speichern
+  rsBeT() {
+    if (!rsIn || !rsIn.r) return;
+    S.teacher = true;
+    const dup = S.results.some(x => x.id === rsIn.r.id);
+    S.results = addResult(S.results, rsIn.r);
+    rsIn = { r: rsIn.r, dup };
+    focusAfter('rsInClose');
+  },
   rsInUndo() {
     if (rsIn && rsIn.r) S.results = S.results.filter(x => x.id !== rsIn.r.id);
     rsIn = null; focusAfter('startQuiz');
@@ -6371,6 +6410,7 @@ Object.assign(A, {
     S.results = []; rsIn = null; focusAfter('startQuiz');
   },
   projOpen() {
+    if (!S.teacher) return;
     const cards = (cardFilter.deck ? S.cards.filter(c => c.deck === cardFilter.deck) : S.cards).filter(c => c.q.trim());
     if (!cards.length) return;
     proj = { cards: cards.map(c => ({ q: cardFront(c), a: c.a, img: c.img })), i: 0, show: false, deck: cardFilter.deck };
@@ -6400,7 +6440,8 @@ Object.assign(FORMS, {
 });
 Object.assign(CHANGES, {
   duelDeck(el) { duelDeck = el.value; focusAfter('duelDeck'); },
-  quizDeck(el) { quizDeck = el.value; focusAfter('quizDeck'); }
+  quizDeck(el) { quizDeck = el.value; focusAfter('quizDeck'); },
+  teacher(el) { S.teacher = el.checked; if (!S.teacher) proj = null; announce(t(S.teacher ? 'tchSaid' : 'tchOff')); focusAfter('teacherOn'); }
 });
 VIEWS.wissen = wissenView;
 

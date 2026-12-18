@@ -775,7 +775,9 @@ function migrate(raw, todayIso) {
     a11y: cleanA11y(d.a11y),
     duels: cleanDuels(d.duels),
     // Neu in Version 13: gesammelte Quiz-Ergebnisse der Klasse (nur auf dem Gerät der Lehrkraft)
-    results: cleanResults(d.results)
+    results: cleanResults(d.results),
+    // Neu in Version 13: „Ich bin Lehrkraft“ – zeigt Projektor und Klassen-Ergebnisse (nur Ansicht, kein Konto)
+    teacher: d.teacher === true
   };
 }
 
