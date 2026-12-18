@@ -608,6 +608,33 @@ svg.map.linking .node { cursor: crosshair; }
   .boss-pic.hit svg { animation: bossShake .45s ease-in-out; }
   .boss-pic.heal svg { animation: bossGlow .6s ease-in-out; }
 }
+/* Lernies Welt */
+.coin-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 2px 8px; font-weight: 700; margin-inline-start: 4px; }
+.coin-big { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 1.1rem; background: #FFF6CC; color: #6B5300; border-radius: 999px; padding: 6px 14px; }
+[data-theme="dark"] .coin-big { background: #3A3210; color: #FFE680; }
+.coin { width: 18px; height: 18px; flex: none; }
+.room-wrap { position: relative; max-width: 640px; margin: 0 auto; }
+.room { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.room .room-pet { cursor: pointer; }
+.room-say { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); max-width: min(90%, 420px); background: var(--card); color: var(--text);
+  border: 2px solid var(--text); border-radius: 16px; padding: 8px 14px; font-weight: 600; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .15); }
+.room-say:empty { display: none; }
+@media (max-width: 600px) { .room-say { position: static; transform: none; max-width: none; margin: 10px 0 0; font-size: .92rem; } }
+.shop-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.shop-cats button { flex: 1 1 auto; }
+.shop-cats button[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.shop-item { border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: space-between; text-align: center; }
+.shop-item.on { border-color: var(--red); box-shadow: 0 0 0 2px var(--red) inset; }
+.shop-item .pv { width: 84px; height: 84px; display: grid; place-items: center; }
+.shop-item .pv svg { width: 84px; height: 84px; }
+.shop-item b { font-size: .95rem; }
+.shop-item button { width: 100%; min-height: 44px; }
+.shop-item .price { display: inline-flex; align-items: center; gap: 4px; font-size: .9rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .room-pet.hop { animation: roomHop .5s ease-in-out 2; transform-box: fill-box; transform-origin: bottom center; }
+}
+@keyframes roomHop { 50% { transform: translateY(-14px); } }
 @keyframes petBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes petWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
 @keyframes bossShake { 0%, 100% { transform: translateX(0); filter: none; } 20% { transform: translateX(-10px); filter: brightness(1.6); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); filter: brightness(1.4); } 80% { transform: translateX(4px); } }
@@ -1341,7 +1368,8 @@ const T = {
     petshow: 'Maskottchen anzeigen', pethappy: '{n} freut sich über deine Lernserie! 🎉', petok: '{n} ist bereit, wenn du es bist.',
     petsleepy: '{n} macht ein Nickerchen … wecken mit einer Runde Karten?', petwait: '{n} wartet gespannt auf dich 💛',
     petlevelup: 'Level-Up! {n} ist jetzt Level {l} 🚀', stBaby: 'Baby', stTeen: 'Teen', stPro: 'Pro', stLegend: 'Legende',
-    petc0: 'Rot', petc1: 'Pfirsich', petc2: 'Grün', petc3: 'Blau', pettitle: 'Dein Maskottchen', petxpnow: '{x} / {n} XP',
+    petc0: 'Rot', petc1: 'Pfirsich', petc2: 'Grün', petc3: 'Blau',
+    wOpen: "Lernies Welt", wTitle: "{n}s Welt", wSub: "Lernen bringt Münzen – damit richtest du das Zimmer ein und ziehst {n} an.", wCoins: "{n} Münzen", wCoins1: "1 Münze", wHow: "So bekommst du Münzen: 1 Münze für je 2 XP (Karten lernen, Quiz, Fokus) und 10 Münzen für jedes Abzeichen.", wBack: "Zurück", wShop: "Shop", wc_hat: "Hüte", wc_eyes: "Brillen", wc_color: "Farben", wc_item: "Möbel", wc_wall: "Wände", wc_floor: "Böden", wBuy: "Kaufen", wNeed: "Noch {n} Münzen", wNeed1: "Noch 1 Münze", wWear: "Anziehen", wOff: "Ablegen", wPlace: "Aufstellen", wAway: "Wegräumen", wChoose: "Wählen", wInUse: "Aktiv", wBought: "Neu: {x}!", wTalk: "Mit {n} reden", wRoom: "Zimmer von {n}", wEmpty: "Das Zimmer ist noch leer. Kauf dir im Shop ein paar Möbel!", wSay: "Schön hier, oder?|Zusammen lernen macht mehr Spaß!|Noch ein paar Karten, dann gibt es neue Münzen.|Ich mag mein Zimmer!|Hast du heute schon was gelernt?|Kleine Schritte, jeden Tag – so klappt es.|Du schaffst das!", wSayDue: "{c} Karten warten auf dich. Komm, wir lernen sie zusammen!", wDefWall: "Creme (Standard)", wDefFloor: "Holzboden (Standard)", petc4: "Lila", petc5: "Gelb", petc6: "Türkis", petc7: "Nacht", wi_flower: "Blume", wi_cap: "Basecap", wi_beanie: "Mütze", wi_party: "Partyhut", wi_phones: "Kopfhörer", wi_tophat: "Zylinder", wi_grad: "Doktorhut", wi_glasses: "Brille", wi_shades: "Sonnenbrille", wi_c4: "Lila", wi_c5: "Gelb", wi_c6: "Türkis", wi_c7: "Nacht", wi_mint: "Minze", wi_sky: "Himmelblau", wi_stripes: "Streifen", wi_stars: "Sternenhimmel", wi_tiles: "Fliesen", wi_grass: "Wiese", wi_plant: "Pflanze", wi_poster: "Poster", wi_lamp: "Stehlampe", wi_rug: "Teppich", wi_window: "Fenster", wi_beanbag: "Sitzsack", wi_globe: "Globus", wi_shelf: "Bücherregal", wi_guitar: "Gitarre", wi_desk: "Schreibtisch", wi_fish: "Aquarium", pettitle: 'Dein Maskottchen', petxpnow: '{x} / {n} XP',
     boss: '⚔️ Boss', bossfew: 'Noch zu wenig schwache Karten für einen Boss – gut so! 💪', bosshit: 'Treffer!', bossheal: 'Autsch, er heilt sich …',
     bosshp: 'HP {c}/{x}', bossgive: 'Aufgeben', bossagain: 'Nochmal kämpfen', bossback: 'Zurück', bosswin: 'Boss besiegt! 🏆',
     bosswin2: '{n} ist Geschichte – {c} Treffer, +15 XP.', bosshint: '{c} schwache Karten warten – Zeit für einen Boss?',
@@ -1521,7 +1549,8 @@ const T = {
     petshow: 'Show mascot', pethappy: '{n} loves your study streak! 🎉', petok: '{n} is ready when you are.',
     petsleepy: '{n} is taking a nap … wake them with a round of cards?', petwait: '{n} can\'t wait to see you 💛',
     petlevelup: 'Level up! {n} is now level {l} 🚀', stBaby: 'Baby', stTeen: 'Teen', stPro: 'Pro', stLegend: 'Legend',
-    petc0: 'Red', petc1: 'Peach', petc2: 'Green', petc3: 'Blue', pettitle: 'Your mascot', petxpnow: '{x} / {n} XP',
+    petc0: 'Red', petc1: 'Peach', petc2: 'Green', petc3: 'Blue',
+    wOpen: "Lernie’s world", wTitle: "{n}’s world", wSub: "Learning earns coins – use them to decorate the room and dress up {n}.", wCoins: "{n} coins", wCoins1: "1 coin", wHow: "How to earn coins: 1 coin for every 2 XP (cards, quizzes, focus) and 10 coins for every badge.", wBack: "Back", wShop: "Shop", wc_hat: "Hats", wc_eyes: "Glasses", wc_color: "Colours", wc_item: "Furniture", wc_wall: "Walls", wc_floor: "Floors", wBuy: "Buy", wNeed: "{n} more coins", wNeed1: "1 more coin", wWear: "Put on", wOff: "Take off", wPlace: "Place", wAway: "Put away", wChoose: "Choose", wInUse: "Active", wBought: "New: {x}!", wTalk: "Talk to {n}", wRoom: "{n}’s room", wEmpty: "The room is still empty. Buy some furniture in the shop!", wSay: "Nice here, isn’t it?|Learning together is more fun!|A few more cards and we get new coins.|I love my room!|Have you learned something today?|Small steps every day – that’s how it works.|You can do it!", wSayDue: "{c} cards are waiting for you. Come on, let’s learn them together!", wDefWall: "Cream (default)", wDefFloor: "Wooden floor (default)", petc4: "Purple", petc5: "Yellow", petc6: "Turquoise", petc7: "Night", wi_flower: "Flower", wi_cap: "Cap", wi_beanie: "Beanie", wi_party: "Party hat", wi_phones: "Headphones", wi_tophat: "Top hat", wi_grad: "Graduation cap", wi_glasses: "Glasses", wi_shades: "Sunglasses", wi_c4: "Purple", wi_c5: "Yellow", wi_c6: "Turquoise", wi_c7: "Night", wi_mint: "Mint", wi_sky: "Sky blue", wi_stripes: "Stripes", wi_stars: "Starry sky", wi_tiles: "Tiles", wi_grass: "Meadow", wi_plant: "Plant", wi_poster: "Poster", wi_lamp: "Floor lamp", wi_rug: "Rug", wi_window: "Window", wi_beanbag: "Beanbag", wi_globe: "Globe", wi_shelf: "Bookshelf", wi_guitar: "Guitar", wi_desk: "Desk", wi_fish: "Aquarium", pettitle: 'Your mascot', petxpnow: '{x} / {n} XP',
     boss: '⚔️ Boss', bossfew: 'Not enough weak cards for a boss yet – nice! 💪', bosshit: 'Hit!', bossheal: 'Ouch, it\'s healing …',
     bosshp: 'HP {c}/{x}', bossgive: 'Give up', bossagain: 'Fight again', bossback: 'Back', bosswin: 'Boss defeated! 🏆',
     bosswin2: '{n} is history – {c} hits, +15 XP.', bosshint: '{c} weak cards are waiting – time for a boss?',
@@ -1700,7 +1729,8 @@ const T = {
     petshow: 'Afficher la mascotte', pethappy: '{n} adore ta série de révisions ! 🎉', petok: '{n} est prêt quand tu l’es.',
     petsleepy: '{n} fait la sieste … tu le réveilles avec quelques cartes ?', petwait: '{n} t’attend avec impatience 💛',
     petlevelup: 'Niveau supérieur ! {n} est maintenant niveau {l} 🚀', stBaby: 'Bébé', stTeen: 'Ado', stPro: 'Pro', stLegend: 'Légende',
-    petc0: 'Rouge', petc1: 'Pêche', petc2: 'Vert', petc3: 'Bleu', pettitle: 'Ta mascotte', petxpnow: '{x} / {n} XP',
+    petc0: 'Rouge', petc1: 'Pêche', petc2: 'Vert', petc3: 'Bleu',
+    wOpen: "Le monde de Lernie", wTitle: "Le monde de {n}", wSub: "Apprendre rapporte des pièces – avec elles, tu décores la chambre et habilles {n}.", wCoins: "{n} pièces", wCoins1: "1 pièce", wHow: "Comment gagner des pièces : 1 pièce pour 2 XP (cartes, quiz, concentration) et 10 pièces par badge.", wBack: "Retour", wShop: "Boutique", wc_hat: "Chapeaux", wc_eyes: "Lunettes", wc_color: "Couleurs", wc_item: "Meubles", wc_wall: "Murs", wc_floor: "Sols", wBuy: "Acheter", wNeed: "Encore {n} pièces", wNeed1: "Encore 1 pièce", wWear: "Mettre", wOff: "Enlever", wPlace: "Installer", wAway: "Ranger", wChoose: "Choisir", wInUse: "Actif", wBought: "Nouveau : {x} !", wTalk: "Parler à {n}", wRoom: "Chambre de {n}", wEmpty: "La chambre est encore vide. Achète quelques meubles dans la boutique !", wSay: "C’est sympa ici, non ?|Apprendre ensemble, c’est plus drôle !|Encore quelques cartes et on gagne des pièces.|J’adore ma chambre !|Tu as déjà appris quelque chose aujourd’hui ?|Des petits pas chaque jour – ça marche.|Tu vas y arriver !", wSayDue: "{c} cartes t’attendent. Viens, on les apprend ensemble !", wDefWall: "Crème (par défaut)", wDefFloor: "Parquet (par défaut)", petc4: "Violet", petc5: "Jaune", petc6: "Turquoise", petc7: "Nuit", wi_flower: "Fleur", wi_cap: "Casquette", wi_beanie: "Bonnet", wi_party: "Chapeau de fête", wi_phones: "Casque audio", wi_tophat: "Haut-de-forme", wi_grad: "Toque de diplômé", wi_glasses: "Lunettes", wi_shades: "Lunettes de soleil", wi_c4: "Violet", wi_c5: "Jaune", wi_c6: "Turquoise", wi_c7: "Nuit", wi_mint: "Menthe", wi_sky: "Bleu ciel", wi_stripes: "Rayures", wi_stars: "Ciel étoilé", wi_tiles: "Carrelage", wi_grass: "Prairie", wi_plant: "Plante", wi_poster: "Poster", wi_lamp: "Lampadaire", wi_rug: "Tapis", wi_window: "Fenêtre", wi_beanbag: "Pouf", wi_globe: "Globe", wi_shelf: "Étagère", wi_guitar: "Guitare", wi_desk: "Bureau", wi_fish: "Aquarium", pettitle: 'Ta mascotte', petxpnow: '{x} / {n} XP',
     boss: '⚔️ Boss', bossfew: 'Pas encore assez de cartes faibles pour un boss – tant mieux ! 💪', bosshit: 'Touché !', bossheal: 'Aïe, il se soigne …',
     bosshp: 'PV {c}/{x}', bossgive: 'Abandonner', bossagain: 'Rejouer le combat', bossback: 'Retour', bosswin: 'Boss vaincu ! 🏆',
     bosswin2: '{n}, c’est fini – {c} coups, +15 XP.', bosshint: '{c} cartes faibles t’attendent – l’heure d’un boss ?',
@@ -1767,7 +1797,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '35'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '36'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1904,6 +1934,7 @@ const ICONS = {
   screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
 };
 function icon(name) {
@@ -1946,6 +1977,7 @@ function niceDate(iso, opts) {
 
 const VIEWS = {
   today() {
+    if (world) return worldView(); // Lernies Welt
     const d = today();
     const hello = t(greetingKey(new Date().getHours()));
     const due = dueCards(S.cards, d).length;
@@ -3671,7 +3703,12 @@ function applyRating(id, rating, quiet = false) {
 }
 
 /* ----- Maskottchen ----- */
-const PET_COLORS = [['#E2001A', '#9E0012'], ['#F9C1A3', '#C97C55'], ['#6BAE7C', '#3B7A4C'], ['#89B4E0', '#33689E']];
+const PET_COLORS = [['#E2001A', '#9E0012'], ['#F9C1A3', '#C97C55'], ['#6BAE7C', '#3B7A4C'], ['#89B4E0', '#33689E'],
+  // 4–7: in Lernies Welt zu kaufen
+  ['#9B7BD8', '#5E3FA3'], ['#F5CF4B', '#B58B12'], ['#4CC3B5', '#1F7F74'], ['#4A4E69', '#22243A']];
+// Welche Farben darf man wählen? 0–3 immer, 4–7 nach dem Kauf
+function petColorsOwned() { return [0, 1, 2, 3, ...S.world.own.filter(id => WORLD_ITEMS[id].kind === 'color').map(id => WORLD_ITEMS[id].n)]; }
+function petWear() { return S.world ? { hat: S.world.hat, eyes: S.world.eyes } : {}; }
 let petEdit = false;   // Anpassen-Bereich offen?
 let petReactAt = 0;    // Zeitpunkt der letzten kleinen Reaktion (Wackeln)
 let petCheerUntil = 0; // im Fokus-Modus: jubeln bis …
@@ -3679,7 +3716,7 @@ let svgSeq = 0;        // eindeutige ids in SVGs
 function petPing() { petReactAt = Date.now(); }
 
 // Zeichnung: abgerundetes Quadrat mit Augen, Mund und Füßen. Je nach Level mehr Extras.
-function petSvg(kind, level, mood, size = 120, label = '') {
+function petSvg(kind, level, mood, size = 120, label = '', wear = petWear()) {
   const [body, dark] = PET_COLORS[kind] || PET_COLORS[0];
   const stage = petStage(level);
   const baby = stage === 'Baby';
@@ -3715,14 +3752,15 @@ function petSvg(kind, level, mood, size = 120, label = '') {
   const crown = `<path d="M44 ${b.y + 2} l-2 -18 l10 9 l8 -14 l8 14 l10 -9 l-2 18 z" fill="#FFEC00" stroke="#1C1B1A" stroke-width="2" stroke-linejoin="round"/>`;
   const glow = `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#FFEC00" stop-opacity=".55"/><stop offset="1" stop-color="#FFEC00" stop-opacity="0"/></radialGradient></defs>
     <circle cx="60" cy="64" r="58" fill="url(#${id})"/>`;
-  const extra = { Baby: '', Teen: antenna, Pro: antenna, Legend: '' }[stage];
-  const top = { Baby: '', Teen: '', Pro: band, Legend: band + crown }[stage];
+  const extra = wear.hat ? '' : { Baby: '', Teen: antenna, Pro: antenna, Legend: '' }[stage]; // Hut statt Antenne
+  const top = { Baby: '', Teen: '', Pro: band, Legend: band + (wear.hat ? '' : crown) }[stage] + (wear.hat ? hatSvg(wear.hat, b) : '');
+  const specs = wear.eyes && mood !== 'sleepy' ? eyesSvg(wear.eyes, ex1, ex2, ey, eyeR) : '';
   const zzz = mood === 'sleepy' ? `<text x="${b.x + b.w - 2}" y="${b.y - 4}" font-size="16" font-weight="700" fill="${dark}" font-family="system-ui,sans-serif">z</text>` : '';
   const sparkle = mood === 'cheer' ? `<path d="M18 30 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z M100 22 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#FFEC00" stroke="#1C1B1A" stroke-width="1"/>` : '';
   return `<svg class="pet-svg" viewBox="0 0 120 120" width="${size}" height="${size}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>
     ${stage === 'Legend' ? glow : ''}${extra}${feet}
     <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${b.r}" fill="${body}" stroke="${dark}" stroke-width="3"/>
-    ${top}${cheeks}${eyes}${mouth}${zzz}${sparkle}</svg>`;
+    ${cheeks}${eyes}${specs}${mouth}${top}${zzz}${sparkle}</svg>`;
 }
 function petMoodText(mood) {
   const key = { happy: 'pethappy', ok: 'petok', sleepy: 'petsleepy', waiting: 'petwait' }[mood] || 'petok';
@@ -3740,7 +3778,7 @@ function petCardHtml() {
       <div class="pet-edit" id="petEditBox">
         <label>${t('petrename')}<input id="petName" data-c="petName" value="${esc(S.pet.name)}" maxlength="16" autocomplete="off"></label>
         <fieldset class="swatches"><legend>${t('petcolor')}</legend>
-          ${PET_COLORS.map(([c], i) => `<button class="swatch" data-a="petKind" data-k="${i}" id="petKind${i}" style="--sw:${c}"
+          ${PET_COLORS.map(([c], i) => !petColorsOwned().includes(i) ? '' : `<button class="swatch" data-a="petKind" data-k="${i}" id="petKind${i}" style="--sw:${c}"
              aria-pressed="${S.pet.kind === i}" aria-label="${t('petcolor')} ${i + 1}: ${t('petc' + i)}" title="${t('petc' + i)}"></button>`).join('')}
         </fieldset>
         <button class="ghost" data-a="petHide" id="petHide">${t('pethide')}</button>
@@ -3756,6 +3794,7 @@ function petCardHtml() {
         <p class="small muted" style="margin:6px 0 0">${t('petxp', { x: lv.need, n: lv.level + 1 })}</p>
         <p class="pet-mood" role="status">${petMoodText(mood)}</p>
         <div class="row pet-actions">
+          <button data-a="worldOpen" id="worldOpen">${icon('home')} ${t('wOpen')} <span class="coin-chip">${coinSvg()} ${worldCoins(S, today())}</span></button>
           <button class="ghost" data-a="petEdit" id="petEditBtn" aria-expanded="${petEdit}" aria-controls="petEditBox">${t('petedit')}</button>
           ${weak >= 3 ? `<button data-a="bossStart" data-all="1" id="bossToday">${t('boss')}</button>` : ''}
         </div>
@@ -3763,6 +3802,190 @@ function petCardHtml() {
       </div>
       ${editor}
     </section>`;
+}
+
+/* ----- Lernies Welt: Zimmer und Shop -----
+   Alles sind SVG-Formen, im Browser gezeichnet – keine Bilder, keine Anfragen.
+   Münzen = halbe XP + 10 pro Abzeichen − Ausgaben (logic.js: worldCoins). */
+let world = null; // offen? { cat, say, hop }
+const K = '#1C1B1A'; // Umrisslinie
+function coinSvg() {
+  return `<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#FFD43B" stroke="#B58B12" stroke-width="1.5"/>
+    <circle cx="10" cy="10" r="5.5" fill="none" stroke="#B58B12" stroke-width="1"/><path d="M10 6.8v6.4" stroke="#B58B12" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+}
+// Hüte: b = Körper (x, y, w, h) aus petSvg
+function hatSvg(id, b) {
+  const y = b.y, w = b.w, l = 60 - w / 2;
+  switch (id) {
+    case 'cap': return `<path d="M${l + 6} ${y + 6} a${w / 2 - 6} ${w * 0.3} 0 0 1 ${w - 12} 0 z" fill="#2F6FD1" stroke="${K}" stroke-width="2"/>
+      <path d="M${60 + w * 0.3} ${y + 2} h${w * 0.32} a3.5 3.5 0 0 1 0 7 h-${w * 0.34} z" fill="#1E4E9C" stroke="${K}" stroke-width="2"/><circle cx="60" cy="${y + 6 - w * 0.3}" r="2.6" fill="#1E4E9C"/>`;
+    case 'beanie': return `<path d="M${l + 5} ${y + 8} a${w / 2 - 5} ${w * 0.36} 0 0 1 ${w - 10} 0 z" fill="#E2001A" stroke="${K}" stroke-width="2"/>
+      <rect x="${l + 3}" y="${y + 2}" width="${w - 6}" height="10" rx="4" fill="#9E0012" stroke="${K}" stroke-width="2"/><circle cx="60" cy="${y + 8 - w * 0.36 - 3}" r="6" fill="#fff" stroke="${K}" stroke-width="2"/>`;
+    case 'party': return `<path d="M48 ${y + 4} L60 ${y - 26} L72 ${y + 4} z" fill="#FF7AB6" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M52 ${y - 6} l13 -7 M50 ${y} l18 -9" stroke="#FFEC00" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="${y - 28}" r="4.5" fill="#FFEC00" stroke="${K}" stroke-width="2"/>`;
+    case 'tophat': return `<rect x="${60 - w * 0.24}" y="${y - 30}" width="${w * 0.48}" height="32" rx="3" fill="#2B2B2B" stroke="${K}" stroke-width="2"/>
+      <rect x="${60 - w * 0.24}" y="${y - 8}" width="${w * 0.48}" height="7" fill="#E2001A"/><rect x="${60 - w * 0.4}" y="${y - 1}" width="${w * 0.8}" height="7" rx="3.5" fill="#2B2B2B" stroke="${K}" stroke-width="2"/>`;
+    case 'grad': return `<rect x="${60 - w * 0.22}" y="${y - 6}" width="${w * 0.44}" height="12" rx="2" fill="#2B2B2B" stroke="${K}" stroke-width="2"/>
+      <path d="M${60 - w * 0.46} ${y - 8} L60 ${y - 19} L${60 + w * 0.46} ${y - 8} L60 ${y + 3} z" fill="#2B2B2B" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M60 ${y - 8} L${60 + w * 0.38} ${y - 6} v16" stroke="#FFD43B" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="${60 + w * 0.38}" cy="${y + 12}" r="3" fill="#FFD43B"/>`;
+    case 'phones': return `<path d="M${b.x + 4} ${y + b.h * 0.4} a${w / 2 - 4} ${w / 2 - 2} 0 0 1 ${w - 8} 0" stroke="#2B2B2B" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="${b.x - 6}" y="${y + b.h * 0.3}" width="12" height="20" rx="5" fill="#E2001A" stroke="${K}" stroke-width="2"/>
+      <rect x="${b.x + w - 6}" y="${y + b.h * 0.3}" width="12" height="20" rx="5" fill="#E2001A" stroke="${K}" stroke-width="2"/>`;
+    case 'flower': {
+      const cx = 60 + w * 0.26, cy = y + 1;
+      return [0, 72, 144, 216, 288].map(a => `<circle cx="${(cx + 6 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(cy + 6 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="4.6" fill="#FF8FA0" stroke="${K}" stroke-width="1.2"/>`).join('')
+        + `<circle cx="${cx}" cy="${cy}" r="3.6" fill="#FFEC00" stroke="${K}" stroke-width="1.2"/>`;
+    }
+  }
+  return '';
+}
+function eyesSvg(id, ex1, ex2, ey, r) {
+  if (id === 'shades') return [ex1, ex2].map(x => `<rect x="${x - r - 4}" y="${ey - r * 0.9}" width="${2 * r + 8}" height="${r * 1.8}" rx="5" fill="${K}"/>
+      <path d="M${x - r} ${ey - r * 0.3} l4 -3" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`).join('')
+    + `<path d="M${ex1 + r + 4} ${ey - 2} H${ex2 - r - 4}" stroke="${K}" stroke-width="3"/>`;
+  return [ex1, ex2].map(x => `<circle cx="${x}" cy="${ey}" r="${r + 3.5}" fill="none" stroke="${K}" stroke-width="2.5"/>`).join('')
+    + `<path d="M${ex1 + r + 3.5} ${ey} H${ex2 - r - 3.5}" stroke="${K}" stroke-width="2.5"/>`;
+}
+// Wand und Boden (Zimmer 360 × 220, Boden ab y = 140)
+const WALLS = { '': '#F6EFE6', mint: '#D8F0E3', sky: '#D6E9FA', stripes: '#FFF3E8', stars: '#1F2547' };
+function wallSvg(id) {
+  let out = `<rect width="360" height="140" fill="${WALLS[id] || WALLS['']}"/>`;
+  if (id === 'stripes') for (let x = 0; x < 360; x += 30) out += `<rect x="${x}" width="14" height="140" fill="#F9C1A3" opacity=".45"/>`;
+  if (id === 'stars') [[40, 20], [92, 54], [150, 18], [210, 40], [262, 14], [318, 52], [120, 100], [240, 96], [20, 92], [340, 112], [180, 70]]
+    .forEach(([x, y], i) => { out += `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.6 : 2.6}" fill="${i % 2 ? '#FFEC00' : '#fff'}"/>`; });
+  return out;
+}
+function floorSvg(id) {
+  if (id === 'tiles') {
+    let out = '<rect y="140" width="360" height="80" fill="#E9E6E1"/>';
+    for (let x = 0; x <= 360; x += 30) out += `<path d="M${x} 140 V220" stroke="#CFCAC3" stroke-width="1.5"/>`;
+    for (let y = 160; y < 220; y += 22) out += `<path d="M0 ${y} H360" stroke="#CFCAC3" stroke-width="1.5"/>`;
+    return out;
+  }
+  if (id === 'grass') {
+    let out = '<rect y="140" width="360" height="80" fill="#9BD17F"/>';
+    for (let x = 6; x < 360; x += 17) out += `<path d="M${x} ${150 + (x * 7) % 60} l3 -8 l3 8" stroke="#6BAE5C" stroke-width="2" fill="none"/>`;
+    return out;
+  }
+  let out = '<rect y="140" width="360" height="80" fill="#D9B58C"/>';
+  for (let y = 158; y < 220; y += 18) out += `<path d="M0 ${y} H360" stroke="#C49B6E" stroke-width="1.5"/>`;
+  return out;
+}
+// Möbel: [Zeichnung, Ausschnitt für die Vorschau]
+const ITEM_SVG = {
+  window: [night => `<rect x="26" y="22" width="80" height="62" rx="4" fill="${night ? '#2D3A6E' : '#BFE3FF'}" stroke="#fff" stroke-width="5"/>
+    ${night ? '<circle cx="88" cy="38" r="8" fill="#FFF4B0"/><circle cx="92" cy="35" r="7" fill="#2D3A6E"/>' : '<circle cx="46" cy="40" r="8" fill="#FFE066"/><path d="M60 66 q10 -12 22 0 q8 -8 16 0" fill="#fff"/>'}
+    <path d="M66 22 V84 M26 53 H106" stroke="#fff" stroke-width="4"/><rect x="20" y="84" width="92" height="7" rx="3" fill="#fff" stroke="#D8D2CA"/>`, '14 14 104 82'],
+  poster: [() => `<rect x="272" y="26" width="50" height="66" rx="3" fill="#fff" stroke="#D8D2CA" stroke-width="2"/>
+    <rect x="278" y="32" width="38" height="38" rx="3" fill="#E2001A"/><path d="M297 39 l4 9 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1 z" fill="#FFEC00"/>
+    <rect x="280" y="76" width="34" height="4" rx="2" fill="#C9C2B8"/><rect x="284" y="83" width="26" height="3" rx="1.5" fill="#DDD7CF"/>`, '266 20 62 78'],
+  shelf: [() => `<rect x="122" y="60" width="76" height="6" rx="2" fill="#A0703F"/><rect x="122" y="96" width="76" height="6" rx="2" fill="#A0703F"/>
+    ${[['#E2001A', 0, 22], ['#89B4E0', 9, 19], ['#6BAE7C', 18, 24], ['#F5CF4B', 29, 20], ['#9B7BD8', 38, 22]].map(([c, x, h]) => `<rect x="${128 + x}" y="${60 - h}" width="8" height="${h}" rx="1.5" fill="${c}" stroke="${K}" stroke-width="1"/>`).join('')}
+    <circle cx="183" cy="52" r="7" fill="#6BAE7C" stroke="${K}" stroke-width="1"/><rect x="178" y="52" width="10" height="8" fill="#C97C55"/>
+    ${[['#F9C1A3', 0, 20], ['#4CC3B5', 9, 24], ['#E2001A', 18, 18]].map(([c, x, h]) => `<rect x="${130 + x}" y="${96 - h}" width="8" height="${h}" rx="1.5" fill="${c}" stroke="${K}" stroke-width="1"/>`).join('')}
+    <path d="M164 96 l10 -18 l10 18" fill="#89B4E0" stroke="${K}" stroke-width="1"/>`, '116 30 88 78'],
+  fish: [() => `<rect x="206" y="60" width="56" height="38" rx="5" fill="#9FD8F0" stroke="${K}" stroke-width="2"/><rect x="206" y="60" width="56" height="7" fill="#7CC4E4"/>
+    <path d="M226 80 q8 -8 16 0 q-8 8 -16 0 z M226 80 l-6 -5 v10 z" fill="#FF8C42" stroke="${K}" stroke-width="1"/><circle cx="238" cy="79" r="1.3" fill="${K}"/>
+    <circle cx="248" cy="72" r="2" fill="none" stroke="#fff"/><circle cx="252" cy="66" r="1.4" fill="none" stroke="#fff"/>
+    <path d="M214 98 q4 -10 0 -16 M254 98 q-4 -8 2 -14" stroke="#3B7A4C" stroke-width="2.5" fill="none"/><rect x="202" y="98" width="64" height="6" rx="2" fill="#A0703F"/>`, '198 54 72 54'],
+  desk: [() => `<rect x="34" y="122" width="92" height="9" rx="3" fill="#A0703F" stroke="${K}" stroke-width="1.5"/>
+    <rect x="40" y="131" width="7" height="50" fill="#8A5E33"/><rect x="113" y="131" width="7" height="50" fill="#8A5E33"/>
+    <rect x="48" y="104" width="34" height="18" rx="2" fill="#2B2B2B"/><rect x="62" y="96" width="6" height="8" fill="#555"/><rect x="51" y="107" width="28" height="12" fill="#89B4E0"/>`, '28 90 104 96'],
+  globe: [onDesk => { const y = onDesk ? 0 : 66; return `<circle cx="104" cy="${108 + y}" r="11" fill="#89B4E0" stroke="${K}" stroke-width="1.5"/>
+    <path d="M97 ${103 + y} q5 2 6 7 q4 -2 8 3 M100 ${114 + y} q4 -1 6 2" stroke="#3B7A4C" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M104 ${119 + y} v4 M97 ${123 + y} h14" stroke="#8A5E33" stroke-width="3" stroke-linecap="round"/>`; }, '90 94 28 32'],
+  plant: [() => `<path d="M10 172 h24 l-3 26 h-18 z" fill="#C97C55" stroke="${K}" stroke-width="1.5"/>
+    <path d="M22 172 q-14 -18 -6 -38 q8 14 6 38 M22 172 q4 -26 18 -32 q-2 20 -18 32 M22 172 q-2 -20 2 -42" fill="#6BAE7C" stroke="#3B7A4C" stroke-width="1.5"/>`, '4 126 40 76'],
+  lamp: [() => `<ellipse cx="304" cy="196" rx="14" ry="4" fill="#555"/><rect x="302" y="108" width="4" height="88" fill="#666"/>
+    <path d="M288 112 h32 l-6 -22 h-20 z" fill="#FFE066" stroke="${K}" stroke-width="1.5"/><path d="M290 112 l-10 40 h48 l-10 -40" fill="#FFF4B0" opacity=".35"/>`, '276 86 56 116'],
+  rug: [() => `<ellipse cx="180" cy="200" rx="88" ry="15" fill="#E2001A" opacity=".85"/><ellipse cx="180" cy="200" rx="70" ry="10" fill="none" stroke="#FFEC00" stroke-width="2" stroke-dasharray="6 5"/>`, '88 182 184 36'],
+  beanbag: [() => `<path d="M230 204 q-8 -34 22 -42 q30 -6 38 22 q6 20 -10 22 z" fill="#9B7BD8" stroke="${K}" stroke-width="1.5"/>
+    <path d="M246 176 q10 -6 22 0" stroke="#5E3FA3" stroke-width="2" fill="none"/>`, '222 156 78 54'],
+  guitar: [() => `<rect x="335" y="104" width="6" height="56" fill="#8A5E33" transform="rotate(8 338 150)"/>
+    <ellipse cx="334" cy="186" rx="15" ry="16" fill="#E8A04A" stroke="${K}" stroke-width="1.5"/><ellipse cx="336" cy="166" rx="11" ry="11" fill="#E8A04A" stroke="${K}" stroke-width="1.5"/>
+    <circle cx="334" cy="182" r="4" fill="${K}"/><rect x="338" y="96" width="9" height="12" rx="2" fill="#5A3B1E" transform="rotate(8 338 150)"/>`, '312 92 44 112']
+};
+const BACK_ITEMS = ['window', 'poster', 'shelf', 'fish'];
+const FLOOR_ITEMS = ['rug', 'desk', 'globe', 'plant', 'lamp', 'beanbag', 'guitar'];
+function itemSvg(id, w) {
+  const f = ITEM_SVG[id][0];
+  if (id === 'window') return f(w.wall === 'stars');
+  if (id === 'globe') return f(w.place.includes('desk'));
+  return f();
+}
+function roomSvg(w, pet) {
+  const placed = id => w.place.includes(id);
+  return `<svg class="room" viewBox="0 0 360 220" role="img" aria-labelledby="roomT">
+    <title id="roomT">${esc(t('wRoom', { n: S.pet.name }))}</title>
+    ${wallSvg(w.wall)}${floorSvg(w.floor)}<rect y="136" width="360" height="5" fill="#fff" opacity=".55"/>
+    ${BACK_ITEMS.filter(placed).map(id => itemSvg(id, w)).join('')}
+    ${FLOOR_ITEMS.filter(placed).map(id => itemSvg(id, w)).join('')}
+    <g class="room-pet ${world && world.hop ? 'hop' : ''}" data-a="worldPet">${pet}</g>
+  </svg>`;
+}
+// Vorschau im Shop
+function shopPreview(id) {
+  const it = WORLD_ITEMS[id] || { kind: id.split(':')[0] };
+  const lv = petLevel(S.pet.xp).level;
+  if (it.kind === 'hat' || it.kind === 'eyes') return petSvg(S.pet.kind, lv, 'happy', 84, '', { hat: it.kind === 'hat' ? id : '', eyes: it.kind === 'eyes' ? id : '' });
+  if (it.kind === 'color') return petSvg(it.n, lv, 'happy', 84, '', {});
+  if (it.kind === 'wall') return `<svg viewBox="0 0 120 120" aria-hidden="true"><svg viewBox="120 10 120 120" width="120" height="120">${wallSvg(id.replace('wall:', ''))}</svg></svg>`;
+  if (it.kind === 'floor') return `<svg viewBox="0 140 120 80" aria-hidden="true">${floorSvg(id.replace('floor:', ''))}</svg>`;
+  return `<svg viewBox="${ITEM_SVG[id][1]}" aria-hidden="true">${itemSvg(id, { wall: '', place: [] })}</svg>`;
+}
+const SHOP_CATS = ['hat', 'eyes', 'color', 'item', 'wall', 'floor'];
+function shopHtml(coins) {
+  const cat = world.cat;
+  const ids = Object.keys(WORLD_ITEMS).filter(id => WORLD_ITEMS[id].kind === cat);
+  const w = S.world;
+  const card = (id, name, owned, on, price) => {
+    const need = price - coins;
+    let btn;
+    if (!owned) btn = `<button data-a="worldBuy" data-id="${id}" id="wb-${id}" ${need > 0 ? 'disabled' : ''}>${need > 0 ? t('wNeed', { n: need }) : t('wBuy')}</button>`;
+    else {
+      const lab = cat === 'item' ? (on ? 'wAway' : 'wPlace') : cat === 'color' || cat === 'wall' || cat === 'floor' ? (on ? 'wInUse' : 'wChoose') : (on ? 'wOff' : 'wWear');
+      btn = `<button class="ghost" data-a="worldUse" data-id="${id}" id="wb-${id || cat}" aria-pressed="${on}" ${on && (cat === 'color' || cat === 'wall' || cat === 'floor') ? 'disabled' : ''}>${t(lab)}</button>`;
+    }
+    return `<div class="shop-item ${on ? 'on' : ''}"><div class="pv">${shopPreview(id || cat + ':')}</div><b>${esc(name)}</b>
+      ${owned ? '' : `<span class="price">${coinSvg()} ${price}</span>`}${btn}</div>`;
+  };
+  let items = ids.map(id => {
+    const it = WORLD_ITEMS[id], owned = w.own.includes(id);
+    const on = it.kind === 'item' ? w.place.includes(id) : it.kind === 'color' ? S.pet.kind === it.n : w[it.kind] === id;
+    return card(id, t('wi_' + id), owned, on, it.price);
+  }).join('');
+  // Kostenlose Standards: Grundfarben, Wand, Boden
+  if (cat === 'color') items = [0, 1, 2, 3].map(n => `<div class="shop-item ${S.pet.kind === n ? 'on' : ''}"><div class="pv">${petSvg(n, petLevel(S.pet.xp).level, 'happy', 84, '', {})}</div>
+      <b>${t('petc' + n)}</b><button class="ghost" data-a="worldColor" data-n="${n}" id="wc-${n}" aria-pressed="${S.pet.kind === n}" ${S.pet.kind === n ? 'disabled' : ''}>${t(S.pet.kind === n ? 'wInUse' : 'wChoose')}</button></div>`).join('') + items;
+  if (cat === 'wall' || cat === 'floor') items = card('', t(cat === 'wall' ? 'wDefWall' : 'wDefFloor'), true, !w[cat], 0).replace(`data-id=""`, `data-id="" data-kind="${cat}"`) + items;
+  return `<div class="shop-cats" role="group" aria-label="${t('wShop')}">${SHOP_CATS.map(c => `<button class="ghost" data-a="worldCat" data-c="${c}" id="wcat-${c}" aria-pressed="${c === cat}">${t('wc_' + c)}</button>`).join('')}</div>
+    <div class="shop-grid">${items}</div>`;
+}
+function worldView() {
+  const coins = worldCoins(S, today());
+  const lv = petLevel(S.pet.xp).level;
+  const pet = petSvg(S.pet.kind, lv, 'happy', 100, '').replace('<svg ', '<svg x="130" y="100" ');
+  return `${pageHead(t('wTitle', { n: esc(S.pet.name) }), t('wSub', { n: esc(S.pet.name) }), `<button class="ghost" data-a="worldClose" id="worldClose">${icon('left')} ${t('wBack')}</button>`)}
+    <section class="card">
+      <div class="card-head"><span class="coin-big" id="coinNow">${coinSvg()} ${t('wCoins', { n: coins })}</span>
+        <button class="ghost" data-a="worldPet" id="worldTalk">${t('wTalk', { n: esc(S.pet.name) })}</button></div>
+      <div class="room-wrap">${roomSvg(S.world, pet)}<p class="room-say" id="roomSay" role="status">${esc(world.say)}</p></div>
+      ${S.world.place.length ? '' : `<p class="small muted" style="margin:8px 0 0">${t('wEmpty')}</p>`}
+    </section>
+    <section class="card" aria-labelledby="shopH">
+      <h2 id="shopH">${t('wShop')}</h2>
+      ${shopHtml(coins)}
+      <p class="small muted" style="margin:12px 0 0">${t('wHow')}</p>
+    </section>`;
+}
+// Was Lernie sagt: manchmal ein Hinweis auf fällige Karten, sonst ein zufälliger Satz
+function worldSay() {
+  const due = dueCards(S.cards, today()).length;
+  const lines = t('wSay').split('|');
+  if (due && Math.random() < 0.4) return t('wSayDue', { c: due });
+  let s = lines[Math.floor(Math.random() * lines.length)];
+  if (s === world.say && lines.length > 1) s = lines[(lines.indexOf(s) + 1) % lines.length];
+  return s;
 }
 
 /* ----- Boss ----- */
@@ -4188,6 +4411,7 @@ let copiedTimer = null;
 
 function setTab(k) {
   tab = k;
+  world = null; // Lernies Welt schließen
   explain = null; // Erklär-Modus beim Wechsel des Tabs beenden
   if (sprint) { sprintStop(); sprint = null; } // Zeitrunde endet beim Verlassen
   gameMsg = '';
@@ -4319,6 +4543,33 @@ const A = {
   // Ton an/aus (beim Einschalten ein kurzer Bestätigungston)
   snd() { S.snd = !S.snd; announce(t(S.snd ? 'sndon' : 'sndoff')); if (S.snd) sfx('ok'); },
   // Maskottchen
+  // Lernies Welt
+  worldOpen() { world = { cat: 'hat', say: '', hop: false }; petEdit = false; scrollTo(0, 0); focusAfter('worldClose'); },
+  worldClose() { world = null; focusAfter('worldOpen'); },
+  worldCat(el) { world.cat = SHOP_CATS.includes(el.dataset.c) ? el.dataset.c : 'hat'; focusAfter(el.id); },
+  worldBuy(el) {
+    const id = el.dataset.id, nw = worldBuy(S.world, id, worldCoins(S, today()));
+    if (!nw) return;
+    S.world = nw;
+    if (WORLD_ITEMS[id].kind === 'color') S.pet.kind = WORLD_ITEMS[id].n;
+    world.say = t('wBought', { x: t('wi_' + id) });
+    world.hop = true; petPing();
+    celebrate(t('wBought', { x: t('wi_' + id) }));
+    focusAfter('wb-' + id);
+  },
+  worldUse(el) {
+    const id = el.dataset.id;
+    if (!id) { const k = el.dataset.kind; if (k === 'wall' || k === 'floor') S.world = { ...S.world, [k]: '' }; focusAfter('wb-' + k); return; }
+    const it = WORLD_ITEMS[id];
+    if (!it || !S.world.own.includes(id)) return;
+    if (it.kind === 'color') S.pet.kind = it.n; else S.world = worldUse(S.world, id);
+    sfx('tick'); focusAfter('wb-' + id);
+  },
+  worldColor(el) { const n = Number(el.dataset.n); if (n >= 0 && n <= 3) S.pet.kind = n; focusAfter('wc-' + n); },
+  worldPet() {
+    world.say = worldSay(); world.hop = true; petPing(); sfx('tick');
+    setTimeout(() => { if (world) { world.hop = false; const g = document.querySelector('.room-pet'); if (g) g.classList.remove('hop'); } }, 700);
+  },
   petEdit() { petEdit = !petEdit; focusAfter(petEdit ? 'petName' : 'petEditBtn'); },
   petKind(el) { S.pet.kind = Number(el.dataset.k); petPing(); focusAfter(el.id); },
   petHide() { S.pet.on = false; petEdit = false; focusAfter('petShow'); },

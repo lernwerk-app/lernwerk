@@ -283,6 +283,57 @@ function upsertDuel(list, entry) {
   return [...list.filter(d => d.id !== entry.id), merged].slice(-DUEL_MAX);
 }
 
+/* ---------- Lernies Welt: Zimmer, Hüte, Farben ----------
+   Münzen werden nicht gespeichert, sondern berechnet: halbe XP + 10 pro Abzeichen − Ausgaben.
+   So kann man sie nicht „verlieren“ und alte Daten haben sofort ein Guthaben.
+   Art: hat (Hut), eyes (Brille), color (Farbe des Maskottchens, Index in PET_COLORS),
+   wall (Wand), floor (Boden), item (Möbel – mehrere gleichzeitig aufstellbar). */
+const WORLD_ITEMS = {
+  flower: { kind: 'hat', price: 15 }, cap: { kind: 'hat', price: 20 }, beanie: { kind: 'hat', price: 25 },
+  party: { kind: 'hat', price: 30 }, phones: { kind: 'hat', price: 50 }, tophat: { kind: 'hat', price: 60 }, grad: { kind: 'hat', price: 80 },
+  glasses: { kind: 'eyes', price: 25 }, shades: { kind: 'eyes', price: 40 },
+  c4: { kind: 'color', price: 40, n: 4 }, c5: { kind: 'color', price: 40, n: 5 }, c6: { kind: 'color', price: 40, n: 6 }, c7: { kind: 'color', price: 60, n: 7 },
+  mint: { kind: 'wall', price: 20 }, sky: { kind: 'wall', price: 20 }, stripes: { kind: 'wall', price: 30 }, stars: { kind: 'wall', price: 45 },
+  tiles: { kind: 'floor', price: 20 }, grass: { kind: 'floor', price: 35 },
+  plant: { kind: 'item', price: 15 }, poster: { kind: 'item', price: 15 }, lamp: { kind: 'item', price: 20 }, rug: { kind: 'item', price: 25 },
+  window: { kind: 'item', price: 30 }, beanbag: { kind: 'item', price: 30 }, globe: { kind: 'item', price: 30 }, shelf: { kind: 'item', price: 35 },
+  guitar: { kind: 'item', price: 40 }, desk: { kind: 'item', price: 45 }, fish: { kind: 'item', price: 70 }
+};
+function cleanWorld(x) {
+  const w = x && typeof x === 'object' ? x : {};
+  const own = [...new Set(Array.isArray(w.own) ? w.own.filter(id => typeof id === 'string' && Object.prototype.hasOwnProperty.call(WORLD_ITEMS, id)) : [])];
+  const pick = (id, kind) => (own.includes(id) && WORLD_ITEMS[id].kind === kind ? id : '');
+  return {
+    spent: Math.max(0, Math.floor(Number(w.spent) || 0)),
+    own,
+    hat: pick(w.hat, 'hat'), eyes: pick(w.eyes, 'eyes'), wall: pick(w.wall, 'wall'), floor: pick(w.floor, 'floor'),
+    place: Array.isArray(w.place) ? [...new Set(w.place.filter(id => own.includes(id) && WORLD_ITEMS[id].kind === 'item'))] : []
+  };
+}
+// Guthaben (nie unter 0 anzeigen)
+function worldCoins(state, todayIso) {
+  const got = achievements(state, todayIso).filter(a => a.ok).length;
+  return Math.max(0, Math.floor((state.pet ? state.pet.xp : 0) / 2) + 10 * got - state.world.spent);
+}
+// Kaufen: gibt die neue Welt zurück – oder null, wenn schon gekauft / zu teuer / unbekannt.
+// Gekauftes wird gleich benutzt (angezogen, gestrichen, aufgestellt).
+function worldBuy(world, id, coins) {
+  const it = WORLD_ITEMS[id];
+  if (!it || world.own.includes(id) || coins < it.price) return null;
+  return worldUse({ ...world, own: [...world.own, id], spent: world.spent + it.price }, id, true);
+}
+// Benutzen / ablegen. on = true: immer anziehen / aufstellen
+function worldUse(world, id, on = false) {
+  const it = WORLD_ITEMS[id];
+  if (!it || !world.own.includes(id)) return world;
+  if (it.kind === 'item') {
+    const has = world.place.includes(id);
+    return { ...world, place: has && !on ? world.place.filter(x => x !== id) : has ? world.place : [...world.place, id] };
+  }
+  if (it.kind === 'color') return world; // Farbe setzt die App in S.pet.kind
+  return { ...world, [it.kind]: world[it.kind] === id && !on ? '' : id };
+}
+
 /* ---------- Ergebnisse für die Lehrkraft ----------
    Nach dem Quiz zeigt die Schülerin / der Schüler einen QR-Code mit Name, Stapel, Punkten und den
    falsch beantworteten Fragen. Die Lehrkraft scannt ihn und sammelt die Ergebnisse auf ihrem Gerät.
@@ -777,7 +828,9 @@ function migrate(raw, todayIso) {
     // Neu in Version 13: gesammelte Quiz-Ergebnisse der Klasse (nur auf dem Gerät der Lehrkraft)
     results: cleanResults(d.results),
     // Neu in Version 13: „Ich bin Lehrkraft“ – zeigt Projektor und Klassen-Ergebnisse (nur Ansicht, kein Konto)
-    teacher: d.teacher === true
+    teacher: d.teacher === true,
+    // Neu in Version 13: Lernies Welt (Käufe mit Münzen)
+    world: cleanWorld(d.world)
   };
 }
 
@@ -823,7 +876,7 @@ function cleanGame(d) {
   const fun = d.fun && typeof d.fun === 'object' ? d.fun : {};
   const vol = Number(fx.vol);
   return {
-    pet: { name: cleanPetName(p.name), kind: [0, 1, 2, 3].includes(p.kind) ? p.kind : 0, xp: Math.max(0, Math.floor(Number(p.xp) || 0)), on: p.on !== false },
+    pet: { name: cleanPetName(p.name), kind: Number.isInteger(p.kind) && p.kind >= 0 && p.kind <= 7 ? p.kind : 0, xp: Math.max(0, Math.floor(Number(p.xp) || 0)), on: p.on !== false },
     snd: d.snd === true, // Ton ist am Anfang AUS
     rec: numMap(d.rec),  // Zeitrunde: bester Wert pro Stapel ('*' = alle Stapel)
     fx: { amb: AMBIENTS.includes(fx.amb) ? fx.amb : 'off', vol: Number.isFinite(vol) ? clamp(vol, 0, 1) : 0.4 },
@@ -1274,6 +1327,7 @@ if (typeof module !== 'undefined') {
     LANG_IDS,
     cleanKurse, PP_MAX, cleanPpLog, cleanA11y, EVENT_MAX, cleanEvents, nextOccurrence, countdown,
     DUEL_N, DUEL_TEXT, DUEL_MAX, makeDuel, duelId, cleanDuel, duelPack, cleanDuelReply, cleanDuels, duelWinner, upsertDuel,
+    WORLD_ITEMS, cleanWorld, worldCoins, worldBuy, worldUse,
     RES_MAX, resultPack, cleanResult, cleanResults, addResult, resultStats, resultsToCSV, parseCardLines,
     SKETCH_W, SKETCH_H, SKETCH_COLORS, SKETCH_MAX_STROKES, SKETCH_MAX_POINTS, cleanSketch, sketchSvg,
     CLOZE_GAP, hasCloze, clozeWords, clozeAnswer, clozeFront, clozeParts, cardFront,

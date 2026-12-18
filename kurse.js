@@ -1586,6 +1586,531 @@ const KURSE = [
           L3('Es gibt dafür keinen Grund', 'There is no reason', 'Il n’y a aucune raison')],
         L3('Binärzahlen sind sogar länger – aber technisch einfach und zuverlässig.', 'Binary numbers are actually longer – but technically simple and reliable.', 'Les nombres binaires sont même plus longs – mais simples et fiables techniquement.'))
     ]
+  },
+  {
+    id: 'gleichungen', nr: 13, icon: 'eq',
+    fach: L3('Mathematik', 'Maths', 'Mathématiques'),
+    title: L3('Lineare Gleichungen', 'Linear equations', 'Les équations du premier degré'),
+    desc: L3('Gleichungen Schritt für Schritt lösen – mit Klammern, x auf beiden Seiten und Textaufgaben.',
+      'Solve equations step by step – with brackets, x on both sides and word problems.',
+      'Résoudre des équations pas à pas – avec parenthèses, x des deux côtés et problèmes.'),
+    lessons: [
+      {
+        title: L3('Das Waage-Prinzip', 'The balance principle', 'Le principe de la balance'),
+        text: [
+          L3('Eine Gleichung besteht aus zwei Seiten, die gleich viel wert sind – wie eine Waage im Gleichgewicht. Die gesuchte Zahl heißt meist x.',
+            'An equation has two sides that are worth the same – like a balance that is level. The unknown number is usually called x.',
+            'Une équation a deux membres qui valent autant l’un que l’autre – comme une balance en équilibre. Le nombre cherché s’appelle souvent x.'),
+          L3('Man darf auf beiden Seiten dasselbe tun: dieselbe Zahl addieren oder subtrahieren, mit derselben Zahl multiplizieren oder durch dieselbe Zahl (nicht 0) teilen. Dann bleibt die Waage im Gleichgewicht.',
+            'You may do the same thing to both sides: add or subtract the same number, multiply by the same number or divide by the same number (not 0). Then the balance stays level.',
+            'On peut faire la même chose des deux côtés : ajouter ou soustraire le même nombre, multiplier ou diviser par le même nombre (pas 0). La balance reste alors en équilibre.'),
+          L3('Beispiel: x + 5 = 12. Auf beiden Seiten 5 abziehen: x = 7. Probe: 7 + 5 = 12 – stimmt.',
+            'Example: x + 5 = 12. Subtract 5 from both sides: x = 7. Check: 7 + 5 = 12 – correct.',
+            'Exemple : x + 5 = 12. On soustrait 5 des deux côtés : x = 7. Vérification : 7 + 5 = 12 – c’est juste.',
+            'Ein Beispiel: x plus 5 ist gleich 12. Auf beiden Seiten 5 abziehen, dann ist x gleich 7. Probe: 7 plus 5 ist 12. Stimmt.')
+        ],
+        points: [
+          L3('Auf beiden Seiten immer dasselbe tun', 'Always do the same to both sides', 'Toujours faire la même chose des deux côtés'),
+          L3('Ziel: x allein auf einer Seite', 'Goal: x on its own on one side', 'But : x seul d’un côté'),
+          L3('Probe: Lösung einsetzen', 'Check: put the solution back in', 'Vérification : remplacer x par la solution')
+        ],
+        quiz: [
+          Q(L3('Löse: x + 5 = 12', 'Solve: x + 5 = 12', 'Résous : x + 5 = 12'),
+            [L3('x = 7', 'x = 7', 'x = 7'), L3('x = 17', 'x = 17', 'x = 17'), L3('x = 5', 'x = 5', 'x = 5'), L3('x = 60', 'x = 60', 'x = 60')],
+            L3('Auf beiden Seiten 5 abziehen: x = 12 − 5 = 7.', 'Subtract 5 from both sides: x = 12 − 5 = 7.', 'On soustrait 5 des deux côtés : x = 12 − 5 = 7.')),
+          Q(L3('Was darf man bei einer Gleichung tun?', 'What may you do with an equation?', 'Que peut-on faire avec une équation ?'),
+            [L3('Auf beiden Seiten dasselbe rechnen', 'Do the same calculation on both sides', 'Faire le même calcul des deux côtés'),
+              L3('Nur auf der linken Seite rechnen', 'Calculate on the left side only', 'Calculer seulement à gauche'),
+              L3('Durch 0 teilen', 'Divide by 0', 'Diviser par 0'),
+              L3('Die Seiten beliebig ändern', 'Change the sides as you like', 'Changer les membres comme on veut')],
+            L3('Nur so bleibt die Waage im Gleichgewicht.', 'Only then does the balance stay level.', 'C’est la seule façon de garder l’équilibre.')),
+          Q(L3('Wie macht man die Probe?', 'How do you check the answer?', 'Comment vérifier la solution ?'),
+            [L3('Die Lösung für x einsetzen und nachrechnen', 'Put the solution in for x and calculate', 'Remplacer x par la solution et recalculer'),
+              L3('Die Aufgabe noch einmal abschreiben', 'Copy the problem again', 'Recopier l’exercice'),
+              L3('Das Ergebnis verdoppeln', 'Double the result', 'Doubler le résultat'),
+              L3('Eine Probe ist nicht möglich', 'A check is not possible', 'On ne peut pas vérifier')],
+            L3('Stimmen beide Seiten überein, ist die Lösung richtig.', 'If both sides match, the solution is correct.', 'Si les deux membres sont égaux, la solution est juste.'))
+        ]
+      },
+      {
+        title: L3('Umformen in zwei Schritten', 'Rearranging in two steps', 'Transformer en deux étapes'),
+        text: [
+          L3('Bei 3x − 4 = 11 stehen zwei Rechnungen um das x herum: mal 3 und minus 4. Man macht sie rückwärts rückgängig.',
+            'In 3x − 4 = 11 there are two operations around x: times 3 and minus 4. You undo them in reverse order.',
+            'Dans 3x − 4 = 11, il y a deux opérations autour de x : fois 3 et moins 4. On les annule dans l’ordre inverse.',
+            'Bei 3 x minus 4 gleich 11 stehen zwei Rechnungen um das x herum: mal 3 und minus 4. Man macht sie rückwärts rückgängig.'),
+          L3('Erst plus und minus, dann mal und geteilt: + 4 auf beiden Seiten ergibt 3x = 15. Dann : 3 ergibt x = 5.',
+            'First plus and minus, then times and divide: + 4 on both sides gives 3x = 15. Then ÷ 3 gives x = 5.',
+            'D’abord plus et moins, puis fois et divisé : + 4 des deux côtés donne 3x = 15. Puis : 3 donne x = 5.',
+            'Erst plus und minus, dann mal und geteilt: Plus 4 auf beiden Seiten ergibt 3 x gleich 15. Dann geteilt durch 3 ergibt x gleich 5.'),
+          L3('Man schreibt die Umformung oft rechts neben die Gleichung, zum Beispiel „| + 4“ oder „| : 3“. So sieht man jeden Schritt.',
+            'People often write the step to the right of the equation, for example “| + 4” or “| ÷ 3”. That way every step is visible.',
+            'On note souvent l’opération à droite de l’équation, par exemple « | + 4 » ou « | : 3 ». Ainsi, chaque étape est visible.',
+            'Man schreibt die Umformung oft mit einem senkrechten Strich rechts neben die Gleichung, zum Beispiel plus 4 oder geteilt durch 3. So sieht man jeden Schritt.')
+        ],
+        points: [
+          L3('Erst + und −, dann · und :', 'First + and −, then × and ÷', 'D’abord + et −, puis · et :'),
+          L3('Umformung notieren: | + 4', 'Write down the step: | + 4', 'Noter l’opération : | + 4'),
+          L3('3x − 4 = 11 → 3x = 15 → x = 5', '3x − 4 = 11 → 3x = 15 → x = 5', '3x − 4 = 11 → 3x = 15 → x = 5')
+        ],
+        quiz: [
+          Q(L3('Löse: 2x = 18', 'Solve: 2x = 18', 'Résous : 2x = 18'),
+            [L3('x = 9', 'x = 9', 'x = 9'), L3('x = 16', 'x = 16', 'x = 16'), L3('x = 36', 'x = 36', 'x = 36'), L3('x = 20', 'x = 20', 'x = 20')],
+            L3('Beide Seiten durch 2 teilen: x = 9.', 'Divide both sides by 2: x = 9.', 'On divise les deux membres par 2 : x = 9.')),
+          Q(L3('Löse: 4x + 2 = 22', 'Solve: 4x + 2 = 22', 'Résous : 4x + 2 = 22'),
+            [L3('x = 5', 'x = 5', 'x = 5'), L3('x = 6', 'x = 6', 'x = 6'), L3('x = 4', 'x = 4', 'x = 4'), L3('x = 20', 'x = 20', 'x = 20')],
+            L3('− 2 ergibt 4x = 20, dann : 4 ergibt x = 5.', '− 2 gives 4x = 20, then ÷ 4 gives x = 5.', '− 2 donne 4x = 20, puis : 4 donne x = 5.')),
+          Q(L3('Was ist bei 5x − 3 = 12 der erste Schritt?', 'What is the first step for 5x − 3 = 12?', 'Quelle est la première étape pour 5x − 3 = 12 ?'),
+            [L3('Auf beiden Seiten 3 addieren', 'Add 3 to both sides', 'Ajouter 3 des deux côtés'),
+              L3('Auf beiden Seiten 3 abziehen', 'Subtract 3 from both sides', 'Soustraire 3 des deux côtés'),
+              L3('Nur links durch 5 teilen', 'Divide only the left side by 5', 'Diviser seulement à gauche par 5'),
+              L3('Mit 5 multiplizieren', 'Multiply by 5', 'Multiplier par 5')],
+            L3('Das „− 3“ wird mit „+ 3“ rückgängig gemacht: 5x = 15, also x = 3.', 'The “− 3” is undone with “+ 3”: 5x = 15, so x = 3.', 'Le « − 3 » s’annule avec « + 3 » : 5x = 15, donc x = 3.'))
+        ]
+      },
+      {
+        title: L3('x auf beiden Seiten und Textaufgaben', 'x on both sides and word problems', 'x des deux côtés et problèmes'),
+        text: [
+          L3('Steht x auf beiden Seiten, bringt man zuerst alle x auf eine Seite. Bei 5x + 2 = 3x + 10 zieht man 3x ab: 2x + 2 = 10. Dann − 2 und : 2 ergibt x = 4.',
+            'If x is on both sides, first bring all x terms to one side. For 5x + 2 = 3x + 10 subtract 3x: 2x + 2 = 10. Then − 2 and ÷ 2 gives x = 4.',
+            'Si x est des deux côtés, on rassemble d’abord les x d’un côté. Pour 5x + 2 = 3x + 10, on soustrait 3x : 2x + 2 = 10. Puis − 2 et : 2 donnent x = 4.',
+            'Steht x auf beiden Seiten, bringt man zuerst alle x auf eine Seite. Bei 5 x plus 2 gleich 3 x plus 10 zieht man 3 x ab und erhält 2 x plus 2 gleich 10. Dann minus 2 und geteilt durch 2, also x gleich 4.'),
+          L3('Klammern löst man zuerst auf: 2(x + 3) = 14 wird zu 2x + 6 = 14. Daraus folgt 2x = 8 und x = 4.',
+            'Expand brackets first: 2(x + 3) = 14 becomes 2x + 6 = 14. That gives 2x = 8 and x = 4.',
+            'On développe d’abord les parenthèses : 2(x + 3) = 14 devient 2x + 6 = 14. On obtient 2x = 8 et x = 4.',
+            'Klammern löst man zuerst auf: 2 mal, Klammer auf, x plus 3, Klammer zu, gleich 14 wird zu 2 x plus 6 gleich 14. Daraus folgt 2 x gleich 8 und x gleich 4.'),
+          L3('Bei Textaufgaben übersetzt man den Text in eine Gleichung. Beispiel: Ein Handytarif kostet 10 € im Monat plus 2 € pro Gigabyte. Lisa zahlt 18 €. Gleichung: 10 + 2x = 18, also x = 4 Gigabyte.',
+            'In word problems you translate the text into an equation. Example: A phone plan costs €10 a month plus €2 per gigabyte. Lisa pays €18. Equation: 10 + 2x = 18, so x = 4 gigabytes.',
+            'Dans un problème, on traduit le texte en équation. Exemple : un forfait coûte 10 € par mois plus 2 € par gigaoctet. Lisa paie 18 €. Équation : 10 + 2x = 18, donc x = 4 gigaoctets.',
+            'Bei Textaufgaben übersetzt man den Text in eine Gleichung. Ein Beispiel: Ein Handytarif kostet 10 Euro im Monat plus 2 Euro pro Gigabyte. Lisa zahlt 18 Euro. Die Gleichung lautet 10 plus 2 x gleich 18, also x gleich 4 Gigabyte.')
+        ],
+        points: [
+          L3('Alle x auf eine Seite bringen', 'Bring all x to one side', 'Rassembler les x d’un côté'),
+          L3('Klammern zuerst auflösen', 'Expand brackets first', 'Développer d’abord les parenthèses'),
+          L3('Text → Gleichung → Lösung → Antwortsatz', 'Text → equation → solution → answer sentence', 'Texte → équation → solution → phrase réponse')
+        ],
+        quiz: [
+          Q(L3('Löse: 7x − 4 = 3x + 8', 'Solve: 7x − 4 = 3x + 8', 'Résous : 7x − 4 = 3x + 8'),
+            [L3('x = 3', 'x = 3', 'x = 3'), L3('x = 1', 'x = 1', 'x = 1'), L3('x = 12', 'x = 12', 'x = 12'), L3('x = 4', 'x = 4', 'x = 4')],
+            L3('− 3x ergibt 4x − 4 = 8, dann + 4: 4x = 12, also x = 3.', '− 3x gives 4x − 4 = 8, then + 4: 4x = 12, so x = 3.', '− 3x donne 4x − 4 = 8, puis + 4 : 4x = 12, donc x = 3.')),
+          Q(L3('Löse: 3(x − 2) = 12', 'Solve: 3(x − 2) = 12', 'Résous : 3(x − 2) = 12'),
+            [L3('x = 6', 'x = 6', 'x = 6'), L3('x = 2', 'x = 2', 'x = 2'), L3('x = 4', 'x = 4', 'x = 4'), L3('x = 14', 'x = 14', 'x = 14')],
+            L3('3x − 6 = 12, also 3x = 18 und x = 6.', '3x − 6 = 12, so 3x = 18 and x = 6.', '3x − 6 = 12, donc 3x = 18 et x = 6.')),
+          Q(L3('Das Doppelte einer Zahl plus 6 ergibt 20. Welche Zahl ist es?', 'Twice a number plus 6 is 20. What is the number?', 'Le double d’un nombre plus 6 donne 20. Quel est ce nombre ?'),
+            [L3('7', '7', '7'), L3('13', '13', '13'), L3('10', '10', '10'), L3('14', '14', '14')],
+            L3('2x + 6 = 20 → 2x = 14 → x = 7.', '2x + 6 = 20 → 2x = 14 → x = 7.', '2x + 6 = 20 → 2x = 14 → x = 7.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Löse: x : 4 = 3', 'Solve: x ÷ 4 = 3', 'Résous : x : 4 = 3'),
+        [L3('x = 12', 'x = 12', 'x = 12'), L3('x = 7', 'x = 7', 'x = 7'), L3('x = 0,75', 'x = 0.75', 'x = 0,75'), L3('x = 1', 'x = 1', 'x = 1')],
+        L3('Beide Seiten mal 4: x = 12.', 'Multiply both sides by 4: x = 12.', 'On multiplie les deux membres par 4 : x = 12.')),
+      Q(L3('Löse: 6 − x = 2', 'Solve: 6 − x = 2', 'Résous : 6 − x = 2'),
+        [L3('x = 4', 'x = 4', 'x = 4'), L3('x = 8', 'x = 8', 'x = 8'), L3('x = −4', 'x = −4', 'x = −4'), L3('x = 3', 'x = 3', 'x = 3')],
+        L3('Probe: 6 − 4 = 2.', 'Check: 6 − 4 = 2.', 'Vérification : 6 − 4 = 2.')),
+      Q(L3('Was passiert bei 2x + 3 = 2x + 5?', 'What happens with 2x + 3 = 2x + 5?', 'Que se passe-t-il avec 2x + 3 = 2x + 5 ?'),
+        [L3('Es gibt keine Lösung', 'There is no solution', 'Il n’y a pas de solution'), L3('x = 1', 'x = 1', 'x = 1'), L3('x = 2', 'x = 2', 'x = 2'), L3('Jede Zahl ist eine Lösung', 'Every number is a solution', 'Tout nombre est solution')],
+        L3('Nach − 2x bleibt 3 = 5 – das ist falsch, also gibt es keine Lösung.', 'After − 2x you are left with 3 = 5 – which is false, so there is no solution.', 'Après − 2x, il reste 3 = 5 – c’est faux, donc pas de solution.')),
+      Q(L3('Ein Kinoticket kostet x €. Drei Tickets und ein Popcorn für 5 € kosten 32 €. Wie teuer ist ein Ticket?', 'A cinema ticket costs €x. Three tickets and popcorn for €5 cost €32. How much is one ticket?', 'Un billet de cinéma coûte x €. Trois billets et un pop-corn à 5 € coûtent 32 €. Combien coûte un billet ?'),
+        [L3('9 €', '€9', '9 €'), L3('11 €', '€11', '11 €'), L3('8 €', '€8', '8 €'), L3('27 €', '€27', '27 €')],
+        L3('3x + 5 = 32 → 3x = 27 → x = 9.', '3x + 5 = 32 → 3x = 27 → x = 9.', '3x + 5 = 32 → 3x = 27 → x = 9.'))
+    ]
+  },
+  {
+    id: 'genetik', nr: 14, icon: 'dna',
+    fach: L3('Biologie', 'Biology', 'Biologie'),
+    title: L3('Genetik und Vererbung', 'Genetics and heredity', 'Génétique et hérédité'),
+    desc: L3('DNA, Chromosomen, Zellteilung – und warum Kinder ihren Eltern ähneln.',
+      'DNA, chromosomes, cell division – and why children look like their parents.',
+      'ADN, chromosomes, division cellulaire – et pourquoi les enfants ressemblent à leurs parents.'),
+    lessons: [
+      {
+        title: L3('DNA, Gene und Chromosomen', 'DNA, genes and chromosomes', 'ADN, gènes et chromosomes'),
+        text: [
+          L3('Die Erbinformation steckt in der DNA. Sie liegt vor allem im Zellkern und hat die Form einer verdrehten Strickleiter, der Doppelhelix.',
+            'Genetic information is stored in DNA. It is found mainly in the cell nucleus and has the shape of a twisted rope ladder, the double helix.',
+            'L’information génétique se trouve dans l’ADN. Il est surtout dans le noyau de la cellule et a la forme d’une échelle de corde torsadée : la double hélice.'),
+          L3('Die Sprossen der Leiter bestehen aus vier Basen: Adenin (A), Thymin (T), Guanin (G) und Cytosin (C). Dabei passt A immer zu T und G immer zu C.',
+            'The rungs of the ladder are made of four bases: adenine (A), thymine (T), guanine (G) and cytosine (C). A always pairs with T, and G always pairs with C.',
+            'Les barreaux de l’échelle sont formés de quatre bases : adénine (A), thymine (T), guanine (G) et cytosine (C). A s’associe toujours à T, et G toujours à C.'),
+          L3('Ein Gen ist ein Abschnitt der DNA mit der Bauanleitung für ein Eiweiß (Protein). Die DNA ist zu Chromosomen aufgewickelt. Körperzellen des Menschen haben 46 Chromosomen, also 23 Paare.',
+            'A gene is a section of DNA with the instructions for building a protein. DNA is coiled into chromosomes. Human body cells have 46 chromosomes, that is 23 pairs.',
+            'Un gène est une portion d’ADN qui contient le plan d’une protéine. L’ADN est enroulé en chromosomes. Les cellules du corps humain ont 46 chromosomes, soit 23 paires.')
+        ],
+        points: [
+          L3('DNA = Doppelhelix im Zellkern', 'DNA = double helix in the nucleus', 'ADN = double hélice dans le noyau'),
+          L3('Basenpaare: A–T und G–C', 'Base pairs: A–T and G–C', 'Paires de bases : A–T et G–C'),
+          L3('Mensch: 46 Chromosomen (23 Paare)', 'Humans: 46 chromosomes (23 pairs)', 'Être humain : 46 chromosomes (23 paires)')
+        ],
+        quiz: [
+          Q(L3('Welche Base passt zu Adenin (A)?', 'Which base pairs with adenine (A)?', 'Quelle base s’associe à l’adénine (A) ?'),
+            [L3('Thymin (T)', 'Thymine (T)', 'Thymine (T)'), L3('Guanin (G)', 'Guanine (G)', 'Guanine (G)'), L3('Cytosin (C)', 'Cytosine (C)', 'Cytosine (C)'), L3('Adenin (A)', 'Adenine (A)', 'Adénine (A)')],
+            L3('A–T und G–C gehören zusammen.', 'A–T and G–C belong together.', 'A–T et G–C vont ensemble.')),
+          Q(L3('Wie viele Chromosomen hat eine Körperzelle des Menschen?', 'How many chromosomes does a human body cell have?', 'Combien de chromosomes a une cellule du corps humain ?'),
+            [L3('46', '46', '46'), L3('23', '23', '23'), L3('48', '48', '48'), L3('92', '92', '92')],
+            L3('46 Chromosomen in 23 Paaren.', '46 chromosomes in 23 pairs.', '46 chromosomes en 23 paires.')),
+          Q(L3('Was ist ein Gen?', 'What is a gene?', 'Qu’est-ce qu’un gène ?'),
+            [L3('Ein Abschnitt der DNA mit einer Bauanleitung', 'A section of DNA with building instructions', 'Une portion d’ADN avec un plan de construction'),
+              L3('Ein ganzes Chromosom', 'A whole chromosome', 'Un chromosome entier'),
+              L3('Eine Zelle ohne Kern', 'A cell without a nucleus', 'Une cellule sans noyau'),
+              L3('Ein anderes Wort für Protein', 'Another word for protein', 'Un autre mot pour protéine')],
+            L3('Gene enthalten die Anleitung für Proteine.', 'Genes contain the instructions for proteins.', 'Les gènes contiennent le plan des protéines.'))
+        ]
+      },
+      {
+        title: L3('Mitose und Meiose', 'Mitosis and meiosis', 'Mitose et méiose'),
+        text: [
+          L3('Bei der Mitose teilt sich eine Körperzelle in zwei Tochterzellen. Vorher wird die DNA verdoppelt, deshalb haben beide Tochterzellen genau dieselbe Erbinformation – je 46 Chromosomen.',
+            'In mitosis a body cell divides into two daughter cells. The DNA is copied first, so both daughter cells have exactly the same genetic information – 46 chromosomes each.',
+            'Lors de la mitose, une cellule du corps se divise en deux cellules filles. L’ADN est d’abord copié, donc les deux cellules filles ont exactement la même information génétique – 46 chromosomes chacune.'),
+          L3('Mitose braucht der Körper zum Wachsen und um Zellen zu ersetzen, zum Beispiel bei einer Wunde.',
+            'The body needs mitosis to grow and to replace cells, for example when a wound heals.',
+            'Le corps a besoin de la mitose pour grandir et remplacer des cellules, par exemple quand une plaie guérit.'),
+          L3('Bei der Meiose entstehen Keimzellen: Eizellen und Spermien. Sie haben nur 23 Chromosomen, also von jedem Paar eines. Bei der Befruchtung verschmelzen Ei und Spermium – die befruchtete Eizelle hat wieder 46 Chromosomen.',
+            'Meiosis produces sex cells: egg cells and sperm. They have only 23 chromosomes, one from each pair. At fertilisation the egg and sperm fuse – the fertilised egg has 46 chromosomes again.',
+            'La méiose produit les cellules sexuelles : ovules et spermatozoïdes. Elles n’ont que 23 chromosomes, un de chaque paire. À la fécondation, l’ovule et le spermatozoïde fusionnent – l’œuf fécondé a de nouveau 46 chromosomes.')
+        ],
+        points: [
+          L3('Mitose: 2 gleiche Körperzellen (46)', 'Mitosis: 2 identical body cells (46)', 'Mitose : 2 cellules identiques (46)'),
+          L3('Meiose: Keimzellen mit 23', 'Meiosis: sex cells with 23', 'Méiose : cellules sexuelles à 23'),
+          L3('Befruchtung: 23 + 23 = 46', 'Fertilisation: 23 + 23 = 46', 'Fécondation : 23 + 23 = 46')
+        ],
+        quiz: [
+          Q(L3('Wie viele Chromosomen hat eine Eizelle des Menschen?', 'How many chromosomes does a human egg cell have?', 'Combien de chromosomes a un ovule humain ?'),
+            [L3('23', '23', '23'), L3('46', '46', '46'), L3('12', '12', '12'), L3('92', '92', '92')],
+            L3('Keimzellen haben einen halben Satz: 23.', 'Sex cells have half a set: 23.', 'Les cellules sexuelles ont un demi-lot : 23.')),
+          Q(L3('Was entsteht bei der Mitose?', 'What does mitosis produce?', 'Que produit la mitose ?'),
+            [L3('Zwei Zellen mit gleicher Erbinformation', 'Two cells with the same genetic information', 'Deux cellules avec la même information génétique'),
+              L3('Vier Keimzellen', 'Four sex cells', 'Quatre cellules sexuelles'),
+              L3('Eine Zelle ohne DNA', 'A cell without DNA', 'Une cellule sans ADN'),
+              L3('Zwei Zellen mit je 23 Chromosomen', 'Two cells with 23 chromosomes each', 'Deux cellules à 23 chromosomes')],
+            L3('Mitose = Wachstum und Ersatz, gleiche Information.', 'Mitosis = growth and repair, same information.', 'Mitose = croissance et remplacement, même information.')),
+          Q(L3('Warum braucht man die Meiose?', 'Why is meiosis needed?', 'Pourquoi la méiose est-elle nécessaire ?'),
+            [L3('Damit nach der Befruchtung wieder 46 Chromosomen vorhanden sind', 'So that there are 46 chromosomes again after fertilisation', 'Pour qu’il y ait de nouveau 46 chromosomes après la fécondation'),
+              L3('Damit Wunden heilen', 'So that wounds heal', 'Pour que les plaies guérissent'),
+              L3('Damit Zellen größer werden', 'So that cells get bigger', 'Pour que les cellules grandissent'),
+              L3('Damit die DNA verschwindet', 'So that DNA disappears', 'Pour que l’ADN disparaisse')],
+            L3('Ohne Halbierung würde sich die Zahl in jeder Generation verdoppeln.', 'Without halving, the number would double in every generation.', 'Sans division par deux, le nombre doublerait à chaque génération.'))
+        ]
+      },
+      {
+        title: L3('Die Regeln von Mendel', 'Mendel’s rules', 'Les lois de Mendel'),
+        text: [
+          L3('Der Mönch Gregor Mendel kreuzte im 19. Jahrhundert Erbsen und fand Regeln der Vererbung. Er gilt als Begründer der Genetik.',
+            'In the 19th century the monk Gregor Mendel crossed pea plants and discovered rules of heredity. He is seen as the founder of genetics.',
+            'Au XIXe siècle, le moine Gregor Mendel a croisé des petits pois et découvert des règles de l’hérédité. Il est considéré comme le fondateur de la génétique.',
+            'Der Mönch Gregor Mendel kreuzte im 19. Jahrhundert Erbsen und fand Regeln der Vererbung. Er gilt als Begründer der Genetik.'),
+          L3('Von jedem Gen gibt es zwei Varianten (Allele), eine von jedem Elternteil. Ein dominantes Allel (großer Buchstabe, A) setzt sich durch. Ein rezessives Allel (kleiner Buchstabe, a) zeigt sich nur, wenn es doppelt vorhanden ist (aa).',
+            'Each gene comes in two versions (alleles), one from each parent. A dominant allele (capital letter, A) wins. A recessive allele (small letter, a) only shows when there are two of them (aa).',
+            'Chaque gène existe en deux versions (allèles), une de chaque parent. Un allèle dominant (majuscule, A) s’impose. Un allèle récessif (minuscule, a) n’apparaît que s’il est en double (aa).',
+            'Von jedem Gen gibt es zwei Varianten, die Allele, eine von jedem Elternteil. Ein dominantes Allel, geschrieben mit großem A, setzt sich durch. Ein rezessives Allel, geschrieben mit kleinem a, zeigt sich nur, wenn es doppelt vorhanden ist.'),
+          L3('Kreuzt man reinerbig rot blühende (AA) mit reinerbig weiß blühenden Erbsen (aa), sind alle Kinder Aa und blühen rot (Uniformitätsregel). Kreuzt man diese untereinander, blühen drei Viertel rot und ein Viertel weiß – Verhältnis 3 : 1 (Spaltungsregel).',
+            'If you cross pure-bred red-flowered (AA) with pure-bred white-flowered peas (aa), all offspring are Aa and flower red (law of uniformity). If you cross these with each other, three quarters flower red and one quarter white – a 3 : 1 ratio (law of segregation).',
+            'Si l’on croise des pois purs à fleurs rouges (AA) avec des pois purs à fleurs blanches (aa), tous les descendants sont Aa et rouges (loi d’uniformité). Si on les croise entre eux, trois quarts sont rouges et un quart blancs – rapport 3 : 1 (loi de ségrégation).',
+            'Kreuzt man reinerbig rot blühende Erbsen, groß A groß A, mit reinerbig weiß blühenden, klein a klein a, sind alle Kinder groß A klein a und blühen rot. Das ist die Uniformitätsregel. Kreuzt man diese untereinander, blühen drei Viertel rot und ein Viertel weiß, im Verhältnis 3 zu 1. Das ist die Spaltungsregel.')
+        ],
+        points: [
+          L3('Dominant (A) setzt sich durch', 'Dominant (A) wins', 'Dominant (A) s’impose'),
+          L3('Rezessiv (a) zeigt sich nur bei aa', 'Recessive (a) only shows in aa', 'Récessif (a) n’apparaît que chez aa'),
+          L3('Aa × Aa → 3 : 1', 'Aa × Aa → 3 : 1', 'Aa × Aa → 3 : 1')
+        ],
+        quiz: [
+          Q(L3('AA wird mit aa gekreuzt. Welche Erbanlagen haben alle Kinder?', 'AA is crossed with aa. Which alleles do all offspring have?', 'On croise AA avec aa. Quels allèles ont tous les descendants ?'),
+            [L3('Aa', 'Aa', 'Aa'), L3('AA', 'AA', 'AA'), L3('aa', 'aa', 'aa'), L3('Die Hälfte AA, die Hälfte aa', 'Half AA, half aa', 'Moitié AA, moitié aa')],
+            L3('Jedes Kind bekommt ein A und ein a.', 'Every offspring gets one A and one a.', 'Chaque descendant reçoit un A et un a.')),
+          Q(L3('Welches Verhältnis zeigt sich bei Aa × Aa (dominant-rezessiv)?', 'Which ratio appears with Aa × Aa (dominant-recessive)?', 'Quel rapport obtient-on avec Aa × Aa (dominant-récessif) ?'),
+            [L3('3 : 1', '3 : 1', '3 : 1'), L3('1 : 1', '1 : 1', '1 : 1'), L3('2 : 1', '2 : 1', '2 : 1'), L3('Alle gleich', 'All the same', 'Tous pareils')],
+            L3('AA, Aa, Aa zeigen das dominante Merkmal, nur aa das rezessive.', 'AA, Aa, Aa show the dominant trait; only aa shows the recessive one.', 'AA, Aa, Aa montrent le caractère dominant ; seul aa montre le récessif.')),
+          Q(L3('Wann zeigt sich ein rezessives Merkmal?', 'When does a recessive trait show?', 'Quand un caractère récessif apparaît-il ?'),
+            [L3('Nur wenn beide Allele rezessiv sind (aa)', 'Only when both alleles are recessive (aa)', 'Seulement si les deux allèles sont récessifs (aa)'),
+              L3('Immer', 'Always', 'Toujours'), L3('Bei Aa', 'With Aa', 'Chez Aa'), L3('Nie', 'Never', 'Jamais')],
+            L3('Ein dominantes A überdeckt das a.', 'A dominant A masks the a.', 'Un A dominant masque le a.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Wer gilt als Begründer der Genetik?', 'Who is seen as the founder of genetics?', 'Qui est considéré comme le fondateur de la génétique ?'),
+        [L3('Gregor Mendel', 'Gregor Mendel', 'Gregor Mendel'), L3('Charles Darwin', 'Charles Darwin', 'Charles Darwin'), L3('Robert Koch', 'Robert Koch', 'Robert Koch'), L3('Marie Curie', 'Marie Curie', 'Marie Curie')],
+        L3('Mendel fand die Regeln mit Erbsen.', 'Mendel found the rules using peas.', 'Mendel a trouvé les lois grâce aux petits pois.')),
+      Q(L3('Wo liegt die DNA in einer Tierzelle hauptsächlich?', 'Where is most of the DNA in an animal cell?', 'Où se trouve surtout l’ADN dans une cellule animale ?'),
+        [L3('Im Zellkern', 'In the nucleus', 'Dans le noyau'), L3('In der Zellmembran', 'In the cell membrane', 'Dans la membrane'), L3('Im Zellplasma, frei verteilt', 'Spread freely in the cytoplasm', 'Libre dans le cytoplasme'), L3('In der Vakuole', 'In the vacuole', 'Dans la vacuole')],
+        L3('Der Zellkern ist die „Steuerzentrale“.', 'The nucleus is the “control centre”.', 'Le noyau est le « centre de commande ».')),
+      Q(L3('Aa × Aa: Wie wahrscheinlich ist ein Kind mit aa?', 'Aa × Aa: how likely is an offspring with aa?', 'Aa × Aa : quelle est la probabilité d’un descendant aa ?'),
+        [L3('25 %', '25 %', '25 %'), L3('50 %', '50 %', '50 %'), L3('75 %', '75 %', '75 %'), L3('0 %', '0 %', '0 %')],
+        L3('Möglich sind AA, Aa, aA, aa – eine von vier Möglichkeiten.', 'Possible are AA, Aa, aA, aa – one in four.', 'Possibles : AA, Aa, aA, aa – une chance sur quatre.')),
+      Q(L3('Was ist eine Mutation?', 'What is a mutation?', 'Qu’est-ce qu’une mutation ?'),
+        [L3('Eine Veränderung der Erbinformation', 'A change in the genetic information', 'Une modification de l’information génétique'),
+          L3('Eine besonders schnelle Zellteilung', 'A particularly fast cell division', 'Une division cellulaire très rapide'),
+          L3('Eine Krankheit durch Bakterien', 'A disease caused by bacteria', 'Une maladie due à des bactéries'),
+          L3('Das Verdoppeln der DNA vor der Mitose', 'Copying DNA before mitosis', 'La copie de l’ADN avant la mitose')],
+        L3('Mutationen können harmlos, schädlich oder selten auch nützlich sein.', 'Mutations can be harmless, harmful or, rarely, useful.', 'Les mutations peuvent être sans effet, nuisibles ou, rarement, utiles.'))
+    ]
+  },
+  {
+    id: 'saeuren', nr: 15, icon: 'drop',
+    fach: L3('Chemie', 'Chemistry', 'Chimie'),
+    title: L3('Säuren, Laugen und pH-Wert', 'Acids, alkalis and pH', 'Acides, bases et pH'),
+    desc: L3('Was „sauer“ und „basisch“ bedeutet, wie man es misst und was bei der Neutralisation passiert.',
+      'What “acidic” and “alkaline” mean, how to measure them and what happens in neutralisation.',
+      'Ce que veulent dire « acide » et « basique », comment les mesurer et ce qui se passe lors de la neutralisation.'),
+    lessons: [
+      {
+        title: L3('Die pH-Skala', 'The pH scale', 'L’échelle de pH'),
+        text: [
+          L3('Der pH-Wert zeigt, wie sauer oder basisch eine Lösung ist. Die Skala reicht meist von 0 bis 14.',
+            'The pH value shows how acidic or alkaline a solution is. The scale usually runs from 0 to 14.',
+            'Le pH indique si une solution est acide ou basique. L’échelle va en général de 0 à 14.',
+            'Der p H Wert zeigt, wie sauer oder basisch eine Lösung ist. Die Skala reicht meist von 0 bis 14.'),
+          L3('pH 7 ist neutral, wie reines Wasser. Unter 7 ist eine Lösung sauer, über 7 basisch (alkalisch). Basische Lösungen heißen auch Laugen.',
+            'pH 7 is neutral, like pure water. Below 7 a solution is acidic, above 7 it is alkaline (basic). Alkaline solutions are also called alkalis.',
+            'Un pH de 7 est neutre, comme l’eau pure. En dessous de 7, la solution est acide ; au-dessus de 7, elle est basique.',
+            'p H 7 ist neutral, wie reines Wasser. Unter 7 ist eine Lösung sauer, über 7 basisch, also alkalisch. Basische Lösungen heißen auch Laugen.'),
+          L3('Beispiele: Magensäure hat etwa pH 1 bis 2, Zitronensaft etwa pH 2, Seifenlauge etwa pH 10. Ein Schritt auf der Skala bedeutet zehnmal so sauer: pH 3 ist zehnmal saurer als pH 4.',
+            'Examples: stomach acid is about pH 1 to 2, lemon juice about pH 2, soapy water about pH 10. One step on the scale means ten times as acidic: pH 3 is ten times more acidic than pH 4.',
+            'Exemples : le suc gastrique a un pH d’environ 1 à 2, le jus de citron environ 2, l’eau savonneuse environ 10. Un cran sur l’échelle signifie dix fois plus acide : pH 3 est dix fois plus acide que pH 4.',
+            'Beispiele: Magensäure hat etwa p H 1 bis 2, Zitronensaft etwa p H 2, Seifenlauge etwa p H 10. Ein Schritt auf der Skala bedeutet zehnmal so sauer: p H 3 ist zehnmal saurer als p H 4.')
+        ],
+        points: [
+          L3('pH 7 = neutral', 'pH 7 = neutral', 'pH 7 = neutre'),
+          L3('unter 7 sauer, über 7 basisch', 'below 7 acidic, above 7 alkaline', 'sous 7 acide, au-dessus de 7 basique'),
+          L3('1 pH-Stufe = Faktor 10', '1 pH step = factor of 10', '1 unité de pH = facteur 10')
+        ],
+        quiz: [
+          Q(L3('Welchen pH-Wert hat reines Wasser?', 'What pH does pure water have?', 'Quel est le pH de l’eau pure ?'),
+            [L3('7', '7', '7'), L3('0', '0', '0'), L3('1', '1', '1'), L3('14', '14', '14')],
+            L3('Reines Wasser ist neutral: pH 7.', 'Pure water is neutral: pH 7.', 'L’eau pure est neutre : pH 7.')),
+          Q(L3('Eine Lösung hat pH 12. Sie ist …', 'A solution has pH 12. It is …', 'Une solution a un pH de 12. Elle est …'),
+            [L3('basisch', 'alkaline', 'basique'), L3('sauer', 'acidic', 'acide'), L3('neutral', 'neutral', 'neutre'), L3('nicht messbar', 'impossible to measure', 'impossible à mesurer')],
+            L3('Über 7 ist basisch.', 'Above 7 is alkaline.', 'Au-dessus de 7, c’est basique.')),
+          Q(L3('Was ist am sauersten?', 'Which is the most acidic?', 'Lequel est le plus acide ?'),
+            [L3('Magensäure', 'Stomach acid', 'Le suc gastrique'), L3('Reines Wasser', 'Pure water', 'L’eau pure'), L3('Seifenlauge', 'Soapy water', 'L’eau savonneuse'), L3('Milch', 'Milk', 'Le lait')],
+            L3('Magensäure hat mit etwa pH 1–2 den kleinsten Wert.', 'Stomach acid has the lowest value, about pH 1–2.', 'Le suc gastrique a la valeur la plus basse, environ 1–2.'))
+        ]
+      },
+      {
+        title: L3('Säuren, Laugen und Indikatoren', 'Acids, alkalis and indicators', 'Acides, bases et indicateurs'),
+        text: [
+          L3('Säuren geben in Wasser Wasserstoff-Ionen (H⁺) ab. Dabei entstehen Oxonium-Ionen (H₃O⁺). Sie machen eine Lösung sauer. Beispiele: Salzsäure (HCl), Schwefelsäure (H₂SO₄) und Essigsäure im Essig.',
+            'Acids release hydrogen ions (H⁺) in water. This forms hydronium ions (H₃O⁺), which make a solution acidic. Examples: hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and acetic acid in vinegar.',
+            'Les acides libèrent des ions hydrogène (H⁺) dans l’eau. Il se forme des ions oxonium (H₃O⁺), qui rendent la solution acide. Exemples : acide chlorhydrique (HCl), acide sulfurique (H₂SO₄) et acide acétique dans le vinaigre.',
+            'Säuren geben in Wasser Wasserstoff Ionen ab. Dabei entstehen Oxonium Ionen. Sie machen eine Lösung sauer. Beispiele sind Salzsäure, Schwefelsäure und Essigsäure im Essig.'),
+          L3('Laugen enthalten Hydroxid-Ionen (OH⁻). Sie machen eine Lösung basisch. Ein Beispiel ist Natronlauge, eine Lösung von Natriumhydroxid (NaOH) in Wasser. Laugen fühlen sich seifig an und sind ätzend.',
+            'Alkalis contain hydroxide ions (OH⁻), which make a solution alkaline. One example is sodium hydroxide solution, NaOH dissolved in water. Alkalis feel soapy and are corrosive.',
+            'Les bases contiennent des ions hydroxyde (OH⁻), qui rendent la solution basique. Un exemple est la soude, une solution d’hydroxyde de sodium (NaOH) dans l’eau. Les bases sont savonneuses au toucher et corrosives.',
+            'Laugen enthalten Hydroxid Ionen. Sie machen eine Lösung basisch. Ein Beispiel ist Natronlauge, eine Lösung von Natriumhydroxid in Wasser. Laugen fühlen sich seifig an und sind ätzend.'),
+          L3('Indikatoren zeigen den pH-Wert durch ihre Farbe. Universalindikator wird in sauren Lösungen rot, in neutralen grün und in basischen blau bis violett. Auch Rotkohlsaft ändert seine Farbe.',
+            'Indicators show the pH by their colour. Universal indicator turns red in acidic solutions, green in neutral ones and blue to purple in alkaline ones. Red cabbage juice changes colour too.',
+            'Les indicateurs montrent le pH par leur couleur. L’indicateur universel devient rouge en milieu acide, vert en milieu neutre et bleu à violet en milieu basique. Le jus de chou rouge change aussi de couleur.',
+            'Indikatoren zeigen den p H Wert durch ihre Farbe. Universalindikator wird in sauren Lösungen rot, in neutralen grün und in basischen blau bis violett. Auch Rotkohlsaft ändert seine Farbe.')
+        ],
+        points: [
+          L3('Säure: H₃O⁺-Ionen in Wasser', 'Acid: H₃O⁺ ions in water', 'Acide : ions H₃O⁺ dans l’eau'),
+          L3('Lauge: OH⁻-Ionen', 'Alkali: OH⁻ ions', 'Base : ions OH⁻'),
+          L3('Universalindikator: rot – grün – blau', 'Universal indicator: red – green – blue', 'Indicateur universel : rouge – vert – bleu')
+        ],
+        quiz: [
+          Q(L3('Welche Ionen machen eine Lösung sauer?', 'Which ions make a solution acidic?', 'Quels ions rendent une solution acide ?'),
+            [L3('Oxonium-Ionen (H₃O⁺)', 'Hydronium ions (H₃O⁺)', 'Ions oxonium (H₃O⁺)'), L3('Hydroxid-Ionen (OH⁻)', 'Hydroxide ions (OH⁻)', 'Ions hydroxyde (OH⁻)'),
+              L3('Natrium-Ionen (Na⁺)', 'Sodium ions (Na⁺)', 'Ions sodium (Na⁺)'), L3('Chlorid-Ionen (Cl⁻)', 'Chloride ions (Cl⁻)', 'Ions chlorure (Cl⁻)')],
+            L3('Säuren geben H⁺ ab, es entsteht H₃O⁺.', 'Acids release H⁺, forming H₃O⁺.', 'Les acides libèrent H⁺, il se forme H₃O⁺.')),
+          Q(L3('Welche Farbe zeigt Universalindikator in einer sauren Lösung?', 'What colour does universal indicator show in an acidic solution?', 'Quelle couleur prend l’indicateur universel en milieu acide ?'),
+            [L3('Rot', 'Red', 'Rouge'), L3('Grün', 'Green', 'Vert'), L3('Blau', 'Blue', 'Bleu'), L3('Farblos', 'Colourless', 'Incolore')],
+            L3('Sauer = rot, neutral = grün, basisch = blau.', 'Acidic = red, neutral = green, alkaline = blue.', 'Acide = rouge, neutre = vert, basique = bleu.')),
+          Q(L3('Was ist Natronlauge?', 'What is sodium hydroxide solution?', 'Qu’est-ce que la soude ?'),
+            [L3('Natriumhydroxid in Wasser gelöst', 'Sodium hydroxide dissolved in water', 'De l’hydroxyde de sodium dissous dans l’eau'),
+              L3('Kochsalz in Wasser', 'Table salt in water', 'Du sel de cuisine dans l’eau'),
+              L3('Eine starke Säure', 'A strong acid', 'Un acide fort'),
+              L3('Reines Wasser', 'Pure water', 'De l’eau pure')],
+            L3('NaOH in Wasser ergibt Natronlauge – eine starke Lauge.', 'NaOH in water gives sodium hydroxide solution – a strong alkali.', 'NaOH dans l’eau donne la soude – une base forte.'))
+        ]
+      },
+      {
+        title: L3('Neutralisation und Sicherheit', 'Neutralisation and safety', 'Neutralisation et sécurité'),
+        text: [
+          L3('Gibt man eine Säure und eine Lauge zusammen, heben sie sich auf: Es entstehen ein Salz und Wasser. Das heißt Neutralisation.',
+            'When an acid and an alkali are mixed, they cancel each other out: a salt and water are formed. This is called neutralisation.',
+            'Quand on mélange un acide et une base, ils s’annulent : il se forme un sel et de l’eau. C’est la neutralisation.'),
+          L3('Beispiel: Salzsäure + Natronlauge → Kochsalz + Wasser (HCl + NaOH → NaCl + H₂O). Im Kern reagieren die Ionen: H₃O⁺ + OH⁻ → 2 H₂O.',
+            'Example: hydrochloric acid + sodium hydroxide → table salt + water (HCl + NaOH → NaCl + H₂O). At the core, the ions react: H₃O⁺ + OH⁻ → 2 H₂O.',
+            'Exemple : acide chlorhydrique + soude → sel de cuisine + eau (HCl + NaOH → NaCl + H₂O). Au fond, ce sont les ions qui réagissent : H₃O⁺ + OH⁻ → 2 H₂O.',
+            'Ein Beispiel: Salzsäure und Natronlauge ergeben Kochsalz und Wasser. Im Kern reagieren die Ionen: Ein Oxonium Ion und ein Hydroxid Ion werden zu zwei Wassermolekülen.'),
+          L3('Mit Säuren und Laugen arbeitet man immer mit Schutzbrille. Beim Verdünnen gibt man die Säure ins Wasser, nicht umgekehrt: „Erst das Wasser, dann die Säure, sonst geschieht das Ungeheure.“',
+            'Always wear safety goggles when working with acids and alkalis. When diluting, add the acid to the water, not the other way round – otherwise it can spit violently.',
+            'On travaille toujours avec des lunettes de protection. Pour diluer, on verse l’acide dans l’eau, jamais l’inverse – sinon ça peut gicler violemment.')
+        ],
+        points: [
+          L3('Säure + Lauge → Salz + Wasser', 'Acid + alkali → salt + water', 'Acide + base → sel + eau'),
+          L3('H₃O⁺ + OH⁻ → 2 H₂O', 'H₃O⁺ + OH⁻ → 2 H₂O', 'H₃O⁺ + OH⁻ → 2 H₂O'),
+          L3('Erst das Wasser, dann die Säure', 'Water first, then the acid', 'D’abord l’eau, puis l’acide')
+        ],
+        quiz: [
+          Q(L3('Was entsteht bei einer Neutralisation?', 'What is formed in a neutralisation?', 'Que se forme-t-il lors d’une neutralisation ?'),
+            [L3('Ein Salz und Wasser', 'A salt and water', 'Un sel et de l’eau'), L3('Nur Gas', 'Only gas', 'Seulement du gaz'),
+              L3('Eine stärkere Säure', 'A stronger acid', 'Un acide plus fort'), L3('Metall', 'Metal', 'Du métal')],
+            L3('Säure + Lauge → Salz + Wasser.', 'Acid + alkali → salt + water.', 'Acide + base → sel + eau.')),
+          Q(L3('Welches Salz entsteht aus Salzsäure und Natronlauge?', 'Which salt forms from hydrochloric acid and sodium hydroxide?', 'Quel sel se forme avec l’acide chlorhydrique et la soude ?'),
+            [L3('Natriumchlorid (Kochsalz)', 'Sodium chloride (table salt)', 'Chlorure de sodium (sel de cuisine)'), L3('Kalk', 'Limestone', 'Calcaire'),
+              L3('Natriumsulfat', 'Sodium sulfate', 'Sulfate de sodium'), L3('Zucker', 'Sugar', 'Sucre')],
+            L3('Na aus der Lauge, Cl aus der Säure: NaCl.', 'Na from the alkali, Cl from the acid: NaCl.', 'Na vient de la base, Cl de l’acide : NaCl.')),
+          Q(L3('Wie verdünnt man eine Säure richtig?', 'How do you dilute an acid correctly?', 'Comment dilue-t-on correctement un acide ?'),
+            [L3('Säure langsam ins Wasser geben', 'Slowly add the acid to the water', 'Verser lentement l’acide dans l’eau'),
+              L3('Wasser schnell in die Säure kippen', 'Pour water quickly into the acid', 'Verser vite l’eau dans l’acide'),
+              L3('Beides gleichzeitig erhitzen', 'Heat both at the same time', 'Chauffer les deux en même temps'),
+              L3('Ohne Schutzbrille arbeiten', 'Work without goggles', 'Travailler sans lunettes')],
+            L3('Erst das Wasser, dann die Säure – und immer mit Schutzbrille.', 'Water first, then the acid – and always with goggles.', 'D’abord l’eau, puis l’acide – et toujours avec des lunettes.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('pH 3 ist im Vergleich zu pH 4 …', 'Compared with pH 4, pH 3 is …', 'Par rapport à un pH de 4, un pH de 3 est …'),
+        [L3('zehnmal saurer', 'ten times more acidic', 'dix fois plus acide'), L3('etwas weniger sauer', 'slightly less acidic', 'un peu moins acide'),
+          L3('genauso sauer', 'just as acidic', 'aussi acide'), L3('basisch', 'alkaline', 'basique')],
+        L3('Jede pH-Stufe ist ein Faktor 10.', 'Each pH step is a factor of 10.', 'Chaque unité de pH est un facteur 10.')),
+      Q(L3('Welche Säure ist in der Magensäure enthalten?', 'Which acid is in stomach acid?', 'Quel acide contient le suc gastrique ?'),
+        [L3('Salzsäure', 'Hydrochloric acid', 'L’acide chlorhydrique'), L3('Essigsäure', 'Acetic acid', 'L’acide acétique'), L3('Zitronensäure', 'Citric acid', 'L’acide citrique'), L3('Schwefelsäure', 'Sulfuric acid', 'L’acide sulfurique')],
+        L3('Der Magen bildet verdünnte Salzsäure.', 'The stomach produces dilute hydrochloric acid.', 'L’estomac produit de l’acide chlorhydrique dilué.')),
+      Q(L3('Welcher Stoff kann als Indikator dienen?', 'Which substance can be used as an indicator?', 'Quelle substance peut servir d’indicateur ?'),
+        [L3('Rotkohlsaft', 'Red cabbage juice', 'Le jus de chou rouge'), L3('Leitungswasser', 'Tap water', 'L’eau du robinet'), L3('Speiseöl', 'Cooking oil', 'L’huile de cuisine'), L3('Kochsalz', 'Table salt', 'Le sel de cuisine')],
+        L3('Rotkohlsaft wechselt die Farbe je nach pH-Wert.', 'Red cabbage juice changes colour depending on the pH.', 'Le jus de chou rouge change de couleur selon le pH.')),
+      Q(L3('Welche Ionen enthält eine Lauge?', 'Which ions does an alkali contain?', 'Quels ions contient une base ?'),
+        [L3('Hydroxid-Ionen (OH⁻)', 'Hydroxide ions (OH⁻)', 'Ions hydroxyde (OH⁻)'), L3('Oxonium-Ionen (H₃O⁺)', 'Hydronium ions (H₃O⁺)', 'Ions oxonium (H₃O⁺)'),
+          L3('Nur Elektronen', 'Only electrons', 'Seulement des électrons'), L3('Gar keine', 'None at all', 'Aucun')],
+        L3('OH⁻ macht eine Lösung basisch.', 'OH⁻ makes a solution alkaline.', 'OH⁻ rend une solution basique.'))
+    ]
+  },
+  {
+    id: 'industrie', nr: 16, icon: 'factory',
+    fach: L3('Geschichte', 'History', 'Histoire'),
+    title: L3('Die Industrialisierung', 'The Industrial Revolution', 'L’industrialisation'),
+    desc: L3('Dampfmaschine, Eisenbahn und Fabriken – und die soziale Frage.',
+      'Steam engine, railways and factories – and the social question.',
+      'Machine à vapeur, chemin de fer et usines – et la question sociale.'),
+    lessons: [
+      {
+        title: L3('Der Anfang in England', 'The beginning in England', 'Les débuts en Angleterre'),
+        text: [
+          L3('Die Industrialisierung begann in der zweiten Hälfte des 18. Jahrhunderts in England. Statt mit der Hand wurde nun immer mehr mit Maschinen in Fabriken produziert.',
+            'Industrialisation began in England in the second half of the 18th century. More and more goods were now made by machines in factories instead of by hand.',
+            'L’industrialisation a commencé en Angleterre dans la seconde moitié du XVIIIe siècle. On produisait de plus en plus avec des machines dans des usines au lieu de le faire à la main.',
+            'Die Industrialisierung begann in der zweiten Hälfte des 18. Jahrhunderts in England. Statt mit der Hand wurde nun immer mehr mit Maschinen in Fabriken produziert.'),
+          L3('England hatte gute Voraussetzungen: viel Kohle und Eisenerz, Geld von Händlern, einen großen Markt durch Handel und Kolonien und eine wachsende Bevölkerung, die Arbeit suchte.',
+            'England had good conditions: plenty of coal and iron ore, money from merchants, a large market through trade and colonies, and a growing population looking for work.',
+            'L’Angleterre avait de bons atouts : beaucoup de charbon et de minerai de fer, de l’argent des marchands, un grand marché grâce au commerce et aux colonies, et une population croissante qui cherchait du travail.'),
+          L3('Wichtige Erfindungen waren Spinnmaschinen wie die „Spinning Jenny“ (um 1764) für die Textilherstellung und die Dampfmaschine, die James Watt ab 1769 entscheidend verbesserte. Sie trieb Maschinen, Pumpen und später Lokomotiven an.',
+            'Key inventions were spinning machines such as the “Spinning Jenny” (around 1764) for making textiles, and the steam engine, which James Watt greatly improved from 1769. It powered machines, pumps and later locomotives.',
+            'Parmi les inventions clés : des machines à filer comme la « Spinning Jenny » (vers 1764) pour le textile, et la machine à vapeur, nettement améliorée par James Watt à partir de 1769. Elle actionnait machines, pompes et plus tard locomotives.',
+            'Wichtige Erfindungen waren Spinnmaschinen wie die Spinning Jenny, um 1764, für die Textilherstellung, und die Dampfmaschine, die James Watt ab 1769 entscheidend verbesserte. Sie trieb Maschinen, Pumpen und später Lokomotiven an.')
+        ],
+        points: [
+          L3('Beginn: England, 2. Hälfte 18. Jh.', 'Start: England, 2nd half of the 18th century', 'Début : Angleterre, 2e moitié du XVIIIe siècle'),
+          L3('Kohle + Eisen + Kapital + Arbeitskräfte', 'Coal + iron + capital + workers', 'Charbon + fer + capitaux + main-d’œuvre'),
+          L3('James Watt verbessert die Dampfmaschine (ab 1769)', 'James Watt improves the steam engine (from 1769)', 'James Watt améliore la machine à vapeur (dès 1769)')
+        ],
+        quiz: [
+          Q(L3('Wo begann die Industrialisierung?', 'Where did industrialisation begin?', 'Où l’industrialisation a-t-elle commencé ?'),
+            [L3('In England', 'In England', 'En Angleterre'), L3('In Frankreich', 'In France', 'En France'), L3('In Preußen', 'In Prussia', 'En Prusse'), L3('In den USA', 'In the USA', 'Aux États-Unis')],
+            L3('England war Vorreiter.', 'England led the way.', 'L’Angleterre a été pionnière.')),
+          Q(L3('Wer verbesserte die Dampfmaschine entscheidend?', 'Who greatly improved the steam engine?', 'Qui a nettement amélioré la machine à vapeur ?'),
+            [L3('James Watt', 'James Watt', 'James Watt'), L3('Thomas Edison', 'Thomas Edison', 'Thomas Edison'), L3('Isaac Newton', 'Isaac Newton', 'Isaac Newton'), L3('Carl Benz', 'Carl Benz', 'Carl Benz')],
+            L3('Watt machte sie ab 1769 viel sparsamer.', 'From 1769 Watt made it far more efficient.', 'Dès 1769, Watt l’a rendue beaucoup plus efficace.')),
+          Q(L3('Welche Rohstoffe waren besonders wichtig?', 'Which raw materials were especially important?', 'Quelles matières premières étaient les plus importantes ?'),
+            [L3('Kohle und Eisen', 'Coal and iron', 'Le charbon et le fer'), L3('Gold und Silber', 'Gold and silver', 'L’or et l’argent'), L3('Erdöl und Gas', 'Oil and gas', 'Le pétrole et le gaz'), L3('Holz und Stein', 'Wood and stone', 'Le bois et la pierre')],
+            L3('Kohle lieferte Energie, Eisen das Material für Maschinen.', 'Coal provided energy, iron the material for machines.', 'Le charbon fournissait l’énergie, le fer le matériau des machines.'))
+        ]
+      },
+      {
+        title: L3('Industrialisierung in Deutschland', 'Industrialisation in Germany', 'L’industrialisation en Allemagne'),
+        text: [
+          L3('In Deutschland begann die Industrialisierung später, ab etwa 1830/1840. Deutschland bestand damals aus vielen Einzelstaaten mit eigenen Zöllen.',
+            'In Germany industrialisation started later, from about 1830/1840. At that time Germany consisted of many separate states with their own customs duties.',
+            'En Allemagne, l’industrialisation a commencé plus tard, vers 1830/1840. L’Allemagne était alors composée de nombreux États avec leurs propres droits de douane.',
+            'In Deutschland begann die Industrialisierung später, ab etwa 1830 bis 1840. Deutschland bestand damals aus vielen Einzelstaaten mit eigenen Zöllen.'),
+          L3('Der Deutsche Zollverein von 1834 schaffte viele Zölle zwischen den Staaten ab und erleichterte den Handel. 1835 fuhr die erste deutsche Eisenbahn von Nürnberg nach Fürth.',
+            'The German Customs Union of 1834 removed many duties between the states and made trade easier. In 1835 the first German railway ran from Nuremberg to Fürth.',
+            'L’Union douanière allemande (Zollverein) de 1834 supprima de nombreux droits de douane entre les États et facilita le commerce. En 1835, le premier train allemand relia Nuremberg à Fürth.'),
+          L3('Die Eisenbahn wurde zum Motor: Sie brauchte Kohle, Eisen und Stahl und transportierte Waren schnell und billig. Im Ruhrgebiet entstanden große Zechen und Stahlwerke.',
+            'The railway became the driving force: it needed coal, iron and steel, and it moved goods quickly and cheaply. Large coal mines and steelworks grew up in the Ruhr area.',
+            'Le chemin de fer est devenu le moteur : il avait besoin de charbon, de fer et d’acier, et transportait les marchandises vite et à bas prix. Dans la Ruhr apparurent de grandes mines et aciéries.')
+        ],
+        points: [
+          L3('Deutschland: ab ca. 1830/1840', 'Germany: from about 1830/1840', 'Allemagne : vers 1830/1840'),
+          L3('1834 Zollverein, 1835 erste Eisenbahn', '1834 Customs Union, 1835 first railway', '1834 Zollverein, 1835 premier train'),
+          L3('Ruhrgebiet: Kohle und Stahl', 'Ruhr area: coal and steel', 'Ruhr : charbon et acier')
+        ],
+        quiz: [
+          Q(L3('Wann fuhr die erste deutsche Eisenbahn?', 'When did the first German railway run?', 'Quand le premier train allemand a-t-il circulé ?'),
+            [L3('1835', '1835', '1835'), L3('1871', '1871', '1871'), L3('1789', '1789', '1789'), L3('1914', '1914', '1914')],
+            L3('1835 von Nürnberg nach Fürth.', '1835 from Nuremberg to Fürth.', 'En 1835, de Nuremberg à Fürth.')),
+          Q(L3('Was bewirkte der Deutsche Zollverein?', 'What did the German Customs Union do?', 'Qu’a permis le Zollverein ?'),
+            [L3('Er erleichterte den Handel zwischen den Staaten', 'It made trade between the states easier', 'Il a facilité le commerce entre les États'),
+              L3('Er verbot Fabriken', 'It banned factories', 'Il a interdit les usines'),
+              L3('Er führte neue Zölle ein', 'It introduced new duties', 'Il a créé de nouveaux droits de douane'),
+              L3('Er gründete die Eisenbahn', 'It founded the railway', 'Il a fondé le chemin de fer')],
+            L3('Weniger Zölle = billigerer Handel.', 'Fewer duties = cheaper trade.', 'Moins de douanes = commerce moins cher.')),
+          Q(L3('Welche Region wurde zum Zentrum von Kohle und Stahl?', 'Which region became the centre of coal and steel?', 'Quelle région est devenue le centre du charbon et de l’acier ?'),
+            [L3('Das Ruhrgebiet', 'The Ruhr area', 'La Ruhr'), L3('Die Alpen', 'The Alps', 'Les Alpes'), L3('Die Nordseeinseln', 'The North Sea islands', 'Les îles de la mer du Nord'), L3('Der Schwarzwald', 'The Black Forest', 'La Forêt-Noire')],
+            L3('Dort gab es viel Steinkohle.', 'There was a lot of hard coal there.', 'Il y avait beaucoup de houille.'))
+        ]
+      },
+      {
+        title: L3('Die soziale Frage', 'The social question', 'La question sociale'),
+        text: [
+          L3('Viele Menschen zogen vom Land in die Städte, um in Fabriken zu arbeiten. Die Städte wuchsen schnell (Urbanisierung). Es gab zu wenige Wohnungen, viele lebten in engen, ungesunden Mietskasernen.',
+            'Many people moved from the countryside to the cities to work in factories. Cities grew quickly (urbanisation). There was too little housing, and many people lived in cramped, unhealthy tenements.',
+            'Beaucoup de gens quittèrent la campagne pour travailler dans les usines des villes. Les villes grandirent vite (urbanisation). Les logements manquaient, beaucoup vivaient dans des immeubles surpeuplés et insalubres.'),
+          L3('Die Arbeit war hart: oft 12 bis 16 Stunden am Tag, niedrige Löhne, keine Absicherung bei Krankheit oder Unfall. Auch Kinder arbeiteten in Fabriken. Diese Not der Arbeiter nennt man die soziale Frage.',
+            'The work was hard: often 12 to 16 hours a day, low wages and no protection in case of illness or accident. Children worked in factories too. This hardship of the workers is called the social question.',
+            'Le travail était dur : souvent 12 à 16 heures par jour, des salaires bas et aucune protection en cas de maladie ou d’accident. Des enfants travaillaient aussi en usine. Cette misère des ouvriers s’appelle la question sociale.'),
+          L3('Antworten darauf waren Gewerkschaften und Arbeiterparteien, Hilfe von Kirchen und Unternehmern und Gesetze: Preußen verbot 1839 die Fabrikarbeit von Kindern unter 9 Jahren. Unter Bismarck entstanden die Krankenversicherung (1883), die Unfallversicherung (1884) und die Alters- und Invalidenversicherung (1889).',
+            'Responses included trade unions and workers’ parties, help from churches and employers, and laws: in 1839 Prussia banned factory work for children under 9. Under Bismarck, health insurance (1883), accident insurance (1884) and old-age and disability insurance (1889) were introduced.',
+            'Les réponses furent les syndicats et les partis ouvriers, l’aide des Églises et de certains patrons, et des lois : en 1839, la Prusse interdit le travail en usine des enfants de moins de 9 ans. Sous Bismarck furent créées l’assurance maladie (1883), l’assurance accidents (1884) et l’assurance vieillesse et invalidité (1889).')
+        ],
+        points: [
+          L3('Urbanisierung: Städte wachsen', 'Urbanisation: cities grow', 'Urbanisation : les villes grandissent'),
+          L3('Soziale Frage = Not der Arbeiter', 'Social question = hardship of the workers', 'Question sociale = misère des ouvriers'),
+          L3('Bismarck: Krankenversicherung 1883', 'Bismarck: health insurance 1883', 'Bismarck : assurance maladie 1883')
+        ],
+        quiz: [
+          Q(L3('Was meint man mit der „sozialen Frage“?', 'What is meant by the “social question”?', 'Que désigne la « question sociale » ?'),
+            [L3('Die Not der Arbeiter in der Industrialisierung', 'The hardship of workers during industrialisation', 'La misère des ouvriers pendant l’industrialisation'),
+              L3('Eine Umfrage in Fabriken', 'A survey in factories', 'Un sondage dans les usines'),
+              L3('Die Frage nach dem besten Erfinder', 'The question of the best inventor', 'La question du meilleur inventeur'),
+              L3('Ein Gesetz über Eisenbahnen', 'A law about railways', 'Une loi sur les chemins de fer')],
+            L3('Lange Arbeitszeiten, Armut, Kinderarbeit, Wohnungsnot.', 'Long hours, poverty, child labour, housing shortage.', 'Longues journées, pauvreté, travail des enfants, manque de logements.')),
+          Q(L3('Wann wurde unter Bismarck die Krankenversicherung eingeführt?', 'When was health insurance introduced under Bismarck?', 'Quand l’assurance maladie a-t-elle été créée sous Bismarck ?'),
+            [L3('1883', '1883', '1883'), L3('1835', '1835', '1835'), L3('1918', '1918', '1918'), L3('1949', '1949', '1949')],
+            L3('1883 Kranken-, 1884 Unfall-, 1889 Altersversicherung.', '1883 health, 1884 accident, 1889 old-age insurance.', '1883 maladie, 1884 accidents, 1889 vieillesse.')),
+          Q(L3('Was bedeutet Urbanisierung?', 'What does urbanisation mean?', 'Que signifie urbanisation ?'),
+            [L3('Das schnelle Wachsen der Städte', 'The rapid growth of cities', 'La croissance rapide des villes'),
+              L3('Der Bau von Burgen', 'The building of castles', 'La construction de châteaux'),
+              L3('Die Flucht aus den Städten aufs Land', 'Leaving the cities for the countryside', 'L’exode des villes vers la campagne'),
+              L3('Der Bau von Kanälen', 'The building of canals', 'La construction de canaux')],
+            L3('Lateinisch „urbs“ = Stadt.', 'Latin “urbs” = city.', 'Latin « urbs » = ville.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Wofür wurde die „Spinning Jenny“ benutzt?', 'What was the “Spinning Jenny” used for?', 'À quoi servait la « Spinning Jenny » ?'),
+        [L3('Zum Spinnen von Garn', 'To spin yarn', 'À filer le fil'), L3('Zum Fördern von Kohle', 'To mine coal', 'À extraire du charbon'),
+          L3('Als Lokomotive', 'As a locomotive', 'Comme locomotive'), L3('Zum Drucken von Büchern', 'To print books', 'À imprimer des livres')],
+        L3('Sie stand am Anfang der Textilindustrie.', 'It stood at the start of the textile industry.', 'Elle est à l’origine de l’industrie textile.')),
+      Q(L3('Was verbot Preußen 1839?', 'What did Prussia ban in 1839?', 'Qu’a interdit la Prusse en 1839 ?'),
+        [L3('Fabrikarbeit von Kindern unter 9 Jahren', 'Factory work for children under 9', 'Le travail en usine des enfants de moins de 9 ans'),
+          L3('Die Eisenbahn', 'The railway', 'Le chemin de fer'),
+          L3('Gewerkschaften', 'Trade unions', 'Les syndicats'),
+          L3('Die Dampfmaschine', 'The steam engine', 'La machine à vapeur')],
+        L3('Das Preußische Regulativ war ein erster Schritt gegen Kinderarbeit.', 'The Prussian regulation was a first step against child labour.', 'Ce règlement prussien fut un premier pas contre le travail des enfants.')),
+      Q(L3('Warum war die Eisenbahn so wichtig für die Industrialisierung?', 'Why was the railway so important for industrialisation?', 'Pourquoi le chemin de fer était-il si important pour l’industrialisation ?'),
+        [L3('Sie brauchte Kohle und Stahl und transportierte Waren schnell', 'It needed coal and steel and moved goods quickly', 'Il avait besoin de charbon et d’acier et transportait vite les marchandises'),
+          L3('Sie war das erste Auto', 'It was the first car', 'C’était la première voiture'),
+          L3('Sie ersetzte alle Fabriken', 'It replaced all factories', 'Il a remplacé toutes les usines'),
+          L3('Sie fuhr nur für Könige', 'It only ran for kings', 'Il ne roulait que pour les rois')],
+        L3('Nachfrage nach Kohle und Stahl plus schneller Transport.', 'Demand for coal and steel plus fast transport.', 'Demande en charbon et acier plus transport rapide.')),
+      Q(L3('Wie lang war ein Arbeitstag in vielen Fabriken?', 'How long was a working day in many factories?', 'Combien durait une journée de travail dans beaucoup d’usines ?'),
+        [L3('12 bis 16 Stunden', '12 to 16 hours', '12 à 16 heures'), L3('4 Stunden', '4 hours', '4 heures'), L3('6 Stunden', '6 hours', '6 heures'), L3('8 Stunden mit Wochenende', '8 hours with weekends off', '8 heures avec week-end')],
+        L3('Den Achtstundentag gab es in Deutschland erst ab 1918.', 'Germany only got the eight-hour day in 1918.', 'La journée de huit heures n’arriva en Allemagne qu’en 1918.'))
+    ]
   }
 ];
 

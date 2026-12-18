@@ -32,12 +32,13 @@ LernWerk ist anders:
 |---|---|
 | 🗂️ **Karteikarten** | Wiederholungssystem nach Leitner (6 Fächer, 0–30 Tage), Lückenkarten, Bilder, Boss-Kampf und Zeitrunde |
 | ✏️ **Üben** | Quiz, Duell mit Freunden per QR-Code, Probeprüfung mit Note, Vokabeltrainer, Arbeitsblätter zum Ausdrucken |
-| 🎓 **Kurse** | 12 Kurse mit 38 Lektionen, Erklärvideos, Mini-Tests, Abschlusstest und Zertifikat |
+| 🎓 **Kurse** | 16 Kurse mit 50 Lektionen, Erklärvideos, Mini-Tests, Abschlusstest und Zertifikat |
 | 🔬 **Wissen** | Formelsammlung Klasse 9 (52 Formeln), interaktives Periodensystem (118 Elemente), Labor: Stromkreis, Funktionen, Reaktionsgleichungen |
 | 📝 **Notizen** | Cornell-Notizen, Mindmaps, Skizzen, handschriftliche Hefte, Erklär-Modus nach Feynman |
 | ⏱️ **Fokus** | Pomodoro-Timer mit echten Hintergrundgeräuschen (Regen, Wellen, Café) |
 | 📅 **Planen** | Plan für heute, Kalender, Prüfungen mit Countdown, Notenrechner, Epochen |
 | 🐣 **Lernie** | Das Maskottchen wächst mit: Baby → Teen → Pro → Legend |
+| 🏠 **Lernies Welt** | Mit Münzen aus dem Lernen Lernies Zimmer einrichten, Hüte, Brillen und Farben kaufen |
 | 🔄 **Gerät wechseln** | Lerndaten per QR-Code auf ein anderes Gerät übertragen – ganz ohne Server |
 | ♿ **Lesen & Sehen** | Lesefreundliche Schrift, mehr Abstand, hoher Kontrast, weniger Bewegung, Vorlesen |
 | 🌍 **7 Sprachen** | Deutsch, Englisch, Französisch, Ukrainisch, Russisch, Türkisch, Arabisch |
@@ -163,7 +164,7 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
 - **Lückenkarten:** In die Frage `{{Wort}}` schreiben (oder Wort markieren und „Lücke“ tippen), z. B.
   „Die Hauptstadt von Frankreich ist {{Paris}}.“ Vorne steht „[…]“, hinten ist das Wort markiert.
   Die Antwort füllt sich selbst aus; Quiz, Boss-Kampf, Zeitrunde, Drucken und CSV funktionieren damit.
-- **Kurse** (eigene Seite **lernwerk-fwspf.de/kurse**, Datei `kurse/index.html`; der Tab „Kurse“ in der App führt dorthin): 12 Kurse (Prozentrechnung, Photosynthese, Satz des Pythagoras, Lineare Funktionen, Die Zelle, Atombau und Periodensystem, Stromkreis und ohmsches Gesetz, Französische Revolution, Plattentektonik, Simple Past und Present Perfect, Kommasetzung, Binärsystem) – je 3 oder 4 Lektionen mit Erklärvideo, Merke-Kasten und Mini-Test, dann ein Abschlusstest (10 Fragen, ab 80 % bestanden). Danach kann man ein Zertifikat drucken oder als PDF speichern. Die Prüfnummer zeigt, ob Name, Kurs, Datum und Ergebnis zusammenpassen; sie ist kein Fälschungsschutz und das Zertifikat kein amtliches Zeugnis. Die Fragen lassen sich über einen Link als Karteikarten-Stapel in die App übernehmen. Der Fortschritt steht im localStorage unter `lernwerk-kurse`. Die Videos sind auf Deutsch gesprochen (Piper, Stimmen „Thorsten“, CC0, und für englische Beispiele „Alba“, CC BY 4.0, University of Edinburgh) und haben Untertitel in drei Sprachen; der Service Worker speichert sie nicht zwischen.
+- **Kurse** (eigene Seite **lernwerk-fwspf.de/kurse**, Datei `kurse/index.html`; der Tab „Kurse“ in der App führt dorthin): 16 Kurse (Prozentrechnung, Photosynthese, Satz des Pythagoras, Lineare Funktionen, Die Zelle, Atombau und Periodensystem, Stromkreis und ohmsches Gesetz, Französische Revolution, Plattentektonik, Simple Past und Present Perfect, Kommasetzung, Binärsystem, Lineare Gleichungen, Genetik und Vererbung, Säuren, Laugen und pH-Wert, Die Industrialisierung) – je 3 oder 4 Lektionen mit Erklärvideo, Merke-Kasten und Mini-Test, dann ein Abschlusstest (10 Fragen, ab 80 % bestanden). Danach kann man ein Zertifikat drucken oder als PDF speichern. Die Prüfnummer zeigt, ob Name, Kurs, Datum und Ergebnis zusammenpassen; sie ist kein Fälschungsschutz und das Zertifikat kein amtliches Zeugnis. Die Fragen lassen sich über einen Link als Karteikarten-Stapel in die App übernehmen. Der Fortschritt steht im localStorage unter `lernwerk-kurse`. Die Videos sind auf Deutsch gesprochen (Piper, Stimmen „Thorsten“, CC0, und für englische Beispiele „Alba“, CC BY 4.0, University of Edinburgh) und haben Untertitel in drei Sprachen; der Service Worker speichert sie nicht zwischen.
 - **Notenrechner** (im Tab „Prüfung“): Noten 1–6 je Fach, auch „2+“, „2-“, „2,5“. Schriftliche Noten zählen doppelt.
   Zeigt den Schnitt je Fach, den Gesamtschnitt und „Was brauche ich?“ für einen Wunsch-Schnitt.
   Gespeichert in `S.grades` (Datenformat Version 9, alte Daten werden automatisch übernommen).
