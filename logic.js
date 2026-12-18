@@ -283,6 +283,69 @@ function upsertDuel(list, entry) {
   return [...list.filter(d => d.id !== entry.id), merged].slice(-DUEL_MAX);
 }
 
+/* ---------- Ergebnisse für die Lehrkraft ----------
+   Nach dem Quiz zeigt die Schülerin / der Schüler einen QR-Code mit Name, Stapel, Punkten und den
+   falsch beantworteten Fragen. Die Lehrkraft scannt ihn und sammelt die Ergebnisse auf ihrem Gerät.
+   Kein Server: alles steckt im Link nach „#“. Daten aus Links sind nicht vertrauenswürdig → prüfen. */
+const RES_MAX = 300, RES_WRONG = 10, RES_TEXT = 80;
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+function resultPack(id, by, deck, score, n, d, wrong) {
+  return { v: 1, id, by: cleanName(by), deck: cut(deck, 60), s: score, n, d,
+    w: [...new Set(wrong.map(q => cut(q, RES_TEXT).trim()).filter(Boolean))].slice(0, RES_WRONG) };
+}
+function cleanResult(x) {
+  if (!x || typeof x !== 'object' || x.v !== 1 || !/^[a-z0-9]{8}$/.test(x.id)) return null;
+  const by = cleanName(x.by);
+  if (!by) return null; // ohne Namen ist ein Ergebnis für die Lehrkraft wertlos
+  const n = clamp(Math.floor(Number(x.n) || 0), 1, 50);
+  const w = Array.isArray(x.w) ? x.w.filter(q => typeof q === 'string').map(q => cut(q, RES_TEXT).trim()).filter(Boolean).slice(0, RES_WRONG) : [];
+  return { v: 1, id: x.id, by, deck: cut(x.deck, 60).trim(), s: cleanScore(x.s, n), n, d: ISO_DAY.test(x.d) ? x.d : '', w };
+}
+function cleanResults(x) {
+  const seen = new Set();
+  return (Array.isArray(x) ? x : []).map(cleanResult).filter(r => r && !seen.has(r.id) && seen.add(r.id)).slice(-RES_MAX);
+}
+// Neues Ergebnis anhängen (dasselbe zweimal gescannt → nur einmal)
+function addResult(list, r) {
+  return list.some(x => x.id === r.id) ? list : [...list, r].slice(-RES_MAX);
+}
+// Überblick: Anzahl, Durchschnitt in %, die häufigsten falschen Fragen
+function resultStats(list) {
+  if (!list.length) return { n: 0, avg: 0, missed: [] };
+  const avg = Math.round(list.reduce((a, r) => a + r.s / r.n, 0) / list.length * 100);
+  const count = {};
+  list.forEach(r => r.w.forEach(q => { count[q] = (count[q] || 0) + 1; }));
+  const missed = Object.entries(count).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+  return { n: list.length, avg, missed };
+}
+// Tabelle für Excel / Numbers (Semikolon, wie beim Karten-Export)
+function resultsToCSV(list) {
+  const lines = ['Name;Stapel;Richtig;Fragen;Prozent;Datum;Falsch beantwortet'];
+  list.forEach(r => lines.push([r.by, r.deck, String(r.s), String(r.n), String(Math.round(r.s / r.n * 100)), r.d, r.w.join(' | ')].map(csvFieldSafe).join(';')));
+  return lines.join('\n');
+}
+// Wie csvField, aber Zellen, die mit = + - @ beginnen, bekommen ein ' davor (sonst rechnet Excel sie als Formel)
+function csvFieldSafe(s) { return csvField(/^[=+\-@]/.test(s) ? "'" + s : s); }
+
+/* ---------- Stapel aus Text einfügen ----------
+   Pro Zeile eine Karte: „Frage – Antwort“. Erlaubte Trenner (der erste, der vorkommt, zählt):
+   Tabulator (aus Tabellen kopiert), Semikolon, Gedankenstrich/Bindestrich mit Leerzeichen, „ = “, „: “.
+   Aufzählungszeichen und Nummern am Zeilenanfang werden entfernt. */
+const PASTE_SEPS = ['\t', ';', ' – ', ' — ', ' - ', ' = ', ': '];
+function parseCardLines(text) {
+  const cards = [], bad = [];
+  String(text || '').split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.replace(/^\s*(?:[•*·▪-]\s+|\d{1,3}[.)]\s+)/, '').trim();
+    if (!line) return;
+    const sep = PASTE_SEPS.find(x => line.includes(x));
+    const at = sep ? line.indexOf(sep) : -1;
+    const q = at > 0 ? line.slice(0, at).trim() : '', a = at > 0 ? line.slice(at + sep.length).trim() : '';
+    if (!q || !a || q.length > DECK_LIMITS.text || a.length > DECK_LIMITS.text || cards.length >= DECK_LIMITS.cards) bad.push(i + 1);
+    else cards.push({ q, a });
+  });
+  return { cards, bad };
+}
+
 /* ---------- Probeprüfungen: { d: Datum, src: Quelle (Text), n: Aufgaben, pct, g: Note } ---------- */
 const PP_MAX = 30;
 function cleanPpLog(x) {
@@ -644,7 +707,7 @@ function migrate(raw, todayIso) {
   const d = raw && typeof raw === 'object' ? raw : {};
   const list = x => (Array.isArray(x) ? x : []);
   return {
-    v: 12, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse, 11: Countdown, Duelle, Skizzen, 12: Probeprüfungen, Lesen & Sehen)
+    v: 13, // Versionsnummer des Datenformats (3: Epochen, 4: Cornell-Notizen + Karten ohne Antwort, 5: Kernpunkte, 6: Mindmaps, 7: Hefte, 8: Spiel, 9: Noten, 10: Kurse, 11: Countdown, Duelle, Skizzen, 12: Probeprüfungen, Lesen & Sehen, 13: Klassen-Ergebnisse)
     lang: LANG_IDS.includes(d.lang) ? d.lang : 'de',
     name: typeof d.name === 'string' ? d.name : '',
     goal: Number(d.goal) > 0 ? Number(d.goal) : 20,
@@ -710,7 +773,9 @@ function migrate(raw, todayIso) {
     // Neu in Version 12: Ergebnisse der Probeprüfungen und Einstellungen für Lesen & Sehen
     ppLog: cleanPpLog(d.ppLog),
     a11y: cleanA11y(d.a11y),
-    duels: cleanDuels(d.duels)
+    duels: cleanDuels(d.duels),
+    // Neu in Version 13: gesammelte Quiz-Ergebnisse der Klasse (nur auf dem Gerät der Lehrkraft)
+    results: cleanResults(d.results)
   };
 }
 
@@ -1207,6 +1272,7 @@ if (typeof module !== 'undefined') {
     LANG_IDS,
     cleanKurse, PP_MAX, cleanPpLog, cleanA11y, EVENT_MAX, cleanEvents, nextOccurrence, countdown,
     DUEL_N, DUEL_TEXT, DUEL_MAX, makeDuel, duelId, cleanDuel, duelPack, cleanDuelReply, cleanDuels, duelWinner, upsertDuel,
+    RES_MAX, resultPack, cleanResult, cleanResults, addResult, resultStats, resultsToCSV, parseCardLines,
     SKETCH_W, SKETCH_H, SKETCH_COLORS, SKETCH_MAX_STROKES, SKETCH_MAX_POINTS, cleanSketch, sketchSvg,
     CLOZE_GAP, hasCloze, clozeWords, clozeAnswer, clozeFront, clozeParts, cardFront,
     parseGrade, cleanGrades, gradeAvg, gradeStats, neededGrade, fold, snippet, searchAll, INTRO_STEPS, isFreshStart,

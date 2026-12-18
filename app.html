@@ -741,6 +741,33 @@ a.btn { text-decoration: none; } /* Link sieht aus wie ein Knopf */
 .overlay .qr-box { background: #fff; border-radius: 10px; padding: 8px; display: inline-block; }
 .overlay .qr-box svg { display: block; }
 .overlay .q-name { font-weight: 700; margin: 12px 0; overflow-wrap: anywhere; }
+/* Quiz: Stapel wählen, Ergebnis für die Lehrkraft */
+.quiz-deck { max-width: 280px; margin: 0 auto 12px; text-align: start; }
+.rs-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rs-table { overflow-x: auto; }
+.rs-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.rs-table th, .rs-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: start; overflow-wrap: break-word; }
+.rs-table th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.rs-table .num { text-align: end; white-space: nowrap; }
+.rs-missed li { gap: 10px; }
+/* Projektor-Modus: große Karten für Beamer / Smartboard */
+.proj { position: fixed; inset: 0; z-index: 60; background: #111; color: #fff; display: flex; flex-direction: column; padding: 16px clamp(16px, 4vw, 48px); }
+.proj-top, .proj-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 1rem; color: #ccc; }
+.proj .ghost { color: #fff; border-color: #555; background: transparent; }
+.proj .ghost:hover { background: #2a2a2a; }
+.proj-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; background: transparent; border: 0; color: inherit;
+  font: inherit; text-align: center; cursor: pointer; margin: 12px 0; border-radius: 16px; padding: 16px; min-height: 0; overflow: auto; }
+.proj-main:hover { background: transparent; }
+.proj button:disabled { opacity: .35; }
+.proj-main:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.proj-main img { max-height: 30vh; max-width: 80%; border-radius: 12px; background: #fff; }
+.proj-q { font-size: clamp(1.8rem, 5.5vw, 4.5rem); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; max-width: 22ch; }
+.proj-a { font-size: clamp(1.6rem, 4.5vw, 3.6rem); font-weight: 600; color: #FFD3C0; line-height: 1.2; overflow-wrap: anywhere; max-width: 26ch; }
+.proj-tap { font-size: 1.1rem; color: #aaa; border: 1px dashed #666; border-radius: 999px; padding: 10px 20px; }
+@media (max-width: 640px) { #pjHint { display: none; } }
+/* Stapel aus Text einfügen */
+.paste summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.paste textarea { font-family: inherit; }
 /* Druck-Bereich: auf dem Bildschirm unsichtbar */
 #pr { display: none; }
 
@@ -1764,7 +1791,9 @@ function decks() {
 // Zustand, der NICHT gespeichert wird (nur solange die Seite offen ist)
 let tab = 'today';
 let study = null; // Lernsitzung: { queue: [Karten-IDs], shown: true/false, total: Anzahl am Anfang }
-let quiz = null;  // Quiz: { qs, i, score, picked }
+let quiz = null;  // Quiz: { qs, i, score, picked, deck, wrong, rs }
+let quizDeck = ''; // Quiz nur aus diesem Stapel ('' = alle)
+let proj = null;  // Projektor-Modus: { cards, i, show }
 let editId = null; // ID der Karte, die gerade bearbeitet wird
 // Gerät wechseln: erzeugte Codes (Senden) und gesammelte Teile (Empfangen)
 let syncCodes = null; // { urls, i, svg: [], summary, tooBig }
@@ -1870,6 +1899,10 @@ const ICONS = {
   left: '<path d="M15 6l-6 6 6 6"/>',
   right: '<path d="M9 6l6 6-6 6"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
 };
 function icon(name) {
@@ -2009,6 +2042,7 @@ const VIEWS = {
           <datalist id="decklist">${decks().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
         </form>
       </div>
+      ${pasteHtml()}
       <section class="card">
         <div class="card-head"><h2>${t('allCards')}</h2><span class="chip">${S.cards.length}</span></div>
         ${noAnswerHint()}
@@ -2034,12 +2068,14 @@ const VIEWS = {
     if (!quiz) {
       if (duelIn) return head + duelInHtml();
       if (duelOut) return head + duelOutHtml();
-      const possible = !!makeQuiz(S.cards);
-      return `${head}<section class="card empty">
+      const possible = !!makeQuiz(duelCardsFor(quizDeck));
+      const qopts = `<option value="">${t('allDecks')}</option>` + decks().map(x => `<option value="${esc(x)}" ${x === quizDeck ? 'selected' : ''}>${esc(x)}</option>`).join('');
+      return `${head}${rsInHtml()}<section class="card empty">
         <div class="stat-icon t-blue">${icon('quiz')}</div>
         <p>${possible ? t('quizIntro') : t('quizNeed')}</p>
-        <button data-a="startQuiz">${t('quizStart')} ${icon('arrow')}</button></section>
-        ${duelStartHtml()}`;
+        ${decks().length > 1 ? `<label class="quiz-deck">${t('examDeck')}<select data-c="quizDeck" id="quizDeck">${qopts}</select></label>` : ''}
+        <button data-a="startQuiz" id="startQuiz">${t('quizStart')} ${icon('arrow')}</button></section>
+        ${duelStartHtml()}${rsClassHtml()}`;
     }
     if (quiz.i >= quiz.qs.length) { // Quiz ist fertig
       const pct = Math.round(quiz.score / quiz.qs.length * 100);
@@ -2047,7 +2083,9 @@ const VIEWS = {
         <div class="stat-icon ${pct >= 50 ? 't-green' : 't-red'}">${icon('trophy')}</div>
         <div class="score">${pct} %</div>
         <p class="q">${t('result', { s: quiz.score, n: quiz.qs.length })}</p>
-        <button data-a="startQuiz">${t('newQuiz')}</button></section>`;
+        <div class="row" style="justify-content:center"><button data-a="startQuiz" id="startQuiz">${t('newQuiz')}</button>
+          ${quiz.rs ? '' : `<button class="ghost" data-a="rsSend" id="rsSend">${icon('share')} ${t('rsSend')}</button>`}</div>
+        ${rsOutHtml()}</section>`;
     }
     const q = quiz.qs[quiz.i];
     const opts = q.options.map((o, n) => {
@@ -3263,7 +3301,7 @@ function render() {
         </div>
       </div>
     </div>
-    ${qrOpen ? qrOverlayHtml() : ''}${gsOpen ? searchHtml() : ''}${introStep !== null ? introHtml() : ''}`;
+    ${qrOpen ? qrOverlayHtml() : ''}${proj ? projHtml() : ''}${gsOpen ? searchHtml() : ''}${introStep !== null ? introHtml() : ''}`;
   introMarkTabs();
 
   testBarRender(); // Testphase: Leiste in der richtigen Sprache
@@ -3942,6 +3980,7 @@ function gameButtonsHtml() {
   return `<div class="row game-row">
       <button class="ghost" data-a="bossStart" id="bossBtn">${t('boss')}</button>
       <button class="ghost" data-a="sprintStart" id="sprintBtn">${t('sprint')}</button>
+      <button class="ghost" data-a="projOpen" id="projBtn">${icon('screen')} ${t('pjBtn')}</button>
     </div>
     <p class="small" id="gameMsg" role="status">${gameMsg}</p>`;
 }
@@ -4248,15 +4287,21 @@ const A = {
     cal.m = day.getMonth();
   },
   startQuiz() {
-    const qs = makeQuiz(S.cards);
-    quiz = qs ? { qs, i: 0, score: 0, picked: null } : null;
+    if (quizDeck && !decks().includes(quizDeck)) quizDeck = '';
+    const qs = makeQuiz(duelCardsFor(quizDeck));
+    // Stapelname fürs Ergebnis: gewählter Stapel – oder der einzige, aus dem alle Fragen stammen
+    const from = qs ? [...new Set(qs.map(q => (S.cards.find(c => c.id === q.id) || {}).deck))] : [];
+    quiz = qs ? { qs, i: 0, score: 0, picked: null, deck: quizDeck || (from.length === 1 ? from[0] || '' : ''), wrong: [] } : null;
+    rsIn = null;
+    focusAfter(qs ? 'quiz-opt-0' : 'startQuiz');
   },
   answer(el) {
     const q = quiz.qs[quiz.i];
     quiz.picked = Number(el.dataset.n);
     const ok = q.options[quiz.picked] === q.a;
     if (ok) { quiz.score++; addXP(2); }
-    else if (!quiz.duel) S.cards = S.cards.map(c => (c.id === q.id ? { ...c, box: 0, due: today() } : c)); // falsch → zurück in Fach 0 (nicht im Duell)
+    else if (quiz.wrong) quiz.wrong.push(q.q); // für das Ergebnis an die Lehrkraft
+    if (!ok && !quiz.duel) S.cards = S.cards.map(c => (c.id === q.id ? { ...c, box: 0, due: today() } : c)); // falsch → zurück in Fach 0 (nicht im Duell)
     sfx(ok ? 'ok' : 'no');
     todayLog().c++;
     checkDaily();
@@ -4543,6 +4588,27 @@ function focusAfter(id) { pendingFocus = id; }
 
 // Formulare (Enter-Taste funktioniert automatisch)
 const FORMS = {
+  // Stapel aus Text einfügen (eine Karte pro Zeile)
+  pasteCards(f) {
+    const { cards, bad } = parseCardLines(f.get('text'));
+    const deck = f.get('deck').trim().slice(0, DECK_LIMITS.name) || t('defDeck');
+    paste = { text: f.get('text'), deck: f.get('deck'), open: true, msg: '', ok: false };
+    if (!cards.length) { paste.msg = t('psNone'); focusAfter('psText'); return; }
+    const r = importDeckCards(S.cards, deck, cards, today());
+    S.cards = r.cards;
+    cardFilter = { text: '', deck };
+    paste = { text: '', deck: '', open: true, ok: true,
+      msg: t('psDone', { n: r.added }) + (bad.length ? ' ' + t('psBad', { l: bad.slice(0, 8).join(', ') + (bad.length > 8 ? ' …' : '') }) : '') };
+    focusAfter('psMsg');
+  },
+  // Name für das Ergebnis eingeben → QR-Code bauen
+  rsName(f) {
+    const name = f.get('name').trim().slice(0, 40);
+    if (!name) { focusAfter('rsName'); return; }
+    S.name = name;
+    rsBuild();
+    focusAfter('rsCopy');
+  },
 
   addHeft(f) {
     S.hefte.push({ id: uid(), name: f.get('name').trim(), color: f.get('color') });
@@ -5989,6 +6055,275 @@ function duelReceive() {
 }
 window.addEventListener('hashchange', duelReceive);
 
+/* Texte: Ergebnis an die Lehrkraft, Projektor-Modus, Stapel aus Text (uk/ru/tr/ar in lang.js) */
+Object.assign(T.de, {
+  rsSend: "Ergebnis an Lehrkraft",
+  rsTitle: "Ergebnis für die Lehrkraft",
+  rsHint: "Deine Lehrkraft scannt diesen Code mit der Handy-Kamera. Übertragen werden nur dein Name, der Stapel, die Punkte und die falsch beantworteten Fragen.",
+  rsQr: "QR-Code mit deinem Ergebnis",
+  rsNeedName: "Damit deine Lehrkraft weiß, von wem das Ergebnis ist:",
+  rsName: "Name",
+  rsShow: "QR-Code zeigen",
+  rsBad: "Dieser Ergebnis-Link ist ungültig oder beschädigt.",
+  rsDup: "Dieses Ergebnis ist schon gespeichert.",
+  rsGot: "Ergebnis von {n} gespeichert: {s} von {c} richtig.",
+  rsOk: "OK",
+  rsUndo: "Doch nicht speichern",
+  rsClass: "Ergebnisse der Klasse",
+  rsCount: "{n} Ergebnisse",
+  rsCount1: "1 Ergebnis",
+  rsClassHint: "Nur auf diesem Gerät gespeichert. Neue Ergebnisse kommen dazu, wenn Sie den QR-Code einer Schülerin oder eines Schülers mit der Handy-Kamera scannen.",
+  rsAvg: "Durchschnitt richtig",
+  rsScore: "Richtig",
+  rsMissed: "Am häufigsten falsch",
+  rsTimes: "{n}×",
+  rsCsv: "Als Tabelle (CSV)",
+  rsClear: "Alle löschen",
+  rsClearAsk: "Alle {n} Ergebnisse auf diesem Gerät löschen?",
+  pjBtn: "Projektor",
+  pjOf: "Karte {i} von {n}",
+  pjShow: "Antwort zeigen",
+  pjPrev: "Zurück",
+  pjHint: "Leertaste: Antwort · Pfeiltasten: blättern · Esc: schließen",
+  psTitle: "Stapel aus Text einfügen",
+  psHint: "Eine Karte pro Zeile: Frage – Antwort. Getrennt wird beim ersten Tabulator (aus Word oder Excel kopiert), Semikolon, „ – “, „ - “, „ = “ oder „: “.",
+  psText: "Text",
+  psPh: "z. B. Einheit der Kraft – Newton",
+  psAdd: "Karten hinzufügen",
+  psDone: "{n} Karten hinzugefügt.",
+  psDone1: "1 Karte hinzugefügt.",
+  psBad: "Nicht erkannt: Zeile {l}.",
+  psNone: "Keine Karte erkannt. Steht in jeder Zeile ein Trenner wie „ – “ zwischen Frage und Antwort?"
+});
+Object.assign(T.en, {
+  rsSend: "Send result to teacher",
+  rsTitle: "Result for your teacher",
+  rsHint: "Your teacher scans this code with their phone camera. Only your name, the deck, your score and the questions you got wrong are included.",
+  rsQr: "QR code with your result",
+  rsNeedName: "So your teacher knows whose result it is:",
+  rsName: "Name",
+  rsShow: "Show QR code",
+  rsBad: "This result link is invalid or damaged.",
+  rsDup: "This result is already saved.",
+  rsGot: "Saved result from {n}: {s} of {c} correct.",
+  rsOk: "OK",
+  rsUndo: "Don’t save",
+  rsClass: "Class results",
+  rsCount: "{n} results",
+  rsCount1: "1 result",
+  rsClassHint: "Stored on this device only. New results are added when you scan a student’s QR code with your phone camera.",
+  rsAvg: "Average correct",
+  rsScore: "Correct",
+  rsMissed: "Most often wrong",
+  rsTimes: "{n}×",
+  rsCsv: "As spreadsheet (CSV)",
+  rsClear: "Delete all",
+  rsClearAsk: "Delete all {n} results on this device?",
+  pjBtn: "Projector",
+  pjOf: "Card {i} of {n}",
+  pjShow: "Show answer",
+  pjPrev: "Back",
+  pjHint: "Space: answer · Arrow keys: browse · Esc: close",
+  psTitle: "Paste a deck as text",
+  psHint: "One card per line: question – answer. The first tab (copied from Word or Excel), semicolon, “ – ”, “ - ”, “ = ” or “: ” separates them.",
+  psText: "Text",
+  psPh: "e.g. Unit of force – newton",
+  psAdd: "Add cards",
+  psDone: "{n} cards added.",
+  psDone1: "1 card added.",
+  psBad: "Not recognised: line {l}.",
+  psNone: "No cards recognised. Does each line have a separator like “ – ” between question and answer?"
+});
+Object.assign(T.fr, {
+  rsSend: "Résultat au professeur",
+  rsTitle: "Résultat pour ton professeur",
+  rsHint: "Ton professeur scanne ce code avec l’appareil photo de son téléphone. Seuls ton nom, le paquet, tes points et les questions ratées sont transmis.",
+  rsQr: "Code QR avec ton résultat",
+  rsNeedName: "Pour que ton professeur sache de qui vient le résultat :",
+  rsName: "Nom",
+  rsShow: "Afficher le code QR",
+  rsBad: "Ce lien de résultat est invalide ou abîmé.",
+  rsDup: "Ce résultat est déjà enregistré.",
+  rsGot: "Résultat de {n} enregistré : {s} sur {c} correctes.",
+  rsOk: "OK",
+  rsUndo: "Ne pas enregistrer",
+  rsClass: "Résultats de la classe",
+  rsCount: "{n} résultats",
+  rsCount1: "1 résultat",
+  rsClassHint: "Enregistrés uniquement sur cet appareil. Les nouveaux résultats s’ajoutent quand vous scannez le code QR d’un·e élève avec l’appareil photo.",
+  rsAvg: "Moyenne de réponses justes",
+  rsScore: "Justes",
+  rsMissed: "Le plus souvent ratées",
+  rsTimes: "{n}×",
+  rsCsv: "En tableau (CSV)",
+  rsClear: "Tout supprimer",
+  rsClearAsk: "Supprimer les {n} résultats de cet appareil ?",
+  pjBtn: "Projecteur",
+  pjOf: "Carte {i} sur {n}",
+  pjShow: "Montrer la réponse",
+  pjPrev: "Retour",
+  pjHint: "Espace : réponse · Flèches : feuilleter · Échap : fermer",
+  psTitle: "Coller un paquet en texte",
+  psHint: "Une carte par ligne : question – réponse. Le premier tabulateur (copié de Word ou Excel), point-virgule, « – », « - », « = » ou « : » sépare les deux.",
+  psText: "Texte",
+  psPh: "p. ex. Unité de force – newton",
+  psAdd: "Ajouter les cartes",
+  psDone: "{n} cartes ajoutées.",
+  psDone1: "1 carte ajoutée.",
+  psBad: "Non reconnue : ligne {l}.",
+  psNone: "Aucune carte reconnue. Chaque ligne a-t-elle un séparateur comme « – » entre question et réponse ?"
+});
+
+/* ---------- Ergebnis an die Lehrkraft ----------
+   Nach dem Quiz: QR-Code mit Name, Stapel, Punkten und falschen Fragen (Link „#ergebnis=…“).
+   Die Lehrkraft scannt ihn mit der Handy-Kamera – LernWerk öffnet sich und speichert das Ergebnis
+   auf IHREM Gerät (S.results). Kein Server, nichts wird hochgeladen. */
+let rsIn = null; // empfangen: { r, dup } | { error: true }
+function rsBuild() {
+  const q = quiz;
+  if (!q || !q.rs) return;
+  const payload = resultPack(duelId(), S.name, q.deck || '', q.score, q.qs.length, today(), q.wrong || []);
+  encodeTransfer(payload).then(code => {
+    if (quiz !== q || !q.rs) return;
+    q.rs.link = pageBase(location) + '#ergebnis=' + code;
+    if (tab === 'quiz') { const f = document.activeElement && document.activeElement.id; render(); if (f) focusOn(f); }
+  });
+}
+function rsOutHtml() {
+  const rs = quiz && quiz.rs;
+  if (!rs) return '';
+  if (!S.name) return `<form class="rs-box" data-f="rsName">
+      <p class="small" style="margin-top:0">${t('rsNeedName')}</p>
+      <div class="row" style="justify-content:center;align-items:flex-end">
+        <label style="flex:0 1 240px">${t('rsName')}<input name="name" id="rsName" maxlength="40" autocomplete="given-name" required></label>
+        <button>${t('rsShow')} ${icon('arrow')}</button></div></form>`;
+  return `<div class="rs-box duel-out">
+      <h2 style="margin:0 0 4px;font-size:1.15rem">${t('rsTitle')}</h2>
+      <p class="small muted" style="margin:0 0 10px">${t('rsHint')}</p>
+      ${duelQrHtml(rs.link, t('rsQr'))}
+      <p class="small" style="margin:8px 0 0">${esc(S.name)}${quiz.deck ? ' · ' + esc(quiz.deck) : ''} · ${quiz.score}/${quiz.qs.length}</p>
+      <div class="row" style="justify-content:center;margin-top:8px">
+        <button class="ghost" data-a="rsCopy" id="rsCopy" ${rs.link ? '' : 'disabled'}>${rs.copied ? t('duCopied') : t('duCopy')}</button></div>
+    </div>`;
+}
+// Link „#ergebnis=…“ geöffnet (Gerät der Lehrkraft)
+function rsReceive() {
+  if (!location.hash.startsWith('#ergebnis=')) return false;
+  const code = location.hash.slice(10);
+  history.replaceState(null, '', location.pathname + location.search);
+  const fail = () => { rsIn = { error: true }; quiz = null; tab = 'quiz'; render(); focusOn('rsInClose'); };
+  if (code.length > 4000 || !/^[jz][A-Za-z0-9_-]+$/.test(code)) { fail(); return true; }
+  decodeTransfer(code).then(obj => {
+    const r = cleanResult(obj);
+    if (!r) return fail();
+    const dup = S.results.some(x => x.id === r.id);
+    S.results = addResult(S.results, r);
+    save();
+    rsIn = { r, dup }; quiz = null; duelIn = null; duelOut = null; tab = 'quiz';
+    render(); focusOn('rsInClose');
+  }).catch(fail);
+  return true;
+}
+window.addEventListener('hashchange', rsReceive);
+function rsInHtml() {
+  if (!rsIn) return '';
+  if (rsIn.error) return `<section class="card deck-in"><p class="feedback bad" style="margin-top:0">${t('rsBad')}</p>
+    <button class="ghost" data-a="rsInClose" id="rsInClose">${t('duClose')}</button></section>`;
+  const r = rsIn.r;
+  return `<section class="card deck-in" aria-live="polite">
+    <p class="feedback ok" style="margin-top:0">${rsIn.dup ? t('rsDup') : esc(t('rsGot', { n: r.by, s: r.s, c: r.n }))}</p>
+    <div class="row"><button data-a="rsInClose" id="rsInClose">${t('rsOk')}</button>
+      ${rsIn.dup ? '' : `<button class="ghost" data-a="rsInUndo" id="rsInUndo">${t('rsUndo')}</button>`}</div></section>`;
+}
+// Liste für die Lehrkraft (nur sichtbar, wenn schon Ergebnisse gesammelt wurden)
+function rsClassHtml() {
+  if (!S.results.length) return '';
+  const st = resultStats(S.results);
+  const rows = S.results.slice().reverse().slice(0, 60).map(r => {
+    const pct = Math.round(r.s / r.n * 100);
+    return `<tr><td>${esc(r.by)}</td><td>${esc(r.deck || t('allDecks'))}</td>
+      <td class="num"><span class="chip ${pct >= 75 ? 't-green' : pct >= 50 ? 't-yellow' : 't-red'}">${r.s}/${r.n}</span></td>
+      <td class="num">${r.d ? niceDate(r.d, { day: 'numeric', month: 'short' }) : ''}</td></tr>`;
+  }).join('');
+  const missed = st.missed.map(([q, n]) => `<li><span class="grow">${esc(q)}</span><span class="chip">${t('rsTimes', { n })}</span></li>`).join('');
+  return `<section class="card" id="rsClass">
+    <div class="card-head"><h2>${icon('users')} ${t('rsClass')}</h2><span class="chip">${t('rsCount', { n: st.n })}</span></div>
+    <p class="small muted" style="margin-top:0">${t('rsClassHint')}</p>
+    <div class="stat" style="margin:8px 0 12px"><div class="stat-icon t-blue">${icon('trophy')}</div>
+      <div><div class="stat-num">${st.avg} %</div><div class="stat-label">${t('rsAvg')}</div></div></div>
+    <div class="rs-table"><table><thead><tr><th scope="col">${t('rsName')}</th><th scope="col">${t('deck')}</th><th scope="col" class="num">${t('rsScore')}</th><th scope="col" class="num">${t('date')}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    ${missed ? `<h3 style="margin:16px 0 4px">${t('rsMissed')}</h3><ul class="list rs-missed">${missed}</ul>` : ''}
+    <div class="row" style="margin-top:12px"><button class="ghost" data-a="rsCsv" id="rsCsv">${icon('download')} ${t('rsCsv')}</button>
+      <button class="ghost" data-a="rsClear" id="rsClear">${t('rsClear')}</button></div>
+  </section>`;
+}
+
+/* ---------- Projektor-Modus ----------
+   Große Karten für Beamer oder Smartboard: Frage zeigen, Klasse überlegt, dann Antwort aufdecken.
+   Ändert nichts am Lernstand. Tasten: Leertaste/Enter = Antwort, Pfeile = blättern, Esc = schließen. */
+function projMove(d) {
+  if (!proj) return;
+  proj.i = clamp(proj.i + d, 0, proj.cards.length - 1);
+  proj.show = false;
+}
+function projClose() {
+  proj = null;
+  if (document.fullscreenElement && document.exitFullscreen && !zen) document.exitFullscreen().catch(() => {});
+}
+function projHtml() {
+  const c = proj.cards[proj.i], last = proj.i === proj.cards.length - 1;
+  return `<div class="proj" role="dialog" aria-modal="true" aria-labelledby="pjQ">
+    <div class="proj-top"><span>${esc(proj.deck || t('allDecks'))}</span><span>${t('pjOf', { i: proj.i + 1, n: proj.cards.length })}</span>
+      <button class="ghost" data-a="projClose" id="pjClose">${icon('x')} ${t('duClose')}</button></div>
+    <button class="proj-main" data-a="projShow" id="pjMain" aria-describedby="pjHint">
+      ${c.img ? `<img src="${esc(c.img)}" alt="${t('imgAlt')}">` : ''}
+      <span class="proj-q" id="pjQ">${esc(c.q)}</span>
+      ${proj.show ? `<span class="proj-a" aria-live="polite">${esc(c.a || '–')}</span>` : `<span class="proj-tap">${t('pjShow')}</span>`}
+    </button>
+    <div class="proj-nav">
+      <button class="ghost" data-a="projMove" data-d="-1" id="pjPrev" ${proj.i ? '' : 'disabled'}>← ${t('pjPrev')}</button>
+      <span class="small" id="pjHint">${t('pjHint')}</span>
+      <button data-a="projMove" data-d="1" id="pjNext" ${last ? 'disabled' : ''}>${t('next')} →</button>
+    </div></div>`;
+}
+document.addEventListener('keydown', e => {
+  if (!proj || e.ctrlKey || e.metaKey || e.altKey) return;
+  const map = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
+  if (e.key === 'Escape') { e.preventDefault(); projClose(); render(); focusOn('projBtn'); }
+  else if (map[e.key]) { e.preventDefault(); projMove(map[e.key]); render(); focusOn('pjMain'); }
+  else if ((e.key === ' ' || e.key === 'Enter') && !(e.target.closest && e.target.closest('.proj-nav, .proj-top'))) {
+    e.preventDefault(); proj.show = !proj.show; render(); focusOn('pjMain');
+  } else if (e.key === 'Tab') { // Fokus bleibt im Projektor
+    const f = [...document.querySelectorAll('.proj button:not([disabled])')];
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault(); (f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length] || f[0]).focus();
+  }
+});
+// Vollbild vom Browser beendet → Projektor bleibt offen (nur das Vollbild ist weg); nichts zu tun
+
+/* ---------- Stapel aus Text einfügen ---------- */
+let paste = { text: '', deck: '', open: false, msg: '', ok: false };
+function pasteHtml() {
+  return `<details class="card paste" id="pasteCard" ${paste.open ? 'open' : ''}>
+    <summary>${icon('plus')} ${t('psTitle')}</summary>
+    <form data-f="pasteCards" style="margin-top:10px">
+      <p class="small muted" style="margin-top:0" id="psHint">${t('psHint')}</p>
+      <label>${t('psText')}<textarea name="text" id="psText" rows="6" maxlength="200000" aria-describedby="psHint" placeholder="${esc(t('psPh'))}">${esc(paste.text)}</textarea></label>
+      <div class="row" style="margin-top:8px;align-items:flex-end">
+        <label>${t('deck')}<input name="deck" id="psDeck" list="decklist" maxlength="60" value="${esc(paste.deck)}" placeholder="${t('defDeck')}"></label>
+        <button>${icon('plus')} ${t('psAdd')}</button>
+      </div>
+      <p class="small ${paste.msg ? (paste.ok ? 'feedback ok' : 'feedback bad') : ''}" id="psMsg" role="status" tabindex="-1">${esc(paste.msg)}</p>
+    </form></details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.id === 'pasteCard') paste.open = e.target.open; }, true);
+// Eingetippten Text merken, damit er beim Neuzeichnen nicht verloren geht
+document.addEventListener('input', e => {
+  if (e.target.id === 'psText') paste.text = e.target.value;
+  else if (e.target.id === 'psDeck') paste.deck = e.target.value;
+});
+
 /* ---------- Aktionen, Formulare, Änderungen ---------- */
 Object.assign(A, {
   delEvent(el) { S.events = S.events.filter(e => e.id !== el.dataset.id); focusAfter('cdAddBtn'); },
@@ -6016,6 +6351,36 @@ Object.assign(A, {
   duelPlay() { if (duelIn && duelIn.duel) { duelBegin(duelIn.duel, 'guest'); focusAfter('quiz-opt-0'); } },
   duelNo() { duelIn = null; focusAfter('duelStart'); },
   duelEnd() { duelOut = null; focusAfter('duelStart'); },
+  rsSend() {
+    if (!quiz) return;
+    quiz.rs = { link: '' };
+    if (S.name) { rsBuild(); focusAfter('rsCopy'); } else focusAfter('rsName');
+  },
+  rsCopy() {
+    if (!quiz || !quiz.rs || !quiz.rs.link) return;
+    copyText(quiz.rs.link).then(() => { if (quiz && quiz.rs) { quiz.rs.copied = true; render(); focusOn('rsCopy'); } });
+  },
+  rsInClose() { rsIn = null; focusAfter('startQuiz'); },
+  rsInUndo() {
+    if (rsIn && rsIn.r) S.results = S.results.filter(x => x.id !== rsIn.r.id);
+    rsIn = null; focusAfter('startQuiz');
+  },
+  rsCsv() { download('lernwerk-ergebnisse.csv', '\ufeff' + resultsToCSV(S.results), 'text/csv'); },
+  rsClear() {
+    if (!S.results.length || !confirm(t('rsClearAsk', { n: S.results.length }))) return;
+    S.results = []; rsIn = null; focusAfter('startQuiz');
+  },
+  projOpen() {
+    const cards = (cardFilter.deck ? S.cards.filter(c => c.deck === cardFilter.deck) : S.cards).filter(c => c.q.trim());
+    if (!cards.length) return;
+    proj = { cards: cards.map(c => ({ q: cardFront(c), a: c.a, img: c.img })), i: 0, show: false, deck: cardFilter.deck };
+    const root = document.documentElement;
+    if (root.requestFullscreen && !document.fullscreenElement) root.requestFullscreen().catch(() => {});
+    focusAfter('pjMain');
+  },
+  projMove(el) { projMove(Number(el.dataset.d)); focusAfter(el.id); },
+  projShow() { if (proj) proj.show = !proj.show; focusAfter('pjMain'); },
+  projClose() { projClose(); focusAfter('projBtn'); },
   duelCopy() {
     if (!duelOut || !duelOut.link) return;
     copyText(duelOut.link).then(() => { if (duelOut) { duelOut.copied = true; render(); focusOn('duelCopy'); } });
@@ -6034,7 +6399,8 @@ Object.assign(FORMS, {
   }
 });
 Object.assign(CHANGES, {
-  duelDeck(el) { duelDeck = el.value; focusAfter('duelDeck'); }
+  duelDeck(el) { duelDeck = el.value; focusAfter('duelDeck'); },
+  quizDeck(el) { quizDeck = el.value; focusAfter('quizDeck'); }
 });
 VIEWS.wissen = wissenView;
 
@@ -6791,6 +7157,7 @@ render();
 if (syncIn) focusOn('syncBack');
 deckReceive(); // … oder über einen geteilten Stapel („#stapel=…“)?
 duelReceive(); // … oder über ein Duell („#duell=…“ / „#duellr=…“)?
+rsReceive();   // … oder über ein Quiz-Ergebnis für die Lehrkraft („#ergebnis=…“)?
 testLoad();    // … oder über einen Tester-Link („#test=07“)?
 testReceive();
 testBarRender();
