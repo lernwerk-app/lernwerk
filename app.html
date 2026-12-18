@@ -444,7 +444,7 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   .tools { padding: 0; }
   /* Tabs als 4 × 2 Raster mit Icon über dem Text */
   .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-  .pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-top: 10px; }
+  .pages { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding-top: 10px; } /* 3 oder 4 Knöpfe in einer Reihe */
   .tab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: .68rem; text-align: center; justify-content: center; }
   .tab-new { position: absolute; top: 2px; right: 2px; margin: 0; font-size: .55rem; padding: 2px 4px; }
   .content { padding: 20px 14px 40px; }
@@ -1957,7 +1957,7 @@ function icon(name) {
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
 // Reihenfolge der Tabs in der Navigation
-// Eigene Lernseiten außerhalb der App (wie /kurse/) – in der Seitenleiste
+// Eigene Lernseiten außerhalb der App (wie /kurse/) – in der Seitenleiste; „Lehrkräfte“ nur mit „Ich bin Lehrkraft“
 const PAGES = [{ id: 'formeln', href: 'formeln/' }, { id: 'labor', href: 'labor/' }, { id: 'tipps', href: 'tipps/' }, { id: 'lehrer', href: 'lehrer/' }];
 const TABS = ['today', 'cards', 'quiz', 'kurse', 'wissen', 'notes', 'hefte', 'map', 'exam', 'plan', 'cal', 'prog', 'focus'];
 
@@ -3312,7 +3312,7 @@ function render() {
           <div><div class="brand-name">LernWerk</div><div class="brand-sub">${t('tagline')}</div></div>
         </div>
         <nav class="tabs" role="tablist" aria-label="${t('nav')}">${tabs}</nav>
-        <nav class="pages" aria-label="${t('pg_nav')}">${PAGES.map(p => `<a class="tab tab-page" href="${p.href}" id="pg-${p.id}">${icon('p' + p.id)}<span>${t('pg_' + p.id)}</span></a>`).join('')}</nav>
+        <nav class="pages" aria-label="${t('pg_nav')}">${PAGES.filter(p => p.id !== 'lehrer' || S.teacher).map(p => `<a class="tab tab-page" href="${p.href}" id="pg-${p.id}">${icon('p' + p.id)}<span>${t('pg_' + p.id)}</span></a>`).join('')}</nav>
         <div class="tools">
           <button class="ghost icon-btn" data-a="openSearch" id="searchBtn" aria-label="${t('gsTitle')}" title="${t('gsTitle')} (Ctrl + K)" aria-haspopup="dialog">${icon('search')}</button>
           <button class="ghost icon-btn" data-a="openSync" id="syncBtn" aria-label="${t('sync')}" title="${t('sync')}" aria-pressed="${tab === 'sync'}">${icon('sync')}</button>
@@ -6014,7 +6014,7 @@ function wissenView() {
       <button class="${wiss.sub === 'p' ? 'on' : ''}" data-a="wissSub" data-v="p" id="wissP" aria-pressed="${wiss.sub === 'p'}">${t('wPse')}</button>
       <button class="${wiss.sub === 'l' ? 'on' : ''}" data-a="wissSub" data-v="l" id="wissL" aria-pressed="${wiss.sub === 'l'}">${t('wLab')}</button></div>`;
   const head = pageHead(t('tab_wissen'), t('sub_wissen'), seg) + // Links zu den eigenen Seiten
-    `<p class="small muted wiss-more">${t('wSeiten')} <a href="labor/">${t('wMoreLab')}</a> · <a href="tipps/">${t('wMoreTips')}</a> · <a href="lehrer/">${t('wMoreLk')}</a></p>`;
+    `<p class="small muted wiss-more">${t('wSeiten')} <a href="labor/">${t('wMoreLab')}</a> · <a href="tipps/">${t('wMoreTips')}</a>${S.teacher ? ` · <a href="lehrer/">${t('wMoreLk')}</a>` : ''}</p>`;
   if (wiss.sub === 'p') return head + pseHtml();
   if (wiss.sub === 'l') return head + labHtml();
   const fach = ['all', 'm', 'p', 'c'].map(k => `<button class="${wiss.fach === k ? 'on' : ''}" data-a="wissFach" data-v="${k}" id="wf-${k}" aria-pressed="${wiss.fach === k}">${t(k === 'all' ? 'wAll' : FACH_KEY[k])}</button>`).join('');
