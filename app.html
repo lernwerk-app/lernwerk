@@ -104,7 +104,7 @@ svg { display: block; flex-shrink: 0; }
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
   background: var(--card); border-inline-end: 1px solid var(--line);
   padding: 20px 14px;
-  display: grid; grid-template-areas: "brand" "nav" "tools"; grid-template-rows: auto 1fr auto; gap: 20px;
+  display: grid; grid-template-areas: "brand" "nav" "pages" "tools"; grid-template-rows: auto auto 1fr auto; gap: 20px;
 }
 .brand { grid-area: brand; display: flex; align-items: center; gap: 12px; padding: 0 6px; }
 .logo {
@@ -131,6 +131,17 @@ svg { display: block; flex-shrink: 0; }
 .tab-new { margin-left: auto; background: var(--red); color: #fff; font: 700 .62rem/1 var(--sans); letter-spacing: .04em;
   text-transform: uppercase; padding: 3px 6px; border-radius: 999px; }
 
+/* Lernseiten-Links unter den Tabs: gleicher Stil wie der Kurse-Tab */
+.pages { grid-area: pages; display: flex; flex-direction: column; gap: 2px; align-self: start; padding-top: 12px; border-top: 1px solid var(--line, rgba(0,0,0,.1)); }
+.tab-page { text-decoration: none; color: var(--red-text); font-weight: 600; box-shadow: inset 0 0 0 1.5px rgba(226, 0, 26, .35); }
+.tab-page:hover { background: var(--red-soft); color: var(--red-text); }
+.pages-h { margin: 26px 0 12px; font-size: 1.1rem; }
+.page-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.page-card { display: flex; gap: 14px; align-items: flex-start; text-decoration: none; color: inherit; min-height: 44px; }
+.page-cards > .page-card { margin: 0; }
+.page-card .stat-icon { flex-shrink: 0; }
+.page-card b { display: block; margin-bottom: 2px; }
+.page-card:hover b { color: var(--red-text); }
 .tools { grid-area: tools; display: flex; gap: 4px; padding: 0; }
 
 /* ===== Seitenkopf ===== */
@@ -434,12 +445,13 @@ select:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   .side {
     position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);
     padding: 12px; gap: 12px;
-    grid-template-areas: "brand tools" "nav nav"; grid-template-columns: 1fr auto; grid-template-rows: auto;
+    grid-template-areas: "brand tools" "nav nav" "pages pages"; grid-template-columns: 1fr auto; grid-template-rows: auto;
   }
   .brand { padding: 0; }
   .tools { padding: 0; }
   /* Tabs als 4 × 2 Raster mit Icon über dem Text */
   .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-top: 10px; }
   .tab { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: .68rem; text-align: center; justify-content: center; }
   .tab-new { position: absolute; top: 2px; right: 2px; margin: 0; font-size: .55rem; padding: 2px 4px; }
   .content { padding: 20px 14px 40px; }
@@ -733,7 +745,7 @@ body.has-test .intro { bottom: 96px; }
 .tab.intro-hi { box-shadow: inset 0 0 0 2px var(--red); background: var(--red-soft); }
 /* Sehr schmale Handys: Knöpfe in eine eigene Zeile unter dem Logo (sonst passen sie nicht neben den Namen) */
 @media (max-width: 440px) {
-  .side { grid-template-areas: "brand" "tools" "nav"; grid-template-columns: 1fr; }
+  .side { grid-template-areas: "brand" "tools" "nav" "pages"; grid-template-columns: 1fr; }
   .tools { justify-content: space-between; }
 }
 .grade-top { align-items: start; }
@@ -1801,7 +1813,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '38'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '39'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1895,6 +1907,11 @@ const ICONS = {
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   plan: '<path d="M4 6l2 2 3-3M4 14l2 2 3-3M12 7h8M12 15h8"/>',
   prog: '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',
+  // Lernseiten (eigene Seiten wie /kurse/)
+  pformeln: '<path d="M5 4h14M8 4l6 8-6 8h11"/>',
+  plabor: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"/>',
+  ptipps: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  plehrer: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4M7 9h6M7 12h4"/>',
   kurse: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
   pct: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
   leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19l8-8"/>',
@@ -1947,6 +1964,8 @@ function icon(name) {
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
 // Reihenfolge der Tabs in der Navigation
+// Eigene Lernseiten außerhalb der App (wie /kurse/) – in der Seitenleiste und im Kurse-Tab
+const PAGES = [{ id: 'kurse', href: 'kurse/' }, { id: 'formeln', href: 'formeln/' }, { id: 'labor', href: 'labor/' }, { id: 'tipps', href: 'tipps/' }, { id: 'lehrer', href: 'lehrer/' }];
 const TABS = ['today', 'cards', 'quiz', 'kurse', 'wissen', 'notes', 'hefte', 'map', 'exam', 'plan', 'cal', 'prog', 'focus'];
 
 /* ---------- 3. Ansichten ----------
@@ -2159,7 +2178,11 @@ const VIEWS = {
         <p>${t('kIntro')}</p>
         <a class="btn" href="kurse/" id="kurseLink">${t('kOpenPage')} ${icon('arrow')}</a>
         <p class="small muted" style="margin-top:14px">lernwerk-fwspf.de/kurse</p>
-      </section>`;
+      </section>
+      <h2 class="pages-h">${t('pg_all')}</h2>
+      <div class="page-cards">${PAGES.map(p => `<a class="card page-card" href="${p.href}">
+        <span class="stat-icon t-red">${icon(p.id === 'kurse' ? 'kurse' : 'p' + p.id)}</span>
+        <span><b>${t(p.id === 'kurse' ? 'tab_kurse' : 'pg_' + p.id)}</b><span class="small muted">${t('pgd_' + p.id)}</span></span></a>`).join('')}</div>`;
   },
 
   sync() { return syncIn ? receiveView() : syncView(); },
@@ -3300,6 +3323,7 @@ function render() {
           <div><div class="brand-name">LernWerk</div><div class="brand-sub">${t('tagline')}</div></div>
         </div>
         <nav class="tabs" role="tablist" aria-label="${t('nav')}">${tabs}</nav>
+        <nav class="pages" aria-label="${t('pg_nav')}">${PAGES.slice(1).map(p => `<a class="tab tab-page" href="${p.href}" id="pg-${p.id}">${icon('p' + p.id)}<span>${t('pg_' + p.id)}</span></a>`).join('')}</nav>
         <div class="tools">
           <button class="ghost icon-btn" data-a="openSearch" id="searchBtn" aria-label="${t('gsTitle')}" title="${t('gsTitle')} (Ctrl + K)" aria-haspopup="dialog">${icon('search')}</button>
           <button class="ghost icon-btn" data-a="openSync" id="syncBtn" aria-label="${t('sync')}" title="${t('sync')}" aria-pressed="${tab === 'sync'}">${icon('sync')}</button>
@@ -5835,7 +5859,7 @@ document.getElementById('fbRoot').addEventListener('keydown', e => {
    ===================================================================== */
 Object.assign(T.de, {
   fbForm: 'Feedback geben', fbFormShort: 'Feedback', fbCardT: 'Wie gefällt dir LernWerk?', fbCardX: 'Dein Feedback macht die App besser – ca. 2 Minuten, anonym (Google-Formular).', fbFormHint: 'Öffnet ein Google-Formular in einem neuen Tab. Dort gelten die Datenschutzbestimmungen von Google.',
-  wSeiten: "Mehr:", wMoreLab: "Labor-Seite mit 4 weiteren Versuchen", wMoreTips: "Lerntipps", wMoreLk: "Material für Lehrkräfte", skipMain: "Zum Inhalt springen", tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung, Periodensystem und Labor zum Ausprobieren',
+  pg_nav: "Lernseiten", pg_formeln: "Formeln", pg_labor: "Labor", pg_tipps: "Lerntipps", pg_lehrer: "Lehrkräfte", pgd_kurse: "Lektionen, Mini-Tests und Zertifikat", pgd_formeln: "Alle Formeln suchen und als Spickzettel drucken", pgd_labor: "4 Versuche zum Ausprobieren: pH, Wurf, Pendel, Mendel", pgd_tipps: "10 Tipps, die wirklich helfen, und ein Lern-Check", pgd_lehrer: "Arbeitsblätter, Tests A/B und QR-Aushang drucken", pg_all: "Alle Lernseiten", wSeiten: "Mehr:", wMoreLab: "Labor-Seite mit 4 weiteren Versuchen", wMoreTips: "Lerntipps", wMoreLk: "Material für Lehrkräfte", skipMain: "Zum Inhalt springen", tab_wissen: 'Wissen', sub_wissen: 'Formelsammlung, Periodensystem und Labor zum Ausprobieren',
   wFormeln: 'Formeln', wMore: 'Größen und Beispiel', moreOpts: 'Mehr: Bild, Kernpunkte', wPse: 'Periodensystem', wSearch: 'Formel suchen', wSearchPh: 'z. B. Kreis, Dichte, Ohm …', wAll: 'Alle', wM: 'Mathe', wP: 'Physik', wC: 'Chemie',
   wPrint: 'Drucken (A4)', wNone: 'Keine Formel gefunden.', wEx: 'Beispiel', wCount: '{n} Formeln', wFach: 'Fach',
   wPrintTitle: 'Formelsammlung Klasse 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5867,7 +5891,7 @@ Object.assign(T.de, {
 });
 Object.assign(T.en, {
   fbForm: 'Give feedback', fbFormShort: 'Feedback', fbCardT: 'How do you like LernWerk?', fbCardX: 'Your feedback makes the app better – about 2 minutes, anonymous (Google form).', fbFormHint: 'Opens a Google form in a new tab. Google’s privacy policy applies there.',
-  wSeiten: "More:", wMoreLab: "Lab page with 4 more experiments", wMoreTips: "Study tips", wMoreLk: "Materials for teachers", skipMain: "Skip to content", tab_wissen: 'Reference', sub_wissen: 'Formulas, periodic table and a lab to try things out',
+  pg_nav: "Study pages", pg_formeln: "Formulas", pg_labor: "Lab", pg_tipps: "Study tips", pg_lehrer: "Teachers", pgd_kurse: "Lessons, mini tests and a certificate", pgd_formeln: "Search all formulas and print a cheat sheet", pgd_labor: "4 experiments to try: pH, throw, pendulum, Mendel", pgd_tipps: "10 tips that really help, plus a study check", pgd_lehrer: "Print worksheets, tests A/B and a QR poster", pg_all: "All study pages", wSeiten: "More:", wMoreLab: "Lab page with 4 more experiments", wMoreTips: "Study tips", wMoreLk: "Materials for teachers", skipMain: "Skip to content", tab_wissen: 'Reference', sub_wissen: 'Formulas, periodic table and a lab to try things out',
   wFormeln: 'Formulas', wMore: 'Quantities and example', moreOpts: 'More: image, key points', wPse: 'Periodic table', wSearch: 'Search formulas', wSearchPh: 'e.g. circle, density, Ohm …', wAll: 'All', wM: 'Maths', wP: 'Physics', wC: 'Chemistry',
   wPrint: 'Print (A4)', wNone: 'No formula found.', wEx: 'Example', wCount: '{n} formulas', wFach: 'Subject',
   wPrintTitle: 'Formula sheet, year 9', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
@@ -5899,7 +5923,7 @@ Object.assign(T.en, {
 });
 Object.assign(T.fr, {
   fbForm: 'Donner mon avis', fbFormShort: 'Avis', fbCardT: 'Comment trouves-tu LernWerk ?', fbCardX: 'Ton avis améliore l’appli – environ 2 minutes, anonyme (formulaire Google).', fbFormHint: 'Ouvre un formulaire Google dans un nouvel onglet. La politique de confidentialité de Google s’y applique.',
-  wSeiten: "Plus :", wMoreLab: "Page labo avec 4 autres expériences", wMoreTips: "Conseils", wMoreLk: "Matériel pour enseignants", skipMain: "Aller au contenu", tab_wissen: 'Mémo', sub_wissen: 'Formulaire, tableau périodique et labo pour expérimenter',
+  pg_nav: "Pages d’étude", pg_formeln: "Formules", pg_labor: "Labo", pg_tipps: "Conseils", pg_lehrer: "Enseignants", pgd_kurse: "Leçons, mini-tests et certificat", pgd_formeln: "Chercher toutes les formules et imprimer une antisèche", pgd_labor: "4 expériences à essayer : pH, lancer, pendule, Mendel", pgd_tipps: "10 conseils vraiment utiles et un test d’étude", pgd_lehrer: "Imprimer fiches, tests A/B et affiche QR", pg_all: "Toutes les pages d’étude", wSeiten: "Plus :", wMoreLab: "Page labo avec 4 autres expériences", wMoreTips: "Conseils", wMoreLk: "Matériel pour enseignants", skipMain: "Aller au contenu", tab_wissen: 'Mémo', sub_wissen: 'Formulaire, tableau périodique et labo pour expérimenter',
   wFormeln: 'Formules', wMore: 'Grandeurs et exemple', moreOpts: 'Plus : image, points clés', wPse: 'Tableau périodique', wSearch: 'Chercher une formule', wSearchPh: 'ex. cercle, Ohm …', wAll: 'Tout', wM: 'Maths', wP: 'Physique', wC: 'Chimie',
   wPrint: 'Imprimer (A4)', wNone: 'Aucune formule trouvée.', wEx: 'Exemple', wCount: '{n} formules', wFach: 'Matière',
   wPrintTitle: 'Formulaire, 3e', wPrintFoot: 'LernWerk · lernwerk-fwspf.de',
