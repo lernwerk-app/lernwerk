@@ -214,14 +214,6 @@ main { padding-top: 20px; }
   .kcard .btn { min-height: 40px; padding: 8px 14px; }
 }
 @media (max-width: 860px) and (pointer: coarse) { .kcard .btn { min-height: 44px; } }
-/* Navigation zwischen den Seiten (wie seiten/seite.css) */
-.snav { max-width: 960px; margin: 0 auto; padding: 0 20px 10px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.snav::-webkit-scrollbar { display: none; }
-.snav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px;
-  text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--muted); }
-.snav a:hover { color: var(--text); background: var(--soft); }
-.snav a[aria-current="page"] { color: var(--red-text); background: var(--red-soft); }
-@media print { .snav { display: none !important; } }
 </style>
 </head>
 <body>
@@ -396,17 +388,6 @@ function kfbCard(titleKey, textKey, kurs = '') {
     <div class="kfb-text"><b>${t(titleKey, { k: esc(kurs) })}</b><div class="small muted">${t(textKey)}</div></div>
     <a class="btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t('kfbBtn')} ${icon('arrow')}</a>
   </section>`;
-}
-// Navigation zu den anderen LernWerk-Seiten (Formeln, Labor, Lerntipps, Lehrkräfte)
-const SNAV = {
-  de: ['Kurse', 'Formeln', 'Labor', 'Lerntipps', 'Für Lehrkräfte', 'Bereiche'],
-  en: ['Courses', 'Formulas', 'Lab', 'Study tips', 'For teachers', 'Sections'],
-  fr: ['Cours', 'Formules', 'Labo', 'Conseils', 'Enseignants', 'Rubriques']
-};
-function seitenNav() {
-  const n = SNAV[st.lang] || SNAV.de;
-  return `<nav class="snav" aria-label="${n[5]}">${['../kurse/', '../formeln/', '../labor/', '../tipps/', '../lehrer/'].map((h, i) =>
-    `<a href="${h}" ${i === 0 ? 'aria-current="page"' : ''}>${n[i]}</a>`).join('')}</nav>`;
 }
 function icon(name) {
   return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
@@ -597,7 +578,7 @@ function render() {
       <label class="sr" for="langSel">${t('lang')}</label>
       <select id="langSel" data-c="lang">${['de', 'en', 'fr'].map(l => `<option value="${l}" ${l === st.lang ? 'selected' : ''}>${{ de: 'Deutsch', en: 'English', fr: 'Français' }[l]}</option>`).join('')}</select>
       <a class="btn ghost" href="../app.html">${t('toApp')}</a>
-    </div>${seitenNav()}</header>
+    </div></header>
     <main id="main" tabindex="-1">${html}</main>
     <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html" hreflang="de">${t('impressum')}</a> · <a href="../datenschutz.html" hreflang="de">${t('datenschutz')}</a>${kfbUrl() ? ` · <a href="${esc(kfbUrl())}" target="_blank" rel="noopener noreferrer">${t('kfbShort')}</a>` : ''}</span></p>
     <p class="small muted">${t('kVoices')}</p></footer>`;

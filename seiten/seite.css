@@ -114,16 +114,6 @@ footer { max-width: 960px; margin: 0 auto; padding: 0 20px 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-/* Navigation zwischen den Seiten */
-.snav { max-width: 960px; margin: 0 auto; padding: 0 20px 10px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.snav::-webkit-scrollbar { display: none; }
-.snav a { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 999px;
-  text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--muted); border: 1px solid transparent; }
-.snav a:hover { color: var(--text); background: var(--soft); }
-.snav a[aria-current="page"] { color: var(--red-text); background: var(--red-soft); }
-.snav svg { width: 17px; height: 17px; }
-.top { padding-bottom: 0; }
-
 /* Auswahl-Chips (Fach, Kategorie) */
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg button { background: var(--card); color: var(--text); border-color: var(--line); font-weight: 600; }
@@ -156,7 +146,7 @@ details.more summary { cursor: pointer; font-weight: 600; min-height: 44px; disp
 @media print {
   @page { size: A4; margin: 14mm 14mm 12mm; }
   body { background: #fff; }
-  body.printing .top, body.printing main, body.printing footer, body.printing .snav { display: none !important; }
+  body.printing .top, body.printing main, body.printing footer { display: none !important; }
   body.printing #pr { display: block; color: #000; font: 10.5pt/1.45 system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
   .ph { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .6mm solid #E2001A; padding-bottom: 2mm; margin-bottom: 4mm; }
   .ph b { font: 700 15pt 'Syne', system-ui, sans-serif; }
@@ -188,5 +178,4 @@ details.more summary { cursor: pointer; font-weight: 600; min-height: 44px; disp
   .top select { max-width: 110px; padding: 8px; }
   .toapp { padding: 9px 11px; }
   .toapp span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .snav { padding: 0 14px 8px; }
 }

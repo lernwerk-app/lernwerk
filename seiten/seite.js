@@ -1,7 +1,8 @@
 /* =====================================================================
    LernWerk – seiten/seite.js
    Gemeinsamer Rahmen der eigenen Seiten: Formeln, Labor, Lerntipps und
-   Material für Lehrkräfte. Kopfleiste, Navigation, Sprache (DE/EN/FR),
+   Material für Lehrkräfte. Jede Seite steht für sich (keine gemeinsame Leiste).
+   Kopfleiste, Sprache (DE/EN/FR),
    Fußzeile, Klicks. Nichts wird ins Internet geschickt.
 
    Benutzung in einer Seite:
@@ -13,20 +14,17 @@
 const SKEY = 'lernwerk-seiten'; // eigener Speicher: nur die Sprache
 const SEITE_T = {
   de: {
-    toApp: 'Zur App', lang: 'Sprache', skip: 'Zum Inhalt springen', navLabel: 'Bereiche',
-    nKurse: 'Kurse', nFormeln: 'Formeln', nLabor: 'Labor', nTipps: 'Lerntipps', nLehrer: 'Für Lehrkräfte',
+    toApp: 'Zur App', lang: 'Sprache', skip: 'Zum Inhalt springen',
     privacy: 'Alles läuft auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.', impressum: 'Impressum', datenschutz: 'Datenschutzerklärung',
     print: 'Drucken / als PDF speichern'
   },
   en: {
-    toApp: 'Open the app', lang: 'Language', skip: 'Skip to content', navLabel: 'Sections',
-    nKurse: 'Courses', nFormeln: 'Formulas', nLabor: 'Lab', nTipps: 'Study tips', nLehrer: 'For teachers',
+    toApp: 'Open the app', lang: 'Language', skip: 'Skip to content',
     privacy: 'Everything runs on this device. No account, no ads, no tracking.', impressum: 'Legal notice (German)', datenschutz: 'Privacy policy (German)',
     print: 'Print / save as PDF'
   },
   fr: {
-    toApp: 'Ouvrir l’appli', lang: 'Langue', skip: 'Aller au contenu', navLabel: 'Rubriques',
-    nKurse: 'Cours', nFormeln: 'Formules', nLabor: 'Labo', nTipps: 'Conseils', nLehrer: 'Enseignants',
+    toApp: 'Ouvrir l’appli', lang: 'Langue', skip: 'Aller au contenu',
     privacy: 'Tout fonctionne sur cet appareil. Pas de compte, pas de pub, pas de suivi.', impressum: 'Mentions légales (en allemand)', datenschutz: 'Confidentialité (en allemand)',
     print: 'Imprimer / enregistrer en PDF'
   }
@@ -44,10 +42,6 @@ const SEITE_ICONS = {
   qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
   play: '<path d="M8 5v14l11-7z"/>', reset: '<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/>', app: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'
 };
-const SEITEN = [ // Navigation: Ziel relativ zu einer Seite im Unterordner
-  ['kurse', '../kurse/', 'kurse', 'nKurse'], ['formeln', '../formeln/', 'formel', 'nFormeln'], ['labor', '../labor/', 'labor', 'nLabor'],
-  ['tipps', '../tipps/', 'tipp', 'nTipps'], ['lehrer', '../lehrer/', 'lehrer', 'nLehrer']
-];
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -73,15 +67,13 @@ function t(key, vars = {}) {
 function num(x, d = 2) { return Number(x).toLocaleString(LANG, { maximumFractionDigits: d }); }
 
 function shell(content) {
-  const nav = SEITEN.map(([id, href, ic, key]) =>
-    `<a href="${href}" ${id === PAGE.id ? 'aria-current="page"' : ''}>${icon(ic)} ${t(key)}</a>`).join('');
   return `<a class="skip btn" href="#main">${t('skip')}</a>
   <header class="top"><div class="top-in">
     <a class="brand" href="../"><span class="logo" aria-hidden="true">L</span><span><span class="brand-name">LernWerk</span><br><span class="brand-sub">${t('brandSub')}</span></span></a>
     <label class="sr" for="langSel">${t('lang')}</label>
     <select id="langSel" data-c="lang">${[['de', 'Deutsch'], ['en', 'English'], ['fr', 'Français']].map(([v, n]) => `<option value="${v}" ${v === LANG ? 'selected' : ''}>${n}</option>`).join('')}</select>
     <a class="btn ghost toapp" href="../app.html">${icon('app')} <span>${t('toApp')}</span></a>
-  </div><nav class="snav" aria-label="${t('navLabel')}">${nav}</nav></header>
+  </div></header>
   <main id="main">${content}</main>
   <footer><p class="privacy">${icon('lock')}<span>${t('privacy')} · <a href="../impressum.html">${t('impressum')}</a> · <a href="../datenschutz.html">${t('datenschutz')}</a></span></p></footer>`;
 }
@@ -89,8 +81,6 @@ function render() {
   document.documentElement.lang = LANG;
   document.title = t('docTitle');
   document.getElementById('app').innerHTML = shell(PAGE.view());
-  const cur = document.querySelector('.snav [aria-current]'); // aktive Seite in der Leiste sichtbar machen (Handy)
-  if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - 20;
   if (pendingFocus) {
     const el = document.getElementById(pendingFocus);
     pendingFocus = null;
