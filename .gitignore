@@ -4,3 +4,7 @@ video/voice/*.onnx.json
 node_modules/
 material/build/
 /[0-9]*-*.png
+
+# Geheimer Schlüssel für Lehrkraft-Codes – niemals hochladen
+*GEHEIM*
+privat.json

@@ -27,6 +27,11 @@
 .auf-codes span { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .auf-code { font: 700 2.2rem/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .18em; }
 .auf-code.end { font-size: 1.6rem; }
+/* Zugang mit Lehrkraft-Code */
+.lk-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: .9rem/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 88px; resize: vertical; }
+.lk-err { color: var(--red-text, #D10018); font-weight: 600; min-height: 1.4em; margin: 8px 0; }
+.lk-ok { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
 @media print {
   .ptable { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
   .ptable th, .ptable td { border: .25mm solid #999; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
@@ -46,6 +51,7 @@
 <script src="../logic.js"></script>
 <script src="../kurse.js"></script>
 <script src="../qr.js"></script>
+<script src="../lehrercode.js"></script>
 <script src="../seiten/seite.js"></script>
 <script>
 /* LernWerk – Material für Lehrkräfte. Alles wird aus den Kursen (../kurse.js) im Browser erzeugt. */
@@ -134,12 +140,57 @@ setInterval(() => {
   const nr = K().nr;
   a.textContent = aufsichtCode(nr); e.textContent = aufsichtCode(nr, aufSlot(), 'abgabe'); l.textContent = aufLeft();
 }, 1000);
+/* Zugang: nur mit persönlichem Lehrkraft-Code (siehe ../lehrercode.js) */
+let LK = null; // null = wird noch geprüft, sonst Ergebnis von lkCheck
+let lkErr = '';
+const lkDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' });
+function lkGrund(r) { return t(r.grund === 'abgelaufen' ? 'lkOld' : r.grund === 'gesperrt' ? 'lkBlocked' : 'lkBad', { d: r.bis ? lkDate(r.bis) : '' }); }
+async function lkStart() {
+  const ausLink = /^#code=/.test(location.hash) ? decodeURIComponent(location.hash.slice(6)) : '';
+  if (ausLink) history.replaceState(null, '', location.pathname + location.search); // Code nicht in der Adresszeile stehen lassen
+  if (ausLink) {
+    const r = await lkCheck(ausLink);
+    if (r.ok) { lkSave(r.code); LK = r; announce(t('lkDone', { n: r.name })); render(); return; }
+    lkErr = lkGrund(r);
+  }
+  LK = await lkCurrent();
+  if (!LK.ok && LK.grund === 'abgelaufen' && !lkErr) lkErr = lkGrund(LK);
+  render();
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'lkForm') return;
+  e.preventDefault();
+  const r = await lkCheck(e.target.elements.code.value);
+  if (!r.ok) { lkErr = lkGrund(r); const el = document.getElementById('lkErr'); if (el) el.textContent = lkErr; document.getElementById('lkCode').focus(); return; }
+  lkSave(r.code); LK = r; lkErr = '';
+  announce(t('lkDone', { n: r.name }));
+  focusAfter('lkState'); render();
+});
+function lkGate() {
+  if (!LK) return `<section class="card"><p class="small muted" role="status">${t('lkChecking')}</p></section>`;
+  return `<section class="hero"><h1>${t('lkTitle')}</h1><p>${t('lkSub')}</p></section>
+    <section class="card">
+      <form id="lkForm" class="lk-form" autocomplete="off">
+        <label for="lkCode">${t('lkLabel')}</label>
+        <textarea id="lkCode" name="code" required spellcheck="false" autocapitalize="off" placeholder="LWL1.…" aria-describedby="lkErr lkHow"></textarea>
+        <p class="lk-err" id="lkErr" role="alert">${esc(lkErr)}</p>
+        <button type="submit" id="lkBtn">${icon('lock')} ${t('lkBtn')}</button>
+      </form>
+      <p class="small muted" id="lkHow" style="margin:14px 0 0">${t('lkHow')}</p>
+    </section>
+    <section class="card"><ul class="list links"><li><a href="../lehrkraefte.html">${t('lInfo')}</a></li><li><a href="../impressum.html">${t('lkContact')}</a></li></ul></section>`;
+}
 const MATS = [['ws', 'mWs', 'dWs', arbeitsblatt], ['test', 'mTest', 'dTest', test], ['plan', 'mPlan', 'dPlan', stunde], ['qr', 'mQr', 'dQr', aushang]];
 
 seite({
   id: 'lehrer',
   T: {
-    de: { docTitle: 'LernWerk für Lehrkräfte – Material', brandSub: 'Für Lehrkräfte', title: 'Material für den Unterricht', sub: 'Zu jedem der {n} Kurse: Arbeitsblatt mit Lösung, Test in zwei Versionen, Stundenverlauf und QR-Aushang. Kostenlos, ohne Anmeldung – drucken oder als PDF speichern.',
+    de: { docTitle: 'LernWerk für Lehrkräfte – Material', brandSub: 'Für Lehrkräfte', title: 'Material für den Unterricht', sub: 'Zu jedem der {n} Kurse: Arbeitsblatt mit Lösung, Test in zwei Versionen, Stundenverlauf und QR-Aushang. Kostenlos für Lehrkräfte – drucken oder als PDF speichern.',
+      lkTitle: 'Bereich für Lehrkräfte', lkSub: 'Unterrichtsmaterial zu allen Kursen und die Aufsichtscodes für Prüfungen. Dieser Bereich ist nur für Lehrkräfte und wird mit einem persönlichen Code freigeschaltet.',
+      lkLabel: 'Persönlicher Lehrkraft-Code (oder der ganze Link aus der E-Mail)', lkBtn: 'Freischalten', lkChecking: 'Zugang wird geprüft …',
+      lkHow: 'Den Code bekommen Lehrkräfte kostenlos vom LernWerk-Team. Er gilt bis zu einem festen Datum und wird nur auf diesem Gerät gespeichert und geprüft – es wird nichts übertragen.',
+      lkContact: 'Code anfragen: Kontakt im Impressum', lkBad: 'Dieser Code ist nicht gültig. Bitte prüfen Sie, ob er vollständig kopiert wurde.', lkOld: 'Dieser Code ist abgelaufen (gültig bis {d}). Bitte fragen Sie einen neuen an.',
+      lkBlocked: 'Dieser Code wurde gesperrt.', lkDone: 'Freigeschaltet für {n}.', lkFor: 'Freigeschaltet für {n} · gültig bis {d}', lkOut: 'Code entfernen', lkOutAsk: 'Code von diesem Gerät entfernen? Danach ist der Bereich wieder gesperrt.',
       aufT: 'Aufsichtscode für die Prüfung', aufX: 'Für die „Prüfung mit Lehrkraft“ im Kurs „{k}“: Den Startcode dürfen alle sehen (Tafel, Beamer). Den Abgabecode tippen Sie am Ende selbst am Gerät des Prüflings ein – nicht zeigen.',
       aufStart: 'Startcode', aufEnd: 'Abgabecode', aufShowEnd: 'Abgabecode anzeigen', aufLeft: 'Neuer Code in {t}.', aufNote: 'Ein Code gilt auch noch 10 Minuten nach dem Wechsel. Die Uhrzeit auf den Geräten muss stimmen.',
       course: 'Kurs', mWs: 'Arbeitsblatt', mTest: 'Test', mPlan: 'Stundenverlauf', mQr: 'QR-Aushang',
@@ -159,7 +210,12 @@ seite({
       ph5: 'Sicherung', ph5x: 'Jede:r formuliert einen Satz „Heute habe ich gelernt …“. Hausaufgabe: Fragen als Karteikarten in LernWerk wiederholen.', ph5m: 'Heft, LernWerk',
       quizQs: 'Fragen des Mini-Tests (Lösung in Klammern)',
       posterX: '{n} Lektionen mit Erklärvideo, Mini-Tests und Zertifikat. QR-Code scannen und loslegen.', posterFree: 'Kostenlos · ohne Konto · ohne Werbung · alle Daten bleiben auf dem Handy' },
-    en: { docTitle: 'LernWerk for teachers – materials', brandSub: 'For teachers', title: 'Materials for your lessons', sub: 'For each of the {n} courses: worksheet with answers, test in two versions, lesson plan and QR poster. Free, no sign-up – print or save as PDF.',
+    en: { docTitle: 'LernWerk for teachers – materials', brandSub: 'For teachers', title: 'Materials for your lessons', sub: 'For each of the {n} courses: worksheet with answers, test in two versions, lesson plan and QR poster. Free for teachers – print or save as PDF.',
+      lkTitle: 'Area for teachers', lkSub: 'Teaching materials for all courses and the supervision codes for exams. This area is for teachers only and is unlocked with a personal code.',
+      lkLabel: 'Personal teacher code (or the whole link from the email)', lkBtn: 'Unlock', lkChecking: 'Checking access …',
+      lkHow: 'Teachers get the code free of charge from the LernWerk team. It is valid until a fixed date and is only stored and checked on this device – nothing is sent.',
+      lkContact: 'Request a code: contact in the legal notice (German)', lkBad: 'This code is not valid. Please check that it was copied completely.', lkOld: 'This code has expired (valid until {d}). Please request a new one.',
+      lkBlocked: 'This code has been blocked.', lkDone: 'Unlocked for {n}.', lkFor: 'Unlocked for {n} · valid until {d}', lkOut: 'Remove code', lkOutAsk: 'Remove the code from this device? The area will be locked again.',
       aufT: 'Supervision code for the exam', aufX: 'For the “exam with a teacher” in the course “{k}”: everyone may see the start code (board, projector). At the end you type the hand-in code yourself on the student’s device – do not show it.',
       aufStart: 'Start code', aufEnd: 'Hand-in code', aufShowEnd: 'Show hand-in code', aufLeft: 'New code in {t}.', aufNote: 'A code still works for 10 minutes after it changes. The clocks on the devices must be right.',
       course: 'Course', mWs: 'Worksheet', mTest: 'Test', mPlan: 'Lesson plan', mQr: 'QR poster',
@@ -179,7 +235,12 @@ seite({
       ph5: 'Wrap-up', ph5x: 'Everyone writes one sentence: “Today I learned …”. Homework: review the questions as flashcards in LernWerk.', ph5m: 'Exercise book, LernWerk',
       quizQs: 'Mini test questions (answer in brackets)',
       posterX: '{n} lessons with explainer videos, mini tests and a certificate. Scan the QR code and start.', posterFree: 'Free · no account · no ads · all data stays on the phone' },
-    fr: { docTitle: 'LernWerk pour les enseignants – matériel', brandSub: 'Enseignants', title: 'Matériel pour vos cours', sub: 'Pour chacun des {n} cours : fiche d’exercices avec corrigé, test en deux versions, déroulé de séance et affiche QR. Gratuit, sans inscription – à imprimer ou en PDF.',
+    fr: { docTitle: 'LernWerk pour les enseignants – matériel', brandSub: 'Enseignants', title: 'Matériel pour vos cours', sub: 'Pour chacun des {n} cours : fiche d’exercices avec corrigé, test en deux versions, déroulé de séance et affiche QR. Gratuit pour les enseignants – à imprimer ou en PDF.',
+      lkTitle: 'Espace enseignants', lkSub: 'Le matériel pour tous les cours et les codes de surveillance des examens. Cet espace est réservé aux enseignants et s’ouvre avec un code personnel.',
+      lkLabel: 'Code enseignant personnel (ou le lien complet de l’e-mail)', lkBtn: 'Débloquer', lkChecking: 'Vérification de l’accès …',
+      lkHow: 'Les enseignants reçoivent le code gratuitement de l’équipe LernWerk. Il est valable jusqu’à une date fixe et n’est enregistré et vérifié que sur cet appareil – rien n’est envoyé.',
+      lkContact: 'Demander un code : contact dans les mentions légales (en allemand)', lkBad: 'Ce code n’est pas valable. Vérifiez qu’il a été copié en entier.', lkOld: 'Ce code a expiré (valable jusqu’au {d}). Merci d’en demander un nouveau.',
+      lkBlocked: 'Ce code a été bloqué.', lkDone: 'Débloqué pour {n}.', lkFor: 'Débloqué pour {n} · valable jusqu’au {d}', lkOut: 'Retirer le code', lkOutAsk: 'Retirer le code de cet appareil ? L’espace sera de nouveau verrouillé.',
       aufT: 'Code de surveillance pour l’examen', aufX: 'Pour l’« examen avec un enseignant » du cours « {k} » : tout le monde peut voir le code de début (tableau, projecteur). À la fin, vous tapez vous-même le code de remise sur l’appareil de l’élève – ne pas le montrer.',
       aufStart: 'Code de début', aufEnd: 'Code de remise', aufShowEnd: 'Afficher le code de remise', aufLeft: 'Nouveau code dans {t}.', aufNote: 'Un code reste valable 10 minutes après le changement. L’heure des appareils doit être juste.',
       course: 'Cours', mWs: 'Fiche d’exercices', mTest: 'Test', mPlan: 'Déroulé de séance', mQr: 'Affiche QR',
@@ -201,8 +262,11 @@ seite({
       posterX: '{n} leçons avec vidéo, mini-tests et certificat. Scanne le QR code et commence.', posterFree: 'Gratuit · sans compte · sans pub · les données restent sur le téléphone' }
   },
   view() {
+    if (!LK || !LK.ok) return lkGate();
     const k = K(), pool = [...k.lessons.flatMap(l => l.quiz), ...k.final];
     return `<section class="hero"><h1>${t('title')}</h1><p>${t('sub', { n: KURSE.length })}</p></section>
+      <section class="card lk-ok"><p class="small" style="margin:0;display:flex;gap:6px;align-items:center" id="lkState" tabindex="-1">${icon('check')} ${esc(t('lkFor', { n: LK.name, d: lkDate(LK.bis) }))}</p>
+        <button class="ghost" data-a="lkOut" id="lkOut">${t('lkOut')}</button></section>
       <section class="card">
         <label>${t('course')}<select id="kursSel" data-c="kurs">${KURSE.map(x => `<option value="${x.id}" ${x.id === kid ? 'selected' : ''}>${kx(x.fach)} – ${kx(x.title)}</option>`).join('')}</select></label>
         <p class="small muted" style="margin:8px 0 0">${t('langNote')}</p>
@@ -231,6 +295,7 @@ seite({
         <li><a href="../start/datenschutz-merkblatt.pdf">${t('lData')}</a></li></ul></section>`;
   },
   A: {
+    lkOut() { if (!confirm(t('lkOutAsk'))) return false; lkForget(); LK = { ok: false, grund: 'leer' }; lkErr = ''; focusAfter('lkCode'); },
     print(el) {
       const m = MATS.find(x => x[0] === el.dataset.m);
       if (m) printHtml(m[3]());
@@ -239,6 +304,8 @@ seite({
   },
   C: { kurs(el) { kid = kursById(el.value) ? el.value : KURSE[0].id; focusAfter('kursSel'); } }
 });
+lkStart();
+window.addEventListener('hashchange', () => { if (/^#code=/.test(location.hash)) lkStart(); });
 </script>
 </body>
 </html>
