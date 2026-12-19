@@ -56,7 +56,7 @@ test('Kurse: Karteikarten aus einem Kurs', () => {
 test('Zertifikat: Prüfnummer passt nur zu Name, Kurs, Datum und Ergebnis', () => {
   const code = K.certCode('Max Muster', 1, '2026-12-12', 90);
   assert.match(code, /^LW-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}$/);
-  assert.deepEqual(K.certCheck('Max Muster', code), { ok: true, nr: 1, iso: '2026-12-12', pct: 90 });
+  assert.deepEqual(K.certCheck('Max Muster', code), { ok: true, nr: 1, iso: '2026-12-12', pct: 90, aufsicht: false });
   // Groß-/Kleinschreibung und Leerzeichen im Namen egal, Nummer klein geschrieben oder ohne Striche auch
   assert.equal(K.certCheck('  max   MUSTER ', code.toLowerCase().replace(/-/g, '')).ok, true);
   assert.equal(K.certCheck('Moritz Muster', code).ok, false);
@@ -80,4 +80,67 @@ test('Speicher: Kurs-Fortschritt wird beim Laden geprüft', () => {
   assert.deepEqual(s.kurse.photosynthese, { l: [], best: 0, cert: null });
   assert.equal(Object.keys(s.kurse).length, 2);
   assert.deepEqual(L.migrate(null, '2026-12-12').kurse, {});
+});
+
+test('Zertifikat: unter Aufsicht ist in der Prüfnummer vermerkt und nicht umzuschreiben', () => {
+  const self = K.certCode('Max Muster', 5, '2026-12-19', 90), auf = K.certCode('Max Muster', 5, '2026-12-19', 90, true);
+  assert.notEqual(self, auf);
+  assert.match(auf, /^LW-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}$/);
+  assert.deepEqual(K.certCheck('Max Muster', auf), { ok: true, nr: 5, iso: '2026-12-19', pct: 90, aufsicht: true });
+  assert.equal(K.certCheck('Max Muster', self).aufsicht, false);
+  assert.equal(K.certCheck('Moritz Muster', auf).ok, false);
+  // alte Nummer (vor der Änderung erzeugt) bleibt gültig: bekannter Wert aus der Live-Seite
+  assert.deepEqual(K.certCheck('Max Muster', 'LW-02R68-5VQS7'), { ok: true, nr: 5, iso: '2026-12-19', pct: 100, aufsicht: false });
+});
+
+test('Aufsichtscode: wechselt alle 10 Minuten, gilt pro Kurs, vorheriger Code noch kurz gültig', () => {
+  const t0 = Date.UTC(2026, 11, 19, 10, 3);
+  const c = K.aufsichtCode(5, K.aufSlot(t0));
+  assert.match(c, /^[0-9A-HJKMNP-TV-Z]{6}$/);
+  assert.equal(K.aufsichtOk(5, c, t0), true);
+  assert.equal(K.aufsichtOk(5, c.toLowerCase(), t0), true);
+  assert.equal(K.aufsichtOk(5, c, t0 + 10 * 60000), true);   // nächster Abschnitt: alter Code noch gültig
+  assert.equal(K.aufsichtOk(5, c, t0 + 20 * 60000), false);  // danach nicht mehr
+  assert.equal(K.aufsichtOk(6, c, t0), false);               // anderer Kurs
+  assert.equal(K.aufsichtOk(5, '', t0), false);
+  assert.notEqual(K.aufsichtCode(5, 100), K.aufsichtCode(5, 101));
+  // Abgabecode ist ein anderer Code: der Startcode an der Tafel reicht nicht zum Gegenzeichnen
+  const ab = K.aufsichtCode(5, K.aufSlot(t0), 'abgabe');
+  assert.notEqual(ab, c);
+  assert.equal(K.aufsichtOk(5, ab, t0, 'abgabe'), true);
+  assert.equal(K.aufsichtOk(5, c, t0, 'abgabe'), false);
+  assert.equal(K.aufsichtOk(5, ab, t0), false);
+});
+
+test('Prüfung: Fragen, Aussagen und Auswertung', () => {
+  for (const k of K.KURSE) {
+    const s = K.kursExamQs(k, 'self'), a = K.kursExamQs(k, 'auf');
+    assert.equal(s.length, Math.min(K.EXAM.self.n, k.lessons.reduce((n, l) => n + l.quiz.length, 0) + k.final.length), k.id);
+    assert.ok(s.every(q => q.kind === 'mc'));
+    assert.ok(a.some(q => q.kind === 'tf'), k.id);
+    assert.equal(a.length, Math.min(K.EXAM.auf.n, k.lessons.reduce((n, l) => n + l.quiz.length, 0) + k.final.length), k.id);
+    for (const q of a) if (q.kind === 'tf') assert.ok(q.claim >= 0 && q.claim < q.o.length);
+  }
+  const mc = { kind: 'mc', ord: [2, 0, 1, 3], li: 0 }, tfW = { kind: 'tf', claim: 0, li: 1 }, tfF = { kind: 'tf', claim: 2, li: 2 };
+  assert.equal(K.examRight(mc, 1), true);
+  assert.equal(K.examRight(mc, 0), false);
+  assert.equal(K.examRight(mc, null), false);
+  assert.equal(K.examRight(tfW, 0), true);
+  assert.equal(K.examRight(tfF, 1), true);
+  assert.equal(K.examRight(tfF, 0), false);
+  assert.deepEqual(K.examRepeat([mc, tfW, tfF, { ...mc, li: -1 }], [0, 0, 0, 0]), [0, 2]);
+  assert.match(K.examNr(5, '2026-12-19', () => 0), /^LW-2026-05-1000$/);
+  assert.equal(K.examTries({ zelle: { d: '2026-12-19', self: 1 } }, 'zelle', 'self', '2026-12-19'), 1);
+  assert.equal(K.examTries({ zelle: { d: '2026-12-18', self: 1 } }, 'zelle', 'self', '2026-12-19'), 0);
+  assert.equal(K.examTries(null, 'zelle', 'auf', '2026-12-19'), 0);
+});
+
+test('Speicher: Zertifikat unter Aufsicht behält nur geprüfte Zusatzangaben', () => {
+  const s = L.migrate({ kurse: { zelle: { l: [0], best: 90, cert: { name: 'Max', date: '2026-12-19', pct: 90, code: 'LW-AAAAA-BBBBB', auf: true,
+    klasse: '9a', aufsicht: 'Frau Schwarz', nr: 'LW-2026-05-1234', von: '10:00:00', bis: '10:06:00', log: ['a', 5, 'x'.repeat(300)], evil: '<script>' } } } });
+  const c = s.kurse.zelle.cert;
+  assert.equal(c.auf, true); assert.equal(c.aufsicht, 'Frau Schwarz'); assert.deepEqual(c.log.map(x => x.length), [1, 140]);
+  assert.equal(c.evil, undefined);
+  const plain = L.migrate({ kurse: { zelle: { l: [], best: 0, cert: { name: 'Max', date: '2026-12-19', pct: 90, code: 'x', aufsicht: 'y' } } } });
+  assert.equal(plain.kurse.zelle.cert.aufsicht, undefined);
 });

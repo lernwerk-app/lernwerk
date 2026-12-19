@@ -2165,7 +2165,8 @@ function kursCards(kurs, lang) {
    Prüfsumme über Name + diese Werte. So kann man später nachsehen, ob Name, Kurs, Datum und
    Ergebnis zusammenpassen (z. B. Tippfehler oder nachträglich geänderte Zahlen).
    Wichtig: Das ist KEIN Fälschungsschutz – der Rechenweg steht offen in dieser Datei.
-   Aufbau (48 Bit): 15 Bit Tage | 7 Bit Prozent | 6 Bit Kurs | 20 Bit Prüfsumme
+   Aufbau (49 Bit): 1 Bit Art | 15 Bit Tage | 7 Bit Prozent | 6 Bit Kurs | 20 Bit Prüfsumme
+   Art: 0 = selbstständig abgelegt (auch alle älteren Zertifikate), 1 = Prüfung unter Aufsicht einer Lehrkraft
    Schreibweise: LW-XXXXX-XXXXX (Crockford-Base32: ohne I, L, O, U – leicht abzuschreiben) */
 const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const CERT_EPOCH = Date.UTC(2026, 0, 1);
@@ -2182,13 +2183,13 @@ function fnv(str) {
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   return h >>> 0;
 }
-function certSum(name, nr, days, pct) { return fnv(`${certName(name)}|${nr}|${days}|${pct}`) & 0xFFFFF; }
+function certSum(name, nr, days, pct, auf = 0) { return fnv(`${certName(name)}|${nr}|${days}|${pct}${auf ? '|A' : ''}`) & 0xFFFFF; }
 
-function certCode(name, nr, iso, pct) {
-  const days = certDays(iso);
+function certCode(name, nr, iso, pct, aufsicht = false) {
+  const days = certDays(iso), auf = aufsicht ? 1 : 0;
   if (!(days >= 0 && days < 32768) || !(pct >= 0 && pct <= 100) || !(nr > 0 && nr < 64)) return '';
-  // 48 Bit passen genau in eine normale JavaScript-Zahl (bis 2^53) – darum Multiplikation statt Bit-Verschiebung
-  let v = ((days * 128 + pct) * 64 + nr) * 1048576 + certSum(name, nr, days, pct);
+  // 49 Bit passen in eine normale JavaScript-Zahl (bis 2^53) – darum Multiplikation statt Bit-Verschiebung
+  let v = (((auf * 32768 + days) * 128 + pct) * 64 + nr) * 1048576 + certSum(name, nr, days, pct, auf);
   let s = '';
   for (let i = 0; i < 10; i++) { s = B32[v % 32] + s; v = Math.floor(v / 32); }
   return `LW-${s.slice(0, 5)}-${s.slice(5)}`;
@@ -2203,12 +2204,71 @@ function certCheck(name, code) {
   for (const ch of s) v = v * 32 + B32.indexOf(ch);
   const sum = v % 1048576; v = Math.floor(v / 1048576);
   const nr = v % 64; v = Math.floor(v / 64);
-  const pct = v % 128; const days = Math.floor(v / 128);
-  if (pct > 100 || nr === 0 || certSum(name, nr, days, pct) !== sum) return { ok: false };
-  return { ok: true, nr, iso: certIso(days), pct };
+  const pct = v % 128; v = Math.floor(v / 128);
+  const days = v % 32768, auf = Math.floor(v / 32768);
+  if (pct > 100 || nr === 0 || auf > 1 || certSum(name, nr, days, pct, auf) !== sum) return { ok: false };
+  return { ok: true, nr, iso: certIso(days), pct, aufsicht: auf === 1 };
+}
+
+/* ----- Prüfung -----
+   Zwei Wege zum Zertifikat:
+   – Selbsttest: allein, ohne Lehrkraft (Zertifikat „selbstständig abgelegt“)
+   – Prüfung unter Aufsicht: Start und Abgabe nur mit dem Aufsichtscode der Lehrkraft
+   Es gibt zwei Aufsichtscodes, beide wechseln alle 10 Minuten und gelten nur für einen Kurs:
+   der Startcode (darf an die Tafel / den Beamer) und der Abgabecode (nur die Lehrkraft tippt ihn
+   selbst am Gerät des Prüflings ein). Beide stehen auf der Seite „Material für Lehrkräfte“.
+   Wie die Prüfnummer sind sie kein Schutz gegen Leute, die den Quelltext lesen – sie sorgen
+   dafür, dass die Prüfung im Unterricht unter Aufsicht stattfindet. */
+const EXAM = {
+  self: { n: 10, sec: 40, warn: 1, tries: 2 },   // Selbsttest
+  auf: { n: 12, sec: 30, warn: 0, tries: 1 }      // unter Aufsicht: keine Verwarnung, ein Versuch pro Tag
+};
+const AUF_SLOT = 600000; // 10 Minuten
+function aufSlot(ms = Date.now()) { return Math.floor(ms / AUF_SLOT); }
+function aufsichtCode(nr, slot = aufSlot(), art = 'start') {
+  let v = fnv(`aufsicht|${nr}|${slot}${art === 'abgabe' ? '|abgabe' : ''}`), c = '';
+  for (let i = 0; i < 6; i++) { c += B32[v % 32]; v = (Math.floor(v / 32) ^ fnv(c + slot)) >>> 0; }
+  return c;
+}
+// gilt der eingegebene Code jetzt (aktueller oder vorheriger Zeitabschnitt)?
+function aufsichtOk(nr, code, ms = Date.now(), art = 'start') {
+  const c = String(code || '').trim().toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1');
+  return c.length === 6 && [aufSlot(ms), aufSlot(ms) - 1].some(sl => aufsichtCode(nr, sl, art) === c);
+}
+// Prüfungsfragen: Auswahlfragen aus allen Lektionen und den Zusatzfragen; unter Aufsicht zusätzlich
+// „Stimmt das?“-Aussagen, die aus anderen Fragen gebildet werden (richtige oder falsche Antwort).
+// Jede Frage merkt sich ihre Lektion (li, -1 = Zusatzfrage), damit man am Ende weiß, was zu wiederholen ist.
+function kursExamQs(kurs, art = 'self', rnd = Math.random) {
+  const pool = [...kurs.lessons.flatMap((l, li) => l.quiz.map(q => ({ ...q, li }))), ...kurs.final.map(q => ({ ...q, li: -1 }))];
+  const order = kursOrder(pool.length, rnd);
+  const n = Math.min(EXAM[art].n, pool.length);
+  const nTf = art === 'auf' ? Math.min(4, Math.max(0, pool.length - 8)) : 0;
+  const mc = order.slice(0, n - nTf).map(i => ({ ...pool[i], kind: 'mc', ord: kursOrder(pool[i].o.length, rnd) }));
+  const tf = order.slice(n - nTf, n).map(i => {
+    const q = pool[i], wahr = rnd() < 0.5;
+    return { ...q, kind: 'tf', claim: wahr ? 0 : 1 + Math.floor(rnd() * (q.o.length - 1)), ord: [0, 1] };
+  });
+  return kursOrder(mc.length + tf.length, rnd).map(i => [...mc, ...tf][i]);
+}
+// richtig beantwortet? mc: gewählte Position zeigt auf Antwort 0; tf: 0 = „stimmt“, 1 = „stimmt nicht“
+function examRight(q, pick) {
+  if (pick === null || pick === undefined) return false;
+  return q.kind === 'tf' ? (pick === 0) === (q.claim === 0) : q.ord[pick] === 0;
+}
+// Lektionen, die man wiederholen sollte (aus den falsch beantworteten Fragen)
+function examRepeat(qs, picks) {
+  return [...new Set(qs.filter((q, i) => !examRight(q, picks[i]) && q.li >= 0).map(q => q.li))].sort((a, b) => a - b);
+}
+// Prüfungsnummer für die Niederschrift, z. B. LW-2026-05-4821
+function examNr(nr, iso, rnd = Math.random) { return `LW-${iso.slice(0, 4)}-${String(nr).padStart(2, '0')}-${1000 + Math.floor(rnd() * 9000)}`; }
+// Versuche pro Tag: { kursId: { d: 'JJJJ-MM-TT', self: n, auf: n } } – nur Werte von heute zählen
+function examTries(x, id, art, iso) {
+  const e = x && typeof x === 'object' && x[id];
+  return e && e.d === iso && Number.isInteger(e[art]) ? e[art] : 0;
 }
 
 if (typeof module !== 'undefined') {
   module.exports = { KURSE, KURS_PASS, KURS_FINAL_N, kt, kursById, kursProgress, kursPct, kursPassed, kursOrder,
-    kursFinalQs, kursLessonQs, kursCards, certCode, certCheck, certName, fnv };
+    kursFinalQs, kursLessonQs, kursCards, certCode, certCheck, certName, fnv,
+    EXAM, aufSlot, aufsichtCode, aufsichtOk, kursExamQs, examRight, examRepeat, examNr, examTries };
 }

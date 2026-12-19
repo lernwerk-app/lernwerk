@@ -145,7 +145,37 @@ ul.list li:last-child { border-bottom: 0; padding-bottom: 0; }
 footer { max-width: 960px; margin: 0 auto; padding: 0 20px 32px; }
 .privacy { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: .82rem; }
 .privacy svg { width: 16px; height: 16px; margin-top: 2px; }
-.cert { display: none; }
+.cert, .nie-page { display: none; }
+
+/* Abschlusstest: Auswahl, Regeln, Prüfung */
+.xchoice { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 12px; }
+.xopt { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--soft); }
+.xopt h3 { margin: 0; font: 700 1rem var(--display); display: flex; gap: 8px; align-items: center; }
+.xopt p { margin: 0; flex: 1; }
+.xopt button { align-self: flex-start; }
+ol.rules { margin: 6px 0 0; padding-left: 22px; } ol.rules li { margin: 6px 0; }
+.check { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-weight: 500; font-size: .95rem; margin: 14px 0; min-height: 44px; cursor: pointer; }
+.check input { width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; flex: none; accent-color: var(--red); }
+.teacher { border: 2px dashed var(--line); border-radius: 10px; padding: 14px; margin-top: 14px; }
+.teacher > b { display: block; margin-bottom: 4px; }
+.code6 { font: 700 1.35rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .3em; text-transform: uppercase; max-width: 230px; }
+.err { color: var(--red-text); font-weight: 600; min-height: 1.4em; margin: 10px 0; }
+.exam-top { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.exam-top b { font-family: var(--display); }
+#tm { font-variant-numeric: tabular-nums; font-size: .9rem; padding: 4px 12px; }
+#tm.low { background: var(--red-soft); color: var(--red-text); border-color: transparent; }
+.tf-claim { margin-top: 14px; padding: 12px 14px; border-left: 4px solid var(--blue-ink); background: var(--blue-soft); border-radius: 6px; font-weight: 600; }
+.wm { position: fixed; inset: -30%; pointer-events: none; z-index: 0; opacity: .07; transform: rotate(-24deg); display: flex; flex-wrap: wrap; gap: 50px 70px;
+  align-content: flex-start; font: 700 1rem var(--sans); overflow: hidden; color: var(--text); }
+body.exam main { position: relative; z-index: 1; }
+body.exam { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .65); display: grid; place-items: center; z-index: 20; padding: 20px; }
+.overlay .card { max-width: 460px; margin: 0; border-top: 4px solid var(--red); }
+table.nie { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.nie th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 12px 6px 0; vertical-align: top; width: 34%; }
+table.nie td { padding: 6px 0; overflow-wrap: anywhere; }
+table.nie tr + tr > * { border-top: 1px solid var(--line); }
+.logl { font: .8rem/1.6 ui-monospace, Menlo, Consolas, monospace; margin: 4px 0 0; padding-left: 18px; }
 
 @media (max-width: 600px) {
   h1 { font-size: 1.6rem; }
@@ -202,6 +232,20 @@ main { padding-top: 20px; }
     font: 700 17pt 'Syne', system-ui, sans-serif; box-shadow: 0 0 0 1.2mm #fff, 0 0 0 1.6mm #E2001A; }
   .cert-seal small { font-size: 10pt; margin-left: .5mm; }
   .cert-foot { font: 7.5pt/1.4 system-ui, sans-serif; color: #777; margin: 8mm 0 0; max-width: 160mm; }
+  .cert-mode { font: 700 9pt system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #E2001A; border: .3mm solid #E2001A; padding: 1.5mm 4mm; margin: 0 0 4mm; }
+  .cert-mode span { font-weight: 400; color: #333; letter-spacing: .02em; text-transform: none; }
+  .cert-sig { width: 100%; display: flex; justify-content: flex-end; margin: 0 0 6mm; }
+  .cert-sig div { width: 70mm; border-top: .3mm solid #999; padding-top: 2mm; font-size: 10pt; text-align: center; }
+  .cert-sig span { display: block; font: 8pt system-ui, sans-serif; color: #777; text-transform: uppercase; letter-spacing: .08em; }
+  /* Niederschrift: zweite Seite nach dem Zertifikat */
+  .nie-page { display: block; break-before: page; padding: 8mm 6mm; font: 11pt/1.5 system-ui, sans-serif; color: #000; }
+  .nie-page h2 { font: 700 20pt 'Syne', system-ui, sans-serif; color: #E2001A; margin: 0 0 2mm; }
+  .nie-page .muted { color: #555; margin: 0 0 6mm; }
+  .nie-page table.nie th { color: #555; width: 32%; }
+  .nie-page table.nie tr + tr > * { border-top: .2mm solid #bbb; }
+  .nie-page .logl { font-size: 9pt; }
+  .nie-sig { display: flex; justify-content: space-between; gap: 20mm; margin-top: 22mm; }
+  .nie-sig div { flex: 1; border-top: .3mm solid #000; padding-top: 2mm; font-size: 9pt; color: #555; }
 }
 
 /* Kompakt auf dem Handy: Kurskarten kürzer */
@@ -249,14 +293,50 @@ const T = {
     kCertHave: 'Zertifikat vom {d} · {p} %', kCode: 'Prüfnummer', kBest: 'Bestes Ergebnis: {p} %',
     kCards: 'Als Karteikarten in LernWerk übernehmen', kCardsHint: 'Öffnet die App mit allen Fragen dieses Kurses als Stapel.',
     kCheckTitle: 'Zertifikat prüfen', kCheckHint: 'Gib den Namen und die Prüfnummer vom Zertifikat ein. Dann siehst du, ob Name, Kurs, Datum und Ergebnis zusammenpassen.',
-    kCheckBtn: 'Prüfen', kCheckOk: 'Passt: {k}, {p} %, am {d}.', kCheckBad: 'Passt nicht: Name und Prüfnummer gehören nicht zusammen.',
+    kCheckBtn: 'Prüfen', kCheckOk: 'Passt: {k}, {p} %, am {d} – {m}.', kCheckBad: 'Passt nicht: Name und Prüfnummer gehören nicht zusammen.',
     kCheckNote: 'Hinweis: Die Prüfnummer zeigt nur, ob die Angaben zusammenpassen. Sie ist kein Schutz vor Fälschungen.',
     kNoName: 'Bitte gib einen Namen ein.', kName: 'Name', qOf: 'Frage {i} von {n}', right: 'Richtig!', wrong: 'Falsch. Richtig ist: {a}', next: 'Weiter',
     cTitle: 'Zertifikat', cIntro: 'Hiermit wird bestätigt, dass', cBody: 'den Kurs „{k}“ ({f}) in der Lern-App LernWerk vollständig bearbeitet und den Abschlusstest mit {p} % bestanden hat.',
     cTopics: 'Inhalte des Kurses', cDate: 'Datum',
     cFoot: 'Automatisch erstellt mit LernWerk (lernwerk-fwspf.de/kurse). Dies ist eine Bestätigung der App und kein amtliches Zeugnis. Prüfen: lernwerk-fwspf.de/kurse → Zertifikat prüfen.',
     privacy: 'Dein Fortschritt bleibt auf diesem Gerät. Kein Konto, keine Werbung, kein Tracking.', impressum: 'Impressum', datenschutz: 'Datenschutzerklärung',
-    storageFull: 'Der Speicher ist voll. Der Fortschritt konnte nicht gespeichert werden.'
+    storageFull: 'Der Speicher ist voll. Der Fortschritt konnte nicht gespeichert werden.',
+    kFinalInfo2: 'Ab {p} % ist der Test bestanden. Du kannst ihn auf zwei Wegen ablegen:',
+    xSelfT: 'Selbsttest', xSelfX: 'Allein, ohne Lehrkraft. {n} Fragen, {s} Sekunden pro Frage. Zertifikat mit dem Vermerk „selbstständig abgelegt“.', xSelfBtn: 'Selbsttest',
+    xAufT: 'Prüfung mit Lehrkraft', xAufX: 'Unter Aufsicht im Unterricht. {n} Fragen, {s} Sekunden pro Frage. Start und Abgabe nur mit dem Code der Lehrkraft. Zertifikat „unter Aufsicht“ mit Niederschrift.', xAufBtn: 'Prüfung mit Lehrkraft',
+    xRules: 'Regeln',
+    xRuleS1: 'Allein und ohne Hilfsmittel: keine Hefte, Webseiten, zweiten Geräte oder Personen.',
+    xRuleS2: 'Jede Frage hat {s} Sekunden. Zurückgehen geht nicht.',
+    xRuleS3: 'Wer den Test (Tab oder App) verlässt, bekommt eine Verwarnung. Beim zweiten Mal ist der Test ungültig.',
+    xRuleS4: 'Kopieren, Einfügen und Drucken sind während des Tests gesperrt. Die Antworten werden am Ende nicht gezeigt.',
+    xRuleS5: 'Höchstens {t} Versuche pro Tag.',
+    xRuleA1: 'Nur unter Aufsicht: Die Lehrkraft gibt am Anfang den Startcode ein und zeichnet am Ende mit dem Abgabecode gegen.',
+    xRuleA2: 'Allein und ohne Hilfsmittel. Handys und zweite Geräte liegen bei der Lehrkraft.',
+    xRuleA3: 'Null Toleranz: Wer den Tab, die App oder das Vollbild verlässt, hat die Prüfung sofort beendet. Es gibt keine Verwarnung.',
+    xRuleA4: 'Jede Frage hat {s} Sekunden. Zurückgehen geht nicht. Ein Teil der Fragen sind „Stimmt das?“-Aussagen.',
+    xRuleA5: 'Ein Versuch pro Tag. Jede Prüfung bekommt eine Prüfungsnummer und eine Niederschrift.',
+    xAgree: 'Ich habe die Regeln gelesen und lege den Test allein und ohne Hilfe ab.',
+    xName: 'Vor- und Nachname (steht auf dem Zertifikat)', xKlasse: 'Klasse', xAufName: 'Name der Lehrkraft', xStartCode: 'Startcode',
+    xTeacherPart: 'Diesen Teil füllt die Lehrkraft aus', xCodeHint: 'Die Lehrkraft findet die Codes in LernWerk unter „Material für Lehrkräfte“ → Aufsichtscode. Sie wechseln alle 10 Minuten.',
+    xBegin: 'Test beginnen', xBadCode: 'Der Code ist falsch oder abgelaufen.', xNeedAgree: 'Bitte bestätige die Regeln.',
+    xNoTries: 'Für heute sind keine Versuche mehr übrig. Morgen geht es wieder.', xTriesLeft: 'Versuche heute: noch {n} von {m}.',
+    xExam: 'Prüfung', xTimeLeft: 'Restzeit', xSave: 'Antwort festlegen',
+    xTfQ: 'Stimmt diese Antwort?', xTfA: 'Antwort: {a}', xTrue: 'Stimmt', xFalse: 'Stimmt nicht',
+    xWarnT: 'Verwarnung', xWarnX: 'Du hast den Test verlassen. Das war die einzige Verwarnung – beim nächsten Mal ist der Test ungültig.', xWarnOk: 'Verstanden, weiter',
+    xInvalidT: 'Test ungültig', xInvalidX: 'Der Test wurde beendet: {r}. Er zählt als Versuch.',
+    xRLeave: 'Der Test (Tab oder App) wurde verlassen', xRFull: 'Das Vollbild wurde verlassen', xRNav: 'Die Seite wurde gewechselt', xRCode: 'Zu oft ein falscher Abgabecode',
+    xShowTeacher: 'Zeig diesen Bildschirm der Lehrkraft.',
+    xAbgabeT: 'Abgabe bei der Lehrkraft', xAbgabeX: 'Die Prüfung ist abgegeben. Gib das Gerät jetzt der Lehrkraft. Erst mit dem Abgabecode gibt es Ergebnis und Zertifikat.',
+    xEndCode: 'Abgabecode', xSign: 'Gegenzeichnen',
+    xRepeat: 'Wiederhole diese Lektionen:', xNoAnswers: 'Die einzelnen Antworten werden nicht gezeigt, damit der Test fair bleibt.',
+    xCertAuto: 'Dein Zertifikat ist fertig.', xKeepAuf: 'Du hast schon ein Zertifikat unter Aufsicht. Es bleibt gespeichert.',
+    nTitle: 'Niederschrift', nNr: 'Prüfungsnummer', nKurs: 'Kurs', nPerson: 'Prüfling', nKlasse: 'Klasse', nAuf: 'Aufsicht', nTime: 'Zeit',
+    nResult: 'Ergebnis', nLog: 'Protokoll', nSigP: 'Unterschrift Prüfling', nSigA: 'Unterschrift Aufsicht', nPrint: 'Zertifikat und Niederschrift drucken',
+    logStart: 'Prüfung begonnen', logStartAuf: 'Prüfung begonnen, Startcode bestätigt (Aufsicht: {a})', logWarn: 'Test verlassen – Verwarnung', logTimeout: 'Frage {i}: Zeit abgelaufen',
+    logEnd: 'Abgegeben ({n} Fragen)', logSigned: 'Gegengezeichnet mit dem Abgabecode', logBadCode: 'Falscher Abgabecode', logInvalid: 'Beendet: {r}',
+    cModeSelf: 'Selbstständig abgelegt', cModeAuf: 'Unter Aufsicht abgelegt',
+    cBodyAuf: 'den Kurs „{k}“ ({f}) in der Lern-App LernWerk vollständig bearbeitet und die Abschlussprüfung unter Aufsicht von {a} mit {p} % bestanden hat.',
+    mSelf: 'selbstständig abgelegt', mAuf: 'unter Aufsicht einer Lehrkraft abgelegt'
   },
   en: {
     brandSub: 'Courses', toApp: 'Open the app', lang: 'Language', skip: 'Skip to content',
@@ -275,14 +355,50 @@ const T = {
     kCertHave: 'Certificate from {d} · {p} %', kCode: 'Check number', kBest: 'Best result: {p} %',
     kCards: 'Add as flashcards in LernWerk', kCardsHint: 'Opens the app with all questions of this course as a deck.',
     kCheckTitle: 'Check a certificate', kCheckHint: 'Enter the name and the check number from the certificate. You will see whether name, course, date and result belong together.',
-    kCheckBtn: 'Check', kCheckOk: 'Matches: {k}, {p} %, on {d}.', kCheckBad: 'Does not match: the name and check number do not belong together.',
+    kCheckBtn: 'Check', kCheckOk: 'Matches: {k}, {p} %, on {d} – {m}.', kCheckBad: 'Does not match: the name and check number do not belong together.',
     kCheckNote: 'Note: the check number only shows whether the details belong together. It does not protect against forgery.',
     kNoName: 'Please enter a name.', kName: 'Name', qOf: 'Question {i} of {n}', right: 'Correct!', wrong: 'Wrong. The answer is: {a}', next: 'Next',
     cTitle: 'Certificate', cIntro: 'This is to confirm that', cBody: 'has completed the course “{k}” ({f}) in the LernWerk learning app and passed the final test with {p} %.',
     cTopics: 'Course contents', cDate: 'Date',
     cFoot: 'Created automatically with LernWerk (lernwerk-fwspf.de/kurse). This is a confirmation from the app, not an official school certificate. Check: lernwerk-fwspf.de/kurse → Check a certificate.',
     privacy: 'Your progress stays on this device. No account, no ads, no tracking.', impressum: 'Legal notice (German)', datenschutz: 'Privacy policy (German)',
-    storageFull: 'Storage is full. Your progress could not be saved.'
+    storageFull: 'Storage is full. Your progress could not be saved.',
+    kFinalInfo2: 'You pass with {p} % or more. You can take the test in two ways:',
+    xSelfT: 'Self test', xSelfX: 'On your own, without a teacher. {n} questions, {s} seconds each. Certificate marked “taken independently”.', xSelfBtn: 'Self test',
+    xAufT: 'Exam with a teacher', xAufX: 'Supervised in class. {n} questions, {s} seconds each. Start and hand-in only with the teacher’s code. Certificate “supervised” with a written record.', xAufBtn: 'Exam with a teacher',
+    xRules: 'Rules',
+    xRuleS1: 'On your own and without help: no notebooks, websites, second devices or other people.',
+    xRuleS2: 'Each question has {s} seconds. You cannot go back.',
+    xRuleS3: 'If you leave the test (tab or app), you get a warning. The second time the test is invalid.',
+    xRuleS4: 'Copy, paste and print are blocked during the test. The answers are not shown at the end.',
+    xRuleS5: 'At most {t} attempts per day.',
+    xRuleA1: 'Supervised only: the teacher enters the start code at the beginning and countersigns with the hand-in code at the end.',
+    xRuleA2: 'On your own and without help. Phones and second devices stay with the teacher.',
+    xRuleA3: 'Zero tolerance: leaving the tab, the app or full screen ends the exam at once. There is no warning.',
+    xRuleA4: 'Each question has {s} seconds. You cannot go back. Some questions are “Is this right?” statements.',
+    xRuleA5: 'One attempt per day. Every exam gets an exam number and a written record.',
+    xAgree: 'I have read the rules and will take the test on my own without help.',
+    xName: 'First and last name (printed on the certificate)', xKlasse: 'Class', xAufName: 'Teacher’s name', xStartCode: 'Start code',
+    xTeacherPart: 'The teacher fills in this part', xCodeHint: 'Teachers find the codes in LernWerk under “Materials for teachers” → Supervision code. They change every 10 minutes.',
+    xBegin: 'Start the test', xBadCode: 'The code is wrong or has expired.', xNeedAgree: 'Please confirm the rules.',
+    xNoTries: 'No attempts left for today. Try again tomorrow.', xTriesLeft: 'Attempts today: {n} of {m} left.',
+    xExam: 'Exam', xTimeLeft: 'Time left', xSave: 'Lock in answer',
+    xTfQ: 'Is this answer right?', xTfA: 'Answer: {a}', xTrue: 'Right', xFalse: 'Not right',
+    xWarnT: 'Warning', xWarnX: 'You left the test. This was your only warning – next time the test is invalid.', xWarnOk: 'Understood, continue',
+    xInvalidT: 'Test invalid', xInvalidX: 'The test was ended: {r}. It counts as an attempt.',
+    xRLeave: 'The test (tab or app) was left', xRFull: 'Full screen was left', xRNav: 'The page was changed', xRCode: 'Wrong hand-in code too often',
+    xShowTeacher: 'Show this screen to the teacher.',
+    xAbgabeT: 'Hand in to the teacher', xAbgabeX: 'The exam is handed in. Give the device to the teacher now. The result and certificate appear only after the hand-in code.',
+    xEndCode: 'Hand-in code', xSign: 'Countersign',
+    xRepeat: 'Review these lessons:', xNoAnswers: 'The individual answers are not shown so that the test stays fair.',
+    xCertAuto: 'Your certificate is ready.', xKeepAuf: 'You already have a supervised certificate. It stays saved.',
+    nTitle: 'Written record', nNr: 'Exam number', nKurs: 'Course', nPerson: 'Candidate', nKlasse: 'Class', nAuf: 'Supervisor', nTime: 'Time',
+    nResult: 'Result', nLog: 'Log', nSigP: 'Candidate’s signature', nSigA: 'Supervisor’s signature', nPrint: 'Print certificate and record',
+    logStart: 'Exam started', logStartAuf: 'Exam started, start code confirmed (supervisor: {a})', logWarn: 'Test left – warning', logTimeout: 'Question {i}: time ran out',
+    logEnd: 'Handed in ({n} questions)', logSigned: 'Countersigned with the hand-in code', logBadCode: 'Wrong hand-in code', logInvalid: 'Ended: {r}',
+    cModeSelf: 'Taken independently', cModeAuf: 'Taken under supervision',
+    cBodyAuf: 'has completed the course “{k}” ({f}) in the LernWerk learning app and passed the final exam under the supervision of {a} with {p} %.',
+    mSelf: 'taken independently', mAuf: 'taken under a teacher’s supervision'
   },
   fr: {
     brandSub: 'Cours', toApp: 'Ouvrir l’appli', lang: 'Langue', skip: 'Aller au contenu',
@@ -301,14 +417,50 @@ const T = {
     kCertHave: 'Certificat du {d} · {p} %', kCode: 'Numéro de contrôle', kBest: 'Meilleur résultat : {p} %',
     kCards: 'Ajouter en cartes dans LernWerk', kCardsHint: 'Ouvre l’appli avec toutes les questions de ce cours comme paquet.',
     kCheckTitle: 'Vérifier un certificat', kCheckHint: 'Saisis le nom et le numéro de contrôle du certificat. Tu verras si le nom, le cours, la date et le résultat vont ensemble.',
-    kCheckBtn: 'Vérifier', kCheckOk: 'Correspond : {k}, {p} %, le {d}.', kCheckBad: 'Ne correspond pas : le nom et le numéro ne vont pas ensemble.',
+    kCheckBtn: 'Vérifier', kCheckOk: 'Correspond : {k}, {p} %, le {d} – {m}.', kCheckBad: 'Ne correspond pas : le nom et le numéro ne vont pas ensemble.',
     kCheckNote: 'Remarque : le numéro montre seulement si les données vont ensemble. Il ne protège pas contre les falsifications.',
     kNoName: 'Merci de saisir un nom.', kName: 'Nom', qOf: 'Question {i} sur {n}', right: 'Correct !', wrong: 'Faux. La bonne réponse : {a}', next: 'Suivant',
     cTitle: 'Certificat', cIntro: 'Nous confirmons que', cBody: 'a suivi en entier le cours « {k} » ({f}) dans l’application LernWerk et a réussi le test final avec {p} %.',
     cTopics: 'Contenus du cours', cDate: 'Date',
     cFoot: 'Créé automatiquement avec LernWerk (lernwerk-fwspf.de/kurse). Il s’agit d’une attestation de l’application, pas d’un diplôme officiel. Vérifier : lernwerk-fwspf.de/kurse → Vérifier un certificat.',
     privacy: 'Ta progression reste sur cet appareil. Pas de compte, pas de pub, pas de suivi.', impressum: 'Mentions légales (en allemand)', datenschutz: 'Confidentialité (en allemand)',
-    storageFull: 'La mémoire est pleine. La progression n’a pas pu être enregistrée.'
+    storageFull: 'La mémoire est pleine. La progression n’a pas pu être enregistrée.',
+    kFinalInfo2: 'Le test est réussi à partir de {p} %. Tu peux le passer de deux façons :',
+    xSelfT: 'Test autonome', xSelfX: 'Seul·e, sans enseignant. {n} questions, {s} secondes chacune. Certificat avec la mention « passé en autonomie ».', xSelfBtn: 'Test autonome',
+    xAufT: 'Examen avec un enseignant', xAufX: 'Surveillé en classe. {n} questions, {s} secondes chacune. Début et remise seulement avec le code de l’enseignant. Certificat « sous surveillance » avec procès-verbal.', xAufBtn: 'Examen avec un enseignant',
+    xRules: 'Règles',
+    xRuleS1: 'Seul·e et sans aide : pas de cahiers, de sites, de deuxième appareil ni d’autres personnes.',
+    xRuleS2: 'Chaque question a {s} secondes. On ne peut pas revenir en arrière.',
+    xRuleS3: 'Si tu quittes le test (onglet ou appli), tu reçois un avertissement. La deuxième fois, le test est invalide.',
+    xRuleS4: 'Copier, coller et imprimer sont bloqués pendant le test. Les réponses ne sont pas montrées à la fin.',
+    xRuleS5: 'Au maximum {t} essais par jour.',
+    xRuleA1: 'Seulement sous surveillance : l’enseignant saisit le code de début au départ et contresigne avec le code de remise à la fin.',
+    xRuleA2: 'Seul·e et sans aide. Les téléphones et autres appareils restent chez l’enseignant.',
+    xRuleA3: 'Tolérance zéro : quitter l’onglet, l’appli ou le plein écran met fin à l’examen tout de suite. Il n’y a pas d’avertissement.',
+    xRuleA4: 'Chaque question a {s} secondes. On ne peut pas revenir en arrière. Certaines questions sont des affirmations « Est-ce juste ? ».',
+    xRuleA5: 'Un essai par jour. Chaque examen reçoit un numéro et un procès-verbal.',
+    xAgree: 'J’ai lu les règles et je passe le test seul·e, sans aide.',
+    xName: 'Prénom et nom (imprimés sur le certificat)', xKlasse: 'Classe', xAufName: 'Nom de l’enseignant', xStartCode: 'Code de début',
+    xTeacherPart: 'L’enseignant remplit cette partie', xCodeHint: 'L’enseignant trouve les codes dans LernWerk sous « Matériel pour enseignants » → Code de surveillance. Ils changent toutes les 10 minutes.',
+    xBegin: 'Commencer le test', xBadCode: 'Le code est faux ou a expiré.', xNeedAgree: 'Merci de confirmer les règles.',
+    xNoTries: 'Plus d’essais pour aujourd’hui. Réessaie demain.', xTriesLeft: 'Essais aujourd’hui : encore {n} sur {m}.',
+    xExam: 'Examen', xTimeLeft: 'Temps restant', xSave: 'Valider la réponse',
+    xTfQ: 'Cette réponse est-elle juste ?', xTfA: 'Réponse : {a}', xTrue: 'Juste', xFalse: 'Pas juste',
+    xWarnT: 'Avertissement', xWarnX: 'Tu as quitté le test. C’était le seul avertissement – la prochaine fois, le test est invalide.', xWarnOk: 'Compris, continuer',
+    xInvalidT: 'Test invalide', xInvalidX: 'Le test a été arrêté : {r}. Il compte comme un essai.',
+    xRLeave: 'Le test (onglet ou appli) a été quitté', xRFull: 'Le plein écran a été quitté', xRNav: 'La page a été changée', xRCode: 'Code de remise faux trop souvent',
+    xShowTeacher: 'Montre cet écran à l’enseignant.',
+    xAbgabeT: 'Remise à l’enseignant', xAbgabeX: 'L’examen est remis. Donne maintenant l’appareil à l’enseignant. Le résultat et le certificat n’apparaissent qu’avec le code de remise.',
+    xEndCode: 'Code de remise', xSign: 'Contresigner',
+    xRepeat: 'Revois ces leçons :', xNoAnswers: 'Les réponses ne sont pas montrées pour que le test reste équitable.',
+    xCertAuto: 'Ton certificat est prêt.', xKeepAuf: 'Tu as déjà un certificat sous surveillance. Il reste enregistré.',
+    nTitle: 'Procès-verbal', nNr: 'Numéro d’examen', nKurs: 'Cours', nPerson: 'Candidat·e', nKlasse: 'Classe', nAuf: 'Surveillance', nTime: 'Heure',
+    nResult: 'Résultat', nLog: 'Journal', nSigP: 'Signature du candidat', nSigA: 'Signature du surveillant', nPrint: 'Imprimer le certificat et le procès-verbal',
+    logStart: 'Examen commencé', logStartAuf: 'Examen commencé, code de début confirmé (surveillance : {a})', logWarn: 'Test quitté – avertissement', logTimeout: 'Question {i} : temps écoulé',
+    logEnd: 'Remis ({n} questions)', logSigned: 'Contresigné avec le code de remise', logBadCode: 'Code de remise faux', logInvalid: 'Arrêté : {r}',
+    cModeSelf: 'Passé en autonomie', cModeAuf: 'Passé sous surveillance',
+    cBodyAuf: 'a suivi en entier le cours « {k} » ({f}) dans l’application LernWerk et a réussi l’examen final sous la surveillance de {a} avec {p} %.',
+    mSelf: 'passé en autonomie', mAuf: 'passé sous la surveillance d’un enseignant'
   }
 };
 function t(key, vars = {}) {
@@ -344,7 +496,8 @@ function saveState() {
 let st = loadState();
 
 /* ---------- Zustand der Seite (wird nicht gespeichert) ----------
-   view: null = Übersicht, sonst { id, mode: 'kurs' | 'lesson' | 'quiz' | 'final' | 'result', li, qs, i, picked, score, picks } */
+   view: null = Übersicht, sonst { id, mode: 'kurs' | 'lesson' | 'quiz' | 'examIntro' | 'exam' | 'abgabe' | 'invalid' | 'result', … }
+   Prüfung (mode 'exam'): { art: 'self' | 'auf', qs, i, picked, picks, qEnd, warn, log, start, nr, name, klasse, aufsicht, full, paused } */
 let view = null;
 let certRes = null;     // Ergebnis von „Zertifikat prüfen“
 let cardsLink = '';     // Link in die App mit den Karten des offenen Kurses
@@ -451,14 +604,19 @@ function kursView(k) {
       <ul class="list">${lessons}</ul></section>
     <section class="card">
       <div class="card-head"><h2>${t('kFinal')}</h2>${pr.finalOpen ? '' : `<span class="chip">${icon('lock')} ${t('kLocked')}</span>`}</div>
-      <p class="small">${t('kFinalInfo', { n: KURS_FINAL_N, p: KURS_PASS })}</p>
-      ${pr.finalOpen ? `<button data-a="final" id="finalBtn">${t('kFinalStart')} ${icon('arrow')}</button>` : `<p class="small muted">${t('kFinalLocked')}</p>`}
+      ${pr.finalOpen ? `<p class="small">${t('kFinalInfo2', { p: KURS_PASS })}</p>
+      <div class="xchoice">
+        <div class="xopt"><h3>${icon('check')} ${t('xSelfT')}</h3><p class="small">${t('xSelfX', { n: EXAM.self.n, s: EXAM.self.sec })}</p>
+          <button class="ghost" data-a="examIntro" data-art="self" id="finalBtn">${t('xSelfBtn')} ${icon('arrow')}</button></div>
+        <div class="xopt"><h3>${icon('lock')} ${t('xAufT')}</h3><p class="small">${t('xAufX', { n: EXAM.auf.n, s: EXAM.auf.sec })}</p>
+          <button data-a="examIntro" data-art="auf" id="aufBtn">${t('xAufBtn')} ${icon('arrow')}</button></div>
+      </div>` : `<p class="small">${t('kFinalInfo2', { p: KURS_PASS })} ${t('xSelfT')} · ${t('xAufT')}</p><p class="small muted">${t('kFinalLocked')}</p>`}
     </section>
     ${cert ? `<section class="card">
       <div class="card-head"><h2>${t('cTitle')}</h2><span class="chip t-green">${icon('trophy')} ${t('kPassed')}</span></div>
-      <p>${esc(cert.name)} · ${esc(t('kCertHave', { d: niceDate(cert.date), p: cert.pct }))}</p>
+      <p>${esc(cert.name)} · ${esc(t('kCertHave', { d: niceDate(cert.date), p: cert.pct }))} · <b>${cert.auf ? t('cModeAuf') : t('cModeSelf')}</b></p>
       <p class="small muted">${t('kCode')}: <b>${esc(cert.code)}</b></p>
-      <button data-a="print" id="printBtn">${icon('printer')} ${t('kCertPrint')}</button>
+      <button data-a="print" id="printBtn">${icon('printer')} ${cert.auf ? t('nPrint') : t('kCertPrint')}</button>
     </section>` : ''}
     <div class="act">${cardsLink ? `<a class="btn ghost" href="${esc(cardsLink)}" id="cardsLink">${icon('cards')} ${t('kCards')}</a>
       <p class="small muted">${t('kCardsHint')}</p>` : ''}</div>`;
@@ -486,8 +644,8 @@ function lessonView(k) {
     <div class="act"><button data-a="quiz" id="quizBtn">${t('kToQuiz')} ${icon('arrow')}</button></div>`;
 }
 function quizView(k) {
-  const final = view.mode === 'final';
-  const title = final ? t('kFinal') : L(k.lessons[view.li].title);
+  const final = false; // der Abschlusstest hat eine eigene Ansicht (examView)
+  const title = L(k.lessons[view.li].title);
   const head = pageHead(title, L(k.title), backBtn('toKurs', t('kBackKurs')));
   if (view.i >= view.qs.length) { // Mini-Test fertig
     const last = view.li >= k.lessons.length - 1;
@@ -520,43 +678,212 @@ function quizView(k) {
       <div class="options" role="group" aria-labelledby="qText">${opts}</div>${feedback}
     </section>`;
 }
+/* ---------- Abschlusstest: zwei Wege (Selbsttest / Prüfung mit Lehrkraft) ---------- */
+const XKEY = 'lernwerk-pruefung'; // Versuche pro Tag: { kursId: { d, self, auf } }
+function loadTries() { try { const x = JSON.parse(localStorage.getItem(XKEY)); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } }
+function triesLeft(id, art) { return Math.max(0, EXAM[art].tries - examTries(loadTries(), id, art, today())); }
+function useTry(id, art) {
+  const x = loadTries(), d = today();
+  const e = x[id] && x[id].d === d ? x[id] : { d, self: 0, auf: 0 };
+  e[art] = examTries(x, id, art, d) + 1;
+  x[id] = e;
+  try { localStorage.setItem(XKEY, JSON.stringify(x)); } catch (err) { /* ohne Zähler geht es auch */ }
+}
+const hms = ms => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+function xlog(text) { view.log.push(hms(Date.now()) + ' ' + text); }
+
+function examIntroView(k) {
+  const art = view.art, ex = EXAM[art], left = triesLeft(k.id, art);
+  const rules = art === 'auf'
+    ? ['xRuleA1', 'xRuleA2', 'xRuleA3', 'xRuleA4', 'xRuleA5'].map(r => t(r, { s: ex.sec }))
+    : ['xRuleS1', 'xRuleS2', 'xRuleS3', 'xRuleS4', 'xRuleS5'].map(r => t(r, { s: ex.sec, t: ex.tries }));
+  return `${pageHead(art === 'auf' ? t('xAufT') : t('xSelfT'), L(k.title), backBtn('toKurs', t('kBackKurs')))}
+    <section class="card"><h2>${t('xRules')}</h2><ol class="rules">${rules.map(r => `<li>${r}</li>`).join('')}</ol></section>
+    <section class="card">
+      ${left ? `<form data-f="examStart" autocomplete="off">
+        <div class="row">
+          <label style="flex:2 1 240px">${t('xName')}<input name="name" id="xName" maxlength="60" autocomplete="name" required value="${esc(st.name)}"></label>
+          ${art === 'auf' ? `<label style="flex:1 1 100px">${t('xKlasse')}<input name="klasse" maxlength="12" required></label>` : ''}
+        </div>
+        <label class="check"><input type="checkbox" name="agree" required> <span>${t('xAgree')}</span></label>
+        ${art === 'auf' ? `<div class="teacher"><b>${t('xTeacherPart')}</b><p class="small muted" style="margin:0 0 10px">${t('xCodeHint')}</p>
+          <div class="row">
+            <label style="flex:2 1 200px">${t('xAufName')}<input name="aufsicht" maxlength="60" required></label>
+            <label style="flex:1 1 160px">${t('xStartCode')}<input name="code" class="code6" maxlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          </div></div>` : ''}
+        <p class="err" role="alert"></p>
+        <div class="row" style="align-items:center"><button type="submit" id="xBegin">${t('xBegin')} ${icon('arrow')}</button>
+          <span class="small muted">${t('xTriesLeft', { n: left, m: ex.tries })}</span></div>
+      </form>` : `<p class="feedback bad" role="status"><b>${t('xNoTries')}</b></p>`}
+    </section>`;
+}
+
+function examView(k) {
+  const q = view.qs[view.i], n = view.qs.length;
+  const tf = q.kind === 'tf';
+  const labels = tf ? [t('xTrue'), t('xFalse')] : q.ord.map(o => kt(q.o[o], st.lang));
+  const opts = labels.map((txt, i) => `<button class="opt ${view.picked === i ? 'picked' : ''}" data-a="xpick" data-n="${i}" id="xo-${i}" aria-pressed="${view.picked === i}">
+      <span class="letter">${tf ? (i ? '✗' : '✓') : 'ABCD'[i]}</span><span>${esc(txt)}</span></button>`).join('');
+  const left = Math.max(0, Math.ceil((view.qEnd - Date.now()) / 1000));
+  return `<div class="study-top" style="justify-content:space-between;align-items:center">
+      <span class="chip">${t('qOf', { i: view.i + 1, n })}</span>
+      <span class="chip ${left <= 5 ? 'low' : ''}" id="tm" aria-label="${t('xTimeLeft')}">${left} s</span></div>
+    ${bar(Math.round(view.i / n * 100), t('xExam'), 'red')}
+    <section class="card" style="margin-top:16px">
+      <h1 class="sr" id="pageTitle" tabindex="-1">${t('xExam')} – ${L(k.title)}</h1>
+      ${tf ? `<p class="small muted" style="margin:0 0 6px">${t('xTfQ')}</p>` : ''}
+      <p class="quiz-q" id="qText" tabindex="-1">${L(q.q)}</p>
+      ${tf ? `<p class="tf-claim">${esc(t('xTfA', { a: kt(q.o[q.claim], st.lang) }))}</p>` : ''}
+      <div class="options" role="group" aria-labelledby="qText">${opts}</div>
+      <div class="row" style="justify-content:flex-end;margin-top:16px">
+        <button data-a="xsave" id="xSave" ${view.picked === null ? 'disabled' : ''}>${t('xSave')} ${icon('arrow')}</button></div>
+    </section>`;
+}
+function warnOverlay() {
+  return `<div class="overlay"><section class="card" role="alertdialog" aria-modal="true" aria-labelledby="warnH" aria-describedby="warnX">
+    <h2 id="warnH">${t('xWarnT')}</h2><p id="warnX">${t('xWarnX')}</p>
+    <button data-a="warnOk" id="warnOk">${t('xWarnOk')}</button></section></div>`;
+}
+function abgabeView(k) {
+  return `${pageHead(t('xAbgabeT'), L(k.title))}
+    <section class="card">
+      <p>${t('xAbgabeX')}</p>
+      ${nieTable(k, { name: view.name, klasse: view.klasse, aufsicht: view.aufsicht, nr: view.nr, date: today(), von: hms(view.start), bis: hms(view.end) })}
+      <form data-f="abgabe" autocomplete="off" class="teacher">
+        <b>${t('xTeacherPart')}</b>
+        <div class="row"><label style="flex:0 1 230px">${t('xEndCode')}<input name="code" id="xEnd" class="code6" maxlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <button type="submit" id="xSign">${icon('check')} ${t('xSign')}</button></div>
+        <p class="err" role="alert"></p>
+      </form>
+    </section>`;
+}
+function invalidView(k) {
+  return `${pageHead(t('xInvalidT'), L(k.title), backBtn('toKurs', t('kBackKurs')))}
+    <section class="card">
+      <p class="feedback bad"><b>${esc(t('xInvalidX', { r: t(view.reason) }))}</b></p>
+      ${view.art === 'auf' ? `<p>${t('xShowTeacher')}</p>
+        ${nieTable(k, { name: view.name, klasse: view.klasse, aufsicht: view.aufsicht, nr: view.nr, date: today(), von: hms(view.start), bis: hms(view.end), log: view.log })}` : ''}
+    </section>`;
+}
 function resultView(k) {
-  const n = view.qs.length, pct = kursPct(view.score, n), ok = kursPassed(pct), s = kst(k.id);
-  const wrong = view.qs.map((q, i) => ({ q, p: view.picks[i] })).filter(x => x.q.ord[x.p] !== 0);
-  return `${pageHead(t('kFinal'), L(k.title), backBtn('toKurs', t('kBackKurs')))}
+  const s = kst(k.id), ok = kursPassed(view.pct), rep = examRepeat(view.qs, view.picks);
+  const cert = s && s.cert;
+  return `${pageHead(t('kFinal'), L(k.title) + ' · ' + (view.art === 'auf' ? t('xAufT') : t('xSelfT')), backBtn('toKurs', t('kBackKurs')))}
     <section class="card empty">
       <div class="stat-icon ${ok ? 't-green' : 't-red'}">${icon('trophy')}</div>
-      <div class="score">${pct} %</div>
-      <p>${t('kResult', { s: view.score, n, p: pct })}</p>
+      <div class="score">${view.pct} %</div>
+      <p>${t('kResult', { s: view.score, n: view.qs.length, p: view.pct })}</p>
       <p><b>${ok ? t('kPassed') : t('kFailed')}</b></p>
-      ${ok ? '' : `<button data-a="final" id="again">${t('kAgain')}</button>`}
+      ${ok && cert ? `<p>${view.kept ? t('xKeepAuf') : t('xCertAuto')} <span class="small muted" style="white-space:nowrap">${t('kCode')}: <b>${esc(cert.code)}</b></span></p>
+        <button data-a="print" id="printBtn">${icon('printer')} ${cert.auf ? t('nPrint') : t('kCertPrint')}</button>` : ''}
     </section>
-    ${kfbCard('kfbDoneT', 'kfbDoneX', kt(k.title, st.lang))}
-    ${ok ? `<section class="card"><h2>${t('cTitle')}</h2>
-      <form data-f="cert" class="row">
-        <label style="flex:1 1 240px">${t('kCertName')}<input name="name" id="certName" maxlength="60" autocomplete="name" required value="${esc(s && s.cert ? s.cert.name : st.name)}"></label>
-        <button type="submit" id="certBtn">${icon('trophy')} ${t('kCertMake')}</button>
-      </form>
-      ${s && s.cert ? `<p class="small muted">${t('kCode')}: <b>${esc(s.cert.code)}</b></p>
-        <button data-a="print" id="printBtn">${icon('printer')} ${t('kCertPrint')}</button>` : ''}
-    </section>` : ''}
-    ${wrong.length ? `<section class="card"><h2>${t('kReview')}</h2><ul class="list">${wrong.map(x => `<li><div class="grow">
-      <div class="item-title">${L(x.q.q)}</div>
-      <div class="item-sub">${esc(t('kRightIs', { a: kt(x.q.o[0], st.lang) }))} – ${L(x.q.w)}</div></div></li>`).join('')}</ul></section>` : ''}`;
+    ${rep.length ? `<section class="card"><h2>${t('xRepeat')}</h2><ul class="list">${rep.map(li => `<li><div class="grow">
+      <div class="item-sub">${t('kLesson', { n: li + 1 })}</div><div class="item-title">${L(k.lessons[li].title)}</div></div>
+      <button class="ghost" data-a="lesson" data-n="${li}">${t('kOpen')}</button></li>`).join('')}</ul></section>` : ''}
+    ${view.art === 'auf' ? `<section class="card"><h2>${t('nTitle')}</h2>${nieTable(k, { name: view.name, klasse: view.klasse, aufsicht: view.aufsicht, nr: view.nr,
+      date: today(), von: hms(view.start), bis: hms(view.end), pct: view.pct, log: view.log })}</section>` : ''}
+    <p class="small muted">${t('xNoAnswers')}</p>
+    ${kfbCard('kfbDoneT', 'kfbDoneX', kt(k.title, st.lang))}`;
+}
+// Niederschrift als Tabelle (Bildschirm und Druck)
+function nieTable(k, d) {
+  const rows = [[t('nNr'), d.nr], [t('nKurs'), kt(k.title, st.lang) + ' (' + kt(k.fach, st.lang) + ')'], [t('nPerson'), d.name], [t('nKlasse'), d.klasse],
+    [t('nAuf'), d.aufsicht], [t('nTime'), niceDate(d.date) + ', ' + d.von + (d.bis ? ' – ' + d.bis : '')]];
+  if (d.pct !== undefined) rows.push([t('nResult'), d.pct + ' % · ' + (kursPassed(d.pct) ? t('kPassed') : t('kFailed'))]);
+  return `<table class="nie">${rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}
+    ${d.log && d.log.length ? `<tr><th scope="row">${t('nLog')}</th><td><ol class="logl">${d.log.map(x => `<li>${esc(x)}</li>`).join('')}</ol></td></tr>` : ''}</table>`;
+}
+function nieHtml(k, c) {
+  return `<h2>${t('nTitle')}</h2><p class="muted">LernWerk · ${t('xAufT')}</p>
+    ${nieTable(k, { name: c.name, klasse: c.klasse, aufsicht: c.aufsicht, nr: c.nr, date: c.date, von: c.von, bis: c.bis, pct: c.pct, log: c.log })}
+    <p class="muted" style="margin-top:6mm">${t('kCode')}: <b>${esc(c.code)}</b></p>
+    <div class="nie-sig"><div>${t('nSigP')}</div><div>${t('nSigA')} (${esc(c.aufsicht)})</div></div>`;
+}
+
+/* Ablauf der Prüfung */
+let examTimer = null;
+function examTick() {
+  if (!view || view.mode !== 'exam') { clearInterval(examTimer); examTimer = null; return; }
+  const left = Math.max(0, Math.ceil((view.qEnd - Date.now()) / 1000));
+  const el = document.getElementById('tm');
+  if (el) { el.textContent = left + ' s'; el.classList.toggle('low', left <= 5); }
+  if (left <= 0) { examCommit(true); after(); }
+}
+function examQuestion() { view.picked = null; view.qEnd = Date.now() + EXAM[view.art].sec * 1000; pendingFocus = 'qText'; }
+function examCommit(timeout) {
+  if (timeout && view.picked === null) xlog(t('logTimeout', { i: view.i + 1 }));
+  view.picks[view.i] = view.picked;
+  view.i++;
+  if (view.i < view.qs.length) { examQuestion(); return; }
+  // fertig
+  clearInterval(examTimer); examTimer = null;
+  view.end = Date.now(); view.paused = false;
+  xlog(t('logEnd', { n: view.qs.length }));
+  leaveFull();
+  if (view.art === 'auf') { view.mode = 'abgabe'; view.badCodes = 0; pendingFocus = 'xEnd'; window.scrollTo(0, 0); }
+  else examFinish();
+}
+function leaveFull() {
+  const v = view; v.full = false;
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+// Ergebnis berechnen und bei Bestehen das Zertifikat ausstellen
+function examFinish() {
+  const k = kursById(view.id), s = st.kurse[view.id] || (st.kurse[view.id] = { l: [], best: 0, cert: null });
+  view.score = view.qs.filter((q, i) => examRight(q, view.picks[i])).length;
+  view.pct = kursPct(view.score, view.qs.length);
+  view.mode = 'result';
+  s.best = Math.max(s.best, view.pct);
+  view.kept = false;
+  if (kursPassed(view.pct)) {
+    const date = today(), auf = view.art === 'auf', old = s.cert;
+    if (!auf && old && old.auf) view.kept = true; // ein Zertifikat unter Aufsicht wird nie durch einen Selbsttest ersetzt
+    else if (!old || (auf && !old.auf) || view.pct >= old.pct || old.date !== date) {
+      s.cert = { name: view.name, date, pct: view.pct, code: certCode(view.name, k.nr, date, view.pct, auf) };
+      if (auf) Object.assign(s.cert, { auf: true, klasse: view.klasse, aufsicht: view.aufsicht, nr: view.nr, von: hms(view.start), bis: hms(view.end), log: view.log.slice(0, 30) });
+    }
+  }
+  announce(t('kResult', { s: view.score, n: view.qs.length, p: view.pct }) + ' ' + (kursPassed(view.pct) ? t('kPassed') : t('kFailed')));
+  pendingFocus = kursPassed(view.pct) ? 'printBtn' : 'pageTitle';
+  window.scrollTo(0, 0);
+}
+function examInvalid(reasonKey) {
+  clearInterval(examTimer); examTimer = null;
+  view.end = view.end || Date.now();
+  xlog(t('logInvalid', { r: t(reasonKey) }));
+  leaveFull();
+  view.mode = 'invalid'; view.reason = reasonKey; view.paused = false;
+  announce(t('xInvalidT'));
+  window.scrollTo(0, 0);
+}
+// Regelverstoß (Tab/App verlassen, Vollbild verlassen)
+let lastViolation = 0;
+function examViolation(reasonKey) {
+  if (!view || view.mode !== 'exam' || view.paused) return;
+  if (Date.now() - lastViolation < 2000) return; // blur und visibilitychange kommen oft zusammen
+  lastViolation = Date.now();
+  if (view.warn < EXAM[view.art].warn) { view.warn++; view.paused = true; xlog(t('logWarn')); after('warnOk'); return; }
+  examInvalid(reasonKey);
+  after('pageTitle');
 }
 function certHtml(k, cert) {
+  const auf = !!cert.auf;
+  const body = auf ? t('cBodyAuf', { k: kt(k.title, st.lang), f: kt(k.fach, st.lang), p: cert.pct, a: cert.aufsicht })
+    : t('cBody', { k: kt(k.title, st.lang), f: kt(k.fach, st.lang), p: cert.pct });
   return `<div class="cert"><div class="cert-in">
     <div class="cert-brand"><span class="cert-logo">L</span> LernWerk</div>
     <div class="cert-title">${t('cTitle')}</div>
     <p class="cert-intro">${t('cIntro')}</p>
     <div class="cert-name">${esc(cert.name)}</div>
-    <p class="cert-body">${esc(t('cBody', { k: kt(k.title, st.lang), f: kt(k.fach, st.lang), p: cert.pct }))}</p>
+    <p class="cert-body">${esc(body)}</p>
+    <p class="cert-mode">${auf ? t('cModeAuf') : t('cModeSelf')}${auf ? `<span> · ${t('nNr')} ${esc(cert.nr)}${cert.klasse ? ' · ' + t('nKlasse') + ' ' + esc(cert.klasse) : ''}</span>` : ''}</p>
     <div class="cert-topics"><b>${t('cTopics')}</b><ol>${k.lessons.map(l => `<li>${L(l.title)}</li>`).join('')}</ol></div>
     <div class="cert-meta">
       <div><span>${t('cDate')}</span><b>${esc(niceDate(cert.date))}</b></div>
       <div class="cert-seal" aria-hidden="true">${cert.pct}<small>%</small></div>
       <div><span>${t('kCode')}</span><b>${esc(cert.code)}</b></div>
     </div>
+    ${auf ? `<div class="cert-sig" style="margin:8mm 0 0"><div><span>${t('nSigA')}</span>${esc(cert.aufsicht)}</div></div>` : ''}
     <p class="cert-foot">${t('cFoot')}</p>
   </div></div>`;
 }
@@ -567,11 +894,23 @@ function render() {
   let html;
   if (!k) html = homeView();
   else if (view.mode === 'lesson') html = lessonView(k);
-  else if (view.mode === 'quiz' || view.mode === 'final') html = quizView(k);
+  else if (view.mode === 'quiz') html = quizView(k);
+  else if (view.mode === 'examIntro') html = examIntroView(k);
+  else if (view.mode === 'exam') html = examView(k);
+  else if (view.mode === 'abgabe') html = abgabeView(k);
+  else if (view.mode === 'invalid') html = invalidView(k);
   else if (view.mode === 'result') html = resultView(k);
   else html = kursView(k);
   document.title = (k ? kt(k.title, st.lang) + ' – ' : '') + 'LernWerk ' + t('brandSub');
-  document.getElementById('app').innerHTML = `
+  const exam = !!k && (view.mode === 'exam' || view.mode === 'abgabe');
+  document.body.classList.toggle('exam', exam);
+  if (exam) { // während der Prüfung: keine Kopfleiste, keine Links nach draußen, Wasserzeichen mit Name und Nummer
+    const wm = esc(view.name + ' · ' + view.nr + ' · ' + kt(k.title, st.lang));
+    document.getElementById('app').innerHTML = `
+    <div class="wm" aria-hidden="true">${Array.from({ length: 60 }, () => `<span>${wm}</span>`).join('')}</div>
+    <header class="top"><div class="exam-top"><span><b>LernWerk</b> · ${t('xExam')} · ${esc(view.nr)}</span><span class="small">${esc(view.name)}</span></div></header>
+    <main id="main" tabindex="-1">${html}</main>${view.paused ? warnOverlay() : ''}`;
+  } else document.getElementById('app').innerHTML = `
     <a class="skip btn" href="#main" data-a="skip">${t('skip')}</a>
     <header class="top"><div class="top-in">
       <a class="brand" href="#"><div class="logo" aria-hidden="true">L</div>
@@ -603,6 +942,12 @@ async function prepareCards(k) {
 
 /* ---------- Navigation über die Adresse: #prozent öffnet einen Kurs, # die Übersicht ---------- */
 function route() {
+  if (view && (view.mode === 'exam' || view.mode === 'abgabe')) { // Zurück-Taste o. Ä. während der Prüfung
+    examInvalid('xRNav');
+    history.replaceState(null, '', '#' + encodeURIComponent(view.id));
+    after('pageTitle');
+    return;
+  }
   const id = decodeURIComponent(location.hash.slice(1));
   const k = kursById(id);
   view = k ? { id: k.id, mode: 'kurs' } : null;
@@ -624,10 +969,13 @@ const A = {
     view = { ...view, mode: 'quiz', qs: kursLessonQs(kursById(view.id).lessons[view.li]), i: 0, picked: null, score: 0, picks: [] };
     pendingFocus = 'qText';
   },
-  final() {
-    view = { id: view.id, mode: 'final', qs: kursFinalQs(kursById(view.id)), i: 0, picked: null, score: 0, picks: [] };
-    pendingFocus = 'qText'; window.scrollTo(0, 0);
+  examIntro(el) {
+    view = { id: view.id, mode: 'examIntro', art: el.dataset.art === 'auf' ? 'auf' : 'self', err: '' };
+    pendingFocus = 'pageTitle'; window.scrollTo(0, 0);
   },
+  xpick(el) { if (view.mode !== 'exam' || view.paused) return; view.picked = Number(el.dataset.n); pendingFocus = 'xo-' + view.picked; },
+  xsave() { if (view.mode !== 'exam' || view.paused || view.picked === null) return; examCommit(false); },
+  warnOk() { if (view.mode !== 'exam') return; view.paused = false; pendingFocus = 'qText'; },
   pick(el) {
     if (view.picked !== null) return;
     view.picked = Number(el.dataset.n);
@@ -646,20 +994,13 @@ const A = {
       if (!s.l.includes(view.li)) { s.l.push(view.li); s.l.sort((a, b) => a - b); }
       announce(t('kQuizDone', { s: view.score, n: view.qs.length }));
       pendingFocus = 'afterQuiz';
-    } else { // Abschlusstest fertig → Ergebnis
-      const pct = kursPct(view.score, view.qs.length);
-      s.best = Math.max(s.best, pct);
-      view.mode = 'result';
-      announce(t('kResult', { s: view.score, n: view.qs.length, p: pct }) + ' ' + (kursPassed(pct) ? t('kPassed') : t('kFailed')));
-      pendingFocus = kursPassed(pct) ? 'certName' : 'again';
-      window.scrollTo(0, 0);
     }
   },
   print() {
     const k = kursById(view.id), s = kst(view.id);
     if (!k || !s || !s.cert) return;
     const pr = document.getElementById('pr');
-    pr.innerHTML = certHtml(k, s.cert);
+    pr.innerHTML = certHtml(k, s.cert) + (s.cert.auf ? `<div class="nie-page">${nieHtml(k, s.cert)}</div>` : '');
     document.body.classList.add('printing');
     let timer = null;
     const clean = () => { clearTimeout(timer); window.removeEventListener('afterprint', clean); pr.innerHTML = ''; document.body.classList.remove('printing'); };
@@ -670,23 +1011,53 @@ const A = {
   }
 };
 const FORMS = {
-  cert(fd) { // Zertifikat erstellen (nur nach bestandenem Abschlusstest)
-    const name = String(fd.get('name') || '').trim().replace(/\s+/g, ' ').slice(0, 60);
-    if (!name) { alert(t('kNoName')); return; }
-    const k = view && kursById(view.id), s = k && st.kurse[k.id];
-    if (!k || !s || view.mode !== 'result') return;
-    const pct = kursPct(view.score, view.qs.length);
-    if (!kursPassed(pct)) return;
-    const date = today();
-    s.cert = { name, date, pct, code: certCode(name, k.nr, date, pct) };
+  examStart(fd, f) { // Prüfung beginnen (Selbsttest oder unter Aufsicht)
+    const k = view && kursById(view.id);
+    if (!k || view.mode !== 'examIntro') return false;
+    const art = view.art, err = f.querySelector('.err');
+    const clean = v => String(fd.get(v) || '').trim().replace(/\s+/g, ' ');
+    const name = clean('name').slice(0, 60), klasse = clean('klasse').slice(0, 12), aufsicht = clean('aufsicht').slice(0, 60);
+    if (!name) { err.textContent = t('kNoName'); f.elements.name.focus(); return false; }
+    if (!fd.get('agree')) { err.textContent = t('xNeedAgree'); f.elements.agree.focus(); return false; }
+    if (!triesLeft(k.id, art)) { err.textContent = t('xNoTries'); return false; }
+    if (art === 'auf' && (!klasse || !aufsicht || !aufsichtOk(k.nr, fd.get('code')))) {
+      err.textContent = !klasse || !aufsicht ? t('kNoName') : t('xBadCode');
+      f.elements.code.value = ''; f.elements.code.focus();
+      return false;
+    }
+    useTry(k.id, art); // der Versuch zählt ab jetzt – auch wenn man neu lädt
     st.name = name;
-    announce(t('kCode') + ': ' + s.cert.code);
-    pendingFocus = 'printBtn';
+    const now = Date.now();
+    view = { id: k.id, mode: 'exam', art, qs: kursExamQs(k, art), i: 0, picked: null, picks: [], warn: 0, log: [], start: now,
+      nr: examNr(k.nr, today()), name, klasse, aufsicht, full: false, paused: false };
+    xlog(art === 'auf' ? t('logStartAuf', { a: aufsicht }) : t('logStart'));
+    examQuestion();
+    lastViolation = 0;
+    clearInterval(examTimer); examTimer = setInterval(examTick, 250);
+    if (art === 'auf' && document.documentElement.requestFullscreen) { // Vollbild, wo der Browser es kann (iPhone: nein)
+      const v = view;
+      document.documentElement.requestFullscreen().then(() => { if (view === v && v.mode === 'exam') v.full = true; }).catch(() => {});
+    }
+    window.scrollTo(0, 0);
+  },
+  abgabe(fd, f) { // Gegenzeichnung durch die Lehrkraft
+    const k = view && kursById(view.id);
+    if (!k || view.mode !== 'abgabe') return false;
+    if (!aufsichtOk(k.nr, fd.get('code'), Date.now(), 'abgabe')) {
+      view.badCodes++;
+      xlog(t('logBadCode'));
+      if (view.badCodes >= 5) { examInvalid('xRCode'); pendingFocus = 'pageTitle'; return; }
+      f.querySelector('.err').textContent = t('xBadCode');
+      f.elements.code.value = ''; f.elements.code.focus();
+      return false;
+    }
+    xlog(t('logSigned'));
+    examFinish();
   },
   certCheck(fd) {
     const r = certCheck(fd.get('name'), fd.get('code'));
     const k = r.ok && KURSE.find(x => x.nr === r.nr);
-    certRes = k ? { ok: true, text: t('kCheckOk', { k: kt(k.title, st.lang), p: r.pct, d: niceDate(r.iso) }) } : { ok: false, text: t('kCheckBad') };
+    certRes = k ? { ok: true, text: t('kCheckOk', { k: kt(k.title, st.lang), p: r.pct, d: niceDate(r.iso), m: t(r.aufsicht ? 'mAuf' : 'mSelf') }) } : { ok: false, text: t('kCheckBad') };
     certRes.name = String(fd.get('name') || '').slice(0, 60);
     certRes.code = String(fd.get('code') || '').slice(0, 20);
     announce(certRes.text);
@@ -704,7 +1075,7 @@ document.addEventListener('submit', e => {
   const f = e.target;
   if (!FORMS[f.dataset.f]) return;
   e.preventDefault();
-  FORMS[f.dataset.f](new FormData(f));
+  if (FORMS[f.dataset.f](new FormData(f), f) === false) return; // false = Fehler steht schon im Formular
   after();
 });
 document.addEventListener('change', e => {
@@ -717,6 +1088,27 @@ document.addEventListener('change', e => {
     if (k) prepareCards(k);
   }
 });
+
+/* ---------- Schutz während der Prüfung ----------
+   Ohne Server kann man Schummeln nicht ganz verhindern. Aber: Wer den Tab oder die App verlässt,
+   wird erkannt (Selbsttest: eine Verwarnung, unter Aufsicht: sofort ungültig). Kopieren, Einfügen,
+   Rechtsklick, Drucken und Suchen sind gesperrt. */
+const inExam = () => !!view && view.mode === 'exam';
+document.addEventListener('visibilitychange', () => { if (document.hidden) examViolation('xRLeave'); });
+window.addEventListener('blur', () => { // Fenster verliert den Fokus (z. B. anderes Programm) – kurz warten, ob er zurückkommt
+  if (!inExam()) return;
+  setTimeout(() => { if (inExam() && !document.hasFocus()) examViolation('xRLeave'); }, 1500);
+});
+document.addEventListener('fullscreenchange', () => { if (inExam() && view.full && !document.fullscreenElement) examViolation('xRFull'); });
+['copy', 'cut', 'paste', 'contextmenu', 'selectstart', 'dragstart'].forEach(ev =>
+  document.addEventListener(ev, e => { if (inExam() || (view && view.mode === 'abgabe' && !e.target.closest('input'))) e.preventDefault(); }));
+document.addEventListener('keydown', e => {
+  if (!inExam()) return;
+  if ((e.ctrlKey || e.metaKey) && ['a', 'c', 'v', 'x', 'p', 'f', 's', 'u', 'g'].includes(String(e.key).toLowerCase())) e.preventDefault();
+  if (e.key === 'F12' || e.key === 'PrintScreen') e.preventDefault();
+});
+window.addEventListener('beforeprint', () => { if (inExam()) examViolation('xRLeave'); });
+window.addEventListener('beforeunload', e => { if (view && (view.mode === 'exam' || view.mode === 'abgabe')) { e.preventDefault(); e.returnValue = ''; } });
 
 route();
 

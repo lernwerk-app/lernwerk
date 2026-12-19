@@ -836,6 +836,13 @@ function migrate(raw, todayIso) {
 
 /* Kurse: { kursId: { l: [erledigte Lektionen], best: bestes Ergebnis in %, cert: Zertifikat oder null } }
    Importierte Daten sind nicht vertrauenswürdig – darum wird jedes Feld geprüft. */
+// Zusatzangaben eines Zertifikats aus der Prüfung unter Aufsicht (alles optional, nur Text)
+function certExtra(c) {
+  const str = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+  if (c.auf !== true) return {};
+  return { auf: true, klasse: str(c.klasse, 12), aufsicht: str(c.aufsicht, 60), nr: str(c.nr, 24), von: str(c.von, 8), bis: str(c.bis, 8),
+    log: Array.isArray(c.log) ? c.log.filter(x => typeof x === 'string').slice(0, 30).map(x => x.slice(0, 140)) : [] };
+}
 function cleanKurse(x) {
   const out = {};
   if (!x || typeof x !== 'object' || Array.isArray(x)) return out;
@@ -847,7 +854,7 @@ function cleanKurse(x) {
     const c = k.cert;
     const cert = c && typeof c === 'object' && typeof c.name === 'string' && c.name.trim() &&
       typeof c.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.date) && typeof c.code === 'string'
-      ? { name: c.name.trim().slice(0, 60), date: c.date, pct: pct(c.pct), code: c.code.slice(0, 20) } : null;
+      ? { name: c.name.trim().slice(0, 60), date: c.date, pct: pct(c.pct), code: c.code.slice(0, 20), ...certExtra(c) } : null;
     out[id] = { l, best: pct(k.best), cert };
   }
   return out;

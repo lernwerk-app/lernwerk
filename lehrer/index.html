@@ -21,6 +21,12 @@
 .qlist .a { color: var(--green-ink); font-weight: 600; }
 .links li { padding: 10px 0; }
 .links a { font-weight: 600; }
+/* Aufsichtscode für die Prüfung unter Aufsicht */
+.auf { border-left: 4px solid var(--red); }
+.auf-codes { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-end; margin: 10px 0; }
+.auf-codes span { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.auf-code { font: 700 2.2rem/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .18em; }
+.auf-code.end { font-size: 1.6rem; }
 @media print {
   .ptable { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
   .ptable th, .ptable td { border: .25mm solid #999; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
@@ -120,12 +126,22 @@ function aushang() {
     <h1>${kx(k.title)}</h1><p>${t('posterX', { n: k.lessons.length })}</p>${qrBlock(url)}<p class="url">${esc(url.replace('https://', ''))}</p>
     <p class="small">${t('posterFree')}</p></div>`;
 }
+// Aufsichtscode: wechselt alle 10 Minuten (siehe kurse.js); die Anzeige wird jede Sekunde aufgefrischt
+function aufLeft() { const s = Math.ceil((AUF_SLOT - Date.now() % AUF_SLOT) / 1000); return t('aufLeft', { t: Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }); }
+setInterval(() => {
+  const a = document.getElementById('aufStart'), e = document.getElementById('aufEnd'), l = document.getElementById('aufLeft');
+  if (!a) return;
+  const nr = K().nr;
+  a.textContent = aufsichtCode(nr); e.textContent = aufsichtCode(nr, aufSlot(), 'abgabe'); l.textContent = aufLeft();
+}, 1000);
 const MATS = [['ws', 'mWs', 'dWs', arbeitsblatt], ['test', 'mTest', 'dTest', test], ['plan', 'mPlan', 'dPlan', stunde], ['qr', 'mQr', 'dQr', aushang]];
 
 seite({
   id: 'lehrer',
   T: {
     de: { docTitle: 'LernWerk für Lehrkräfte – Material', brandSub: 'Für Lehrkräfte', title: 'Material für den Unterricht', sub: 'Zu jedem der {n} Kurse: Arbeitsblatt mit Lösung, Test in zwei Versionen, Stundenverlauf und QR-Aushang. Kostenlos, ohne Anmeldung – drucken oder als PDF speichern.',
+      aufT: 'Aufsichtscode für die Prüfung', aufX: 'Für die „Prüfung mit Lehrkraft“ im Kurs „{k}“: Den Startcode dürfen alle sehen (Tafel, Beamer). Den Abgabecode tippen Sie am Ende selbst am Gerät des Prüflings ein – nicht zeigen.',
+      aufStart: 'Startcode', aufEnd: 'Abgabecode', aufShowEnd: 'Abgabecode anzeigen', aufLeft: 'Neuer Code in {t}.', aufNote: 'Ein Code gilt auch noch 10 Minuten nach dem Wechsel. Die Uhrzeit auf den Geräten muss stimmen.',
       course: 'Kurs', mWs: 'Arbeitsblatt', mTest: 'Test', mPlan: 'Stundenverlauf', mQr: 'QR-Aushang',
       dWs: 'Merksätze und Fragen zu jeder Lektion, dazu eine offene Aufgabe. Mit Lösungsblatt.', dTest: '{n} Fragen, Version A und B (andere Reihenfolge, gleiche Fragen), mit Lösungsschlüssel.',
       dPlan: 'Ein Vorschlag für 45 Minuten pro Lektion: Einstieg mit Video, Erarbeitung, Mini-Test, Sicherung.', dQr: 'Ein A4-Blatt mit großem QR-Code zum Kurs – zum Aufhängen oder für den Beamer.',
@@ -144,6 +160,8 @@ seite({
       quizQs: 'Fragen des Mini-Tests (Lösung in Klammern)',
       posterX: '{n} Lektionen mit Erklärvideo, Mini-Tests und Zertifikat. QR-Code scannen und loslegen.', posterFree: 'Kostenlos · ohne Konto · ohne Werbung · alle Daten bleiben auf dem Handy' },
     en: { docTitle: 'LernWerk for teachers – materials', brandSub: 'For teachers', title: 'Materials for your lessons', sub: 'For each of the {n} courses: worksheet with answers, test in two versions, lesson plan and QR poster. Free, no sign-up – print or save as PDF.',
+      aufT: 'Supervision code for the exam', aufX: 'For the “exam with a teacher” in the course “{k}”: everyone may see the start code (board, projector). At the end you type the hand-in code yourself on the student’s device – do not show it.',
+      aufStart: 'Start code', aufEnd: 'Hand-in code', aufShowEnd: 'Show hand-in code', aufLeft: 'New code in {t}.', aufNote: 'A code still works for 10 minutes after it changes. The clocks on the devices must be right.',
       course: 'Course', mWs: 'Worksheet', mTest: 'Test', mPlan: 'Lesson plan', mQr: 'QR poster',
       dWs: 'Key points and questions for every lesson plus an open task. With an answer sheet.', dTest: '{n} questions, version A and B (different order, same questions), with answer key.',
       dPlan: 'A suggestion for 45 minutes per lesson: warm-up with video, working phase, mini test, wrap-up.', dQr: 'An A4 sheet with a large QR code to the course – for the wall or the projector.',
@@ -162,6 +180,8 @@ seite({
       quizQs: 'Mini test questions (answer in brackets)',
       posterX: '{n} lessons with explainer videos, mini tests and a certificate. Scan the QR code and start.', posterFree: 'Free · no account · no ads · all data stays on the phone' },
     fr: { docTitle: 'LernWerk pour les enseignants – matériel', brandSub: 'Enseignants', title: 'Matériel pour vos cours', sub: 'Pour chacun des {n} cours : fiche d’exercices avec corrigé, test en deux versions, déroulé de séance et affiche QR. Gratuit, sans inscription – à imprimer ou en PDF.',
+      aufT: 'Code de surveillance pour l’examen', aufX: 'Pour l’« examen avec un enseignant » du cours « {k} » : tout le monde peut voir le code de début (tableau, projecteur). À la fin, vous tapez vous-même le code de remise sur l’appareil de l’élève – ne pas le montrer.',
+      aufStart: 'Code de début', aufEnd: 'Code de remise', aufShowEnd: 'Afficher le code de remise', aufLeft: 'Nouveau code dans {t}.', aufNote: 'Un code reste valable 10 minutes après le changement. L’heure des appareils doit être juste.',
       course: 'Cours', mWs: 'Fiche d’exercices', mTest: 'Test', mPlan: 'Déroulé de séance', mQr: 'Affiche QR',
       dWs: 'Points clés et questions pour chaque leçon, plus une question ouverte. Avec corrigé.', dTest: '{n} questions, version A et B (ordre différent, mêmes questions), avec corrigé.',
       dPlan: 'Une proposition de 45 minutes par leçon : accroche avec vidéo, travail, mini-test, bilan.', dQr: 'Une feuille A4 avec un grand QR code vers le cours – à afficher ou à projeter.',
@@ -186,6 +206,15 @@ seite({
       <section class="card">
         <label>${t('course')}<select id="kursSel" data-c="kurs">${KURSE.map(x => `<option value="${x.id}" ${x.id === kid ? 'selected' : ''}>${kx(x.fach)} – ${kx(x.title)}</option>`).join('')}</select></label>
         <p class="small muted" style="margin:8px 0 0">${t('langNote')}</p>
+      </section>
+      <section class="card auf" aria-labelledby="aufH">
+        <h2 id="aufH" style="display:flex;gap:8px;align-items:center">${icon('lock')} ${t('aufT')}</h2>
+        <p class="small" style="margin:0">${t('aufX', { k: kx(k.title) })}</p>
+        <div class="auf-codes">
+          <div><span>${t('aufStart')}</span><div class="auf-code" id="aufStart">${aufsichtCode(k.nr)}</div></div>
+          <details class="more"><summary>${t('aufShowEnd')}</summary><span>${t('aufEnd')}</span><div class="auf-code end" id="aufEnd">${aufsichtCode(k.nr, aufSlot(), 'abgabe')}</div></details>
+        </div>
+        <p class="small muted" style="margin:0"><span id="aufLeft">${aufLeft()}</span> ${t('aufNote')}</p>
       </section>
       <div class="grid mgrid">${MATS.map(([id, n, d], i) => `<section class="card mat">
         <div class="stat-icon ${['t-red', 't-green', 't-blue', ''][i]}">${icon(['sheet', 'check', 'clock', 'qr'][i])}</div>
