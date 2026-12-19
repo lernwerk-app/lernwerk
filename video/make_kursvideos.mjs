@@ -278,7 +278,10 @@ function slideHtml(k, li, seg, total, step = 99) {
     return `<li class="${i < step ? 'on' : 'off'}${m ? (m[1] === '✓' ? ' ok' : ' no') : ''}" style="--c:${FARBEN[(n + i + 1) % FARBEN.length][1]}">${m ? `<span>${m[1]}</span>` : ''}${esc(m ? m[2] : x)}</li>`;
   }).join('');
   const len = arr => arr.join('').length + arr.length * 14;
-  const lsize = arr => { const x = len(arr); return x <= 70 ? 46 : x <= 130 ? 40 : x <= 200 ? 34 : x <= 260 ? 30 : 27; };
+  const lsize = arr => { // nach Textlänge und nach Zeilenzahl (5 Zeilen brauchen mehr Platz)
+    const x = len(arr), n = x <= 70 ? 46 : x <= 130 ? 40 : x <= 200 ? 34 : x <= 260 ? 30 : 27;
+    return Math.min(n, arr.length >= 5 ? 36 : arr.length === 4 ? 42 : 99);
+  };
   let body = '';
   if (seg.kind === 'title') {
     body = `<div class="title"><div class="tx"><p class="kick">${esc(k.fach.de)} · ${esc(T.lesson.de)} ${li + 1} von ${k.lessons.length}</p>
@@ -425,7 +428,7 @@ for (const { k, li, segs } of jobs) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error',
     '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'),
     '-i', path.join(dir, 'audio.wav'),
-    '-vf', 'fps=12,scale=out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'stillimage', '-crf', '22', '-g', '240',
+    '-vf', 'fps=12,scale=out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'stillimage', '-crf', '28', '-g', '240',
     '-force_key_frames', timeline.map(x => x.start.toFixed(3)).join(','),
     '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '48k', '-ac', '1',
     '-movflags', '+faststart', '-shortest', path.join(OUT, `${name}.mp4`)]);
