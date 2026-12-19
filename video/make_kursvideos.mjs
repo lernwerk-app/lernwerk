@@ -247,64 +247,90 @@ function synthAll(allParts) {
   }
 }
 
-// ---------- Folien ----------
+// ---------- Folien (Stil A: hell und bunt, mit Lernie) ----------
+// Jede Folie hat eine eigene Farbe; Listen erscheinen Zeile für Zeile (step = wie viele Zeilen schon sichtbar sind).
+// Bilder: Emojis aus „Noto Color Emoji“ (nur im Video als Bild, die Schrift wird nicht mitgeliefert).
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-function slideHtml(k, li, seg, total) {
-  const l = k.lessons[li];
-  const dots = `<b class="bar"><b style="width:${(seg.n / (total - 1) * 100).toFixed(1)}%"></b></b>`;
+const LERNIE = fs.readFileSync(path.join(HERE, 'lernie.svg'), 'utf8');
+const FARBEN = [['#FFE066', '#FF9F43'], ['#7BED9F', '#2ED573'], ['#70A1FF', '#5352ED'], ['#FF6B81', '#FF4757'], ['#ECCC68', '#FFA502'], ['#A29BFE', '#6C5CE7']];
+const BILDER = {
+  prozent: ['💯', '🏷️', '🧮', '📊', '🛒'], photosynthese: ['🌿', '☀️', '💧', '🍃', '🌳'], pythagoras: ['📐', '📏', '🔺', '🧮', '🏠'],
+  funktionen: ['📈', '📉', '✏️', '🧮', '🚲'], zelle: ['🔬', '🦠', '🧫', '🌱', '🐘'], atom: ['⚛️', '🔬', '⚡', '🧪', '🔋'],
+  strom: ['⚡', '💡', '🔋', '🔌', '🧲'], revolution: ['🇫🇷', '📜', '⚖️', '🏰', '🗳️'], tektonik: ['🌍', '🌋', '⛰️', '🌊', '🧭'],
+  tenses: ['🇬🇧', '🕰️', '💬', '📖', '✈️'], komma: ['✍️', '📝', '📖', '💬', '🔍'], binaer: ['💻', '🔢', '💾', '🖥️', '💡'],
+  gleichungen: ['⚖️', '🧮', '✏️', '🔢', '🎯'], genetik: ['🧬', '👪', '🔬', '🌱', '🐱'], saeuren: ['🧪', '🍋', '🧼', '💧', '🌈'],
+  industrie: ['🏭', '🚂', '⚙️', '⛏️', '🧵']
+};
+const bilder = (k, n, anz) => { const b = BILDER[k.id] || ['📘', '✏️', '💡']; return Array.from({ length: anz }, (_, i) => b[(n + i) % b.length]); };
+const SPRUCH = { title: 'Los geht’s!', text: 'Schau genau hin …', scene: 'Pass auf!', merke: 'Das merkst du dir!', outro: 'Du schaffst das!' };
+// Wie viele Schritte (Bilder) eine Folie hat
+function slideSteps(k, li, seg) {
+  if (seg.kind === 'scene') return seg.lines.length;
+  if (seg.kind === 'merke') return k.lessons[li].points.length;
+  return 1;
+}
+function slideHtml(k, li, seg, total, step = 99) {
+  const l = k.lessons[li], n = seg.n;
+  const [c1, c2] = FARBEN[n % FARBEN.length];
+  const pct = (n / (total - 1) * 100).toFixed(1);
+  const items = arr => arr.map((x, i) => {
+    const m = /^([✓✗]) (.*)$/.exec(x);
+    return `<li class="${i < step ? 'on' : 'off'}${m ? (m[1] === '✓' ? ' ok' : ' no') : ''}" style="--c:${FARBEN[(n + i + 1) % FARBEN.length][1]}">${m ? `<span>${m[1]}</span>` : ''}${esc(m ? m[2] : x)}</li>`;
+  }).join('');
+  const len = arr => arr.join('').length + arr.length * 14;
+  const lsize = arr => { const x = len(arr); return x <= 70 ? 46 : x <= 130 ? 40 : x <= 200 ? 34 : x <= 260 ? 30 : 27; };
   let body = '';
   if (seg.kind === 'title') {
-    body = `<div class="title"><p class="kick">${esc(k.fach.de)} · ${esc(T.lesson.de)} ${li + 1} von ${k.lessons.length}</p>
-      <h1>${esc(l.title.de)}</h1><p class="kurs">${esc(k.title.de)}</p></div>`;
+    body = `<div class="title"><div class="tx"><p class="kick">${esc(k.fach.de)} · ${esc(T.lesson.de)} ${li + 1} von ${k.lessons.length}</p>
+      <h1>${esc(l.title.de)}</h1><p class="kurs">${esc(k.title.de)}</p></div><div class="art">${bilder(k, li, 3).map(b => `<span>${b}</span>`).join('')}</div></div>`;
   } else if (seg.kind === 'text') {
     const txt = l.text[seg.i].de;
-    body = `<div class="text ${txt.length > 190 ? 'long' : ''}"><p>${esc(txt)}</p></div>`;
+    body = `<div class="text"><div class="em">${bilder(k, n, 1)[0]}</div><p style="font-size:${txt.length <= 140 ? 38 : txt.length <= 220 ? 34 : 30}px">${esc(txt)}</p></div>`;
   } else if (seg.kind === 'scene') {
-    const len = seg.lines.join('').length + seg.lines.length * 12;
-    const size = len <= 70 ? 54 : len <= 150 ? 44 : len <= 240 ? 36 : 30;
-    const line = x => { const m = /^([✓✗]) (.*)$/.exec(x);
-      return m ? `<li class="${m[1] === '✓' ? 'ok' : 'no'}"><span>${m[1]}</span>${esc(m[2])}</li>` : `<li>${esc(x)}</li>`; };
-    body = `<div class="scene"><p class="kick">${esc(seg.h)}</p><ul style="font-size:${size}px">${seg.lines.map(line).join('')}</ul></div>`;
+    body = `<div class="scene"><p class="kick">${esc(seg.h)}</p><div class="row"><ul style="font-size:${lsize(seg.lines)}px">${items(seg.lines)}</ul>
+      <div class="em">${bilder(k, n, Math.min(step, 3)).join('')}</div></div></div>`;
   } else if (seg.kind === 'merke') {
-    body = `<div class="merke"><h2><span>!</span>${esc(T.merke.de)}</h2><ul>${l.points.map(p => `<li>${esc(p.de)}</li>`).join('')}</ul></div>`;
+    const p = l.points.map(x => x.de);
+    body = `<div class="merke"><h2><span>!</span>${esc(T.merke.de)}</h2><ul style="font-size:${Math.min(36, lsize(p))}px">${items(p)}</ul></div>`;
   } else {
-    body = `<div class="title"><p class="kick">${esc(k.title.de)}</p><h1>Jetzt bist du dran!</h1><p class="kurs">Mini-Test zu Lektion ${li + 1}</p></div>`;
+    body = `<div class="title"><div class="tx"><p class="kick">${esc(k.title.de)}</p><h1>Jetzt bist du dran!</h1><p class="kurs">Mini-Test zu Lektion ${li + 1}</p></div>
+      <div class="art"><span>✏️</span><span>🏆</span></div></div>`;
   }
+  const font = (f, w) => `@font-face { font-family: '${f}'; src: url('file://${ROOT}/fonts/${f === 'Syne' ? 'syne-700' : 'inter-' + w}.woff2') format('woff2'); font-weight: ${w === 'medium' ? 500 : 700}; }`;
   return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
-@font-face { font-family: 'Syne'; src: url('file://${ROOT}/fonts/syne-700.woff2') format('woff2'); font-weight: 700; }
-* { box-sizing: border-box; margin: 0; }
-body { width: ${W}px; height: ${H}px; overflow: hidden; background: #F5F4F2; color: #1C1B1A; font-family: 'Inter', 'DejaVu Sans', sans-serif; position: relative; }
-.top { position: absolute; left: 0; right: 0; top: 0; height: 76px; background: #fff; border-bottom: 1px solid #E7E4E0; display: flex; align-items: center; gap: 14px; padding: 0 56px; }
-.logo { width: 40px; height: 40px; background: #E2001A; color: #fff; border-radius: 4px; display: grid; place-items: center; font: 700 22px 'Syne'; }
-.brand { font: 700 19px 'Syne'; text-transform: uppercase; letter-spacing: .03em; }
-.crumb { margin-left: auto; color: #6B6966; font-size: 19px; }
-.stage { position: absolute; left: 56px; right: 56px; top: 116px; bottom: 96px; display: flex; align-items: center; }
-.title h1 { font: 700 64px/1.1 'Syne'; margin: 14px 0 18px; }
-.title .kick { color: #D10018; font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .06em; }
-.title .kurs { color: #6B6966; font-size: 28px; }
-.text { background: #fff; border-radius: 16px; padding: 48px 56px; width: 100%; border: 1px solid #E7E4E0; border-left: 8px solid #E2001A; }
-.text p { font-size: 38px; line-height: 1.45; font-weight: 500; }
-.text.long p { font-size: 32px; }
-.merke { background: #F4E5E5; border-radius: 16px; padding: 40px 56px; width: 100%; }
-.merke h2 { font: 700 40px 'Syne'; display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-.merke h2 span { width: 48px; height: 48px; border-radius: 50%; background: #E2001A; color: #fff; display: grid; place-items: center; font-size: 30px; }
-.merke li { font-size: 34px; line-height: 1.35; margin: 14px 0 0 30px; padding-left: 8px; }
-.merke li::marker { color: #E2001A; }
-.foot { position: absolute; left: 56px; right: 56px; bottom: 36px; display: flex; align-items: center; gap: 10px; color: #6B6966; font-size: 18px; }
-.foot .bar { display: block; width: 320px; height: 8px; border-radius: 4px; background: #E7E4E0; overflow: hidden; }
-.foot .bar b { display: block; height: 100%; background: #E2001A; }
-.scene { width: 100%; }
-.scene .kick { color: #D10018; font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 22px; }
-.scene ul { list-style: none; padding: 0; background: #fff; border: 1px solid #E7E4E0; border-radius: 16px; padding: 36px 48px; line-height: 1.35; font-weight: 500; }
-.scene li + li { margin-top: .45em; }
-.scene li span { display: inline-block; width: 1.3em; font-weight: 700; }
-.scene li.ok span { color: #2E6A3E; } .scene li.no span { color: #D10018; }
-.scene li.no { color: #6B6966; }
-.foot span { margin-left: auto; }
+${font('Syne', 'bold')} ${font('Inter', 'medium')} ${font('Inter', 'bold')}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: ${W}px; height: ${H}px; overflow: hidden; position: relative; color: #1E1B2E; font-family: Inter, 'Noto Color Emoji', 'DejaVu Sans', sans-serif;
+  background: radial-gradient(circle at 8% 12%, ${c1}66, transparent 40%), radial-gradient(circle at 92% 88%, ${c2}55, transparent 45%), #FFFBF2; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 76px; display: flex; align-items: center; gap: 14px; padding: 0 70px; }
+.logo { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font: 700 22px Syne; background: #FF4757; color: #fff; }
+.brand { font: 700 20px Syne; } .crumb { margin-left: auto; font-size: 19px; color: #6B6680; }
+.stage { position: absolute; left: 70px; right: 70px; top: 104px; bottom: 112px; display: flex; align-items: center; }
+.kick { font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .08em; color: ${c2}; }
+.title { display: flex; align-items: center; gap: 40px; width: 100%; } .title .tx { flex: 1; }
+.title h1 { font: 700 66px/1.08 Syne, Inter; margin: 14px 0 16px; } .title .kurs { font-size: 30px; color: #6B6680; }
+.art { width: 340px; height: 340px; flex: none; border-radius: 50%; background: #fff; box-shadow: 0 16px 0 ${c1}; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px 18px; font-size: 96px; line-height: 1.15; }
+.text { display: flex; gap: 34px; align-items: center; width: 100%; padding: 44px 50px; border-radius: 28px; background: #fff; box-shadow: 0 14px 0 ${c1}; }
+.text p { line-height: 1.45; font-weight: 500; }
+.em { font-size: 90px; line-height: 1.1; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 150px; flex: none; }
+.scene { width: 100%; } .scene .row { display: flex; align-items: center; gap: 30px; margin-top: 18px; }
+ul { list-style: none; flex: 1; }
+li { font-weight: 700; padding: .38em .6em; border-radius: 18px; margin-bottom: .32em; line-height: 1.25; background: #fff; border-left: 12px solid var(--c); box-shadow: 0 6px 0 rgba(0,0,0,.06); }
+li.off { visibility: hidden; } li span { display: inline-block; width: 1.2em; } li.ok span { color: #2E6A3E; } li.no { color: #6B6680; } li.no span { color: #D10018; }
+.merke { width: 100%; background: #fff; padding: 32px 44px 22px; border-radius: 28px; box-shadow: 0 14px 0 ${c1}; }
+.merke h2 { font: 700 44px Syne, Inter; display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.merke h2 span { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; background: #FF4757; color: #fff; }
+.merke li { box-shadow: none; background: #FFFBF2; }
+.foot { position: absolute; left: 70px; bottom: 40px; display: flex; align-items: center; gap: 14px; font-size: 18px; color: #6B6680; }
+.bar { width: 320px; height: 10px; border-radius: 9px; overflow: hidden; background: #EEE6D6; }
+.bar b { display: block; height: 100%; width: ${pct}%; background: linear-gradient(90deg, #FF4757, #FFA502, #2ED573, #5352ED); }
+.lernie { position: absolute; right: 34px; bottom: 14px; display: flex; align-items: flex-end; gap: 8px; }
+.lernie .pet-svg { width: 104px; height: 104px; } .bub { font-weight: 700; font-size: 20px; padding: 10px 16px; border-radius: 16px 16px 4px 16px; margin-bottom: 64px; background: #1E1B2E; color: #fff; }
 </style></head><body>
 <div class="top"><div class="logo">L</div><div class="brand">LernWerk · Kurse</div><div class="crumb">${esc(k.title.de)} · ${esc(T.lesson.de)} ${li + 1}</div></div>
 <div class="stage">${body}</div>
-<div class="foot">${dots}<span>lernwerk-fwspf.de/kurse</span></div>
+<div class="foot"><b class="bar"><b></b></b><span>lernwerk-fwspf.de/kurse</span></div>
+<div class="lernie"><div class="bub">${SPRUCH[seg.kind]}</div>${LERNIE}</div>
 </body></html>`;
 }
 
@@ -327,10 +353,10 @@ function vtt(timeline, lang) {
 }
 
 // ---------- Hauptprogramm ----------
-const only = process.argv[2];
+const only = process.argv[2], onlyLesson = Number(process.argv[3]) || 0; // z. B. „zelle 1“ = nur Lektion 1
 const kurse = KURSE.filter(k => !only || k.id === only);
 const jobs = [];
-for (const k of kurse) k.lessons.forEach((_, li) => jobs.push({ k, li, segs: script(k, li) }));
+for (const k of kurse) k.lessons.forEach((_, li) => { if (!onlyLesson || onlyLesson === li + 1) jobs.push({ k, li, segs: script(k, li) }); });
 
 if (process.env.NARR_ONLY) {
   for (const j of jobs) {
@@ -363,6 +389,7 @@ for (const { k, li, segs } of jobs) {
   const dir = path.join(BUILD, name);
   fs.mkdirSync(dir, { recursive: true });
   const pcm = [], timeline = [], list = [];
+  let lastImg = '';
   let t = 0;
   const total = segs.length;
   segs.forEach((s, i) => { s.n = i; });
@@ -376,16 +403,23 @@ for (const { k, li, segs } of jobs) {
     pcm.push(silence(TAIL));
     timeline.push({ seg, start: t, speechStart: t + lead, speechEnd: t + lead + speech });
     t += dur;
-    const img = path.join(dir, `s${si}.png`);
-    const html = path.join(dir, `s${si}.html`);
-    fs.writeFileSync(html, slideHtml(k, li, seg, total));
-    await page.goto('file://' + html, { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: img });
-    list.push(`file '${img}'\nduration ${dur.toFixed(3)}`);
-    if (si === 0) await page.screenshot({ path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: 80 });
+    // Listen erscheinen Zeile für Zeile: die Sprechzeit wird gleichmäßig auf die Zeilen verteilt
+    const steps = slideSteps(k, li, seg);
+    for (let step = 1; step <= steps; step++) {
+      lastImg = path.join(dir, `s${si}-${step}.png`);
+      const html = path.join(dir, `s${si}-${step}.html`);
+      fs.writeFileSync(html, slideHtml(k, li, seg, total, step));
+      await page.goto('file://' + html, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const over = await page.evaluate(() => { const s = document.querySelector('.stage'); return s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1; });
+      if (over) console.log(`  ACHTUNG: Folie ${si} von ${name} ist zu voll`);
+      await page.screenshot({ path: lastImg });
+      const d = steps === 1 ? dur : step === 1 ? lead + speech / steps : step === steps ? speech / steps + TAIL : speech / steps;
+      list.push(`file '${lastImg}'\nduration ${d.toFixed(3)}`);
+      if (si === 0) await page.screenshot({ path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: 80 });
+    }
   }
-  list.push(`file '${path.join(dir, `s${segs.length - 1}.png`)}'`); // letztes Bild nochmal (concat-Eigenheit)
+  list.push(`file '${lastImg}'`); // letztes Bild nochmal (concat-Eigenheit)
   fs.writeFileSync(path.join(dir, 'list.txt'), list.join('\n') + '\n');
   writeWav(path.join(dir, 'audio.wav'), Buffer.concat(pcm));
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error',

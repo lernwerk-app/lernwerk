@@ -87,7 +87,13 @@ Scrollbalken ausgeblendet und Netzanfragen blockiert.
 ```bash
 node video/make_kursvideos.mjs            # alle Kurse
 node video/make_kursvideos.mjs prozent    # nur ein Kurs
+node video/make_kursvideos.mjs zelle 1    # nur eine Lektion
 ```
+
+Folienstil „A“ (hell und bunt): jede Folie hat eine eigene Farbe, Listen erscheinen Zeile für Zeile,
+dazu passende Emojis pro Kurs (Liste `BILDER` im Skript) und Lernie mit einer Sprechblase (`video/lernie.svg`,
+dieselbe Figur wie in der App). Die Emojis kommen aus der Systemschrift „Noto Color Emoji“ und landen nur als Bild im Video.
+Ist eine Folie zu voll, schreibt das Skript „ACHTUNG: Folie … ist zu voll“.
 
 In den ersten 12 Kursen ist jede Lektion mindestens 5 Minuten lang (38 Videos, zusammen etwa 110 MB). Die 4 neuen Kurse (Lineare Gleichungen, Genetik, Säuren und Laugen, Industrialisierung) haben noch kein eigenes Drehbuch; ihre 12 Videos lesen nur den Lektionstext vor und sind etwa 1 Minute lang. Die Drehbücher stehen in
 `video/kursvideos/<kurs>.mjs`: `P(i)` liest Absatz i der Lektion vor, `S(…)` ist eine eigene Szene mit
