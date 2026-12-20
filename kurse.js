@@ -14,7 +14,9 @@
    Datenformat eines Kurses:
      { id, nr (feste Nummer für die Prüfnummer, nie ändern!), icon, fach, title, desc,
        lessons: [{ title, text: [Absätze], points: [Merksätze], quiz: [Fragen] }],
-       final: [zusätzliche Fragen nur für den Abschlusstest] }
+       final: [zusätzliche Fragen nur für den Abschlusstest],
+       rechnen: [Eingabe-Aufgaben für die Prüfung, optional] }
+   Eine Eingabe-Aufgabe: { q, a: [erlaubte Antworten], w: Erklärung }
    Eine Frage: { q, o: [4 Antworten – die ERSTE ist richtig, angezeigt wird gemischt], w: Erklärung }
    Jeder Text ist ein Objekt { de, en, fr }.
    ===================================================================== */
@@ -23,6 +25,8 @@
 // say: optionaler gesprochener Text (Deutsch) für die Erklärvideos
 function L3(de, en, fr, say) { return say ? { de, en, fr, say } : { de, en, fr }; }
 function Q(q, o, w) { return { q, o, w }; }
+// Eingabe-Aufgabe (nur in der Prüfung): a = erlaubte Antworten (Zahl oder kurzes Wort)
+function E(q, a, w) { return { q, a, w }; }
 
 const KURS_PASS = 80;       // ab so viel Prozent ist der Abschlusstest bestanden
 const KURS_FINAL_N = 10;    // so viele Fragen hat der Abschlusstest
@@ -181,6 +185,14 @@ const KURSE = [
       Q(L3('50 € plus 19 % Mehrwertsteuer sind …', '€50 plus 19 % VAT is …', '50 € plus 19 % de TVA font …'),
         [L3('59,50 €', '€59.50', '59,50 €'), L3('69 €', '€69', '69 €'), L3('50,19 €', '€50.19', '50,19 €'), L3('40,50 €', '€40.50', '40,50 €')],
         L3('50 · 1,19 = 59,50.', '50 · 1.19 = 59.50.', '50 · 1,19 = 59,50.'))
+    ],
+    rechnen: [
+      E(L3('Eine Jacke kostet 80 € und wird um 25 % reduziert. Wie viel Euro kostet sie jetzt?', 'A jacket costs €80 and is reduced by 25%. How many euros does it cost now?', 'Une veste coûte 80 € et est soldée de 25 %. Combien coûte-t-elle maintenant en euros ?'), ['60'],
+        L3('25 % von 80 € sind 20 €, 80 − 20 = 60.', '25% of €80 is €20, 80 − 20 = 60.', '25 % de 80 € font 20 €, 80 − 20 = 60.')),
+      E(L3('Wie viel sind 15 % von 240?', 'What is 15% of 240?', 'Combien font 15 % de 240 ?'), ['36'],
+        L3('240 · 0,15 = 36.', '240 × 0.15 = 36.', '240 × 0,15 = 36.')),
+      E(L3('12 von 48 Schülern fahren Rad. Wie viel Prozent sind das?', '12 of 48 students cycle. What percentage is that?', '12 élèves sur 48 viennent à vélo. Quel pourcentage cela fait-il ?'), ['25'],
+        L3('12 : 48 = 0,25 = 25 %.', '12 ÷ 48 = 0.25 = 25%.', '12 : 48 = 0,25 = 25 %.'))
     ]
   },
   {
@@ -477,6 +489,12 @@ const KURSE = [
         [L3('Gegenüber dem rechten Winkel', 'Opposite the right angle', 'En face de l’angle droit'), L3('Am rechten Winkel', 'Next to the right angle', 'Contre l’angle droit'),
           L3('Immer unten', 'Always at the bottom', 'Toujours en bas'), L3('Immer links', 'Always on the left', 'Toujours à gauche')],
         L3('Wie man das Dreieck dreht, ist egal – die Hypotenuse liegt dem rechten Winkel gegenüber.', 'However you turn the triangle, the hypotenuse is opposite the right angle.', 'Peu importe l’orientation : l’hypoténuse est en face de l’angle droit.'))
+    ],
+    rechnen: [
+      E(L3('Die Katheten eines rechtwinkligen Dreiecks sind 6 cm und 8 cm lang. Wie lang ist die Hypotenuse in cm?', 'The legs of a right triangle are 6 cm and 8 cm. How long is the hypotenuse in cm?', 'Les côtés de l’angle droit mesurent 6 cm et 8 cm. Combien mesure l’hypoténuse en cm ?'), ['10'],
+        L3('6² + 8² = 36 + 64 = 100, √100 = 10.', '6² + 8² = 36 + 64 = 100, √100 = 10.', '6² + 8² = 36 + 64 = 100, √100 = 10.')),
+      E(L3('Hypotenuse 13 cm, eine Kathete 5 cm. Wie lang ist die andere Kathete in cm?', 'Hypotenuse 13 cm, one leg 5 cm. How long is the other leg in cm?', 'Hypoténuse 13 cm, un côté 5 cm. Combien mesure l’autre côté en cm ?'), ['12'],
+        L3('13² − 5² = 169 − 25 = 144, √144 = 12.', '13² − 5² = 169 − 25 = 144, √144 = 12.', '13² − 5² = 169 − 25 = 144, √144 = 12.'))
     ]
   },
   {
@@ -967,6 +985,12 @@ const KURSE = [
         [L3('Spannungsquelle, Leitungen und Verbraucher', 'A voltage source, wires and a component', 'Une source de tension, des fils et un récepteur'), L3('Nur eine Lampe', 'Only a lamp', 'Seulement une lampe'),
           L3('Nur eine Batterie', 'Only a battery', 'Seulement une pile'), L3('Ein Schalter ohne Leitungen', 'A switch without wires', 'Un interrupteur sans fils')],
         L3('Erst alle Teile zusammen ergeben einen geschlossenen Kreis.', 'Only all parts together make a closed circuit.', 'C’est l’ensemble des éléments qui forme un circuit fermé.'))
+    ],
+    rechnen: [
+      E(L3('An einem Widerstand von 20 Ω liegt eine Spannung von 10 V. Wie groß ist die Stromstärke in A?', 'A voltage of 10 V is applied to a 20 Ω resistor. What is the current in A?', 'Une tension de 10 V est appliquée à une résistance de 20 Ω. Quelle est l’intensité en A ?'), ['0,5', '.5'],
+        L3('I = U : R = 10 V : 20 Ω = 0,5 A.', 'I = U ÷ R = 10 V ÷ 20 Ω = 0.5 A.', 'I = U : R = 10 V : 20 Ω = 0,5 A.')),
+      E(L3('Durch eine Lampe fließen 2 A bei 6 V. Wie groß ist ihr Widerstand in Ω?', 'A lamp draws 2 A at 6 V. What is its resistance in Ω?', 'Une lampe est traversée par 2 A sous 6 V. Quelle est sa résistance en Ω ?'), ['3'],
+        L3('R = U : I = 6 V : 2 A = 3 Ω.', 'R = U ÷ I = 6 V ÷ 2 A = 3 Ω.', 'R = U : I = 6 V : 2 A = 3 Ω.'))
     ]
   },
   {
@@ -1585,6 +1609,12 @@ const KURSE = [
           L3('Computer können nicht weiter als bis 1 zählen', 'Computers cannot count past 1', 'Les ordinateurs ne savent pas compter au-delà de 1'),
           L3('Es gibt dafür keinen Grund', 'There is no reason', 'Il n’y a aucune raison')],
         L3('Binärzahlen sind sogar länger – aber technisch einfach und zuverlässig.', 'Binary numbers are actually longer – but technically simple and reliable.', 'Les nombres binaires sont même plus longs – mais simples et fiables techniquement.'))
+    ],
+    rechnen: [
+      E(L3('Schreibe die Binärzahl 1011 als Dezimalzahl.', 'Write the binary number 1011 as a decimal number.', 'Écris le nombre binaire 1011 en décimal.'), ['11'],
+        L3('8 + 0 + 2 + 1 = 11.', '8 + 0 + 2 + 1 = 11.', '8 + 0 + 2 + 1 = 11.')),
+      E(L3('Schreibe die Dezimalzahl 6 als Binärzahl.', 'Write the decimal number 6 in binary.', 'Écris le nombre 6 en binaire.'), ['110'],
+        L3('6 = 4 + 2 → 110.', '6 = 4 + 2 → 110.', '6 = 4 + 2 → 110.'))
     ]
   },
   {
@@ -1715,6 +1745,14 @@ const KURSE = [
       Q(L3('Ein Kinoticket kostet x €. Drei Tickets und ein Popcorn für 5 € kosten 32 €. Wie teuer ist ein Ticket?', 'A cinema ticket costs €x. Three tickets and popcorn for €5 cost €32. How much is one ticket?', 'Un billet de cinéma coûte x €. Trois billets et un pop-corn à 5 € coûtent 32 €. Combien coûte un billet ?'),
         [L3('9 €', '€9', '9 €'), L3('11 €', '€11', '11 €'), L3('8 €', '€8', '8 €'), L3('27 €', '€27', '27 €')],
         L3('3x + 5 = 32 → 3x = 27 → x = 9.', '3x + 5 = 32 → 3x = 27 → x = 9.', '3x + 5 = 32 → 3x = 27 → x = 9.'))
+    ],
+    rechnen: [
+      E(L3('Löse: 4x − 7 = 21. x = ?', 'Solve: 4x − 7 = 21. x = ?', 'Résous : 4x − 7 = 21. x = ?'), ['7'],
+        L3('4x = 28, x = 7.', '4x = 28, x = 7.', '4x = 28, x = 7.')),
+      E(L3('Löse: 3(x + 2) = 24. x = ?', 'Solve: 3(x + 2) = 24. x = ?', 'Résous : 3(x + 2) = 24. x = ?'), ['6'],
+        L3('3x + 6 = 24, 3x = 18, x = 6.', '3x + 6 = 24, 3x = 18, x = 6.', '3x + 6 = 24, 3x = 18, x = 6.')),
+      E(L3('Löse: 7x + 1 = 2x + 21. x = ?', 'Solve: 7x + 1 = 2x + 21. x = ?', 'Résous : 7x + 1 = 2x + 21. x = ?'), ['4'],
+        L3('5x = 20, x = 4.', '5x = 20, x = 4.', '5x = 20, x = 4.'))
     ]
   },
   {
@@ -2111,6 +2149,613 @@ const KURSE = [
         [L3('12 bis 16 Stunden', '12 to 16 hours', '12 à 16 heures'), L3('4 Stunden', '4 hours', '4 heures'), L3('6 Stunden', '6 hours', '6 heures'), L3('8 Stunden mit Wochenende', '8 hours with weekends off', '8 heures avec week-end')],
         L3('Den Achtstundentag gab es in Deutschland erst ab 1918.', 'Germany only got the eight-hour day in 1918.', 'La journée de huit heures n’arriva en Allemagne qu’en 1918.'))
     ]
+  },
+  {
+    id: 'brueche', nr: 17, icon: 'frac',
+    fach: L3('Mathematik', 'Maths', 'Mathématiques'),
+    title: L3('Bruchrechnung', 'Fractions', 'Les fractions'),
+    desc: L3('Brüche verstehen, kürzen, addieren, multiplizieren und dividieren.',
+      'Understand, simplify, add, multiply and divide fractions.',
+      'Comprendre, simplifier, additionner, multiplier et diviser des fractions.'),
+    lessons: [
+      {
+        title: L3('Was ist ein Bruch?', 'What is a fraction?', 'Qu’est-ce qu’une fraction ?'),
+        text: [
+          L3('Ein Bruch beschreibt einen Teil eines Ganzen. Bei 3/4 ist das Ganze in 4 gleiche Teile geteilt, und 3 davon sind gemeint. Die untere Zahl heißt Nenner, die obere Zähler.',
+            'A fraction describes a part of a whole. In 3/4 the whole is divided into 4 equal parts, and 3 of them are meant. The bottom number is the denominator, the top number the numerator.',
+            'Une fraction décrit une partie d’un tout. Dans 3/4, le tout est partagé en 4 parts égales, et on en prend 3. Le nombre du bas s’appelle le dénominateur, celui du haut le numérateur.',
+            'Ein Bruch beschreibt einen Teil eines Ganzen. Bei drei Vierteln ist das Ganze in 4 gleiche Teile geteilt, und 3 davon sind gemeint. Die untere Zahl heißt Nenner, die obere Zähler.'),
+          L3('Beim Erweitern multipliziert man Zähler und Nenner mit derselben Zahl, beim Kürzen teilt man beide durch dieselbe Zahl. Der Wert bleibt gleich: 2/4 = 1/2 = 4/8.',
+            'To expand, you multiply numerator and denominator by the same number; to simplify, you divide both by the same number. The value stays the same: 2/4 = 1/2 = 4/8.',
+            'Pour amplifier, on multiplie le numérateur et le dénominateur par le même nombre ; pour simplifier, on les divise tous les deux par le même nombre. La valeur ne change pas : 2/4 = 1/2 = 4/8.',
+            'Beim Erweitern multipliziert man Zähler und Nenner mit derselben Zahl, beim Kürzen teilt man beide durch dieselbe Zahl. Der Wert bleibt gleich: zwei Viertel sind ein Halb und vier Achtel.'),
+          L3('Brüche kann man auch als Dezimalzahl oder Prozent schreiben: 1/2 = 0,5 = 50 %, 1/4 = 0,25 = 25 %. Man teilt dazu den Zähler durch den Nenner.',
+            'Fractions can also be written as decimals or percentages: 1/2 = 0.5 = 50%, 1/4 = 0.25 = 25%. To do this, divide the numerator by the denominator.',
+            'On peut aussi écrire une fraction en nombre décimal ou en pourcentage : 1/2 = 0,5 = 50 %, 1/4 = 0,25 = 25 %. Pour cela, on divise le numérateur par le dénominateur.',
+            'Brüche kann man auch als Dezimalzahl oder Prozent schreiben: ein Halb ist 0,5, also 50 Prozent. Ein Viertel ist 0,25, also 25 Prozent. Man teilt dazu den Zähler durch den Nenner.')
+        ],
+        points: [
+          L3('Zähler oben, Nenner unten', 'Numerator on top, denominator below', 'Numérateur en haut, dénominateur en bas'),
+          L3('Kürzen und Erweitern ändern den Wert nicht', 'Simplifying and expanding do not change the value', 'Simplifier et amplifier ne changent pas la valeur'),
+          L3('1/2 = 0,5 = 50 %', '1/2 = 0.5 = 50%', '1/2 = 0,5 = 50 %', 'Ein Halb ist 0,5 oder 50 Prozent.')
+        ],
+        quiz: [
+          Q(L3('Wie heißt die untere Zahl eines Bruchs?', 'What is the bottom number of a fraction called?', 'Comment s’appelle le nombre du bas d’une fraction ?'),
+            [L3('Nenner', 'Denominator', 'Dénominateur'), L3('Zähler', 'Numerator', 'Numérateur'), L3('Faktor', 'Factor', 'Facteur'), L3('Summand', 'Addend', 'Terme')],
+            L3('Der Nenner nennt, in wie viele Teile geteilt wird.', 'The denominator names how many parts there are.', 'Le dénominateur indique en combien de parts on partage.')),
+          Q(L3('Kürze 6/8 so weit wie möglich.', 'Simplify 6/8 as far as possible.', 'Simplifie 6/8 au maximum.'),
+            [L3('3/4', '3/4', '3/4'), L3('2/3', '2/3', '2/3'), L3('6/4', '6/4', '6/4'), L3('1/2', '1/2', '1/2')],
+            L3('Zähler und Nenner durch 2 teilen: 6/8 = 3/4.', 'Divide numerator and denominator by 2: 6/8 = 3/4.', 'On divise par 2 : 6/8 = 3/4.')),
+          Q(L3('Welche Dezimalzahl ist 3/4?', 'Which decimal is 3/4?', 'Quel nombre décimal vaut 3/4 ?'),
+            [L3('0,75', '0.75', '0,75'), L3('0,34', '0.34', '0,34'), L3('0,25', '0.25', '0,25'), L3('3,4', '3.4', '3,4')],
+            L3('3 : 4 = 0,75.', '3 ÷ 4 = 0.75.', '3 : 4 = 0,75.'))
+        ]
+      },
+      {
+        title: L3('Addieren und Subtrahieren', 'Adding and subtracting', 'Additionner et soustraire'),
+        text: [
+          L3('Haben Brüche denselben Nenner, addiert man nur die Zähler, der Nenner bleibt: 2/7 + 3/7 = 5/7. Genauso beim Subtrahieren: 5/9 − 2/9 = 3/9 = 1/3.',
+            'If fractions have the same denominator, you only add the numerators and the denominator stays: 2/7 + 3/7 = 5/7. The same for subtracting: 5/9 − 2/9 = 3/9 = 1/3.',
+            'Si les fractions ont le même dénominateur, on additionne seulement les numérateurs, le dénominateur reste : 2/7 + 3/7 = 5/7. De même pour soustraire : 5/9 − 2/9 = 3/9 = 1/3.',
+            'Haben Brüche denselben Nenner, addiert man nur die Zähler, der Nenner bleibt: zwei Siebtel plus drei Siebtel sind fünf Siebtel. Genauso beim Subtrahieren: fünf Neuntel minus zwei Neuntel sind drei Neuntel, also ein Drittel.'),
+          L3('Sind die Nenner verschieden, macht man sie zuerst gleichnamig: Man erweitert beide Brüche auf einen gemeinsamen Nenner, am besten das kleinste gemeinsame Vielfache.',
+            'If the denominators are different, you first give them a common denominator: you expand both fractions to a common denominator, ideally the lowest common multiple.',
+            'Si les dénominateurs sont différents, on les met d’abord au même dénominateur : on amplifie les deux fractions jusqu’à un dénominateur commun, de préférence le plus petit multiple commun.'),
+          L3('Beispiel: 1/3 + 1/4. Gemeinsamer Nenner ist 12. 1/3 = 4/12 und 1/4 = 3/12. Also 4/12 + 3/12 = 7/12.',
+            'Example: 1/3 + 1/4. The common denominator is 12. 1/3 = 4/12 and 1/4 = 3/12. So 4/12 + 3/12 = 7/12.',
+            'Exemple : 1/3 + 1/4. Le dénominateur commun est 12. 1/3 = 4/12 et 1/4 = 3/12. Donc 4/12 + 3/12 = 7/12.',
+            'Beispiel: ein Drittel plus ein Viertel. Gemeinsamer Nenner ist 12. Ein Drittel sind vier Zwölftel, ein Viertel sind drei Zwölftel. Zusammen sind das sieben Zwölftel.')
+        ],
+        points: [
+          L3('Gleiche Nenner: Zähler addieren', 'Same denominators: add the numerators', 'Mêmes dénominateurs : additionner les numérateurs'),
+          L3('Verschiedene Nenner: erst gleichnamig machen', 'Different denominators: find a common one first', 'Dénominateurs différents : d’abord les rendre égaux'),
+          L3('Nenner nie addieren!', 'Never add the denominators!', 'Ne jamais additionner les dénominateurs !')
+        ],
+        quiz: [
+          Q(L3('2/9 + 5/9 = ?', '2/9 + 5/9 = ?', '2/9 + 5/9 = ?'),
+            [L3('7/9', '7/9', '7/9'), L3('7/18', '7/18', '7/18'), L3('10/9', '10/9', '10/9'), L3('3/9', '3/9', '3/9')],
+            L3('Nur die Zähler addieren: 2 + 5 = 7.', 'Only add the numerators: 2 + 5 = 7.', 'On additionne seulement les numérateurs : 2 + 5 = 7.')),
+          Q(L3('1/2 + 1/3 = ?', '1/2 + 1/3 = ?', '1/2 + 1/3 = ?'),
+            [L3('5/6', '5/6', '5/6'), L3('2/5', '2/5', '2/5'), L3('1/5', '1/5', '1/5'), L3('2/6', '2/6', '2/6')],
+            L3('3/6 + 2/6 = 5/6.', '3/6 + 2/6 = 5/6.', '3/6 + 2/6 = 5/6.')),
+          Q(L3('Welcher Nenner passt für 1/4 und 1/6?', 'Which denominator works for 1/4 and 1/6?', 'Quel dénominateur convient pour 1/4 et 1/6 ?'),
+            [L3('12', '12', '12'), L3('10', '10', '10'), L3('8', '8', '8'), L3('6', '6', '6')],
+            L3('12 ist das kleinste gemeinsame Vielfache von 4 und 6.', '12 is the lowest common multiple of 4 and 6.', '12 est le plus petit multiple commun de 4 et 6.'))
+        ]
+      },
+      {
+        title: L3('Multiplizieren und Dividieren', 'Multiplying and dividing', 'Multiplier et diviser'),
+        text: [
+          L3('Beim Multiplizieren rechnet man Zähler mal Zähler und Nenner mal Nenner: 2/3 · 4/5 = 8/15. Gleichnamig machen ist hier nicht nötig.',
+            'To multiply, you do numerator times numerator and denominator times denominator: 2/3 × 4/5 = 8/15. A common denominator is not needed here.',
+            'Pour multiplier, on fait numérateur fois numérateur et dénominateur fois dénominateur : 2/3 × 4/5 = 8/15. Pas besoin de dénominateur commun.',
+            'Beim Multiplizieren rechnet man Zähler mal Zähler und Nenner mal Nenner: zwei Drittel mal vier Fünftel sind acht Fünfzehntel. Gleichnamig machen ist hier nicht nötig.'),
+          L3('Beim Dividieren multipliziert man mit dem Kehrwert. Den Kehrwert erhält man, indem man Zähler und Nenner vertauscht: 2/3 : 4/5 = 2/3 · 5/4 = 10/12 = 5/6.',
+            'To divide, you multiply by the reciprocal. You get the reciprocal by swapping numerator and denominator: 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6.',
+            'Pour diviser, on multiplie par l’inverse. On obtient l’inverse en échangeant numérateur et dénominateur : 2/3 : 4/5 = 2/3 × 5/4 = 10/12 = 5/6.',
+            'Beim Dividieren multipliziert man mit dem Kehrwert. Den Kehrwert erhält man, indem man Zähler und Nenner vertauscht. Zwei Drittel geteilt durch vier Fünftel ist zwei Drittel mal fünf Viertel, also zehn Zwölftel, gekürzt fünf Sechstel.'),
+          L3('Ein Bruch von einer Größe ist ebenfalls eine Multiplikation: 3/4 von 20 € = 3/4 · 20 € = 15 €. Tipp: Vor dem Ausrechnen kürzen spart Arbeit.',
+            'A fraction of an amount is also a multiplication: 3/4 of €20 = 3/4 × €20 = €15. Tip: simplifying before calculating saves work.',
+            'Une fraction d’une quantité est aussi une multiplication : 3/4 de 20 € = 3/4 × 20 € = 15 €. Astuce : simplifier avant de calculer fait gagner du temps.',
+            'Ein Bruch von einer Größe ist ebenfalls eine Multiplikation: drei Viertel von 20 Euro sind 15 Euro. Tipp: Vor dem Ausrechnen kürzen spart Arbeit.')
+        ],
+        points: [
+          L3('Mal: Zähler · Zähler, Nenner · Nenner', 'Times: numerator × numerator, denominator × denominator', 'Fois : numérateur × numérateur, dénominateur × dénominateur'),
+          L3('Geteilt: mit dem Kehrwert malnehmen', 'Divide: multiply by the reciprocal', 'Diviser : multiplier par l’inverse'),
+          L3('„von“ bedeutet „mal“', '“of” means “times”', '« de » signifie « fois »')
+        ],
+        quiz: [
+          Q(L3('3/5 · 2/7 = ?', '3/5 × 2/7 = ?', '3/5 × 2/7 = ?'),
+            [L3('6/35', '6/35', '6/35'), L3('5/12', '5/12', '5/12'), L3('6/12', '6/12', '6/12'), L3('21/10', '21/10', '21/10')],
+            L3('3 · 2 = 6 und 5 · 7 = 35.', '3 × 2 = 6 and 5 × 7 = 35.', '3 × 2 = 6 et 5 × 7 = 35.')),
+          Q(L3('Was ist der Kehrwert von 3/8?', 'What is the reciprocal of 3/8?', 'Quel est l’inverse de 3/8 ?'),
+            [L3('8/3', '8/3', '8/3'), L3('3/8', '3/8', '3/8'), L3('−3/8', '−3/8', '−3/8'), L3('1/8', '1/8', '1/8')],
+            L3('Zähler und Nenner tauschen.', 'Swap numerator and denominator.', 'On échange numérateur et dénominateur.')),
+          Q(L3('Wie viel sind 2/5 von 30?', 'What is 2/5 of 30?', 'Combien font 2/5 de 30 ?'),
+            [L3('12', '12', '12'), L3('6', '6', '6'), L3('15', '15', '15'), L3('75', '75', '75')],
+            L3('30 : 5 = 6, 6 · 2 = 12.', '30 ÷ 5 = 6, 6 × 2 = 12.', '30 : 5 = 6, 6 × 2 = 12.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('1/2 : 1/4 = ?', '1/2 ÷ 1/4 = ?', '1/2 : 1/4 = ?'),
+        [L3('2', '2', '2'), L3('1/8', '1/8', '1/8'), L3('1/2', '1/2', '1/2'), L3('4', '4', '4')],
+        L3('1/2 · 4/1 = 4/2 = 2.', '1/2 × 4/1 = 4/2 = 2.', '1/2 × 4/1 = 4/2 = 2.')),
+      Q(L3('Welcher Bruch ist am größten?', 'Which fraction is the largest?', 'Quelle fraction est la plus grande ?'),
+        [L3('3/4', '3/4', '3/4'), L3('2/3', '2/3', '2/3'), L3('5/8', '5/8', '5/8'), L3('7/12', '7/12', '7/12')],
+        L3('Auf 24 erweitert: 18, 16, 15 und 14 Vierundzwanzigstel.', 'Expanded to 24ths: 18, 16, 15 and 14.', 'En 24es : 18, 16, 15 et 14.')),
+      Q(L3('Wie viel Prozent sind 1/5?', 'What percentage is 1/5?', 'Quel pourcentage représente 1/5 ?'),
+        [L3('20 %', '20%', '20 %'), L3('15 %', '15%', '15 %'), L3('5 %', '5%', '5 %'), L3('50 %', '50%', '50 %')],
+        L3('1 : 5 = 0,2 = 20 %.', '1 ÷ 5 = 0.2 = 20%.', '1 : 5 = 0,2 = 20 %.')),
+      Q(L3('Was ist bei 1/3 + 1/3 falsch: „= 2/6“?', 'What is wrong with 1/3 + 1/3 = 2/6?', 'Qu’est-ce qui est faux dans 1/3 + 1/3 = 2/6 ?'),
+        [L3('Die Nenner wurden addiert – richtig ist 2/3', 'The denominators were added – correct is 2/3', 'Les dénominateurs ont été additionnés – juste : 2/3'),
+          L3('Nichts, es stimmt', 'Nothing, it is correct', 'Rien, c’est juste'),
+          L3('Man hätte multiplizieren müssen', 'You should have multiplied', 'Il fallait multiplier'),
+          L3('Das Ergebnis muss 1 sein', 'The result must be 1', 'Le résultat doit être 1')],
+        L3('Bei gleichem Nenner bleibt der Nenner stehen.', 'With equal denominators the denominator stays.', 'Avec le même dénominateur, il reste inchangé.'))
+    ],
+    rechnen: [
+      E(L3('Berechne 3/4 von 40.', 'Work out 3/4 of 40.', 'Calcule 3/4 de 40.'), ['30'],
+        L3('40 : 4 = 10, 10 · 3 = 30.', '40 ÷ 4 = 10, 10 × 3 = 30.', '40 : 4 = 10, 10 × 3 = 30.')),
+      E(L3('Schreibe 3/8 als Dezimalzahl.', 'Write 3/8 as a decimal.', 'Écris 3/8 en nombre décimal.'), ['0,375', '.375'],
+        L3('3 : 8 = 0,375.', '3 ÷ 8 = 0.375.', '3 : 8 = 0,375.')),
+      E(L3('1/4 + 1/6 = ?/12. Welche Zahl gehört in den Zähler?', '1/4 + 1/6 = ?/12. Which number is the numerator?', '1/4 + 1/6 = ?/12. Quel est le numérateur ?'), ['5'],
+        L3('3/12 + 2/12 = 5/12.', '3/12 + 2/12 = 5/12.', '3/12 + 2/12 = 5/12.'))
+    ]
+  },
+  {
+    id: 'mittelalter', nr: 18, icon: 'castle',
+    fach: L3('Geschichte', 'History', 'Histoire'),
+    title: L3('Leben im Mittelalter', 'Life in the Middle Ages', 'La vie au Moyen Âge'),
+    desc: L3('Ständegesellschaft, Lehnswesen, Leben auf dem Land und in der Stadt.',
+      'Society of estates, feudalism, life in the country and in towns.',
+      'Société d’ordres, féodalité, vie à la campagne et en ville.'),
+    lessons: [
+      {
+        title: L3('Die Ständegesellschaft', 'The society of estates', 'La société d’ordres'),
+        text: [
+          L3('Das Mittelalter dauerte etwa von 500 bis 1500 nach Christus. Es liegt zwischen der Antike und der Neuzeit.',
+            'The Middle Ages lasted from about AD 500 to 1500. They lie between antiquity and the modern era.',
+            'Le Moyen Âge a duré environ de 500 à 1500 après J.-C. Il se situe entre l’Antiquité et les Temps modernes.',
+            'Das Mittelalter dauerte etwa von 500 bis 1500 nach Christus. Es liegt zwischen der Antike und der Neuzeit.'),
+          L3('Die Menschen glaubten, Gott habe jedem seinen festen Platz gegeben. Die Gesellschaft war in drei Stände geteilt: Geistliche, die beten, Adlige, die kämpfen und schützen, und Bauern, die arbeiten.',
+            'People believed that God had given everyone a fixed place. Society was divided into three estates: clergy who pray, nobles who fight and protect, and peasants who work.',
+            'Les gens croyaient que Dieu avait donné à chacun une place fixe. La société était divisée en trois ordres : le clergé qui prie, la noblesse qui combat et protège, et les paysans qui travaillent.'),
+          L3('In welchen Stand man geboren wurde, darin blieb man meist sein Leben lang. Über 90 Prozent der Menschen waren Bauern.',
+            'You usually stayed in the estate you were born into for your whole life. Over 90 percent of people were peasants.',
+            'On restait généralement toute sa vie dans l’ordre où l’on était né. Plus de 90 pour cent des gens étaient paysans.')
+        ],
+        points: [
+          L3('Mittelalter: ca. 500 bis 1500', 'Middle Ages: about 500 to 1500', 'Moyen Âge : environ 500 à 1500', 'Das Mittelalter dauerte etwa von 500 bis 1500.'),
+          L3('Drei Stände: Klerus, Adel, Bauern', 'Three estates: clergy, nobility, peasants', 'Trois ordres : clergé, noblesse, paysans'),
+          L3('Der Stand wurde vererbt', 'Your estate was inherited', 'L’ordre était héréditaire')
+        ],
+        quiz: [
+          Q(L3('Wann war ungefähr das Mittelalter?', 'Roughly when were the Middle Ages?', 'Quand se situe à peu près le Moyen Âge ?'),
+            [L3('500 bis 1500', '500 to 1500', '500 à 1500'), L3('1500 bis 1800', '1500 to 1800', '1500 à 1800'), L3('100 bis 500', '100 to 500', '100 à 500'), L3('1800 bis 1900', '1800 to 1900', '1800 à 1900')],
+            L3('Zwischen Antike und Neuzeit.', 'Between antiquity and the modern era.', 'Entre l’Antiquité et les Temps modernes.')),
+          Q(L3('Welcher Stand sollte „beten“?', 'Which estate was supposed to “pray”?', 'Quel ordre devait « prier » ?'),
+            [L3('Die Geistlichen', 'The clergy', 'Le clergé'), L3('Die Bauern', 'The peasants', 'Les paysans'), L3('Die Ritter', 'The knights', 'Les chevaliers'), L3('Die Händler', 'The merchants', 'Les marchands')],
+            L3('Klerus = Geistliche wie Priester, Mönche, Bischöfe.', 'Clergy = priests, monks, bishops.', 'Clergé = prêtres, moines, évêques.')),
+          Q(L3('Welcher Anteil der Menschen waren Bauern?', 'What share of people were peasants?', 'Quelle part de la population était paysanne ?'),
+            [L3('über 90 %', 'over 90%', 'plus de 90 %'), L3('etwa 10 %', 'about 10%', 'environ 10 %'), L3('etwa 50 %', 'about 50%', 'environ 50 %'), L3('etwa 25 %', 'about 25%', 'environ 25 %')],
+            L3('Fast alle lebten von der Landwirtschaft.', 'Almost everyone lived from farming.', 'Presque tout le monde vivait de l’agriculture.'))
+        ]
+      },
+      {
+        title: L3('Lehnswesen und Leben auf dem Land', 'Feudalism and rural life', 'La féodalité et la vie à la campagne'),
+        text: [
+          L3('Der König konnte sein Reich nicht allein regieren. Er gab Land als Lehen an Fürsten. Diese Vasallen schworen ihm Treue und schickten Ritter in den Krieg. Das nennt man Lehnswesen.',
+            'The king could not rule his kingdom alone. He gave land as a fief to princes. These vassals swore loyalty to him and sent knights to war. This is called feudalism.',
+            'Le roi ne pouvait pas gouverner seul son royaume. Il donnait des terres en fief à des princes. Ces vassaux lui juraient fidélité et envoyaient des chevaliers à la guerre. C’est la féodalité.'),
+          L3('Die Fürsten gaben Land weiter an kleinere Adlige. Ganz unten standen die Bauern. Viele waren Hörige oder Leibeigene: Sie durften ihren Grundherrn nicht verlassen und mussten Abgaben zahlen und Frondienste leisten.',
+            'The princes passed land on to lesser nobles. At the very bottom were the peasants. Many were serfs: they were not allowed to leave their lord and had to pay dues and do labour service.',
+            'Les princes transmettaient des terres à de plus petits nobles. Tout en bas se trouvaient les paysans. Beaucoup étaient des serfs : ils ne pouvaient pas quitter leur seigneur et devaient payer des redevances et faire des corvées.'),
+          L3('Die Bauern arbeiteten von früh bis spät. Mit der Dreifelderwirtschaft wechselten Wintergetreide, Sommergetreide und Brache. So erholte sich der Boden, und die Ernten wurden größer.',
+            'Peasants worked from dawn to dusk. With the three-field system, winter grain, summer grain and fallow alternated. The soil recovered, and harvests grew.',
+            'Les paysans travaillaient du matin au soir. Avec l’assolement triennal, on alternait céréales d’hiver, céréales d’été et jachère. Le sol se reposait, et les récoltes augmentaient.')
+        ],
+        points: [
+          L3('Lehen gegen Treue und Kriegsdienst', 'Fief in return for loyalty and military service', 'Fief contre fidélité et service armé'),
+          L3('Leibeigene: Abgaben und Frondienst', 'Serfs: dues and labour service', 'Serfs : redevances et corvées'),
+          L3('Dreifelderwirtschaft: Winter – Sommer – Brache', 'Three-field system: winter – summer – fallow', 'Assolement triennal : hiver – été – jachère')
+        ],
+        quiz: [
+          Q(L3('Was bekam ein Vasall vom König?', 'What did a vassal receive from the king?', 'Que recevait un vassal du roi ?'),
+            [L3('Land als Lehen', 'Land as a fief', 'Des terres en fief'), L3('Einen Lohn in Euro', 'A wage in euros', 'Un salaire en euros'), L3('Eine Krone', 'A crown', 'Une couronne'), L3('Nichts', 'Nothing', 'Rien')],
+            L3('Im Gegenzug versprach er Treue und Hilfe im Krieg.', 'In return he promised loyalty and help in war.', 'En échange, il promettait fidélité et aide à la guerre.')),
+          Q(L3('Was ist ein Frondienst?', 'What is labour service?', 'Qu’est-ce qu’une corvée ?'),
+            [L3('Arbeit für den Grundherrn ohne Lohn', 'Unpaid work for the lord', 'Un travail gratuit pour le seigneur'), L3('Ein Gottesdienst', 'A church service', 'Une messe'), L3('Ein Ritterturnier', 'A knights’ tournament', 'Un tournoi'), L3('Eine Steuer an den König', 'A tax to the king', 'Un impôt pour le roi')],
+            L3('Fron kommt von „Herr“ – Dienst für den Herrn.', 'Labour service was work owed to the lord.', 'La corvée était un travail dû au seigneur.')),
+          Q(L3('Wozu diente die Brache?', 'What was the fallow field for?', 'À quoi servait la jachère ?'),
+            [L3('Der Boden konnte sich erholen', 'The soil could recover', 'Le sol pouvait se reposer'), L3('Dort stand die Burg', 'The castle stood there', 'Le château s’y trouvait'), L3('Für Turniere', 'For tournaments', 'Pour les tournois'), L3('Für den Markt', 'For the market', 'Pour le marché')],
+            L3('Ein Feld blieb ein Jahr unbebaut.', 'One field was left unplanted for a year.', 'Un champ restait un an sans culture.'))
+        ]
+      },
+      {
+        title: L3('Burgen, Klöster und Städte', 'Castles, monasteries and towns', 'Châteaux, monastères et villes'),
+        text: [
+          L3('Ritter lebten auf Burgen. Sie wurden als Pagen und Knappen ausgebildet und mit etwa 21 Jahren zum Ritter geschlagen. Burgen boten Schutz, waren aber kalt und eng.',
+            'Knights lived in castles. They were trained as pages and squires and dubbed knights at about 21. Castles offered protection but were cold and cramped.',
+            'Les chevaliers vivaient dans des châteaux. Ils étaient formés comme pages et écuyers, puis adoubés vers 21 ans. Les châteaux protégeaient, mais étaient froids et étroits.'),
+          L3('In Klöstern lebten Mönche und Nonnen nach der Regel „Bete und arbeite“. Klöster waren Zentren der Bildung: Hier wurden Bücher von Hand abgeschrieben, und es gab Schulen und Krankenpflege.',
+            'Monks and nuns lived in monasteries by the rule “pray and work”. Monasteries were centres of learning: books were copied by hand, and there were schools and care for the sick.',
+            'Dans les monastères, moines et religieuses vivaient selon la règle « prie et travaille ». Les monastères étaient des centres du savoir : on y copiait les livres à la main, et il y avait des écoles et des soins aux malades.'),
+          L3('Ab etwa 1100 wuchsen die Städte. Bürger wie Händler und Handwerker lebten dort frei; es hieß: „Stadtluft macht frei nach Jahr und Tag.“ Handwerker schlossen sich in Zünften zusammen, Kaufleute im Städtebund der Hanse.',
+            'From about 1100 towns grew. Citizens such as merchants and craftsmen lived there freely; people said: “Town air makes you free after a year and a day.” Craftsmen joined together in guilds, merchants in the Hanseatic League.',
+            'À partir de 1100 environ, les villes se développèrent. Les bourgeois, marchands et artisans, y vivaient libres ; on disait : « L’air de la ville rend libre après un an et un jour. » Les artisans s’unissaient en corporations, les marchands dans la Hanse.')
+        ],
+        points: [
+          L3('Ritter: Page → Knappe → Ritterschlag', 'Knight: page → squire → dubbing', 'Chevalier : page → écuyer → adoubement'),
+          L3('Kloster: „Bete und arbeite“', 'Monastery: “pray and work”', 'Monastère : « prie et travaille »'),
+          L3('„Stadtluft macht frei“', '“Town air makes you free”', '« L’air de la ville rend libre »')
+        ],
+        quiz: [
+          Q(L3('Wie war die Reihenfolge der Ausbildung eines Ritters?', 'What was the order of a knight’s training?', 'Quel était l’ordre de la formation d’un chevalier ?'),
+            [L3('Page – Knappe – Ritter', 'Page – squire – knight', 'Page – écuyer – chevalier'), L3('Knappe – Page – Ritter', 'Squire – page – knight', 'Écuyer – page – chevalier'), L3('Mönch – Knappe – Ritter', 'Monk – squire – knight', 'Moine – écuyer – chevalier'), L3('Bauer – Page – König', 'Peasant – page – king', 'Paysan – page – roi')],
+            L3('Mit 7 Page, mit 14 Knappe, mit etwa 21 Ritter.', 'Page at 7, squire at 14, knight at about 21.', 'Page à 7 ans, écuyer à 14, chevalier vers 21.')),
+          Q(L3('Was bedeutete „Stadtluft macht frei“?', 'What did “town air makes you free” mean?', 'Que signifiait « l’air de la ville rend libre » ?'),
+            [L3('Leibeigene wurden nach einem Jahr in der Stadt frei', 'Serfs became free after a year in town', 'Les serfs devenaient libres après un an en ville'), L3('In Städten war die Luft sauber', 'The air in towns was clean', 'L’air des villes était propre'), L3('Städte hatten keine Mauern', 'Towns had no walls', 'Les villes n’avaient pas de murs'), L3('Man zahlte keine Steuern', 'You paid no taxes', 'On ne payait pas d’impôts')],
+            L3('Wer Jahr und Tag in der Stadt lebte, war kein Leibeigener mehr.', 'After a year and a day in town you were no longer a serf.', 'Après un an et un jour en ville, on n’était plus serf.')),
+          Q(L3('Was war die Hanse?', 'What was the Hanseatic League?', 'Qu’était la Hanse ?'),
+            [L3('Ein Bund von Kaufleuten und Städten', 'A league of merchants and towns', 'Une ligue de marchands et de villes'), L3('Ein Ritterorden', 'An order of knights', 'Un ordre de chevaliers'), L3('Ein Kloster', 'A monastery', 'Un monastère'), L3('Eine Burg', 'A castle', 'Un château')],
+            L3('Hansestädte wie Lübeck handelten an Nord- und Ostsee.', 'Hanseatic towns like Lübeck traded on the North and Baltic Seas.', 'Des villes comme Lübeck commerçaient sur la mer du Nord et la Baltique.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Welcher Stand stand in der Ständepyramide ganz unten?', 'Which estate was at the very bottom?', 'Quel ordre était tout en bas ?'),
+        [L3('Die Bauern', 'The peasants', 'Les paysans'), L3('Der Adel', 'The nobility', 'La noblesse'), L3('Der Klerus', 'The clergy', 'Le clergé'), L3('Der König', 'The king', 'Le roi')],
+        L3('Sie ernährten alle anderen.', 'They fed everyone else.', 'Ils nourrissaient tous les autres.')),
+      Q(L3('Was ist ein Vasall?', 'What is a vassal?', 'Qu’est-ce qu’un vassal ?'),
+        [L3('Jemand, der ein Lehen erhält und Treue schwört', 'Someone who receives a fief and swears loyalty', 'Quelqu’un qui reçoit un fief et jure fidélité'), L3('Ein Händler', 'A merchant', 'Un marchand'), L3('Ein Mönch', 'A monk', 'Un moine'), L3('Ein Bauer ohne Land', 'A peasant without land', 'Un paysan sans terre')],
+        L3('Lehnsherr und Vasall waren durch einen Treueeid verbunden.', 'Lord and vassal were bound by an oath of loyalty.', 'Seigneur et vassal étaient liés par un serment.')),
+      Q(L3('Wo wurden Bücher im Mittelalter vor allem abgeschrieben?', 'Where were books mainly copied in the Middle Ages?', 'Où copiait-on surtout les livres au Moyen Âge ?'),
+        [L3('In Klöstern', 'In monasteries', 'Dans les monastères'), L3('Auf Burgen', 'In castles', 'Dans les châteaux'), L3('Auf dem Markt', 'At the market', 'Au marché'), L3('In Druckereien', 'In printing works', 'Dans des imprimeries')],
+        L3('Den Buchdruck erfand Gutenberg erst um 1450.', 'Gutenberg only invented printing around 1450.', 'Gutenberg n’inventa l’imprimerie que vers 1450.')),
+      Q(L3('Was war eine Zunft?', 'What was a guild?', 'Qu’était une corporation ?'),
+        [L3('Ein Zusammenschluss von Handwerkern', 'An association of craftsmen', 'Une association d’artisans'), L3('Eine Burg', 'A castle', 'Un château'), L3('Eine Steuer', 'A tax', 'Un impôt'), L3('Ein Feld', 'A field', 'Un champ')],
+        L3('Zünfte regelten Preise, Ausbildung und Qualität.', 'Guilds regulated prices, training and quality.', 'Les corporations fixaient prix, formation et qualité.'))
+    ]
+  },
+  {
+    id: 'oekosysteme', nr: 19, icon: 'tree',
+    fach: L3('Biologie', 'Biology', 'Biologie'),
+    title: L3('Ökosysteme', 'Ecosystems', 'Les écosystèmes'),
+    desc: L3('Nahrungsketten, Kreisläufe und wie der Mensch die Natur verändert.',
+      'Food chains, cycles and how humans change nature.',
+      'Chaînes alimentaires, cycles et comment l’être humain transforme la nature.'),
+    lessons: [
+      {
+        title: L3('Was ist ein Ökosystem?', 'What is an ecosystem?', 'Qu’est-ce qu’un écosystème ?'),
+        text: [
+          L3('Ein Ökosystem besteht aus einem Lebensraum, dem Biotop, und allen Lebewesen darin, der Biozönose. Beispiele sind ein Wald, ein See oder eine Wiese.',
+            'An ecosystem consists of a habitat, the biotope, and all the living things in it, the biocoenosis. Examples are a forest, a lake or a meadow.',
+            'Un écosystème se compose d’un milieu de vie, le biotope, et de tous les êtres vivants qui y vivent, la biocénose. Exemples : une forêt, un lac ou une prairie.'),
+          L3('Abiotische Faktoren sind unbelebte Einflüsse wie Licht, Temperatur, Wasser und Boden. Biotische Faktoren sind Einflüsse durch Lebewesen, zum Beispiel Fressfeinde, Konkurrenten oder Parasiten.',
+            'Abiotic factors are non-living influences such as light, temperature, water and soil. Biotic factors are influences from living things, for example predators, competitors or parasites.',
+            'Les facteurs abiotiques sont des influences non vivantes comme la lumière, la température, l’eau et le sol. Les facteurs biotiques viennent des êtres vivants, par exemple prédateurs, concurrents ou parasites.'),
+          L3('Jede Art ist an bestimmte Bedingungen angepasst. Die Spanne, in der sie gut leben kann, heißt Toleranzbereich. Am besten geht es ihr im Optimum.',
+            'Each species is adapted to certain conditions. The range in which it can live well is called its tolerance range. It does best at its optimum.',
+            'Chaque espèce est adaptée à certaines conditions. L’intervalle dans lequel elle vit bien s’appelle sa zone de tolérance. Elle se porte le mieux à son optimum.')
+        ],
+        points: [
+          L3('Ökosystem = Biotop + Biozönose', 'Ecosystem = biotope + biocoenosis', 'Écosystème = biotope + biocénose'),
+          L3('abiotisch: unbelebt, biotisch: belebt', 'abiotic: non-living, biotic: living', 'abiotique : non vivant, biotique : vivant'),
+          L3('Toleranzbereich und Optimum', 'Tolerance range and optimum', 'Zone de tolérance et optimum')
+        ],
+        quiz: [
+          Q(L3('Was ist ein abiotischer Faktor?', 'What is an abiotic factor?', 'Qu’est-ce qu’un facteur abiotique ?'),
+            [L3('Temperatur', 'Temperature', 'La température'), L3('Ein Fuchs', 'A fox', 'Un renard'), L3('Ein Parasit', 'A parasite', 'Un parasite'), L3('Konkurrenz', 'Competition', 'La concurrence')],
+            L3('Abiotisch = unbelebt.', 'Abiotic = non-living.', 'Abiotique = non vivant.')),
+          Q(L3('Wie heißt die Gemeinschaft aller Lebewesen eines Ökosystems?', 'What is the community of all living things in an ecosystem called?', 'Comment s’appelle l’ensemble des êtres vivants d’un écosystème ?'),
+            [L3('Biozönose', 'Biocoenosis', 'Biocénose'), L3('Biotop', 'Biotope', 'Biotope'), L3('Optimum', 'Optimum', 'Optimum'), L3('Atmosphäre', 'Atmosphere', 'Atmosphère')],
+            L3('Biotop ist der Lebensraum, Biozönose die Lebensgemeinschaft.', 'The biotope is the habitat, the biocoenosis the community.', 'Le biotope est le milieu, la biocénose la communauté.')),
+          Q(L3('Was ist das Optimum?', 'What is the optimum?', 'Qu’est-ce que l’optimum ?'),
+            [L3('Der Bereich, in dem eine Art am besten lebt', 'The range where a species lives best', 'La zone où une espèce vit le mieux'), L3('Die höchste Temperatur', 'The highest temperature', 'La température la plus haute'), L3('Ein Fressfeind', 'A predator', 'Un prédateur'), L3('Das Ende des Lebens', 'The end of life', 'La fin de la vie')],
+            L3('Außerhalb des Toleranzbereichs kann die Art nicht überleben.', 'Outside the tolerance range the species cannot survive.', 'Hors de la zone de tolérance, l’espèce ne survit pas.'))
+        ]
+      },
+      {
+        title: L3('Nahrungsketten und Nahrungsnetze', 'Food chains and food webs', 'Chaînes et réseaux alimentaires'),
+        text: [
+          L3('Pflanzen sind Produzenten: Mit Fotosynthese stellen sie aus Licht, Wasser und Kohlenstoffdioxid Zucker her. Tiere sind Konsumenten: Sie fressen Pflanzen oder andere Tiere.',
+            'Plants are producers: by photosynthesis they make sugar from light, water and carbon dioxide. Animals are consumers: they eat plants or other animals.',
+            'Les plantes sont des producteurs : par la photosynthèse, elles fabriquent du sucre à partir de lumière, d’eau et de dioxyde de carbone. Les animaux sont des consommateurs : ils mangent des plantes ou d’autres animaux.'),
+          L3('Eine Nahrungskette zeigt, wer wen frisst: Gras → Hase → Fuchs. Da die meisten Tiere mehrere Nahrungsquellen haben, sind viele Ketten zu einem Nahrungsnetz verbunden.',
+            'A food chain shows who eats whom: grass → hare → fox. As most animals have several food sources, many chains are linked into a food web.',
+            'Une chaîne alimentaire montre qui mange qui : herbe → lièvre → renard. Comme la plupart des animaux ont plusieurs sources de nourriture, beaucoup de chaînes forment un réseau alimentaire.',
+            'Eine Nahrungskette zeigt, wer wen frisst: Gras, dann Hase, dann Fuchs. Da die meisten Tiere mehrere Nahrungsquellen haben, sind viele Ketten zu einem Nahrungsnetz verbunden.'),
+          L3('Destruenten wie Bakterien, Pilze und Regenwürmer zersetzen tote Lebewesen zu Mineralstoffen. Diese nehmen Pflanzen wieder auf – ein Kreislauf. Auf jeder Stufe der Kette gehen etwa 90 % der Energie verloren.',
+            'Decomposers such as bacteria, fungi and earthworms break down dead organisms into minerals. Plants take these up again – a cycle. At each level of the chain about 90% of the energy is lost.',
+            'Les décomposeurs comme les bactéries, les champignons et les vers de terre transforment les êtres morts en sels minéraux. Les plantes les absorbent à nouveau – un cycle. À chaque niveau de la chaîne, environ 90 % de l’énergie est perdue.')
+        ],
+        points: [
+          L3('Produzenten → Konsumenten → Destruenten', 'Producers → consumers → decomposers', 'Producteurs → consommateurs → décomposeurs', 'Produzenten, Konsumenten und Destruenten.'),
+          L3('Viele Ketten = Nahrungsnetz', 'Many chains = food web', 'Plusieurs chaînes = réseau alimentaire'),
+          L3('Pro Stufe ca. 90 % Energieverlust', 'About 90% energy loss per level', 'Environ 90 % d’énergie perdue par niveau')
+        ],
+        quiz: [
+          Q(L3('Was sind Pflanzen in einem Ökosystem?', 'What are plants in an ecosystem?', 'Que sont les plantes dans un écosystème ?'),
+            [L3('Produzenten', 'Producers', 'Des producteurs'), L3('Konsumenten', 'Consumers', 'Des consommateurs'), L3('Destruenten', 'Decomposers', 'Des décomposeurs'), L3('Parasiten', 'Parasites', 'Des parasites')],
+            L3('Sie stellen ihre Nahrung selbst her.', 'They make their own food.', 'Elles fabriquent leur propre nourriture.')),
+          Q(L3('Welche Lebewesen sind Destruenten?', 'Which organisms are decomposers?', 'Quels êtres vivants sont des décomposeurs ?'),
+            [L3('Pilze und Bakterien', 'Fungi and bacteria', 'Champignons et bactéries'), L3('Füchse und Eulen', 'Foxes and owls', 'Renards et chouettes'), L3('Gras und Klee', 'Grass and clover', 'Herbe et trèfle'), L3('Hasen und Rehe', 'Hares and deer', 'Lièvres et chevreuils')],
+            L3('Sie zersetzen totes Material.', 'They break down dead material.', 'Ils décomposent la matière morte.')),
+          Q(L3('Warum sind Nahrungsketten meist kurz?', 'Why are food chains usually short?', 'Pourquoi les chaînes alimentaires sont-elles souvent courtes ?'),
+            [L3('Auf jeder Stufe geht viel Energie verloren', 'A lot of energy is lost at each level', 'Beaucoup d’énergie est perdue à chaque niveau'), L3('Tiere fressen nicht gern', 'Animals do not like eating', 'Les animaux n’aiment pas manger'), L3('Pflanzen sind giftig', 'Plants are poisonous', 'Les plantes sont toxiques'), L3('Es gibt zu viele Füchse', 'There are too many foxes', 'Il y a trop de renards')],
+            L3('Nur etwa 10 % kommen auf der nächsten Stufe an.', 'Only about 10% reaches the next level.', 'Seuls 10 % environ arrivent au niveau suivant.'))
+        ]
+      },
+      {
+        title: L3('Gleichgewicht und Eingriffe des Menschen', 'Balance and human impact', 'Équilibre et action de l’être humain'),
+        text: [
+          L3('Räuber und Beute beeinflussen sich gegenseitig: Gibt es viele Hasen, finden Füchse viel Nahrung und vermehren sich. Dann werden die Hasen weniger, später auch die Füchse. Die Zahlen schwanken um einen Mittelwert.',
+            'Predators and prey influence each other: if there are many hares, foxes find plenty of food and multiply. Then hares decrease, and later foxes too. The numbers fluctuate around an average.',
+            'Prédateurs et proies s’influencent : s’il y a beaucoup de lièvres, les renards trouvent beaucoup de nourriture et se multiplient. Ensuite, les lièvres diminuent, puis les renards aussi. Les effectifs oscillent autour d’une moyenne.'),
+          L3('Der Mensch greift stark in Ökosysteme ein: durch Abholzung, Versiegelung von Flächen, Dünger und Pestizide, Plastikmüll und den Klimawandel. Viele Arten verlieren so ihren Lebensraum.',
+            'Humans strongly affect ecosystems: through deforestation, sealing land, fertilisers and pesticides, plastic waste and climate change. Many species lose their habitat as a result.',
+            'L’être humain agit fortement sur les écosystèmes : déforestation, bétonnage des sols, engrais et pesticides, déchets plastiques et changement climatique. Beaucoup d’espèces perdent ainsi leur habitat.'),
+          L3('Neue Arten, die eingeschleppt werden, heißen Neobiota. Sie können heimische Arten verdrängen. Naturschutzgebiete, Blühstreifen und weniger Verbrauch helfen, die Artenvielfalt (Biodiversität) zu schützen.',
+            'New species that are introduced are called invasive or alien species. They can push out native species. Nature reserves, flower strips and consuming less help protect species diversity (biodiversity).',
+            'Les espèces introduites sont appelées espèces exotiques. Elles peuvent supplanter les espèces locales. Les réserves naturelles, les bandes fleuries et une consommation plus sobre aident à protéger la biodiversité.')
+        ],
+        points: [
+          L3('Räuber-Beute-Zahlen schwanken', 'Predator and prey numbers fluctuate', 'Les effectifs prédateurs-proies oscillent'),
+          L3('Mensch: Abholzung, Dünger, Plastik, Klima', 'Humans: deforestation, fertiliser, plastic, climate', 'Homme : déforestation, engrais, plastique, climat'),
+          L3('Biodiversität schützen', 'Protect biodiversity', 'Protéger la biodiversité')
+        ],
+        quiz: [
+          Q(L3('Was passiert meist, wenn es sehr viele Hasen gibt?', 'What usually happens when there are very many hares?', 'Que se passe-t-il en général quand il y a beaucoup de lièvres ?'),
+            [L3('Die Zahl der Füchse steigt', 'The number of foxes rises', 'Le nombre de renards augmente'), L3('Die Füchse sterben aus', 'The foxes die out', 'Les renards disparaissent'), L3('Das Gras wächst schneller', 'The grass grows faster', 'L’herbe pousse plus vite'), L3('Nichts', 'Nothing', 'Rien')],
+            L3('Mehr Beute bedeutet mehr Nahrung für die Räuber.', 'More prey means more food for predators.', 'Plus de proies = plus de nourriture pour les prédateurs.')),
+          Q(L3('Was bedeutet Biodiversität?', 'What does biodiversity mean?', 'Que signifie biodiversité ?'),
+            [L3('Artenvielfalt', 'Variety of species', 'La diversité des espèces'), L3('Biologischer Anbau', 'Organic farming', 'L’agriculture bio'), L3('Ein Gift', 'A poison', 'Un poison'), L3('Ein Kreislauf', 'A cycle', 'Un cycle')],
+            L3('Vielfalt von Arten, Genen und Lebensräumen.', 'Variety of species, genes and habitats.', 'Diversité des espèces, des gènes et des milieux.')),
+          Q(L3('Was sind Neobiota?', 'What are alien species?', 'Que sont les espèces exotiques ?'),
+            [L3('Vom Menschen eingeschleppte Arten', 'Species brought in by humans', 'Des espèces introduites par l’homme'), L3('Neu geborene Tiere', 'Newborn animals', 'Des animaux nouveau-nés'), L3('Ausgestorbene Arten', 'Extinct species', 'Des espèces disparues'), L3('Bakterien im Boden', 'Bacteria in the soil', 'Des bactéries du sol')],
+            L3('Zum Beispiel der Waschbär in Deutschland.', 'For example the raccoon in Germany.', 'Par exemple le raton laveur en Allemagne.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Was steht am Anfang jeder Nahrungskette?', 'What is at the start of every food chain?', 'Qu’y a-t-il au début de chaque chaîne alimentaire ?'),
+        [L3('Ein Produzent, meist eine Pflanze', 'A producer, usually a plant', 'Un producteur, en général une plante'), L3('Ein Raubtier', 'A predator', 'Un prédateur'), L3('Ein Pilz', 'A fungus', 'Un champignon'), L3('Der Mensch', 'Humans', 'L’être humain')],
+        L3('Die Energie kommt ursprünglich von der Sonne.', 'The energy originally comes from the sun.', 'L’énergie vient à l’origine du soleil.')),
+      Q(L3('Welcher Faktor ist biotisch?', 'Which factor is biotic?', 'Quel facteur est biotique ?'),
+        [L3('Ein Fressfeind', 'A predator', 'Un prédateur'), L3('Regen', 'Rain', 'La pluie'), L3('Licht', 'Light', 'La lumière'), L3('Der Boden', 'The soil', 'Le sol')],
+        L3('Biotisch = durch Lebewesen.', 'Biotic = from living things.', 'Biotique = dû aux êtres vivants.')),
+      Q(L3('Was würde ohne Destruenten passieren?', 'What would happen without decomposers?', 'Que se passerait-il sans décomposeurs ?'),
+        [L3('Tote Reste blieben liegen, Pflanzen fehlten Mineralstoffe', 'Dead remains would pile up and plants would lack minerals', 'Les restes s’accumuleraient et les plantes manqueraient de minéraux'), L3('Nichts', 'Nothing', 'Rien'), L3('Es gäbe mehr Sauerstoff', 'There would be more oxygen', 'Il y aurait plus d’oxygène'), L3('Tiere würden größer', 'Animals would get bigger', 'Les animaux grandiraient')],
+        L3('Der Stoffkreislauf wäre unterbrochen.', 'The nutrient cycle would be broken.', 'Le cycle de la matière serait interrompu.')),
+      Q(L3('Was hilft der Artenvielfalt?', 'What helps biodiversity?', 'Qu’est-ce qui aide la biodiversité ?'),
+        [L3('Blühstreifen und Schutzgebiete', 'Flower strips and nature reserves', 'Bandes fleuries et réserves'), L3('Mehr Beton', 'More concrete', 'Plus de béton'), L3('Mehr Pestizide', 'More pesticides', 'Plus de pesticides'), L3('Wälder abholzen', 'Cutting down forests', 'Couper les forêts')],
+        L3('Lebensräume erhalten ist der wichtigste Schutz.', 'Keeping habitats is the most important protection.', 'Préserver les habitats est la meilleure protection.'))
+    ],
+    rechnen: [
+      E(L3('Gras speichert 10 000 kJ Energie. Etwa wie viel kJ kommen beim Hasen an (10 %-Regel)?', 'Grass stores 10,000 kJ. About how many kJ reach the hare (10% rule)?', 'L’herbe stocke 10 000 kJ. Combien de kJ arrivent environ au lièvre (règle des 10 %) ?'), ['1000', '1.000'],
+        L3('10 % von 10 000 kJ = 1000 kJ.', '10% of 10,000 kJ = 1,000 kJ.', '10 % de 10 000 kJ = 1 000 kJ.'))
+    ]
+  },
+  {
+    id: 'optik', nr: 20, icon: 'lens',
+    fach: L3('Physik', 'Physics', 'Physique'),
+    title: L3('Licht und Linsen', 'Light and lenses', 'La lumière et les lentilles'),
+    desc: L3('Wie Licht sich ausbreitet, gespiegelt und gebrochen wird – und wie Linsen Bilder machen.',
+      'How light travels, is reflected and refracted – and how lenses form images.',
+      'Comment la lumière se propage, se réfléchit et se réfracte – et comment les lentilles forment des images.'),
+    lessons: [
+      {
+        title: L3('Ausbreitung und Reflexion', 'Propagation and reflection', 'Propagation et réflexion'),
+        text: [
+          L3('Licht breitet sich geradlinig aus, sehr schnell: im Vakuum mit etwa 300 000 km pro Sekunde. Man zeichnet es als Lichtstrahlen. Hinter undurchsichtigen Körpern entsteht ein Schatten.',
+            'Light travels in straight lines, very fast: about 300,000 km per second in a vacuum. It is drawn as light rays. Behind opaque objects a shadow forms.',
+            'La lumière se propage en ligne droite, très vite : environ 300 000 km par seconde dans le vide. On la représente par des rayons lumineux. Derrière les objets opaques se forme une ombre.',
+            'Licht breitet sich geradlinig aus, sehr schnell: im Vakuum mit etwa 300 000 Kilometern pro Sekunde. Man zeichnet es als Lichtstrahlen. Hinter undurchsichtigen Körpern entsteht ein Schatten.'),
+          L3('Wir sehen Gegenstände, weil Licht von ihnen in unser Auge fällt. Lichtquellen wie die Sonne leuchten selbst, andere Körper werfen nur Licht zurück.',
+            'We see objects because light from them enters our eye. Light sources like the sun shine by themselves; other objects only reflect light.',
+            'Nous voyons les objets parce que leur lumière entre dans notre œil. Les sources de lumière comme le Soleil brillent d’elles-mêmes ; les autres objets renvoient seulement la lumière.'),
+          L3('Am Spiegel gilt das Reflexionsgesetz: Einfallswinkel = Reflexionswinkel. Beide Winkel misst man zum Lot, einer Linie senkrecht zum Spiegel.',
+            'At a mirror the law of reflection applies: angle of incidence = angle of reflection. Both angles are measured from the normal, a line perpendicular to the mirror.',
+            'Sur un miroir, la loi de la réflexion s’applique : angle d’incidence = angle de réflexion. Les deux angles se mesurent par rapport à la normale, perpendiculaire au miroir.')
+        ],
+        points: [
+          L3('Licht breitet sich geradlinig aus', 'Light travels in straight lines', 'La lumière se propage en ligne droite'),
+          L3('c ≈ 300 000 km/s', 'c ≈ 300,000 km/s', 'c ≈ 300 000 km/s', 'Die Lichtgeschwindigkeit beträgt etwa 300 000 Kilometer pro Sekunde.'),
+          L3('Einfallswinkel = Reflexionswinkel', 'Angle of incidence = angle of reflection', 'Angle d’incidence = angle de réflexion')
+        ],
+        quiz: [
+          Q(L3('Wie breitet sich Licht aus?', 'How does light travel?', 'Comment la lumière se propage-t-elle ?'),
+            [L3('Geradlinig', 'In straight lines', 'En ligne droite'), L3('In Kurven', 'In curves', 'En courbes'), L3('Im Kreis', 'In circles', 'En cercle'), L3('Gar nicht', 'Not at all', 'Pas du tout')],
+            L3('Deshalb haben Schatten scharfe Umrisse.', 'That is why shadows have sharp outlines.', 'C’est pourquoi les ombres ont des contours nets.')),
+          Q(L3('Ein Strahl trifft unter 30° zum Lot auf einen Spiegel. Wie groß ist der Reflexionswinkel?', 'A ray hits a mirror at 30° to the normal. What is the angle of reflection?', 'Un rayon arrive sur un miroir à 30° de la normale. Quel est l’angle de réflexion ?'),
+            [L3('30°', '30°', '30°'), L3('60°', '60°', '60°'), L3('90°', '90°', '90°'), L3('15°', '15°', '15°')],
+            L3('Einfallswinkel = Reflexionswinkel.', 'Angle of incidence = angle of reflection.', 'Angle d’incidence = angle de réflexion.')),
+          Q(L3('Warum sehen wir den Mond?', 'Why can we see the moon?', 'Pourquoi voyons-nous la Lune ?'),
+            [L3('Er wirft Sonnenlicht zurück', 'It reflects sunlight', 'Elle renvoie la lumière du Soleil'), L3('Er leuchtet selbst', 'It shines by itself', 'Elle brille d’elle-même'), L3('Er ist heiß', 'It is hot', 'Elle est chaude'), L3('Wegen der Sterne', 'Because of the stars', 'À cause des étoiles')],
+            L3('Der Mond ist keine Lichtquelle.', 'The moon is not a light source.', 'La Lune n’est pas une source de lumière.'))
+        ]
+      },
+      {
+        title: L3('Brechung', 'Refraction', 'La réfraction'),
+        text: [
+          L3('Geht Licht schräg von einem Stoff in einen anderen, etwa von Luft in Wasser, ändert es an der Grenzfläche seine Richtung. Das nennt man Brechung. Ein Stab im Wasser wirkt deshalb geknickt.',
+            'When light passes at an angle from one material into another, for example from air into water, it changes direction at the boundary. This is called refraction. That is why a stick in water looks bent.',
+            'Quand la lumière passe en oblique d’un milieu à un autre, par exemple de l’air à l’eau, elle change de direction à la surface. C’est la réfraction. C’est pourquoi un bâton dans l’eau semble cassé.'),
+          L3('Von Luft in Wasser oder Glas wird Licht zum Lot hin gebrochen, in umgekehrter Richtung vom Lot weg. Der Grund: In Wasser und Glas ist Licht langsamer als in Luft.',
+            'From air into water or glass, light is bent towards the normal; in the opposite direction it is bent away from the normal. The reason: light is slower in water and glass than in air.',
+            'De l’air vers l’eau ou le verre, la lumière se rapproche de la normale ; dans l’autre sens, elle s’en éloigne. La raison : la lumière est plus lente dans l’eau et le verre que dans l’air.'),
+          L3('Ist der Winkel beim Übergang von Wasser in Luft zu groß, tritt das Licht gar nicht mehr aus: Totalreflexion. Darauf beruhen Glasfaserkabel. Ein Prisma zerlegt weißes Licht in die Regenbogenfarben.',
+            'If the angle when going from water into air is too large, the light does not come out at all: total internal reflection. Optical fibres rely on this. A prism splits white light into the colours of the rainbow.',
+            'Si l’angle est trop grand lors du passage de l’eau à l’air, la lumière ne sort plus : c’est la réflexion totale. Les fibres optiques reposent sur ce principe. Un prisme décompose la lumière blanche en couleurs de l’arc-en-ciel.')
+        ],
+        points: [
+          L3('Brechung = Richtungsänderung an Grenzflächen', 'Refraction = change of direction at boundaries', 'Réfraction = changement de direction à la surface'),
+          L3('Luft → Glas: zum Lot hin', 'Air → glass: towards the normal', 'Air → verre : vers la normale', 'Von Luft in Glas wird Licht zum Lot hin gebrochen.'),
+          L3('Totalreflexion: Glasfaser', 'Total internal reflection: optical fibre', 'Réflexion totale : fibre optique')
+        ],
+        quiz: [
+          Q(L3('Warum sieht ein Stab im Wasser geknickt aus?', 'Why does a stick in water look bent?', 'Pourquoi un bâton dans l’eau semble-t-il cassé ?'),
+            [L3('Wegen der Brechung des Lichts', 'Because light is refracted', 'À cause de la réfraction'), L3('Weil er wirklich knickt', 'Because it really bends', 'Parce qu’il se plie vraiment'), L3('Wegen der Reflexion am Spiegel', 'Because of mirror reflection', 'À cause d’un miroir'), L3('Weil Wasser leuchtet', 'Because water glows', 'Parce que l’eau brille')],
+            L3('Das Licht ändert an der Wasseroberfläche die Richtung.', 'Light changes direction at the water surface.', 'La lumière change de direction à la surface.')),
+          Q(L3('Wie wird Licht von Luft in Glas gebrochen?', 'How is light refracted from air into glass?', 'Comment la lumière est-elle réfractée de l’air au verre ?'),
+            [L3('Zum Lot hin', 'Towards the normal', 'Vers la normale'), L3('Vom Lot weg', 'Away from the normal', 'En s’éloignant de la normale'), L3('Gar nicht', 'Not at all', 'Pas du tout'), L3('Immer um 90°', 'Always by 90°', 'Toujours de 90°')],
+            L3('Im Glas ist Licht langsamer.', 'Light is slower in glass.', 'La lumière est plus lente dans le verre.')),
+          Q(L3('Was zerlegt weißes Licht in Farben?', 'What splits white light into colours?', 'Qu’est-ce qui décompose la lumière blanche ?'),
+            [L3('Ein Prisma', 'A prism', 'Un prisme'), L3('Ein Spiegel', 'A mirror', 'Un miroir'), L3('Eine Glühbirne', 'A light bulb', 'Une ampoule'), L3('Ein Schatten', 'A shadow', 'Une ombre')],
+            L3('Jede Farbe wird etwas anders gebrochen.', 'Each colour is refracted slightly differently.', 'Chaque couleur est réfractée un peu différemment.'))
+        ]
+      },
+      {
+        title: L3('Linsen und Auge', 'Lenses and the eye', 'Les lentilles et l’œil'),
+        text: [
+          L3('Eine Sammellinse ist in der Mitte dicker. Parallele Strahlen treffen sich hinter ihr im Brennpunkt. Der Abstand von der Linse zum Brennpunkt heißt Brennweite f.',
+            'A converging lens is thicker in the middle. Parallel rays meet behind it at the focal point. The distance from the lens to the focal point is called the focal length f.',
+            'Une lentille convergente est plus épaisse au centre. Les rayons parallèles se rejoignent derrière elle au foyer. La distance entre la lentille et le foyer s’appelle la distance focale f.'),
+          L3('Eine Zerstreuungslinse ist in der Mitte dünner und lässt die Strahlen auseinanderlaufen. Eine Sammellinse kann als Lupe dienen oder auf einem Schirm ein Bild erzeugen, das auf dem Kopf steht.',
+            'A diverging lens is thinner in the middle and spreads the rays apart. A converging lens can be used as a magnifying glass or form an upside-down image on a screen.',
+            'Une lentille divergente est plus mince au centre et écarte les rayons. Une lentille convergente peut servir de loupe ou former sur un écran une image renversée.'),
+          L3('Auch das Auge hat eine Sammellinse. Sie erzeugt auf der Netzhaut ein verkleinertes, umgekehrtes Bild; das Gehirn dreht es um. Bei Kurzsichtigkeit hilft eine Zerstreuungslinse, bei Weitsichtigkeit eine Sammellinse.',
+            'The eye also has a converging lens. It forms a smaller, upside-down image on the retina; the brain turns it round. For short-sightedness a diverging lens helps, for long-sightedness a converging lens.',
+            'L’œil possède aussi une lentille convergente. Elle forme sur la rétine une image réduite et renversée ; le cerveau la remet à l’endroit. Pour la myopie, une lentille divergente aide ; pour l’hypermétropie, une lentille convergente.')
+        ],
+        points: [
+          L3('Sammellinse: Strahlen treffen sich im Brennpunkt', 'Converging lens: rays meet at the focal point', 'Lentille convergente : les rayons se rejoignent au foyer'),
+          L3('Bild auf der Netzhaut: umgekehrt', 'Image on the retina: upside down', 'Image sur la rétine : renversée'),
+          L3('Kurzsichtig: Zerstreuungslinse', 'Short-sighted: diverging lens', 'Myope : lentille divergente')
+        ],
+        quiz: [
+          Q(L3('Woran erkennt man eine Sammellinse?', 'How do you recognise a converging lens?', 'Comment reconnaît-on une lentille convergente ?'),
+            [L3('Sie ist in der Mitte dicker', 'It is thicker in the middle', 'Elle est plus épaisse au centre'), L3('Sie ist in der Mitte dünner', 'It is thinner in the middle', 'Elle est plus mince au centre'), L3('Sie ist ganz flach', 'It is completely flat', 'Elle est plate'), L3('Sie ist farbig', 'It is coloured', 'Elle est colorée')],
+            L3('Konvex = nach außen gewölbt.', 'Convex = bulging outwards.', 'Convexe = bombée vers l’extérieur.')),
+          Q(L3('Was ist die Brennweite?', 'What is the focal length?', 'Qu’est-ce que la distance focale ?'),
+            [L3('Abstand Linse – Brennpunkt', 'Distance from lens to focal point', 'Distance lentille – foyer'), L3('Dicke der Linse', 'Thickness of the lens', 'Épaisseur de la lentille'), L3('Größe des Bildes', 'Size of the image', 'Taille de l’image'), L3('Temperatur im Brennpunkt', 'Temperature at the focal point', 'Température au foyer')],
+            L3('Kurze Brennweite = stark brechende Linse.', 'Short focal length = strong lens.', 'Courte focale = lentille puissante.')),
+          Q(L3('Welche Brille braucht ein kurzsichtiger Mensch?', 'Which glasses does a short-sighted person need?', 'Quelles lunettes faut-il à une personne myope ?'),
+            [L3('Mit Zerstreuungslinsen', 'With diverging lenses', 'Avec des lentilles divergentes'), L3('Mit Sammellinsen', 'With converging lenses', 'Avec des lentilles convergentes'), L3('Mit Spiegeln', 'With mirrors', 'Avec des miroirs'), L3('Mit Prismen', 'With prisms', 'Avec des prismes')],
+            L3('Das Bild entsteht sonst vor der Netzhaut.', 'Otherwise the image forms in front of the retina.', 'Sinon, l’image se forme devant la rétine.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('Welches Bild erzeugt die Augenlinse auf der Netzhaut?', 'What image does the eye lens form on the retina?', 'Quelle image le cristallin forme-t-il sur la rétine ?'),
+        [L3('Verkleinert und umgekehrt', 'Smaller and upside down', 'Réduite et renversée'), L3('Vergrößert und aufrecht', 'Larger and upright', 'Agrandie et droite'), L3('Gar keins', 'None at all', 'Aucune'), L3('Nur Farben', 'Only colours', 'Seulement des couleurs')],
+        L3('Das Gehirn dreht das Bild um.', 'The brain turns the image round.', 'Le cerveau remet l’image à l’endroit.')),
+      Q(L3('Worauf beruhen Glasfaserkabel?', 'What are optical fibres based on?', 'Sur quoi reposent les fibres optiques ?'),
+        [L3('Totalreflexion', 'Total internal reflection', 'La réflexion totale'), L3('Schatten', 'Shadows', 'Les ombres'), L3('Magnetismus', 'Magnetism', 'Le magnétisme'), L3('Schall', 'Sound', 'Le son')],
+        L3('Das Licht wird innen immer wieder reflektiert.', 'Light is reflected again and again inside.', 'La lumière est réfléchie sans cesse à l’intérieur.')),
+      Q(L3('Warum ist Licht in Glas langsamer als in Luft – was folgt daraus?', 'Light is slower in glass than in air – what follows?', 'La lumière est plus lente dans le verre – qu’en résulte-t-il ?'),
+        [L3('Es wird an der Grenzfläche gebrochen', 'It is refracted at the boundary', 'Elle est réfractée à la surface'), L3('Es wird dunkel', 'It gets dark', 'Il fait noir'), L3('Es wird heißer', 'It gets hotter', 'Elle chauffe'), L3('Nichts', 'Nothing', 'Rien')],
+        L3('Geschwindigkeitswechsel bedeutet Richtungswechsel bei schrägem Einfall.', 'A change of speed means a change of direction at an angle.', 'Un changement de vitesse entraîne un changement de direction.')),
+      Q(L3('Was ist ein Lot?', 'What is the normal?', 'Qu’est-ce que la normale ?'),
+        [L3('Eine Linie senkrecht zur Fläche', 'A line perpendicular to the surface', 'Une droite perpendiculaire à la surface'), L3('Ein Gewicht', 'A weight', 'Un poids'), L3('Ein Lichtstrahl', 'A light ray', 'Un rayon lumineux'), L3('Eine Linse', 'A lens', 'Une lentille')],
+        L3('Winkel werden immer zum Lot gemessen.', 'Angles are always measured from the normal.', 'Les angles se mesurent toujours par rapport à la normale.'))
+    ],
+    rechnen: [
+      E(L3('Ein Lichtstrahl trifft unter 35° zum Lot auf einen Spiegel. Wie groß ist der Reflexionswinkel in Grad?', 'A ray hits a mirror at 35° to the normal. What is the angle of reflection in degrees?', 'Un rayon arrive à 35° de la normale sur un miroir. Quel est l’angle de réflexion en degrés ?'), ['35'],
+        L3('Einfallswinkel = Reflexionswinkel = 35°.', 'Angle of incidence = angle of reflection = 35°.', 'Angle d’incidence = angle de réflexion = 35°.')),
+      E(L3('Licht braucht etwa 8 Minuten von der Sonne zur Erde. Wie viele Sekunden sind das?', 'Light takes about 8 minutes from the sun to the earth. How many seconds is that?', 'La lumière met environ 8 minutes du Soleil à la Terre. Combien de secondes cela fait-il ?'), ['480'],
+        L3('8 · 60 s = 480 s.', '8 × 60 s = 480 s.', '8 × 60 s = 480 s.'))
+    ]
+  },
+  {
+    id: 'ifclauses', nr: 21, icon: 'branch',
+    fach: L3('Englisch', 'English', 'Anglais'),
+    title: L3('If-Sätze (Conditional Clauses)', 'If-clauses (conditionals)', 'Les phrases en « if » (conditionnel)'),
+    desc: L3('Typ 1, 2 und 3: Bedingungen, Wünsche und verpasste Chancen auf Englisch.',
+      'Types 1, 2 and 3: conditions, wishes and missed chances in English.',
+      'Types 1, 2 et 3 : conditions, souhaits et occasions manquées en anglais.'),
+    lessons: [
+      {
+        title: L3('Typ 1: Was wahrscheinlich passiert', 'Type 1: what will probably happen', 'Type 1 : ce qui va probablement arriver'),
+        text: [
+          L3('Ein if-Satz besteht aus zwei Teilen: dem if-Satz (Bedingung) und dem Hauptsatz (Folge). Steht der if-Satz vorne, setzt man ein Komma.',
+            'An if-sentence has two parts: the if-clause (condition) and the main clause (result). If the if-clause comes first, you use a comma.',
+            'Une phrase en if a deux parties : la proposition avec if (condition) et la principale (conséquence). Si la proposition avec if est en tête, on met une virgule.'),
+          L3('Typ 1 benutzt man für Dinge, die gut möglich sind: if + simple present, Hauptsatz mit will + Grundform. Beispiel: If it rains, we will stay at home.',
+            'Type 1 is used for things that are quite possible: if + simple present, main clause with will + base form. Example: If it rains, we will stay at home.',
+            'Le type 1 s’emploie pour des choses tout à fait possibles : if + présent simple, principale avec will + base verbale. Exemple : If it rains, we will stay at home.',
+            'Typ 1 benutzt man für Dinge, die gut möglich sind: if plus simple present, im Hauptsatz will plus Grundform. Beispiel: [en:If it rains, we will stay at home.]'),
+          L3('Achtung: Im if-Satz steht nie will. Falsch ist „If it will rain …“. Statt will kann im Hauptsatz auch can, may oder ein Imperativ stehen: If you are tired, go to bed.',
+            'Careful: never use will in the if-clause. “If it will rain …” is wrong. Instead of will, the main clause can also have can, may or an imperative: If you are tired, go to bed.',
+            'Attention : jamais de will dans la proposition avec if. « If it will rain … » est faux. Au lieu de will, la principale peut aussi avoir can, may ou un impératif : If you are tired, go to bed.',
+            'Achtung: Im if-Satz steht nie will. Statt will kann im Hauptsatz auch can, may oder ein Imperativ stehen: [en:If you are tired, go to bed.]')
+        ],
+        points: [
+          L3('Typ 1: if + simple present, will + Grundform', 'Type 1: if + simple present, will + base form', 'Type 1 : if + présent simple, will + base verbale'),
+          L3('Kein will im if-Satz', 'No will in the if-clause', 'Pas de will après if'),
+          L3('Komma, wenn der if-Satz vorne steht', 'Comma when the if-clause comes first', 'Virgule si la proposition avec if est en tête')
+        ],
+        quiz: [
+          Q(L3('If you ___ hard, you will pass the test.', 'If you ___ hard, you will pass the test.', 'If you ___ hard, you will pass the test.'),
+            [L3('study', 'study', 'study'), L3('will study', 'will study', 'will study'), L3('studied', 'studied', 'studied'), L3('would study', 'would study', 'would study')],
+            L3('Typ 1: im if-Satz simple present.', 'Type 1: simple present in the if-clause.', 'Type 1 : présent simple après if.')),
+          Q(L3('If she misses the bus, she ___ late.', 'If she misses the bus, she ___ late.', 'If she misses the bus, she ___ late.'),
+            [L3('will be', 'will be', 'will be'), L3('is being', 'is being', 'is being'), L3('would have been', 'would have been', 'would have been'), L3('was', 'was', 'was')],
+            L3('Hauptsatz Typ 1: will + Grundform.', 'Type 1 main clause: will + base form.', 'Principale type 1 : will + base verbale.')),
+          Q(L3('Welcher Satz ist richtig?', 'Which sentence is correct?', 'Quelle phrase est correcte ?'),
+            [L3('If it is sunny, we will go swimming.', 'If it is sunny, we will go swimming.', 'If it is sunny, we will go swimming.'), L3('If it will be sunny, we go swimming.', 'If it will be sunny, we go swimming.', 'If it will be sunny, we go swimming.'), L3('If it will be sunny, we will go swimming.', 'If it will be sunny, we will go swimming.', 'If it will be sunny, we will go swimming.'), L3('If it sunny, we will going swimming.', 'If it sunny, we will going swimming.', 'If it sunny, we will going swimming.')],
+            L3('Nie will nach if.', 'Never will after if.', 'Jamais will après if.'))
+        ]
+      },
+      {
+        title: L3('Typ 2: Was unwahrscheinlich oder nur gedacht ist', 'Type 2: unlikely or imaginary', 'Type 2 : peu probable ou imaginaire'),
+        text: [
+          L3('Typ 2 benutzt man für Dinge, die unwahrscheinlich oder nur vorgestellt sind: if + simple past, Hauptsatz mit would + Grundform. Beispiel: If I had a lot of money, I would travel around the world.',
+            'Type 2 is used for things that are unlikely or only imagined: if + simple past, main clause with would + base form. Example: If I had a lot of money, I would travel around the world.',
+            'Le type 2 s’emploie pour des choses peu probables ou imaginées : if + prétérit, principale avec would + base verbale. Exemple : If I had a lot of money, I would travel around the world.',
+            'Typ 2 benutzt man für Dinge, die unwahrscheinlich oder nur vorgestellt sind: if plus simple past, im Hauptsatz would plus Grundform. Beispiel: [en:If I had a lot of money, I would travel around the world.]'),
+          L3('Obwohl die Vergangenheitsform steht, geht es um die Gegenwart oder Zukunft. Bei be benutzt man oft were für alle Personen: If I were you, I would ask the teacher.',
+            'Although the past form is used, it is about the present or future. With be, were is often used for all persons: If I were you, I would ask the teacher.',
+            'Bien qu’on utilise le prétérit, il s’agit du présent ou du futur. Avec be, on emploie souvent were à toutes les personnes : If I were you, I would ask the teacher.',
+            'Obwohl die Vergangenheitsform steht, geht es um die Gegenwart oder Zukunft. Bei be benutzt man oft were für alle Personen: [en:If I were you, I would ask the teacher.]'),
+          L3('Statt would kann auch could oder might stehen. Kurzformen: I would = I’d. Auch hier gilt: Kein would im if-Satz.',
+            'Instead of would you can also use could or might. Short forms: I would = I’d. Here too: no would in the if-clause.',
+            'Au lieu de would, on peut aussi employer could ou might. Forme courte : I would = I’d. Ici aussi : pas de would après if.')
+        ],
+        points: [
+          L3('Typ 2: if + simple past, would + Grundform', 'Type 2: if + simple past, would + base form', 'Type 2 : if + prétérit, would + base verbale'),
+          L3('If I were you …', 'If I were you …', 'If I were you …'),
+          L3('Kein would im if-Satz', 'No would in the if-clause', 'Pas de would après if')
+        ],
+        quiz: [
+          Q(L3('If I ___ a dog, I would walk it every day.', 'If I ___ a dog, I would walk it every day.', 'If I ___ a dog, I would walk it every day.'),
+            [L3('had', 'had', 'had'), L3('have', 'have', 'have'), L3('would have', 'would have', 'would have'), L3('will have', 'will have', 'will have')],
+            L3('Typ 2: simple past im if-Satz.', 'Type 2: simple past in the if-clause.', 'Type 2 : prétérit après if.')),
+          Q(L3('If I were you, I ___ that.', 'If I were you, I ___ that.', 'If I were you, I ___ that.'),
+            [L3('wouldn’t do', 'wouldn’t do', 'wouldn’t do'), L3('won’t do', 'won’t do', 'won’t do'), L3('didn’t do', 'didn’t do', 'didn’t do'), L3('don’t do', 'don’t do', 'don’t do')],
+            L3('Hauptsatz Typ 2: would + Grundform.', 'Type 2 main clause: would + base form.', 'Principale type 2 : would + base verbale.')),
+          Q(L3('Wann benutzt man Typ 2?', 'When do you use type 2?', 'Quand emploie-t-on le type 2 ?'),
+            [L3('Wenn etwas unwahrscheinlich oder nur gedacht ist', 'When something is unlikely or imaginary', 'Quand c’est peu probable ou imaginaire'), L3('Für feste Pläne', 'For fixed plans', 'Pour des projets fixes'), L3('Für Dinge, die gestern passiert sind', 'For things that happened yesterday', 'Pour des choses arrivées hier'), L3('Nur in Fragen', 'Only in questions', 'Seulement dans les questions')],
+            L3('Typ 2 = Gedankenspiel.', 'Type 2 = imagining.', 'Type 2 = hypothèse.'))
+        ]
+      },
+      {
+        title: L3('Typ 3: Was hätte sein können', 'Type 3: what could have been', 'Type 3 : ce qui aurait pu être'),
+        text: [
+          L3('Typ 3 benutzt man für die Vergangenheit, die man nicht mehr ändern kann: if + past perfect, Hauptsatz mit would have + Partizip (3. Form). Beispiel: If I had left earlier, I would have caught the train.',
+            'Type 3 is used for the past, which can no longer be changed: if + past perfect, main clause with would have + past participle. Example: If I had left earlier, I would have caught the train.',
+            'Le type 3 s’emploie pour le passé, qu’on ne peut plus changer : if + plus-que-parfait, principale avec would have + participe passé. Exemple : If I had left earlier, I would have caught the train.',
+            'Typ 3 benutzt man für die Vergangenheit, die man nicht mehr ändern kann: if plus past perfect, im Hauptsatz would have plus dritte Form. Beispiel: [en:If I had left earlier, I would have caught the train.]'),
+          L3('Der Satz bedeutet: Ich bin nicht früher losgegangen, deshalb habe ich den Zug verpasst. Typ 3 drückt also Bedauern oder Kritik aus.',
+            'The sentence means: I did not leave earlier, so I missed the train. Type 3 therefore expresses regret or criticism.',
+            'La phrase signifie : je ne suis pas parti plus tôt, donc j’ai raté le train. Le type 3 exprime donc un regret ou une critique.'),
+          L3('Übersicht: Typ 1 – möglich (present / will). Typ 2 – unwahrscheinlich (past / would). Typ 3 – zu spät (past perfect / would have + 3. Form).',
+            'Overview: type 1 – possible (present / will). Type 2 – unlikely (past / would). Type 3 – too late (past perfect / would have + past participle).',
+            'Résumé : type 1 – possible (présent / will). Type 2 – peu probable (prétérit / would). Type 3 – trop tard (plus-que-parfait / would have + participe).')
+        ],
+        points: [
+          L3('Typ 3: if + past perfect, would have + 3. Form', 'Type 3: if + past perfect, would have + past participle', 'Type 3 : if + plus-que-parfait, would have + participe'),
+          L3('Typ 3 = Vergangenheit, nicht mehr änderbar', 'Type 3 = past, cannot be changed', 'Type 3 = passé, irréversible'),
+          L3('1 möglich – 2 unwahrscheinlich – 3 zu spät', '1 possible – 2 unlikely – 3 too late', '1 possible – 2 peu probable – 3 trop tard')
+        ],
+        quiz: [
+          Q(L3('If we had played better, we ___ the match.', 'If we had played better, we ___ the match.', 'If we had played better, we ___ the match.'),
+            [L3('would have won', 'would have won', 'would have won'), L3('will win', 'will win', 'will win'), L3('would win', 'would win', 'would win'), L3('won', 'won', 'won')],
+            L3('Typ 3: would have + 3. Form.', 'Type 3: would have + past participle.', 'Type 3 : would have + participe passé.')),
+          Q(L3('If she ___ the alarm, she wouldn’t have overslept.', 'If she ___ the alarm, she wouldn’t have overslept.', 'If she ___ the alarm, she wouldn’t have overslept.'),
+            [L3('had set', 'had set', 'had set'), L3('set', 'set', 'set'), L3('would set', 'would set', 'would set'), L3('has set', 'has set', 'has set')],
+            L3('Typ 3: past perfect im if-Satz.', 'Type 3: past perfect in the if-clause.', 'Type 3 : plus-que-parfait après if.')),
+          Q(L3('Was bedeutet „If I had known, I would have helped“?', 'What does “If I had known, I would have helped” mean?', 'Que signifie « If I had known, I would have helped » ?'),
+            [L3('Ich wusste es nicht und habe nicht geholfen', 'I did not know and did not help', 'Je ne savais pas et je n’ai pas aidé'), L3('Ich werde morgen helfen', 'I will help tomorrow', 'J’aiderai demain'), L3('Ich helfe gerade', 'I am helping now', 'J’aide en ce moment'), L3('Ich wusste es und habe geholfen', 'I knew and helped', 'Je savais et j’ai aidé')],
+            L3('Typ 3 beschreibt das Gegenteil dessen, was passiert ist.', 'Type 3 describes the opposite of what happened.', 'Le type 3 décrit le contraire de ce qui s’est passé.'))
+        ]
+      }
+    ],
+    final: [
+      Q(L3('If it ___ tomorrow, we will cancel the trip.', 'If it ___ tomorrow, we will cancel the trip.', 'If it ___ tomorrow, we will cancel the trip.'),
+        [L3('snows', 'snows', 'snows'), L3('will snow', 'will snow', 'will snow'), L3('snowed', 'snowed', 'snowed'), L3('had snowed', 'had snowed', 'had snowed')],
+        L3('Typ 1, kein will im if-Satz.', 'Type 1, no will in the if-clause.', 'Type 1, pas de will après if.')),
+      Q(L3('If I ___ the answer, I would tell you.', 'If I ___ the answer, I would tell you.', 'If I ___ the answer, I would tell you.'),
+        [L3('knew', 'knew', 'knew'), L3('know', 'know', 'know'), L3('had known', 'had known', 'had known'), L3('would know', 'would know', 'would know')],
+        L3('Typ 2: simple past.', 'Type 2: simple past.', 'Type 2 : prétérit.')),
+      Q(L3('Welcher Typ ist: „If you had asked me, I would have said yes.“?', 'Which type is: “If you had asked me, I would have said yes.”?', 'Quel type : « If you had asked me, I would have said yes. » ?'),
+        [L3('Typ 3', 'Type 3', 'Type 3'), L3('Typ 1', 'Type 1', 'Type 1'), L3('Typ 2', 'Type 2', 'Type 2'), L3('Kein if-Satz', 'Not an if-clause', 'Pas une phrase en if')],
+        L3('past perfect + would have + 3. Form.', 'past perfect + would have + past participle.', 'plus-que-parfait + would have + participe.')),
+      Q(L3('Wo steht das Komma?', 'Where does the comma go?', 'Où met-on la virgule ?'),
+        [L3('Nach dem if-Satz, wenn er vorne steht', 'After the if-clause when it comes first', 'Après la proposition avec if quand elle est en tête'), L3('Immer vor if', 'Always before if', 'Toujours avant if'), L3('Nie', 'Never', 'Jamais'), L3('Nach will', 'After will', 'Après will')],
+        L3('If it rains, … – aber: We will stay at home if it rains.', 'If it rains, … – but: We will stay at home if it rains.', 'If it rains, … – mais : We will stay at home if it rains.'))
+    ]
   }
 ];
 
@@ -2243,16 +2888,39 @@ function kursExamQs(kurs, art = 'self', rnd = Math.random) {
   const order = kursOrder(pool.length, rnd);
   const n = Math.min(EXAM[art].n, pool.length);
   const nTf = art === 'auf' ? Math.min(4, Math.max(0, pool.length - 8)) : 0;
-  const mc = order.slice(0, n - nTf).map(i => ({ ...pool[i], kind: 'mc', ord: kursOrder(pool[i].o.length, rnd) }));
-  const tf = order.slice(n - nTf, n).map(i => {
+  // Eingabe-Aufgaben (falls der Kurs welche hat): höchstens 2, sie ersetzen Auswahlfragen
+  const rech = kurs.rechnen || [], nIn = Math.min(2, rech.length, Math.max(0, n - nTf));
+  const mc = order.slice(0, n - nTf - nIn).map(i => ({ ...pool[i], kind: 'mc', ord: kursOrder(pool[i].o.length, rnd) }));
+  const tf = order.slice(n - nTf - nIn, n - nIn).map(i => {
     const q = pool[i], wahr = rnd() < 0.5;
     return { ...q, kind: 'tf', claim: wahr ? 0 : 1 + Math.floor(rnd() * (q.o.length - 1)), ord: [0, 1] };
   });
-  return kursOrder(mc.length + tf.length, rnd).map(i => [...mc, ...tf][i]);
+  const ein = kursOrder(rech.length, rnd).slice(0, nIn).map(i => ({ ...rech[i], li: -1, kind: 'in' }));
+  const alle = [...mc, ...tf, ...ein];
+  return kursOrder(alle.length, rnd).map(i => alle[i]);
 }
 // richtig beantwortet? mc: gewählte Position zeigt auf Antwort 0; tf: 0 = „stimmt“, 1 = „stimmt nicht“
+// Eingabe vergleichen: Leerzeichen und Groß/klein egal, Komma oder Punkt als Dezimalzeichen,
+// Tausenderpunkte (1.000) und Einheiten (€, °, s …) am Ende werden ignoriert
+function eingabeNorm(s) { return String(s || '').toLowerCase().replace(/[\s\u00a0\u202f]+/g, ' ').trim(); }
+function eingabeZahl(s) {
+  let x = eingabeNorm(s).replace(/\s/g, '').replace(/[a-zäöü€°%]+\.?$/, '');
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, '');
+  x = x.replace(',', '.');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(x) ? Number(x) : NaN;
+}
+function eingabeOk(q, text) {
+  const s = eingabeNorm(text);
+  if (!s) return false;
+  return (q.a || []).some(a => {
+    if (eingabeNorm(a) === s) return true;
+    const x = eingabeZahl(a), y = eingabeZahl(s);
+    return !isNaN(x) && !isNaN(y) && Math.abs(x - y) < 1e-9;
+  });
+}
 function examRight(q, pick) {
   if (pick === null || pick === undefined) return false;
+  if (q.kind === 'in') return eingabeOk(q, pick);
   return q.kind === 'tf' ? (pick === 0) === (q.claim === 0) : q.ord[pick] === 0;
 }
 // Lektionen, die man wiederholen sollte (aus den falsch beantworteten Fragen)
@@ -2268,7 +2936,7 @@ function examTries(x, id, art, iso) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { KURSE, KURS_PASS, KURS_FINAL_N, kt, kursById, kursProgress, kursPct, kursPassed, kursOrder,
+  module.exports = { KURSE, KURS_PASS, KURS_FINAL_N, kt, kursById, kursProgress, kursPct, kursPassed, kursOrder, eingabeOk,
     kursFinalQs, kursLessonQs, kursCards, certCode, certCheck, certName, fnv,
     EXAM, aufSlot, aufsichtCode, aufsichtOk, kursExamQs, examRight, examRepeat, examNr, examTries };
 }

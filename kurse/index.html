@@ -158,6 +158,8 @@ ol.rules { margin: 6px 0 0; padding-left: 22px; } ol.rules li { margin: 6px 0; }
 .check input { width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; flex: none; accent-color: var(--red); }
 .teacher { border: 2px dashed var(--line); border-radius: 10px; padding: 14px; margin-top: 14px; }
 .teacher > b { display: block; margin-bottom: 4px; }
+.ein input { font-size: 1.3rem; max-width: 260px; margin-top: 6px; }
+.ein label { font-weight: 600; }
 .code6 { font: 700 1.35rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .3em; text-transform: uppercase; max-width: 230px; }
 .err { color: var(--red-text); font-weight: 600; min-height: 1.4em; margin: 10px 0; }
 .exam-top { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -321,7 +323,7 @@ const T = {
     xBegin: 'Test beginnen', xBadCode: 'Der Code ist falsch oder abgelaufen.', xNeedAgree: 'Bitte bestätige die Regeln.',
     xNoTries: 'Für heute sind keine Versuche mehr übrig. Morgen geht es wieder.', xTriesLeft: 'Versuche heute: noch {n} von {m}.',
     xExam: 'Prüfung', xTimeLeft: 'Restzeit', xSave: 'Antwort festlegen',
-    xTfQ: 'Stimmt diese Antwort?', xTfA: 'Antwort: {a}', xTrue: 'Stimmt', xFalse: 'Stimmt nicht',
+    xInQ: 'Tippe deine Antwort ein (Zahl: Komma oder Punkt).', xInL: 'Deine Antwort', xTfQ: 'Stimmt diese Antwort?', xTfA: 'Antwort: {a}', xTrue: 'Stimmt', xFalse: 'Stimmt nicht',
     xWarnT: 'Verwarnung', xWarnX: 'Du hast den Test verlassen. Das war die einzige Verwarnung – beim nächsten Mal ist der Test ungültig.', xWarnOk: 'Verstanden, weiter',
     xInvalidT: 'Test ungültig', xInvalidX: 'Der Test wurde beendet: {r}. Er zählt als Versuch.',
     xRLeave: 'Der Test (Tab oder App) wurde verlassen', xRFull: 'Das Vollbild wurde verlassen', xRNav: 'Die Seite wurde gewechselt', xRCode: 'Zu oft ein falscher Abgabecode',
@@ -383,7 +385,7 @@ const T = {
     xBegin: 'Start the test', xBadCode: 'The code is wrong or has expired.', xNeedAgree: 'Please confirm the rules.',
     xNoTries: 'No attempts left for today. Try again tomorrow.', xTriesLeft: 'Attempts today: {n} of {m} left.',
     xExam: 'Exam', xTimeLeft: 'Time left', xSave: 'Lock in answer',
-    xTfQ: 'Is this answer right?', xTfA: 'Answer: {a}', xTrue: 'Right', xFalse: 'Not right',
+    xInQ: 'Type your answer (numbers: comma or point).', xInL: 'Your answer', xTfQ: 'Is this answer right?', xTfA: 'Answer: {a}', xTrue: 'Right', xFalse: 'Not right',
     xWarnT: 'Warning', xWarnX: 'You left the test. This was your only warning – next time the test is invalid.', xWarnOk: 'Understood, continue',
     xInvalidT: 'Test invalid', xInvalidX: 'The test was ended: {r}. It counts as an attempt.',
     xRLeave: 'The test (tab or app) was left', xRFull: 'Full screen was left', xRNav: 'The page was changed', xRCode: 'Wrong hand-in code too often',
@@ -445,7 +447,7 @@ const T = {
     xBegin: 'Commencer le test', xBadCode: 'Le code est faux ou a expiré.', xNeedAgree: 'Merci de confirmer les règles.',
     xNoTries: 'Plus d’essais pour aujourd’hui. Réessaie demain.', xTriesLeft: 'Essais aujourd’hui : encore {n} sur {m}.',
     xExam: 'Examen', xTimeLeft: 'Temps restant', xSave: 'Valider la réponse',
-    xTfQ: 'Cette réponse est-elle juste ?', xTfA: 'Réponse : {a}', xTrue: 'Juste', xFalse: 'Pas juste',
+    xInQ: 'Tape ta réponse (nombres : virgule ou point).', xInL: 'Ta réponse', xTfQ: 'Cette réponse est-elle juste ?', xTfA: 'Réponse : {a}', xTrue: 'Juste', xFalse: 'Pas juste',
     xWarnT: 'Avertissement', xWarnX: 'Tu as quitté le test. C’était le seul avertissement – la prochaine fois, le test est invalide.', xWarnOk: 'Compris, continuer',
     xInvalidT: 'Test invalide', xInvalidX: 'Le test a été arrêté : {r}. Il compte comme un essai.',
     xRLeave: 'Le test (onglet ou appli) a été quitté', xRFull: 'Le plein écran a été quitté', xRNav: 'La page a été changée', xRCode: 'Code de remise faux trop souvent',
@@ -528,6 +530,11 @@ const ICONS = {
   dna: '<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M9 6h6M8 18h8M10 9.5h4M10 14.5h4"/>',
   drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
   factory: '<path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M7 18h2M12 18h2"/>',
+  frac: '<path d="M5 12h14"/><path d="M12 3v5M10 5l2-2"/><path d="M9 16h6v5H9z"/>',
+  castle: '<path d="M4 21V8h3v3h3V8h4v3h3V8h3v13z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/>',
+  tree: '<path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/>',
+  lens: '<path d="M12 3c3 3 3 15 0 18c-3-3-3-15 0-18z"/><path d="M2 8l20 8M2 16l20-8"/>',
+  branch: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M6 13c0-3 4-5 10-5"/>',
   play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
   lockSmall: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
@@ -720,9 +727,10 @@ function examIntroView(k) {
 
 function examView(k) {
   const q = view.qs[view.i], n = view.qs.length;
-  const tf = q.kind === 'tf';
-  const labels = tf ? [t('xTrue'), t('xFalse')] : q.ord.map(o => kt(q.o[o], st.lang));
-  const opts = labels.map((txt, i) => `<button class="opt ${view.picked === i ? 'picked' : ''}" data-a="xpick" data-n="${i}" id="xo-${i}" aria-pressed="${view.picked === i}">
+  const tf = q.kind === 'tf', ein = q.kind === 'in';
+  const labels = ein ? [] : tf ? [t('xTrue'), t('xFalse')] : q.ord.map(o => kt(q.o[o], st.lang));
+  const opts = ein ? `<form data-f="xin" autocomplete="off" class="ein"><label for="xIn">${t('xInL')}</label>
+      <input id="xIn" name="a" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(view.picked || '')}"></form>` : labels.map((txt, i) => `<button class="opt ${view.picked === i ? 'picked' : ''}" data-a="xpick" data-n="${i}" id="xo-${i}" aria-pressed="${view.picked === i}">
       <span class="letter">${tf ? (i ? '✗' : '✓') : 'ABCD'[i]}</span><span>${esc(txt)}</span></button>`).join('');
   const left = Math.max(0, Math.ceil((view.qEnd - Date.now()) / 1000));
   return `<div class="study-top" style="justify-content:space-between;align-items:center">
@@ -731,10 +739,10 @@ function examView(k) {
     ${bar(Math.round(view.i / n * 100), t('xExam'), 'red')}
     <section class="card" style="margin-top:16px">
       <h1 class="sr" id="pageTitle" tabindex="-1">${t('xExam')} – ${L(k.title)}</h1>
-      ${tf ? `<p class="small muted" style="margin:0 0 6px">${t('xTfQ')}</p>` : ''}
+      ${tf ? `<p class="small muted" style="margin:0 0 6px">${t('xTfQ')}</p>` : ein ? `<p class="small muted" style="margin:0 0 6px">${t('xInQ')}</p>` : ''}
       <p class="quiz-q" id="qText" tabindex="-1">${L(q.q)}</p>
       ${tf ? `<p class="tf-claim">${esc(t('xTfA', { a: kt(q.o[q.claim], st.lang) }))}</p>` : ''}
-      <div class="options" role="group" aria-labelledby="qText">${opts}</div>
+      ${ein ? opts : `<div class="options" role="group" aria-labelledby="qText">${opts}</div>`}
       <div class="row" style="justify-content:flex-end;margin-top:16px">
         <button data-a="xsave" id="xSave" ${view.picked === null ? 'disabled' : ''}>${t('xSave')} ${icon('arrow')}</button></div>
     </section>`;
@@ -809,7 +817,7 @@ function examTick() {
   if (el) { el.textContent = left + ' s'; el.classList.toggle('low', left <= 5); }
   if (left <= 0) { examCommit(true); after(); }
 }
-function examQuestion() { view.picked = null; view.qEnd = Date.now() + EXAM[view.art].sec * 1000; pendingFocus = 'qText'; }
+function examQuestion() { view.picked = null; view.qEnd = Date.now() + EXAM[view.art].sec * (view.qs[view.i].kind === 'in' ? 2 : 1) * 1000; pendingFocus = view.qs[view.i].kind === 'in' ? 'xIn' : 'qText'; }
 function examCommit(timeout) {
   if (timeout && view.picked === null) xlog(t('logTimeout', { i: view.i + 1 }));
   view.picks[view.i] = view.picked;
@@ -1011,6 +1019,10 @@ const A = {
   }
 };
 const FORMS = {
+  xin() { // Eingabe-Aufgabe: Enter = Antwort speichern
+    if (!view || view.mode !== 'exam' || view.paused || view.picked === null) return false;
+    examCommit(false);
+  },
   examStart(fd, f) { // Prüfung beginnen (Selbsttest oder unter Aufsicht)
     const k = view && kursById(view.id);
     if (!k || view.mode !== 'examIntro') return false;
@@ -1094,6 +1106,12 @@ document.addEventListener('change', e => {
    wird erkannt (Selbsttest: eine Verwarnung, unter Aufsicht: sofort ungültig). Kopieren, Einfügen,
    Rechtsklick, Drucken und Suchen sind gesperrt. */
 const inExam = () => !!view && view.mode === 'exam';
+// Eingabe-Aufgabe: Text direkt übernehmen (ohne neu zu zeichnen, damit der Fokus bleibt)
+document.addEventListener('input', e => {
+  if (!inExam() || e.target.id !== 'xIn') return;
+  view.picked = e.target.value.trim() ? e.target.value.slice(0, 30) : null;
+  const b = document.getElementById('xSave'); if (b) b.disabled = view.picked === null;
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden) examViolation('xRLeave'); });
 window.addEventListener('blur', () => { // Fenster verliert den Fokus (z. B. anderes Programm) – kurz warten, ob er zurückkommt
   if (!inExam()) return;

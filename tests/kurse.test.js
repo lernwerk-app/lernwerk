@@ -116,7 +116,7 @@ test('Prüfung: Fragen, Aussagen und Auswertung', () => {
   for (const k of K.KURSE) {
     const s = K.kursExamQs(k, 'self'), a = K.kursExamQs(k, 'auf');
     assert.equal(s.length, Math.min(K.EXAM.self.n, k.lessons.reduce((n, l) => n + l.quiz.length, 0) + k.final.length), k.id);
-    assert.ok(s.every(q => q.kind === 'mc'));
+    assert.ok(s.every(q => q.kind === 'mc' || q.kind === 'in'));
     assert.ok(a.some(q => q.kind === 'tf'), k.id);
     assert.equal(a.length, Math.min(K.EXAM.auf.n, k.lessons.reduce((n, l) => n + l.quiz.length, 0) + k.final.length), k.id);
     for (const q of a) if (q.kind === 'tf') assert.ok(q.claim >= 0 && q.claim < q.o.length);
@@ -143,4 +143,36 @@ test('Speicher: Zertifikat unter Aufsicht behält nur geprüfte Zusatzangaben', 
   assert.equal(c.evil, undefined);
   const plain = L.migrate({ kurse: { zelle: { l: [], best: 0, cert: { name: 'Max', date: '2026-12-19', pct: 90, code: 'x', aufsicht: 'y' } } } });
   assert.equal(plain.kurse.zelle.cert.aufsicht, undefined);
+});
+
+test('Eingabe-Aufgaben: Vergleich und Einbau in die Prüfung', () => {
+  const q = { a: ['0,375', '.375'], kind: 'in' };
+  for (const x of ['0,375', '0.375', ' 0,375 ', '.375']) assert.equal(K.eingabeOk(q, x), true, x);
+  for (const x of ['0,38', '', '375', 'abc']) assert.equal(K.eingabeOk(q, x), false, x);
+  const t = { a: ['1000'], kind: 'in' };
+  for (const x of ['1000', '1.000', '1 000', '1000 kJ', '1000kJ']) assert.equal(K.eingabeOk(t, x), true, x);
+  assert.equal(K.examRight(t, '1000'), true);
+  assert.equal(K.examRight(t, null), false);
+  const k = K.kursById('brueche');
+  for (const art of ['self', 'auf']) {
+    const qs = K.kursExamQs(k, art, () => 0.3);
+    assert.equal(qs.length, K.EXAM[art].n);
+    assert.equal(qs.filter(x => x.kind === 'in').length, 2);
+    assert.ok(qs.filter(x => x.kind === 'in').every(x => Array.isArray(x.a) && x.li === -1));
+  }
+  // Kurse ohne Eingabe-Aufgaben bleiben wie bisher
+  assert.equal(K.kursExamQs(K.kursById('zelle'), 'self').filter(x => x.kind === 'in').length, 0);
+});
+
+test('Alle Kurse: Nummern eindeutig, Fragen vollständig', () => {
+  const nrs = K.KURSE.map(k => k.nr);
+  assert.equal(new Set(nrs).size, nrs.length);
+  assert.ok(nrs.every(n => n > 0 && n < 64));
+  for (const k of K.KURSE) {
+    for (const q of [...k.lessons.flatMap(l => l.quiz), ...k.final]) {
+      assert.equal(q.o.length, 4, k.id);
+      for (const x of [q.q, q.w, ...q.o]) for (const g of ['de', 'en', 'fr']) assert.ok(x[g], k.id + ' ' + g);
+    }
+    for (const q of k.rechnen || []) { assert.ok(q.a.length > 0); for (const g of ['de', 'en', 'fr']) assert.ok(q.q[g] && q.w[g], k.id); }
+  }
 });
