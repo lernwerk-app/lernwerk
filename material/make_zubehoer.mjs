@@ -11,6 +11,9 @@ import path from 'path';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const { qrMatrix, qrSvg } = require('../qr.js');
+import { fakten } from './fakten.mjs';
+const U = fakten().ui; // Knopf-Namen genau wie in der App (aus app.html gelesen)
+const ue = s => String(s).replace(/&/g, '&amp;');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'material');
 const APP_URL = 'https://lernwerk-fwspf.de/';
@@ -220,10 +223,10 @@ const days = n => n === 0 ? 'heute' : n === 1 ? 'nach 1 Tag' : `nach ${n} Tagen`
       <li><b>Android:</b><span>in Chrome oben rechts auf ⋮ → „App installieren“ oder „Zum Startbildschirm hinzufügen“</span></li>
       <li><b>Computer:</b><span>in Chrome oder Edge rechts in der Adresszeile auf das Symbol „Installieren“</span></li></ul></div></div>
     <div class="step"><div class="num">3</div><div><h2>Erste Karte anlegen</h2>
-      <p>Tippe auf <b>Karten</b>, schreibe eine Frage und die Antwort, wähle einen Stapel und tippe auf <b>Hinzufügen</b>.
-      Danach auf <b>Lernen</b> – LernWerk merkt sich, wann die Karte wieder dran ist.</p></div></div>
+      <p>Tippe auf <b>${ue(U.karten)}</b>, schreibe eine Frage und die Antwort, wähle einen Stapel und tippe auf <b>${ue(U.hinzufuegen)}</b>.
+      Danach auf <b>${ue(U.lernen)}</b> – LernWerk merkt sich, wann die Karte wieder dran ist.</p></div></div>
     <div class="box"><b>Tipp:</b> Weil es kein Konto gibt, liegen deine Daten nur auf diesem Gerät. Speichere ab und zu eine Sicherung
-      unter <b>Einstellungen &amp; Daten → Backup speichern</b>. Auf ein anderes Gerät kommen deine Daten mit <b>Gerät wechseln</b> (QR-Code).</div>
+      unter <b>${ue(U.einstellungen)} → ${ue(U.backup)}</b>. Auf ein anderes Gerät kommen deine Daten mit <b>${ue(U.geraet)}</b> (QR-Code).</div>
   </div></body></html>`;
   await pdf(html, 'startanleitung.pdf');
 }

@@ -4,7 +4,8 @@
   "private": true,
   "description": "LernWerk – Lern-App (Halbjahresarbeit)",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "material": "node material/alles.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

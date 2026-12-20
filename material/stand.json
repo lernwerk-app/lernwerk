@@ -1,0 +1,89 @@
+{
+  "kurse": 21,
+  "lektionen": 65,
+  "videos": 65,
+  "kursNamen": [
+    "Prozentrechnung",
+    "Photosynthese",
+    "Satz des Pythagoras",
+    "Lineare Funktionen",
+    "Die Zelle",
+    "Atombau und Periodensystem",
+    "Stromkreis und ohmsches Gesetz",
+    "Die Französische Revolution",
+    "Plattentektonik",
+    "Simple Past und Present Perfect",
+    "Kommasetzung",
+    "Das Binärsystem",
+    "Lineare Gleichungen",
+    "Genetik und Vererbung",
+    "Säuren, Laugen und pH-Wert",
+    "Die Industrialisierung",
+    "Bruchrechnung",
+    "Leben im Mittelalter",
+    "Ökosysteme",
+    "Licht und Linsen",
+    "If-Sätze (Conditional Clauses)"
+  ],
+  "faecher": [
+    "Mathematik",
+    "Biologie",
+    "Chemie",
+    "Physik",
+    "Geschichte",
+    "Erdkunde",
+    "Englisch",
+    "Deutsch",
+    "Informatik"
+  ],
+  "sprachen": [
+    "Deutsch",
+    "Englisch",
+    "Französisch",
+    "Ukrainisch",
+    "Russisch",
+    "Türkisch",
+    "Arabisch"
+  ],
+  "sprachenText": "Deutsch, Englisch, Französisch, Ukrainisch, Russisch, Türkisch und Arabisch",
+  "faecherKartei": [
+    [
+      "1",
+      "1 Tag"
+    ],
+    [
+      "2",
+      "3 Tage"
+    ],
+    [
+      "3",
+      "7 Tage"
+    ],
+    [
+      "4",
+      "14 Tage"
+    ],
+    [
+      "5",
+      "30 Tage"
+    ]
+  ],
+  "formeln": 52,
+  "elemente": 118,
+  "ui": {
+    "heute": "Heute",
+    "karten": "Karten",
+    "ueben": "Üben",
+    "kurse": "Kurse",
+    "notizen": "Notizen",
+    "hefte": "Hefte",
+    "planer": "Planer",
+    "fokus": "Fokus",
+    "hinzufuegen": "Hinzufügen",
+    "lernen": "Lernen",
+    "jetztLernen": "Jetzt lernen",
+    "einstellungen": "Einstellungen & Daten",
+    "backup": "Backup speichern",
+    "geraet": "Gerät wechseln"
+  }
+}

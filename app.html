@@ -1163,7 +1163,7 @@ table.atoms tr.eq td { color: var(--green-ink); } table.atoms tr.ne td { color: 
   .cw td, .ws td { width: 22px; height: 22px; font-size: 12px; }
   .cw-clues, .ab-opts { grid-template-columns: 1fr; }
 }
-@media (pointer: coarse) { .pp-dot, .topic-chip { min-width: 44px; min-height: 44px; } .vok-btns button, .seg-wrap button { min-height: 44px; } }
+@media (pointer: coarse) { .pp-dot, .topic-chip { min-width: 44px; min-height: 44px; } .vok-btns button, .seg-wrap button, details.more > summary { min-height: 44px; } }
 @media print {
   body.print-ab #pr { font-family: system-ui, sans-serif; }
   .ab-print .ab-page { break-after: page; page-break-after: always; }
@@ -1886,7 +1886,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '43'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '44'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {

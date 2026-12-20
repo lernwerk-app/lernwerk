@@ -2,8 +2,8 @@
 
 | Datei | Inhalt | Drucken |
 |---|---|---|
-| `praesentation.pdf` | 13 Folien (16:9) für die Präsentation | – (am Beamer zeigen, Vollbild) |
-| `praesentation.pptx` | dieselben 13 Folien zum Bearbeiten (PowerPoint, Keynote, LibreOffice, Google Präsentationen), mit Sprechernotizen | – |
+| `praesentation.pdf` | Folien (16:9) für die Präsentation | – (am Beamer zeigen, Vollbild) |
+| `praesentation.pptx` | dieselben Folien zum Bearbeiten (PowerPoint, Keynote, LibreOffice, Google Präsentationen), mit Sprechernotizen | – |
 | `plakat.pdf` | Plakat mit Bildschirmfotos, Funktionen, QR-Code, Schule | A3 (oder A4 „An Seite anpassen“) |
 | `qualitaetsbericht.pdf` | Ergebnisse der automatischen Prüfung (Tests, Barrierefreiheit, Offline, Datenschutz, Größe) | A4, 2 Seiten |
 | `fragebogen.pdf` | Feedback-Bogen auf Papier für Tester ohne E-Mail | A4, 1 Seite |
@@ -24,15 +24,45 @@
 Papier-Bögen lassen sich in `tester/auswertung.html` unter „Papier-Bogen eintragen“ eingeben und
 werden zusammen mit den Mails ausgewertet.
 
+Außerhalb von `material/` (liegen auf der Website):
+
+| Datei | Inhalt |
+|---|---|
+| `start/elternbrief.pdf` | Elternbrief (A4, 1 Seite) |
+| `start/datenschutz-merkblatt.pdf` | Datenschutz-Merkblatt für Schule und Eltern (A4, 2 Seiten) |
+| `start/plakat-klasse.pdf` | Plakat für das Klassenzimmer (A4) |
+| `start/*.jpg` | Vorschaubilder (Heute, Karten, Kurse, Briefe) |
+| `docs/readme/heute.jpg`, `docs/screenshots/*.png` | Bildschirmfotos für README und Dokumentation |
+
 ## Neu erzeugen
 
 Nötig: Node.js, Playwright mit Chromium und einmal `npm install` (für `axe-core` und `pptxgenjs`).
 
 ```bash
-node material/pruefen.mjs        # prüft die App → material/build/pruefung.json
-node material/make_material.mjs  # baut die vier PDFs und die PPTX (Bildschirmfotos kommen aus der echten App)
-node material/make_zubehoer.mjs  # baut Karteikasten, Visitenkarten, Aufkleber, Aufsteller, Startanleitung, Schablone, Urkunden, Dankeskarten, T-Shirt
+npm run material                 # baut alles neu und schreibt material/stand.json
 ```
+
+Einzeln:
+
+```bash
+node material/pruefen.mjs        # prüft die App → material/build/pruefung.json
+node material/make_material.mjs  # Präsentation (PDF + PPTX), Plakat, Qualitätsbericht, Fragebogen
+node material/make_zubehoer.mjs  # Karteikasten, Visitenkarten, Aufkleber, Aufsteller, Startanleitung, Schablone, Urkunden, Dankeskarten, T-Shirt
+node material/make_briefe.mjs    # Elternbrief, Datenschutz-Merkblatt, Klassenplakat (start/)
+node material/make_bilder.mjs    # Bildschirmfotos (start/, docs/)
+```
+
+## Unabhängig von Änderungen an der App
+
+- Zahlen und Namen werden nicht von Hand eingetippt, sondern beim Bauen aus dem Code gelesen
+  (`material/fakten.mjs`): Anzahl der Kurse, Lektionen und Videos aus `kurse/kurse.js`, Fächer,
+  Sprachen aus `lang.js`, Formeln und Elemente aus `wissen.js`, Abstände der Karteikarten-Fächer aus
+  `logic.js` und die Beschriftungen der Knöpfe (z. B. „Einstellungen → Sicherung“) aus `app.html`.
+- Bildschirmfotos entstehen aus der echten App mit festen Demo-Daten und fester Uhrzeit; die
+  Versionsnummer wird ausgeblendet, damit ein Foto nicht schon nach dem nächsten Update „alt“ aussieht.
+- `tests/material.test.js` (läuft mit `npm test`) vergleicht diese Werte mit `material/stand.json`.
+  Ändert sich etwas, das in den Materialien steht, schlägt der Test fehl mit
+  „Material veraltet: npm run material“.
 
 `pruefen.mjs` führt `npm test` aus, prüft 13 Ansichten mit axe-core (WCAG 2.2 A/AA) am Computer und am Handy,
 hell und dunkel, misst Tipp-Ziele, Ladezeit (4× gedrosselte CPU) und Dateigrößen, schneidet alle Netzanfragen mit

@@ -11,6 +11,8 @@ import { execFileSync } from 'child_process';
 import { fileURLToPath, pathToFileURL } from 'url';
 import path from 'path';
 import { demoState, NOW } from '../video/demo-state.mjs';
+import { fakten } from './fakten.mjs';
+const F = fakten(); // Zahlen und Namen aus dem Code (Kurse, Sprachen, Formeln …) – nichts von Hand
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -72,6 +74,17 @@ async function shots() {
     ['exam', async p => { await p.click('#tab-exam'); await p.locator('.grade-top').scrollIntoViewIfNeeded(); await p.evaluate(() => window.scrollBy(0, -120)); }],
     ['search', async p => { await p.click('#tab-today'); await p.evaluate(() => window.scrollTo(0, 0)); await p.click('#searchBtn'); await p.fill('#gsInput', 'zelle'); }]
   ]);
+  // Kurs-Seite (eigene Seite, gleicher Ordner)
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    await page.route(/^(?!file:|data:)/, r => r.abort());
+    await page.addInitScript(() => { localStorage.clear(); localStorage.setItem('lernwerk-kurse', JSON.stringify({ lang: 'de', kurse: { prozent: { l: [0, 1, 2, 3], best: 90, cert: null }, zelle: { l: [0], best: 0, cert: null } } })); });
+    await page.goto(pathToFileURL(path.join(ROOT, 'kurse/index.html')).href);
+    await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
+    out.kurse = 'data:image/png;base64,' + (await page.screenshot()).toString('base64');
+    await ctx.close();
+  }
   await shoot(390, 844, 3, [
     ['mCloze', async p => { await p.evaluate(() => { tab = 'cards'; study = { queue: ['cz1'], shown: false, total: 6 }; render(); }); }],
     ['mClozeA', async p => { await p.click('#showBtn'); }],
@@ -157,7 +170,7 @@ async function pdf(html, file, opts) {
   <table><thead><tr><th>Bereich</th><th>Methode</th><th>Ergebnis</th></tr></thead><tbody>
     ${row('Rechenlogik', `${P.tests.pass + P.tests.fail} automatische Tests mit Node.js (<code>npm test</code>): Wiederholungs-Plan, Quiz, Lückenkarten, Notenrechner, Suche, Gerät wechseln, QR-Codes, Feedback, Datenformat`, `<span class="ok-t">${P.tests.pass} bestanden</span>${P.tests.fail ? `, ${P.tests.fail} fehlgeschlagen` : ''}`)}
     ${row('Barrierefreiheit', `axe-core (WCAG 2.0/2.1/2.2, Stufen A und AA) in ${views} Ansichten (${esc(P.a11y.views.join(', '))}), je am Computer und am Handy, hell und dunkel`, viol ? `${viol} Arten von Verstößen` : '<span class="ok-t">keine Verstöße</span>')}
-    ${row('Tipp-Ziele', 'Alle Knöpfe und Felder in allen Ansichten nachgemessen (Ziel: mind. 44 × 44 px)', small.length ? `alle ≥ 44 px außer: ${esc(small.join(', '))}` : '<span class="ok-t">alle ≥ 44 px</span>')}
+    ${row('Tipp-Ziele', 'Alle Knöpfe und Felder in allen Ansichten nachgemessen (Ziel: Handy mit Touch mind. 44 × 44 px, Computer mit Maus mind. 24 × 24 px nach WCAG 2.2)', small.length ? `alle groß genug außer: ${esc(small.join(', '))}` : '<span class="ok-t">alle groß genug</span>')}
     ${row('Offline', 'App laden, Service Worker abwarten, Netz abschalten, neu laden', P.offline.ok ? `<span class="ok-t">startet offline</span> (Speicher „${esc(P.offline.cache)}“)` : 'startet nicht')}
     ${row('Installierbar', 'Web-App-Manifest geprüft', `Name „${esc(P.manifest.name)}“, Anzeige „${esc(P.manifest.display)}“, Symbole ${esc(P.manifest.icons.join(', '))}`)}
     ${row('Datenschutz', 'Alle Netzanfragen während der Prüfung mitgeschnitten; Quelltext nach fremden Adressen und Sendefunktionen durchsucht', `<span class="ok-t">${P.net.external.length} fremde Anfragen</span>, ${P.storage.cookies ? 'Cookies vorhanden' : 'keine Cookies'}, ${P.net.srcExternal.length} fremde Skripte/Schriften, ${P.net.fetchCalls} Sendefunktionen`)}
@@ -172,7 +185,6 @@ async function pdf(html, file, opts) {
     <li><b>Tipp-Ziele:</b> Viele Knöpfe waren 42 px hoch, Löschen-/Bearbeiten-Knöpfe 38 px, der Umschalter „Frei / Cornell“ 36 px. Alle wurden auf mindestens 44 px vergrößert; Löschen-Knöpfe können nicht mehr schmaler gedrückt werden.</li>
     <li><b>Platz:</b> Die Seitenleiste wurde etwas breiter, damit die fünf Knöpfe (mit der neuen Suche) nebeneinander passen. Auf sehr schmalen Handys stehen sie in einer eigenen Zeile.</li>
   </ul>
-  ${small.length ? `<p>Übrig bleiben nur die Tage im Kalender auf schmalen Handys (42 px breit). Sie erfüllen die WCAG-2.2-Mindestgröße von 24 px deutlich; größer würde der Monat nicht mehr auf den Bildschirm passen.</p>` : ''}
   </section>
 
   <section>
@@ -269,14 +281,14 @@ async function pdf(html, file, opts) {
    3. Plakat (A3)
    ===================================================================== */
 const FEATURES = [
-  ['Karteikarten mit Wiederholung', 'Fragt genau dann ab, wenn man kurz vor dem Vergessen ist (Lernkartei mit 5 Fächern).'],
-  ['Lückenkarten', '„Die Hauptstadt ist {{Paris}}“ – eine Lücke wird zur Karte.'],
+  ['Karteikarten mit Wiederholung', 'Fragt genau dann ab, wenn man kurz vor dem Vergessen ist (Lernkartei mit 5 Fächern), auch mit Lückenkarten.'],
+  [`${F.kurse} Kurse mit Erklärvideos`, `${F.lektionen} Lektionen in ${F.faecher.length} Fächern, Mini-Tests, Abschlusstest und Zertifikat.`],
   ['Quiz, Boss-Kampf, Zeitrunde', 'Üben als Spiel, mit Maskottchen „Lernie“, Punkten und Leveln.'],
-  ['Notizen nach Cornell', 'Stichwörter, Notizen, Zusammenfassung – und daraus Karten machen.'],
-  ['Hefte und Mindmaps', 'Mit Stift oder Finger zeichnen, Fotos einfügen, Ideen verbinden.'],
+  ['Notizen, Hefte, Mindmaps', 'Cornell-Notizen, mit Stift oder Finger zeichnen, Ideen verbinden – und daraus Karten machen.'],
   ['Planer, Prüfungen, Noten', 'Lernplan bis zur Prüfung, Kalender, Notenrechner „Was brauche ich?“.'],
+  ['Wissen und Labor', `Formelsammlung (${F.formeln} Formeln), Periodensystem mit ${F.elemente} Elementen, virtuelle Versuche.`],
   ['Fokus-Timer', 'Lernzeit mit Pausen, Fokusmodus ohne Ablenkung, ruhige Geräusche.'],
-  ['Teilen ohne Konto', 'Stapel per Link oder QR-Code teilen, Daten aufs neue Handy übertragen.']
+  ['Teilen ohne Konto', 'Stapel per Link oder QR-Code teilen; Lehrkräfte sammeln Ergebnisse per QR-Code.']
 ];
 {
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
@@ -311,8 +323,8 @@ const FEATURES = [
   <div class="top">
     <div class="brand"><span class="logo">L</span>LERNWERK</div>
     <h1>Besser lernen.<br>Ohne Konto, ohne Werbung.</h1>
-    <p class="sub">Eine kostenlose Lern-App für die Schule: Karteikarten, Notizen, Hefte, Planer und Fokus-Timer in einer App – alle Daten bleiben auf dem eigenen Gerät.</p>
-    <div class="badges"><span>funktioniert offline</span><span>Handy, Tablet, Computer</span><span>Deutsch · English · Français</span><span>barrierearm</span></div>
+    <p class="sub">Eine kostenlose Lern-App für die Schule: Karteikarten, Kurse mit Erklärvideos, Notizen, Planer und Fokus-Timer in einer App – alle Daten bleiben auf dem eigenen Gerät.</p>
+    <div class="badges"><span>funktioniert offline</span><span>Handy, Tablet, Computer</span><span>${F.sprachen.length} Sprachen</span><span>barrierearm</span></div>
   </div>
   <div class="shots">
     <img class="shot desk" src="${SHOT.today}" alt="">
@@ -355,13 +367,13 @@ const FEATURES = [
     <li>Für alle bedienbar: Tastatur, Screenreader, große Schrift, Dunkelmodus</li></ul>`);
   S('split', `<div><h2>Die Lernmethode</h2>
     <p class="lead small">Lernkartei nach Leitner: Jede Karte wandert in ein Fach. Wer sie kann, sieht sie später wieder – wer nicht, gleich noch mal.</p>
-    <div class="boxes">${[['1', '1 Tag'], ['2', '3 Tage'], ['3', '7 Tage'], ['4', '14 Tage'], ['5', '30 Tage']].map(([f, d], i) => `<div style="height:${70 + i * 34}px"><b>Fach ${f}</b><span>${d}</span></div>`).join('')}</div>
+    <div class="boxes">${F.faecherKartei.map(([f, d], i) => `<div style="height:${70 + i * 34}px"><b>Fach ${f}</b><span>${d}</span></div>`).join('')}</div>
     <p class="note">Dazu: Erklär-Modus nach Feynman (in eigenen Worten erklären, Kernpunkte abhaken).</p></div>
     <img class="phone" src="${SHOT.mClozeA}" alt="">`);
   S('feat', `<h2>Funktionen</h2><div class="fgrid">${FEATURES.map(([t, d]) => `<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`);
-  S('shot', `<h2>So sieht es aus</h2><div class="pair"><img class="shot" src="${SHOT.today}" alt=""><img class="shot" src="${SHOT.map}" alt=""></div>
-    <p class="cap">Startseite „Heute“ mit Tagesplan und Maskottchen · Mindmap</p>`);
-  S('shot', `<h2>Neu: Noten und Suche</h2><div class="pair"><img class="shot" src="${SHOT.exam}" alt=""><img class="shot" src="${SHOT.search}" alt=""></div>
+  S('shot', `<h2>So sieht es aus</h2><div class="pair"><img class="shot" src="${SHOT.today}" alt=""><img class="shot" src="${SHOT.kurse}" alt=""></div>
+    <p class="cap">Startseite „Heute“ · ${F.kurse} Kurse mit Erklärvideos und Zertifikat</p>`);
+  S('shot', `<h2>Noten und Suche</h2><div class="pair"><img class="shot" src="${SHOT.exam}" alt=""><img class="shot" src="${SHOT.search}" alt=""></div>
     <p class="cap">Notenrechner „Was brauche ich?“ · Suche über alles (Strg + K)</p>`);
   S('', `<h2>Technik</h2><div class="cols2">
     <div><b>Progressive Web-App</b><p>Eine Webseite, die sich wie eine App installieren lässt und offline läuft (Service Worker).</p>
@@ -369,10 +381,10 @@ const FEATURES = [
       <b>Kostenlos veröffentlicht</b><p>GitHub Pages; kein eigener Server nötig.</p></div>
     <div><b>Speicher nur im Browser</b><p>localStorage für Lerndaten, IndexedDB für Handschrift und Fotos.</p>
       <b>Teilen ohne Server</b><p>Stapel und Gerätewechsel stecken komplett im Link bzw. QR-Code (selbst programmierter QR-Generator).</p>
-      <b>Drei Sprachen</b><p>Deutsch, Englisch, Französisch.</p></div></div>`);
+      <b>${F.sprachen.length} Sprachen</b><p>${esc(F.sprachenText)}.</p></div></div>`);
   S('', `<h2>Datenschutz durch Technik</h2>
     <div class="nums"><div><span class="d">0</span>Server</div><div><span class="d">0</span>Konten</div><div><span class="d">0</span>Cookies</div><div><span class="d">${P.net.external.length}</span>fremde Anfragen</div></div>
-    <p class="lead small">Was man nicht sammelt, kann nicht verloren gehen. Feedback in der Testphase geht nur über das eigene E-Mail-Programm – erst wenn man selbst auf „Senden“ tippt.</p>`);
+    <p class="lead small">Was man nicht sammelt, kann nicht verloren gehen. Wer Feedback geben möchte, öffnet selbst ein Formular – die App schickt nichts von allein.</p>`);
   S('', `<h2>Qualität – automatisch geprüft</h2>
     <div class="nums"><div><span class="d">${P.tests.pass}</span>Tests bestanden</div><div><span class="d">${Object.keys(P.a11y.violations).length}</span>Verstöße WCAG 2.2 AA<br><small>${P.a11y.runs} Prüfungen</small></div>
       <div><span class="d">${P.offline.ok ? '✓' : '✗'}</span>offline</div><div><span class="d">${de(P.speed.dcl)}</span>ms bis bedienbar</div></div>
@@ -546,7 +558,7 @@ const FEATURES = [
     const sl = add('Die Lernmethode', null, 'Leitner-System: Gewusste Karten wandern ein Fach weiter und kommen später wieder. Nicht gewusste fangen vorne an.');
     T(sl, 'Lernkartei nach Leitner: Jede Karte wandert in ein Fach. Wer sie kann, sieht sie später wieder – wer nicht, gleich noch mal.',
       { x: 0.97, y: 1.7, w: 7.9, h: 1.3, fontSize: 19 });
-    [['1', '1 Tag'], ['2', '3 Tage'], ['3', '7 Tage'], ['4', '14 Tage'], ['5', '30 Tage']].forEach(([f, d], i) => {
+    F.faecherKartei.forEach(([f, d], i) => {
       const h = 0.75 + i * 0.36, x = 0.97 + i * 1.6, y = 5.45 - h;
       box(sl, x, y, 1.42, h, ROSE);
       T(sl, [{ text: 'Fach ' + f, options: { bold: true, color: INK, breakLine: true } }, { text: d }],
@@ -567,8 +579,8 @@ const FEATURES = [
   }
   // 6 + 7 Bildschirmfotos
   for (const [title, a, b, cap, notes] of [
-    ['So sieht es aus', SHOT.today, SHOT.map, 'Startseite „Heute“ mit Tagesplan und Maskottchen · Mindmap', 'Hier am besten live die App zeigen.'],
-    ['Neu: Noten und Suche', SHOT.exam, SHOT.search, 'Notenrechner „Was brauche ich?“ · Suche über alles (Strg + K)', 'Der Notenrechner sagt, welche Note man in der nächsten Arbeit braucht. Die Suche findet Karten, Notizen, Hefte und Termine.']]) {
+    ['So sieht es aus', SHOT.today, SHOT.kurse, `Startseite „Heute“ · ${F.kurse} Kurse mit Erklärvideos und Zertifikat`, 'Hier am besten live die App zeigen.'],
+    ['Noten und Suche', SHOT.exam, SHOT.search, 'Notenrechner „Was brauche ich?“ · Suche über alles (Strg + K)', 'Der Notenrechner sagt, welche Note man in der nächsten Arbeit braucht. Die Suche findet Karten, Notizen, Hefte und Termine.']]) {
     const sl = add(title, null, notes);
     shot(sl, a, 0.97, 1.75, 5.5, 800 / 1280);
     shot(sl, b, 6.86, 1.75, 5.5, 800 / 1280);
@@ -581,7 +593,7 @@ const FEATURES = [
     const cols = [[['Progressive Web-App', 'Eine Webseite, die sich wie eine App installieren lässt und offline läuft (Service Worker).'],
       ['Ohne Bibliotheken', `HTML, CSS und JavaScript – selbst geschrieben, ca. ${de(kb)} KB gepackt.`], ['Kostenlos veröffentlicht', 'GitHub Pages; kein eigener Server nötig.']],
       [['Speicher nur im Browser', 'localStorage für Lerndaten, IndexedDB für Handschrift und Fotos.'],
-        ['Teilen ohne Server', 'Stapel und Gerätewechsel stecken komplett im Link bzw. QR-Code (selbst programmierter QR-Generator).'], ['Drei Sprachen', 'Deutsch, Englisch, Französisch.']]];
+        ['Teilen ohne Server', 'Stapel und Gerätewechsel stecken komplett im Link bzw. QR-Code (selbst programmierter QR-Generator).'], [`${F.sprachen.length} Sprachen`, F.sprachenText + '.']]];
     cols.forEach((col, c) => col.forEach(([h, d], i) => {
       const x = 0.97 + c * 5.85, y = 1.65 + i * 1.65;
       box(sl, x, y, 5.55, 1.45);
@@ -593,7 +605,7 @@ const FEATURES = [
   {
     const sl = add('Datenschutz durch Technik', null, 'Die App schickt keine Daten weg. Das wurde automatisch geprüft: alle Netzanfragen wurden mitgeschnitten.');
     tiles(sl, [['0', 'Server'], ['0', 'Konten'], ['0', 'Cookies'], [String(P.net.external.length), 'fremde Anfragen']], 1.75);
-    T(sl, 'Was man nicht sammelt, kann nicht verloren gehen. Feedback in der Testphase geht nur über das eigene E-Mail-Programm – erst wenn man selbst auf „Senden“ tippt.',
+    T(sl, 'Was man nicht sammelt, kann nicht verloren gehen. Wer Feedback geben möchte, öffnet selbst ein Formular – die App schickt nichts von allein.',
       { x: 0.97, y: 4.5, w: 11.2, h: 1.5, fontSize: 19 });
   }
   // 10 Qualität
