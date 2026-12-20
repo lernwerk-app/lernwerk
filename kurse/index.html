@@ -160,6 +160,10 @@ ol.rules { margin: 6px 0 0; padding-left: 22px; } ol.rules li { margin: 6px 0; }
 .teacher > b { display: block; margin-bottom: 4px; }
 .ein input { font-size: 1.3rem; max-width: 260px; margin-top: 6px; }
 .ein label { font-weight: 600; }
+.qx-in { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; }
+.qx-code { background: #fff; padding: 8px; border-radius: 10px; line-height: 0; }
+.qx-code svg { width: 180px; height: 180px; display: block; }
+@media print { .qx { display: none; } }
 .code6 { font: 700 1.35rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .3em; text-transform: uppercase; max-width: 230px; }
 .err { color: var(--red-text); font-weight: 600; min-height: 1.4em; margin: 10px 0; }
 .exam-top { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -269,6 +273,7 @@ main { padding-top: 20px; }
 <div id="pr"></div>
 <script src="../logic.js"></script>
 <script src="../kurse.js"></script>
+<script src="../qr.js"></script>
 <script>
 /* =====================================================================
    LernWerk Kurse – Seite
@@ -331,6 +336,7 @@ const T = {
     xAbgabeT: 'Abgabe bei der Lehrkraft', xAbgabeX: 'Die Prüfung ist abgegeben. Gib das Gerät jetzt der Lehrkraft. Erst mit dem Abgabecode gibt es Ergebnis und Zertifikat.',
     xEndCode: 'Abgabecode', xSign: 'Gegenzeichnen',
     xRepeat: 'Wiederhole diese Lektionen:', xNoAnswers: 'Die einzelnen Antworten werden nicht gezeigt, damit der Test fair bleibt.',
+    xQrT: 'Ergebnis für deine Lehrkraft', xQrX: 'Wenn deine Lehrkraft das möchte: Zeig ihr diesen QR-Code. Sie scannt ihn und hat dein Ergebnis (Name, Klasse, Kurs, Prozent, Prüfcode) in ihrer Klassenliste. Es wird nichts gesendet – die Daten stehen nur im Code.',
     xCertAuto: 'Dein Zertifikat ist fertig.', xKeepAuf: 'Du hast schon ein Zertifikat unter Aufsicht. Es bleibt gespeichert.',
     nTitle: 'Niederschrift', nNr: 'Prüfungsnummer', nKurs: 'Kurs', nPerson: 'Prüfling', nKlasse: 'Klasse', nAuf: 'Aufsicht', nTime: 'Zeit',
     nResult: 'Ergebnis', nLog: 'Protokoll', nSigP: 'Unterschrift Prüfling', nSigA: 'Unterschrift Aufsicht', nPrint: 'Zertifikat und Niederschrift drucken',
@@ -393,6 +399,7 @@ const T = {
     xAbgabeT: 'Hand in to the teacher', xAbgabeX: 'The exam is handed in. Give the device to the teacher now. The result and certificate appear only after the hand-in code.',
     xEndCode: 'Hand-in code', xSign: 'Countersign',
     xRepeat: 'Review these lessons:', xNoAnswers: 'The individual answers are not shown so that the test stays fair.',
+    xQrT: 'Result for your teacher', xQrX: 'If your teacher wants it: show them this QR code. They scan it and have your result (name, class, course, percentage, check code) in their class list. Nothing is sent – the data is only in the code.',
     xCertAuto: 'Your certificate is ready.', xKeepAuf: 'You already have a supervised certificate. It stays saved.',
     nTitle: 'Written record', nNr: 'Exam number', nKurs: 'Course', nPerson: 'Candidate', nKlasse: 'Class', nAuf: 'Supervisor', nTime: 'Time',
     nResult: 'Result', nLog: 'Log', nSigP: 'Candidate’s signature', nSigA: 'Supervisor’s signature', nPrint: 'Print certificate and record',
@@ -455,6 +462,7 @@ const T = {
     xAbgabeT: 'Remise à l’enseignant', xAbgabeX: 'L’examen est remis. Donne maintenant l’appareil à l’enseignant. Le résultat et le certificat n’apparaissent qu’avec le code de remise.',
     xEndCode: 'Code de remise', xSign: 'Contresigner',
     xRepeat: 'Revois ces leçons :', xNoAnswers: 'Les réponses ne sont pas montrées pour que le test reste équitable.',
+    xQrT: 'Résultat pour ton enseignant·e', xQrX: 'Si ton enseignant·e le souhaite : montre-lui ce QR code. Il ou elle le scanne et a ton résultat (nom, classe, cours, pourcentage, code de contrôle) dans sa liste de classe. Rien n’est envoyé – les données sont seulement dans le code.',
     xCertAuto: 'Ton certificat est prêt.', xKeepAuf: 'Tu as déjà un certificat sous surveillance. Il reste enregistré.',
     nTitle: 'Procès-verbal', nNr: 'Numéro d’examen', nKurs: 'Cours', nPerson: 'Candidat·e', nKlasse: 'Classe', nAuf: 'Surveillance', nTime: 'Heure',
     nResult: 'Résultat', nLog: 'Journal', nSigP: 'Signature du candidat', nSigA: 'Signature du surveillant', nPrint: 'Imprimer le certificat et le procès-verbal',
@@ -790,8 +798,18 @@ function resultView(k) {
       <button class="ghost" data-a="lesson" data-n="${li}">${t('kOpen')}</button></li>`).join('')}</ul></section>` : ''}
     ${view.art === 'auf' ? `<section class="card"><h2>${t('nTitle')}</h2>${nieTable(k, { name: view.name, klasse: view.klasse, aufsicht: view.aufsicht, nr: view.nr,
       date: today(), von: hms(view.start), bis: hms(view.end), pct: view.pct, log: view.log })}</section>` : ''}
+    ${qxCard()}
     <p class="small muted">${t('xNoAnswers')}</p>
     ${kfbCard('kfbDoneT', 'kfbDoneX', kt(k.title, st.lang))}`;
+}
+// QR-Code mit dem Ergebnis für die Lehrkraft
+function qxCard() {
+  if (!view.qx || typeof qrMatrix !== 'function') return '';
+  const ecl = qrFitEcl(view.qx, 10);
+  if (!ecl) return '';
+  return `<section class="card qx" aria-labelledby="qxH"><h2 id="qxH">${t('xQrT')}</h2>
+    <div class="qx-in"><div class="qx-code">${qrSvg(qrMatrix(view.qx, ecl), 2).replace('<svg', `<svg role="img" aria-label="${esc(t('xQrT'))}"`)}</div>
+    <p class="small" style="margin:0">${t('xQrX')}</p></div></section>`;
 }
 // Niederschrift als Tabelle (Bildschirm und Druck)
 function nieTable(k, d) {
@@ -851,6 +869,10 @@ function examFinish() {
       if (auf) Object.assign(s.cert, { auf: true, klasse: view.klasse, aufsicht: view.aufsicht, nr: view.nr, von: hms(view.start), bis: hms(view.end), log: view.log.slice(0, 30) });
     }
   }
+  // QR-Code für die Klassenübersicht der Lehrkraft (Link nach „#“, wird nirgends hingeschickt)
+  const pack = examPack({ name: view.name, klasse: view.klasse, nr: k.nr, iso: today(), pct: view.pct, auf: view.art === 'auf',
+    enr: view.nr, score: view.score, total: view.qs.length, rep: examRepeat(view.qs, view.picks) });
+  view.qx = pack.z ? 'https://lernwerk-fwspf.de/lehrer/#pruefung=j' + toBase64Url(new TextEncoder().encode(JSON.stringify(pack))) : '';
   announce(t('kResult', { s: view.score, n: view.qs.length, p: view.pct }) + ' ' + (kursPassed(view.pct) ? t('kPassed') : t('kFailed')));
   pendingFocus = kursPassed(view.pct) ? 'printBtn' : 'pageTitle';
   window.scrollTo(0, 0);

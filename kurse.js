@@ -2929,6 +2929,31 @@ function examRepeat(qs, picks) {
 }
 // Prüfungsnummer für die Niederschrift, z. B. LW-2026-05-4821
 function examNr(nr, iso, rnd = Math.random) { return `LW-${iso.slice(0, 4)}-${String(nr).padStart(2, '0')}-${1000 + Math.floor(rnd() * 9000)}`; }
+/* ----- Prüfungsergebnis für die Lehrkraft (QR-Code) -----
+   Nach der Prüfung zeigt der Kurs einen QR-Code. Die Lehrkraft scannt ihn, die Seite /lehrer/ sammelt
+   die Ergebnisse auf ihrem Gerät (Klassenübersicht). Kein Server: alles steckt im Link nach „#pruefung=“.
+   Kurs, Datum, Prozent und Art stecken im Prüfcode (certCode) – so fällt ein von Hand geänderter Link auf.
+   Daten aus Links sind nicht vertrauenswürdig → examUnpack prüft alles. */
+function examPack(d) {
+  return { v: 1, n: String(d.name || '').slice(0, 60), c: String(d.klasse || '').slice(0, 12),
+    z: certCode(d.name, d.nr, d.iso, d.pct, d.auf), x: d.auf ? String(d.enr || '').slice(0, 20) : '',
+    s: d.score, q: d.total, l: (d.rep || []).slice(0, 8) };
+}
+function examUnpack(o) {
+  if (!o || typeof o !== 'object' || o.v !== 1 || typeof o.n !== 'string') return null;
+  const name = o.n.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 60);
+  const c = certCheck(name, o.z);
+  const k = c.ok && KURSE.find(x => x.nr === c.nr);
+  if (!k) return null;
+  const q = Math.floor(Number(o.q)), s = Math.floor(Number(o.s));
+  const ok = q >= 1 && q <= 50 && s >= 0 && s <= q && kursPct(s, q) === c.pct;
+  return { name, klasse: String(o.c || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 12), kurs: k.id, nr: k.nr, iso: c.iso, pct: c.pct,
+    auf: c.aufsicht, enr: c.aufsicht && /^LW-\d{4}-\d{2}-\d{4}$/.test(o.x) ? o.x : '', code: String(o.z).toUpperCase().trim(),
+    s: ok ? s : null, q: ok ? q : null,
+    l: Array.isArray(o.l) ? [...new Set(o.l.filter(i => Number.isInteger(i) && i >= 0 && i < k.lessons.length))].slice(0, 8) : [] };
+}
+// Doppelt gescannt → nur einmal (gleiche Person, gleicher Code)
+function examKey(r) { return r.name.toLowerCase() + '|' + r.code; }
 // Versuche pro Tag: { kursId: { d: 'JJJJ-MM-TT', self: n, auf: n } } – nur Werte von heute zählen
 function examTries(x, id, art, iso) {
   const e = x && typeof x === 'object' && x[id];
@@ -2938,5 +2963,5 @@ function examTries(x, id, art, iso) {
 if (typeof module !== 'undefined') {
   module.exports = { KURSE, KURS_PASS, KURS_FINAL_N, kt, kursById, kursProgress, kursPct, kursPassed, kursOrder, eingabeOk,
     kursFinalQs, kursLessonQs, kursCards, certCode, certCheck, certName, fnv,
-    EXAM, aufSlot, aufsichtCode, aufsichtOk, kursExamQs, examRight, examRepeat, examNr, examTries };
+    EXAM, aufSlot, aufsichtCode, aufsichtOk, kursExamQs, examRight, examRepeat, examNr, examTries, examPack, examUnpack, examKey };
 }

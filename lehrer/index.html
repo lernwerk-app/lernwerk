@@ -31,6 +31,18 @@
 .lk-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: .9rem/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--text);
   background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 88px; resize: vertical; }
 .lk-err { color: var(--red-text, #D10018); font-weight: 600; min-height: 1.4em; margin: 8px 0; }
+.p-ok { color: var(--green-ink); font-weight: 600; margin: 4px 0 10px; }
+.p-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 12px 0; }
+.p-stats b { display: block; font-size: 1.35rem; }
+.p-stats span { font-size: .82rem; color: var(--muted); }
+.p-table { overflow-x: auto; }
+.p-table table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.p-table th, .p-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.p-table .num { white-space: nowrap; }
+.p-table .mono { font: .82rem ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+.chip.p-pass { background: #E3F4E8; color: #14632F; }
+.chip.p-fail { background: #FDE5E7; color: #A30014; }
+.p-del { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.2rem; }
 .lk-ok { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
 @media print {
   .ptable { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
@@ -146,16 +158,20 @@ let lkErr = '';
 const lkDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' });
 function lkGrund(r) { return t(r.grund === 'abgelaufen' ? 'lkOld' : r.grund === 'gesperrt' ? 'lkBlocked' : 'lkBad', { d: r.bis ? lkDate(r.bis) : '' }); }
 async function lkStart() {
+  pTake();
   const ausLink = /^#code=/.test(location.hash) ? decodeURIComponent(location.hash.slice(6)) : '';
   if (ausLink) history.replaceState(null, '', location.pathname + location.search); // Code nicht in der Adresszeile stehen lassen
   if (ausLink) {
     const r = await lkCheck(ausLink);
-    if (r.ok) { lkSave(r.code); LK = r; announce(t('lkDone', { n: r.name })); render(); return; }
+    if (r.ok) { lkSave(r.code); LK = r; announce(t('lkDone', { n: r.name })); await pReceive(); render(); return; }
     lkErr = lkGrund(r);
   }
   LK = await lkCurrent();
   if (!LK.ok && LK.grund === 'abgelaufen' && !lkErr) lkErr = lkGrund(LK);
+  await pReceive();
+  if (pMsg) focusAfter('pMsg');
   render();
+  if (pMsg) document.getElementById('ergebnisse')?.scrollIntoView({ block: 'start' });
 }
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'lkForm') return;
@@ -164,7 +180,8 @@ document.addEventListener('submit', async e => {
   if (!r.ok) { lkErr = lkGrund(r); const el = document.getElementById('lkErr'); if (el) el.textContent = lkErr; document.getElementById('lkCode').focus(); return; }
   lkSave(r.code); LK = r; lkErr = '';
   announce(t('lkDone', { n: r.name }));
-  focusAfter('lkState'); render();
+  await pReceive();
+  focusAfter(pMsg ? 'pMsg' : 'lkState'); render();
 });
 function lkGate() {
   if (!LK) return `<section class="card"><p class="small muted" role="status">${t('lkChecking')}</p></section>`;
@@ -174,11 +191,93 @@ function lkGate() {
         <label for="lkCode">${t('lkLabel')}</label>
         <textarea id="lkCode" name="code" required spellcheck="false" autocapitalize="off" placeholder="LWL1.…" aria-describedby="lkErr lkHow"></textarea>
         <p class="lk-err" id="lkErr" role="alert">${esc(lkErr)}</p>
+        ${pIn ? `<p class="small" style="margin:0 0 10px">${icon('qr')} ${t('pWait')}</p>` : ''}
         <button type="submit" id="lkBtn">${icon('lock')} ${t('lkBtn')}</button>
       </form>
       <p class="small muted" id="lkHow" style="margin:14px 0 0">${t('lkHow')}</p>
     </section>
     <section class="card"><ul class="list links"><li><a href="../lehrkraefte.html">${t('lInfo')}</a></li><li><a href="../impressum.html">${t('lkContact')}</a></li></ul></section>`;
+}
+/* ----- Klassenübersicht: Prüfungsergebnisse per QR-Code -----
+   Der Kurs zeigt nach der Prüfung einen QR-Code mit einem Link „/lehrer/#pruefung=…“. Gespeichert wird nur
+   auf diesem Gerät (localStorage „lernwerk-pruefungen“), roh wie im Link; beim Lesen prüft examUnpack alles. */
+const PKEY = 'lernwerk-pruefungen', PMAX = 500;
+let pIn = null;        // Link, der noch auf das Freischalten wartet
+let pMsg = null;       // { ok, text } – Rückmeldung nach dem Scannen
+let pFilter = '';      // '' = alle Kurse, sonst Kurs-id
+function pRaw() { try { const x = JSON.parse(localStorage.getItem(PKEY)); return Array.isArray(x) ? x : []; } catch (e) { return []; } }
+function pList() { return pRaw().map(o => { const r = examUnpack(o); return r && { ...r, at: typeof o.at === 'number' ? o.at : 0, o }; }).filter(Boolean); }
+function pSave(raw) { try { localStorage.setItem(PKEY, JSON.stringify(raw.slice(-PMAX))); return true; } catch (e) { return false; } }
+function pTake() {
+  if (!/^#pruefung=/.test(location.hash)) return;
+  pIn = location.hash.slice(10);
+  history.replaceState(null, '', location.pathname + location.search);
+}
+async function pReceive() {
+  if (!pIn || !LK || !LK.ok) return;
+  const code = pIn; pIn = null;
+  let r = null, o = null;
+  try { if (code.length <= 2000 && /^[jz][A-Za-z0-9_-]+$/.test(code)) { o = await decodeTransfer(code); r = examUnpack(o); } } catch (e) { r = null; }
+  if (!r) { pMsg = { ok: false, text: t('pBad') }; return; }
+  const raw = pRaw(), key = examKey(r);
+  if (raw.some(x => { const y = examUnpack(x); return y && examKey(y) === key; })) { pMsg = { ok: true, text: t('pDup', { n: r.name }) }; return; }
+  const keep = { v: 1, n: o.n, c: o.c, z: o.z, x: o.x, s: o.s, q: o.q, l: o.l, at: Date.now() };
+  pMsg = pSave([...raw, keep]) ? { ok: true, text: t('pGot', { n: r.name, p: r.pct }) } : { ok: false, text: t('pFull') };
+  pFilter = '';
+}
+const pShown = () => pList().filter(r => !pFilter || r.kurs === pFilter).sort((a, b) => b.iso.localeCompare(a.iso) || b.at - a.at);
+const pKurs = r => kursById(r.kurs);
+function pStats(list) {
+  const n = list.length, pass = list.filter(r => kursPassed(r.pct)).length;
+  const avg = n ? Math.round(list.reduce((a, r) => a + r.pct, 0) / n) : 0;
+  const count = {};
+  list.forEach(r => r.l.forEach(i => { const k = r.kurs + '|' + i; count[k] = (count[k] || 0) + 1; }));
+  const rep = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, c]) => { const [id, i] = k.split('|'); return { k: kursById(id), i: +i, c }; });
+  return { n, pass, avg, rep };
+}
+function pArt(r) { return r.auf ? t('pAuf') : t('pSelf'); }
+function pResHtml() {
+  const all = pList(), list = pShown(), st = pStats(list);
+  const msg = pMsg ? `<p class="${pMsg.ok ? 'p-ok' : 'lk-err'}" role="status" id="pMsg" tabindex="-1">${esc(pMsg.text)}</p>` : '';
+  const kurse = [...new Set(all.map(r => r.kurs))];
+  if (!all.length) return `<section class="card" id="ergebnisse" aria-labelledby="pH"><h2 id="pH" style="display:flex;gap:8px;align-items:center">${icon('qr')} ${t('pT')}</h2>
+    ${msg}<p class="small" style="margin:0">${t('pEmpty')}</p></section>`;
+  const rows = list.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.klasse)}</td><td>${kx(pKurs(r).title)}</td>
+    <td class="num"><span class="chip ${kursPassed(r.pct) ? 'p-pass' : 'p-fail'}">${r.pct} %</span>${r.s !== null ? ` <span class="small muted">${r.s}/${r.q}</span>` : ''}</td>
+    <td>${pArt(r)}</td><td>${esc(new Date(r.iso + 'T12:00:00').toLocaleDateString(LANG))}</td><td class="mono">${esc(r.code)}</td>
+    <td><button class="ghost p-del" data-a="pDel" data-k="${esc(examKey(r))}" aria-label="${esc(t('pDelOne', { n: r.name }))}">×</button></td></tr>`).join('');
+  return `<section class="card" id="ergebnisse" aria-labelledby="pH">
+    <h2 id="pH" style="display:flex;gap:8px;align-items:center">${icon('qr')} ${t('pT')}</h2>${msg}
+    <p class="small muted" style="margin:0 0 10px">${t('pHint')}</p>
+    ${kurse.length > 1 ? `<label>${t('pFilter')}<select id="pSel" data-c="pFilter"><option value="">${t('pAll')}</option>${kurse.map(id => `<option value="${esc(id)}" ${id === pFilter ? 'selected' : ''}>${kx(kursById(id).title)}</option>`).join('')}</select></label>` : ''}
+    <div class="p-stats"><div><b>${st.n}</b><span>${t('pN')}</span></div><div><b>${st.avg} %</b><span>${t('pAvg')}</span></div><div><b>${st.pass} / ${st.n}</b><span>${t('pPass')}</span></div></div>
+    <div class="p-table"><table class="ptable"><caption class="sr">${t('pT')}</caption><thead><tr><th scope="col">${t('fName')}</th><th scope="col">${t('fClass')}</th><th scope="col">${t('course')}</th>
+      <th scope="col" class="num">${t('pRes')}</th><th scope="col">${t('pArtH')}</th><th scope="col">${t('fDate')}</th><th scope="col">${t('pCode')}</th><th scope="col"><span class="sr">${t('pDelH')}</span></th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    ${st.rep.length ? `<h3 style="margin:16px 0 4px;font-size:1rem">${t('pRep')}</h3><ul class="list">${st.rep.map(x => `<li><span class="grow">${kx(x.k.title)} · ${t('lesson', { n: x.i + 1 })}: ${kx(x.k.lessons[x.i].title)}</span><span class="chip">${t('pTimes', { n: x.c })}</span></li>`).join('')}</ul>` : ''}
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <button data-a="pPrint" id="pPrint">${icon('printer')} ${t('printOne')}</button>
+      <button class="ghost" data-a="pCsv" id="pCsv">${t('pCsvB')}</button>
+      <button class="ghost" data-a="pClear" id="pClear">${t('pClear')}</button></div>
+    <p class="small muted" style="margin:10px 0 0">${t('pLocal')}</p></section>`;
+}
+function pPrintHtml() {
+  const list = pShown(), st = pStats(list);
+  return `<div class="page"><div class="ph"><b>${t('pT')}</b><span>${pFilter ? kx(kursById(pFilter).title) : t('pAll')} · ${esc(new Date().toLocaleDateString(LANG))}</span></div>
+    <p>${t('pN')}: <b>${st.n}</b> · ${t('pAvg')}: <b>${st.avg} %</b> · ${t('pPass')}: <b>${st.pass} / ${st.n}</b></p>
+    <table class="ptable"><tr><th>${t('fName')}</th><th>${t('fClass')}</th><th>${t('course')}</th><th>${t('pRes')}</th><th>${t('pArtH')}</th><th>${t('fDate')}</th><th>${t('pCode')}</th></tr>
+    ${list.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.klasse)}</td><td>${kx(pKurs(r).title)}</td><td>${r.pct} %${r.s !== null ? ` (${r.s}/${r.q})` : ''} · ${kursPassed(r.pct) ? t('pYes') : t('pNo')}</td><td>${pArt(r)}${r.enr ? '<br>' + esc(r.enr) : ''}</td><td>${esc(new Date(r.iso + 'T12:00:00').toLocaleDateString(LANG))}</td><td>${esc(r.code)}</td></tr>`).join('')}</table>
+    ${st.rep.length ? `<p style="margin-top:4mm"><b>${t('pRep')}</b> ${st.rep.map(x => `${kx(x.k.title)} – ${t('lesson', { n: x.i + 1 })} (${x.c}×)`).join(' · ')}</p>` : ''}
+    <p class="small">${t('pCheckNote')}</p>${foot()}</div>`;
+}
+// Tabelle für Excel / Numbers (Semikolon; Zellen mit = + - @ werden entschärft)
+function pCsv() {
+  const lines = [[t('fName'), t('fClass'), t('course'), t('pRes') + ' %', t('pRight'), t('pQs'), t('pPass'), t('pArtH'), t('nrH'), t('fDate'), t('pCode'), t('pRepH')].map(csvFieldSafe).join(';')];
+  pShown().forEach(r => lines.push([r.name, r.klasse, kt(pKurs(r).title, LANG), String(r.pct), r.s === null ? '' : String(r.s), r.q === null ? '' : String(r.q),
+    kursPassed(r.pct) ? t('pYes') : t('pNo'), pArt(r), r.enr, r.iso, r.code, r.l.map(i => i + 1).join(' ')].map(csvFieldSafe).join(';')));
+  const url = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'lernwerk-pruefungen.csv'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 const MATS = [['ws', 'mWs', 'dWs', arbeitsblatt], ['test', 'mTest', 'dTest', test], ['plan', 'mPlan', 'dPlan', stunde], ['qr', 'mQr', 'dQr', aushang]];
 
@@ -193,6 +292,14 @@ seite({
       lkBlocked: 'Dieser Code wurde gesperrt.', lkDone: 'Freigeschaltet für {n}.', lkFor: 'Freigeschaltet für {n} · gültig bis {d}', lkOut: 'Code entfernen', lkOutAsk: 'Code von diesem Gerät entfernen? Danach ist der Bereich wieder gesperrt.',
       aufT: 'Aufsichtscode für die Prüfung', aufX: 'Für die „Prüfung mit Lehrkraft“ im Kurs „{k}“: Den Startcode dürfen alle sehen (Tafel, Beamer). Den Abgabecode tippen Sie am Ende selbst am Gerät des Prüflings ein – nicht zeigen.',
       aufStart: 'Startcode', aufEnd: 'Abgabecode', aufShowEnd: 'Abgabecode anzeigen', aufLeft: 'Neuer Code in {t}.', aufNote: 'Ein Code gilt auch noch 10 Minuten nach dem Wechsel. Die Uhrzeit auf den Geräten muss stimmen.',
+      pT: 'Klassenübersicht: Prüfungsergebnisse', pEmpty: 'Nach dem Abschlusstest eines Kurses zeigt LernWerk den Schülerinnen und Schülern einen QR-Code mit ihrem Ergebnis. Scannen Sie ihn mit der Kamera dieses Geräts – das Ergebnis erscheint dann hier in einer Tabelle, zum Drucken oder als CSV für Excel. Gespeichert wird nur auf diesem Gerät.',
+      pHint: 'Weitere Ergebnisse: QR-Code am Ende der Prüfung mit der Kamera scannen.', pFilter: 'Kurs', pAll: 'Alle Kurse', pN: 'Ergebnisse', pAvg: 'Durchschnitt', pPass: 'bestanden',
+      pRes: 'Ergebnis', pArtH: 'Art', pCode: 'Prüfcode', pDelH: 'Entfernen', pDelOne: 'Ergebnis von {n} entfernen', pAuf: 'unter Aufsicht', pSelf: 'selbstständig', pYes: 'bestanden', pNo: 'nicht bestanden',
+      pRep: 'Am häufigsten zu wiederholen:', pRepH: 'Lektionen wiederholen', pTimes: '{n}×', pCsvB: 'Als CSV (Excel)', pClear: 'Liste leeren', pClearAsk: 'Alle gesammelten Prüfungsergebnisse von diesem Gerät löschen?', pDeleted: 'Entfernt.',
+      pLocal: 'Die Liste ist nur auf diesem Gerät gespeichert. Es wird nichts übertragen.', pGot: 'Ergebnis von {n} gespeichert ({p} %).', pDup: 'Das Ergebnis von {n} ist schon in der Liste.',
+      pBad: 'Dieser Link enthält kein gültiges Prüfungsergebnis (unvollständig oder verändert).', pFull: 'Speichern nicht möglich – der Speicher des Browsers ist voll.',
+      pWait: 'Ein gescanntes Prüfungsergebnis wartet. Nach dem Freischalten wird es gespeichert.', pRight: 'Richtig', pQs: 'Fragen', nrH: 'Prüfungsnummer',
+      pCheckNote: 'Kurs, Datum, Prozent und Art sind im Prüfcode enthalten und wurden beim Scannen geprüft. Der Prüfcode lässt sich auch unter lernwerk-fwspf.de/kurse/#check kontrollieren.',
       course: 'Kurs', mWs: 'Arbeitsblatt', mTest: 'Test', mPlan: 'Stundenverlauf', mQr: 'QR-Aushang',
       dWs: 'Merksätze und Fragen zu jeder Lektion, dazu eine offene Aufgabe. Mit Lösungsblatt.', dTest: '{n} Fragen, Version A und B (andere Reihenfolge, gleiche Fragen), mit Lösungsschlüssel.',
       dPlan: 'Ein Vorschlag für 45 Minuten pro Lektion: Einstieg mit Video, Erarbeitung, Mini-Test, Sicherung.', dQr: 'Ein A4-Blatt mit großem QR-Code zum Kurs – zum Aufhängen oder für den Beamer.',
@@ -218,6 +325,14 @@ seite({
       lkBlocked: 'This code has been blocked.', lkDone: 'Unlocked for {n}.', lkFor: 'Unlocked for {n} · valid until {d}', lkOut: 'Remove code', lkOutAsk: 'Remove the code from this device? The area will be locked again.',
       aufT: 'Supervision code for the exam', aufX: 'For the “exam with a teacher” in the course “{k}”: everyone may see the start code (board, projector). At the end you type the hand-in code yourself on the student’s device – do not show it.',
       aufStart: 'Start code', aufEnd: 'Hand-in code', aufShowEnd: 'Show hand-in code', aufLeft: 'New code in {t}.', aufNote: 'A code still works for 10 minutes after it changes. The clocks on the devices must be right.',
+      pT: 'Class overview: exam results', pEmpty: 'After the final test of a course, LernWerk shows students a QR code with their result. Scan it with this device’s camera – the result then appears here in a table, ready to print or as a CSV for Excel. It is stored only on this device.',
+      pHint: 'More results: scan the QR code at the end of the exam with the camera.', pFilter: 'Course', pAll: 'All courses', pN: 'results', pAvg: 'average', pPass: 'passed',
+      pRes: 'Result', pArtH: 'Type', pCode: 'Check code', pDelH: 'Remove', pDelOne: 'Remove result of {n}', pAuf: 'supervised', pSelf: 'on their own', pYes: 'passed', pNo: 'not passed',
+      pRep: 'Most often to review:', pRepH: 'Lessons to review', pTimes: '{n}×', pCsvB: 'As CSV (Excel)', pClear: 'Clear list', pClearAsk: 'Delete all collected exam results from this device?', pDeleted: 'Removed.',
+      pLocal: 'The list is stored only on this device. Nothing is sent.', pGot: 'Result of {n} saved ({p} %).', pDup: 'The result of {n} is already in the list.',
+      pBad: 'This link does not contain a valid exam result (incomplete or changed).', pFull: 'Could not save – the browser storage is full.',
+      pWait: 'A scanned exam result is waiting. It will be saved after unlocking.', pRight: 'Correct', pQs: 'Questions', nrH: 'Exam number',
+      pCheckNote: 'Course, date, percentage and type are contained in the check code and were checked when scanning. The check code can also be verified at lernwerk-fwspf.de/kurse/#check.',
       course: 'Course', mWs: 'Worksheet', mTest: 'Test', mPlan: 'Lesson plan', mQr: 'QR poster',
       dWs: 'Key points and questions for every lesson plus an open task. With an answer sheet.', dTest: '{n} questions, version A and B (different order, same questions), with answer key.',
       dPlan: 'A suggestion for 45 minutes per lesson: warm-up with video, working phase, mini test, wrap-up.', dQr: 'An A4 sheet with a large QR code to the course – for the wall or the projector.',
@@ -243,6 +358,14 @@ seite({
       lkBlocked: 'Ce code a été bloqué.', lkDone: 'Débloqué pour {n}.', lkFor: 'Débloqué pour {n} · valable jusqu’au {d}', lkOut: 'Retirer le code', lkOutAsk: 'Retirer le code de cet appareil ? L’espace sera de nouveau verrouillé.',
       aufT: 'Code de surveillance pour l’examen', aufX: 'Pour l’« examen avec un enseignant » du cours « {k} » : tout le monde peut voir le code de début (tableau, projecteur). À la fin, vous tapez vous-même le code de remise sur l’appareil de l’élève – ne pas le montrer.',
       aufStart: 'Code de début', aufEnd: 'Code de remise', aufShowEnd: 'Afficher le code de remise', aufLeft: 'Nouveau code dans {t}.', aufNote: 'Un code reste valable 10 minutes après le changement. L’heure des appareils doit être juste.',
+      pT: 'Vue de la classe : résultats d’examen', pEmpty: 'Après le test final d’un cours, LernWerk montre aux élèves un QR code avec leur résultat. Scannez-le avec l’appareil photo de cet appareil – le résultat apparaît alors ici dans un tableau, à imprimer ou en CSV pour Excel. Il est enregistré uniquement sur cet appareil.',
+      pHint: 'Autres résultats : scanner le QR code à la fin de l’examen avec l’appareil photo.', pFilter: 'Cours', pAll: 'Tous les cours', pN: 'résultats', pAvg: 'moyenne', pPass: 'réussi',
+      pRes: 'Résultat', pArtH: 'Type', pCode: 'Code de contrôle', pDelH: 'Retirer', pDelOne: 'Retirer le résultat de {n}', pAuf: 'surveillé', pSelf: 'en autonomie', pYes: 'réussi', pNo: 'non réussi',
+      pRep: 'À revoir le plus souvent :', pRepH: 'Leçons à revoir', pTimes: '{n}×', pCsvB: 'En CSV (Excel)', pClear: 'Vider la liste', pClearAsk: 'Supprimer tous les résultats d’examen de cet appareil ?', pDeleted: 'Retiré.',
+      pLocal: 'La liste est enregistrée uniquement sur cet appareil. Rien n’est envoyé.', pGot: 'Résultat de {n} enregistré ({p} %).', pDup: 'Le résultat de {n} est déjà dans la liste.',
+      pBad: 'Ce lien ne contient pas de résultat d’examen valable (incomplet ou modifié).', pFull: 'Enregistrement impossible – la mémoire du navigateur est pleine.',
+      pWait: 'Un résultat d’examen scanné attend. Il sera enregistré après le déblocage.', pRight: 'Justes', pQs: 'Questions', nrH: 'Numéro d’examen',
+      pCheckNote: 'Le cours, la date, le pourcentage et le type sont contenus dans le code de contrôle et ont été vérifiés au scan. Le code peut aussi être vérifié sur lernwerk-fwspf.de/kurse/#check.',
       course: 'Cours', mWs: 'Fiche d’exercices', mTest: 'Test', mPlan: 'Déroulé de séance', mQr: 'Affiche QR',
       dWs: 'Points clés et questions pour chaque leçon, plus une question ouverte. Avec corrigé.', dTest: '{n} questions, version A et B (ordre différent, mêmes questions), avec corrigé.',
       dPlan: 'Une proposition de 45 minutes par leçon : accroche avec vidéo, travail, mini-test, bilan.', dQr: 'Une feuille A4 avec un grand QR code vers le cours – à afficher ou à projeter.',
@@ -280,6 +403,7 @@ seite({
         </div>
         <p class="small muted" style="margin:0"><span id="aufLeft">${aufLeft()}</span> ${t('aufNote')}</p>
       </section>
+      ${pResHtml()}
       <div class="grid mgrid">${MATS.map(([id, n, d], i) => `<section class="card mat">
         <div class="stat-icon ${['t-red', 't-green', 't-blue', ''][i]}">${icon(['sheet', 'check', 'clock', 'qr'][i])}</div>
         <h2>${t(n)}</h2><p class="small">${t(d, { n: KURS_FINAL_N })}</p>
@@ -296,16 +420,26 @@ seite({
   },
   A: {
     lkOut() { if (!confirm(t('lkOutAsk'))) return false; lkForget(); LK = { ok: false, grund: 'leer' }; lkErr = ''; focusAfter('lkCode'); },
+    pDel(el) {
+      const raw = pRaw().filter(o => { const r = examUnpack(o); return r && examKey(r) !== el.dataset.k; });
+      pSave(raw); pMsg = null; announce(t('pDeleted')); focusAfter('pH');
+    },
+    pClear() { if (!confirm(t('pClearAsk'))) return false; pSave([]); pMsg = null; pFilter = ''; announce(t('pDeleted')); focusAfter('pH'); },
+    pCsv() { pCsv(); return false; },
+    pPrint() { printHtml(pPrintHtml()); return false; },
     print(el) {
       const m = MATS.find(x => x[0] === el.dataset.m);
       if (m) printHtml(m[3]());
       return false;
     }
   },
-  C: { kurs(el) { kid = kursById(el.value) ? el.value : KURSE[0].id; focusAfter('kursSel'); } }
+  C: { pFilter(el) { pFilter = kursById(el.value) ? el.value : ''; focusAfter('pSel'); }, kurs(el) { kid = kursById(el.value) ? el.value : KURSE[0].id; focusAfter('kursSel'); } }
 });
 lkStart();
-window.addEventListener('hashchange', () => { if (/^#code=/.test(location.hash)) lkStart(); });
+window.addEventListener('hashchange', async () => {
+  if (/^#code=/.test(location.hash)) lkStart();
+  else if (/^#pruefung=/.test(location.hash)) { pTake(); await pReceive(); if (pMsg) focusAfter('pMsg'); render(); }
+});
 </script>
 </body>
 </html>

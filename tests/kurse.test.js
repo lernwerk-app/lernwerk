@@ -176,3 +176,22 @@ test('Alle Kurse: Nummern eindeutig, Fragen vollständig', () => {
     for (const q of k.rechnen || []) { assert.ok(q.a.length > 0); for (const g of ['de', 'en', 'fr']) assert.ok(q.q[g] && q.w[g], k.id); }
   }
 });
+
+test('Prüfungsergebnis per QR: packen, prüfen, Änderungen fallen auf', () => {
+  const K = require('../kurse.js');
+  const k = K.KURSE.find(x => x.id === 'brueche');
+  const o = K.examPack({ name: 'Mia Beispiel', klasse: '9a', nr: k.nr, iso: '2026-12-18', pct: 90, auf: true, enr: 'LW-2026-17-1234', score: 9, total: 10, rep: [1] });
+  const r = K.examUnpack(JSON.parse(JSON.stringify(o)));
+  assert.equal(r.kurs, 'brueche'); assert.equal(r.pct, 90); assert.equal(r.iso, '2026-12-18');
+  assert.equal(r.auf, true); assert.equal(r.klasse, '9a'); assert.equal(r.enr, 'LW-2026-17-1234'); assert.deepEqual(r.l, [1]); assert.equal(r.s, 9);
+  // Name geändert → Prüfcode passt nicht mehr
+  assert.equal(K.examUnpack({ ...o, n: 'Max Beispiel' }), null);
+  // Punkte passen nicht zum Prozentwert → werden nicht übernommen
+  assert.equal(K.examUnpack({ ...o, s: 10 }).s, null);
+  // Unsinn wird abgelehnt oder bereinigt
+  assert.equal(K.examUnpack(null), null); assert.equal(K.examUnpack({ v: 2 }), null);
+  assert.deepEqual(K.examUnpack({ ...o, l: [99, -1, 'x', 2] }).l, [2]);
+  const self = K.examUnpack(K.examPack({ name: 'Ali', klasse: '', nr: k.nr, iso: '2026-12-18', pct: 40, auf: false, enr: 'LW-x', score: 4, total: 10 }));
+  assert.equal(self.auf, false); assert.equal(self.enr, ''); assert.equal(self.pct, 40);
+  assert.equal(K.examKey(r), K.examKey(K.examUnpack(o)));
+});
