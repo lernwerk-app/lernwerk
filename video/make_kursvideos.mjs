@@ -147,7 +147,7 @@ const T = {
     fr: 'À toi de jouer : teste-toi avec le mini-quiz.'
   }
 };
-const GENERIC_MERKE = new Set(['tenses']); // Merksätze mit englischen Beispielen nicht vorlesen
+const GENERIC_MERKE = new Set(['tenses', 'ifclauses']); // Merksätze mit englischen Beispielen nicht vorlesen
 const LANGS = ['de', 'en', 'fr'];
 
 // Ausführliche Drehbücher (mindestens 5 Minuten pro Lektion) liegen in video/kursvideos/<kurs>.mjs.
@@ -259,7 +259,8 @@ const BILDER = {
   strom: ['⚡', '💡', '🔋', '🔌', '🧲'], revolution: ['🇫🇷', '📜', '⚖️', '🏰', '🗳️'], tektonik: ['🌍', '🌋', '⛰️', '🌊', '🧭'],
   tenses: ['🇬🇧', '🕰️', '💬', '📖', '✈️'], komma: ['✍️', '📝', '📖', '💬', '🔍'], binaer: ['💻', '🔢', '💾', '🖥️', '💡'],
   gleichungen: ['⚖️', '🧮', '✏️', '🔢', '🎯'], genetik: ['🧬', '👪', '🔬', '🌱', '🐱'], saeuren: ['🧪', '🍋', '🧼', '💧', '🌈'],
-  industrie: ['🏭', '🚂', '⚙️', '⛏️', '🧵']
+  industrie: ['🏭', '🚂', '⚙️', '⛏️', '🧵'], brueche: ['🍕', '🍫', '➗', '🧮', '⏰'], mittelalter: ['🏰', '⚔️', '🛡️', '📜', '🌾'],
+  oekosysteme: ['🌳', '🦊', '🐇', '🍄', '🐝'], optik: ['💡', '🔍', '🌈', '👓', '🪞'], ifclauses: ['🇬🇧', '🤔', '💭', '☔', '🚆']
 };
 const bilder = (k, n, anz) => { const b = BILDER[k.id] || ['📘', '✏️', '💡']; return Array.from({ length: anz }, (_, i) => b[(n + i) % b.length]); };
 const SPRUCH = { title: 'Los geht’s!', text: 'Schau genau hin …', scene: 'Pass auf!', merke: 'Das merkst du dir!', outro: 'Du schaffst das!' };

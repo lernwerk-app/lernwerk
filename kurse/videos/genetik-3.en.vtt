@@ -5,50 +5,274 @@ WEBVTT
 Genetics and heredity – Lesson 3: Mendel’s rules
 
 2
-00:00:05.989 --> 00:00:11.023
-In the 19th century the monk Gregor Mendel crossed pea plants and discovered rules of heredity.
+00:00:05.989 --> 00:00:10.212
+For a long time nobody knew the rules by which traits are inherited.
 
 3
-00:00:11.023 --> 00:00:13.037
-He is seen as the founder of genetics.
+00:00:10.212 --> 00:00:13.999
+Many thought that the parents’ traits simply mix like paints.
 
 4
-00:00:14.337 --> 00:00:19.065
-Each gene comes in two versions (alleles), one from each parent.
+00:00:13.999 --> 00:00:17.725
+A monk in a monastery garden found out that it is different.
 
 5
-00:00:19.065 --> 00:00:22.242
-A dominant allele (capital letter, A) wins.
+00:00:17.725 --> 00:00:21.140
+With thousands of pea plants he discovered clear rules.
 
 6
-00:00:22.242 --> 00:00:28.152
-A recessive allele (small letter, a) only shows when there are two of them (aa).
+00:00:21.140 --> 00:00:25.610
+In this lesson you will learn these rules and work out crosses yourself.
 
 7
-00:00:29.452 --> 00:00:39.499
-If you cross pure-bred red-flowered (AA) with pure-bred white-flowered peas (aa), all offspring are Aa and flower red (law of uniformity).
+00:00:26.910 --> 00:00:31.944
+In the 19th century the monk Gregor Mendel crossed pea plants and discovered rules of heredity.
 
 8
-00:00:39.499 --> 00:00:48.307
-If you cross these with each other, three quarters flower red and one quarter white – a 3 : 1 ratio (law of segregation).
+00:00:31.944 --> 00:00:33.957
+He is seen as the founder of genetics.
 
 9
-00:00:49.607 --> 00:00:51.880
-The key points:
+00:00:35.257 --> 00:00:37.319
+Mendel chose peas for good reasons.
 
 10
-00:00:51.880 --> 00:00:54.456
-Dominant (A) wins
+00:00:37.319 --> 00:00:40.028
+They grow quickly, and you get many offspring.
 
 11
-00:00:54.456 --> 00:00:59.002
-Recessive (a) only shows in aa
+00:00:40.028 --> 00:00:46.683
+They have clear traits that are easy to tell apart, for example red or white flowers and round or wrinkled seeds.
 
 12
-00:00:59.002 --> 00:01:01.275
-Aa × Aa → 3 : 1
+00:00:46.683 --> 00:00:50.275
+And Mendel could decide exactly which plant pollinated which.
 
 13
-00:01:02.575 --> 00:01:05.025
+00:00:50.275 --> 00:00:54.045
+He counted very carefully and did calculations with his results.
+
+14
+00:00:54.045 --> 00:00:55.517
+That was new at the time.
+
+15
+00:00:56.817 --> 00:01:01.545
+Each gene comes in two versions (alleles), one from each parent.
+
+16
+00:01:01.545 --> 00:01:04.722
+A dominant allele (capital letter, A) wins.
+
+17
+00:01:04.722 --> 00:01:10.633
+A recessive allele (small letter, a) only shows when there are two of them (aa).
+
+18
+00:01:11.933 --> 00:01:18.480
+Two important terms: the genotype is the combination of alleles, that is AA, capital A small a, or aa.
+
+19
+00:01:18.480 --> 00:01:22.845
+The phenotype is what you can see, for example red or white flowers.
+
+20
+00:01:22.845 --> 00:01:30.996
+AA and Aa have different genotypes but the same phenotype: both flower red, because the dominant A wins. Only aa flowers white.
+
+21
+00:01:32.296 --> 00:01:37.296
+If a plant has two identical alleles, that is AA or aa, it is called homozygous.
+
+22
+00:01:37.296 --> 00:01:41.108
+If it has two different ones, that is Aa, it is heterozygous.
+
+23
+00:01:41.108 --> 00:01:45.357
+Remember meiosis from lesson 2: each germ cell gets only one allele.
+
+24
+00:01:45.357 --> 00:01:47.919
+An AA plant only makes germ cells with A.
+
+25
+00:01:47.919 --> 00:01:51.731
+An Aa plant makes half its germ cells with A and half with a.
+
+26
+00:01:53.031 --> 00:02:03.078
+If you cross pure-bred red-flowered (AA) with pure-bred white-flowered peas (aa), all offspring are Aa and flower red (law of uniformity).
+
+27
+00:02:03.078 --> 00:02:11.886
+If you cross these with each other, three quarters flower red and one quarter white – a 3 : 1 ratio (law of segregation).
+
+28
+00:02:13.186 --> 00:02:16.574
+With a Punnett square you can work this out easily.
+
+29
+00:02:16.574 --> 00:02:20.494
+At the top you write the germ cells of one parent, A and a.
+
+30
+00:02:20.494 --> 00:02:23.949
+On the left those of the other parent, also A and a.
+
+31
+00:02:23.949 --> 00:02:27.271
+The boxes get the combinations: AA, Aa, Aa and aa.
+
+32
+00:02:27.271 --> 00:02:31.922
+Three boxes contain a capital A and flower red, only aa flowers white.
+
+33
+00:02:31.922 --> 00:02:33.782
+That gives the ratio 3 to 1.
+
+34
+00:02:35.082 --> 00:02:37.747
+Important: the ratio 3 to 1 is a probability.
+
+35
+00:02:37.747 --> 00:02:42.720
+It fits well when there are very many offspring, as with Mendel’s thousands of peas.
+
+36
+00:02:42.720 --> 00:02:47.102
+With only four offspring the result can be different, for example all red.
+
+37
+00:02:47.102 --> 00:02:53.438
+It is like rolling a dice: a six comes up on average every sixth time, but not exactly on every sixth roll.
+
+38
+00:02:54.738 --> 00:02:56.890
+Mendel’s rules also apply to humans.
+
+39
+00:02:56.890 --> 00:02:58.863
+A well-known example is earlobes.
+
+40
+00:02:58.863 --> 00:03:03.288
+Free earlobes are often described as dominant, attached ones as recessive.
+
+41
+00:03:03.288 --> 00:03:06.697
+Blood groups are also inherited according to fixed rules.
+
+42
+00:03:06.697 --> 00:03:12.377
+But many traits such as height or skin colour depend on many genes and also on the environment.
+
+43
+00:03:12.377 --> 00:03:15.009
+That is why they are not so easy to predict.
+
+44
+00:03:16.309 --> 00:03:19.969
+Mendel did not just look, he counted precisely.
+
+45
+00:03:19.969 --> 00:03:26.590
+In one of his experiments he got 705 plants with red flowers and 224 with white ones.
+
+46
+00:03:26.590 --> 00:03:36.716
+If you divide 705 by 224, you get about 3.15, which is almost exactly 3 to 1. He found similar numbers for seven different traits.
+
+47
+00:03:36.716 --> 00:03:39.598
+This regularity led him to his rules.
+
+48
+00:03:40.898 --> 00:03:43.177
+Mendel published his results in 1866.
+
+49
+00:03:43.177 --> 00:03:48.598
+But hardly anyone was interested, and many did not understand the mathematics behind it.
+
+50
+00:03:48.598 --> 00:03:54.326
+Only around 1900, sixteen years after his death, did several researchers rediscover his work.
+
+51
+00:03:54.326 --> 00:03:59.439
+Today his rules are called Mendel’s laws, and he is seen as the father of genetics.
+
+52
+00:03:59.439 --> 00:04:02.272
+He knew nothing yet about chromosomes and DNA.
+
+53
+00:04:03.572 --> 00:04:06.124
+The rules also help with hereditary diseases.
+
+54
+00:04:06.124 --> 00:04:08.393
+Some diseases are inherited recessively.
+
+55
+00:04:08.393 --> 00:04:11.513
+Then people with Aa are healthy but pass the allele on.
+
+56
+00:04:11.513 --> 00:04:12.931
+They are called carriers.
+
+57
+00:04:12.931 --> 00:04:19.453
+If two carriers have a child, the Punnett square gives a risk of one quarter that the child has aa and becomes ill.
+
+58
+00:04:19.453 --> 00:04:22.856
+Genetic counselling explains such probabilities to families.
+
+59
+00:04:24.156 --> 00:04:30.828
+Now it is your turn. A heterozygous red pea Aa is crossed with a white pea aa.
+
+60
+00:04:30.828 --> 00:04:34.506
+Which ratio do you expect in the offspring?
+
+61
+00:04:34.506 --> 00:04:38.098
+Pause the video and draw a Punnett square.
+
+62
+00:04:38.098 --> 00:04:44.513
+The solution: the germ cells are A and a on one side, a and a on the other.
+
+63
+00:04:44.513 --> 00:04:47.079
+You get Aa twice and aa twice.
+
+64
+00:04:47.079 --> 00:04:51.783
+So half flower red and half white, the ratio is 1 to 1.
+
+65
+00:04:53.083 --> 00:04:55.356
+The key points:
+
+66
+00:04:55.356 --> 00:04:57.932
+Dominant (A) wins
+
+67
+00:04:57.932 --> 00:05:02.478
+Recessive (a) only shows in aa
+
+68
+00:05:02.478 --> 00:05:04.751
+Aa × Aa → 3 : 1
+
+69
+00:05:06.051 --> 00:05:08.501
 Now it’s your turn: test yourself in the mini quiz.
 

@@ -5,46 +5,250 @@ WEBVTT
 Linear equations – Lesson 3: x on both sides and word problems
 
 2
-00:00:07.046 --> 00:00:13.393
-If x is on both sides, first bring all x terms to one side.
+00:00:07.046 --> 00:00:09.769
+In this lesson the equations get a bit longer.
 
 3
-00:00:13.393 --> 00:00:21.570
-For 5x + 2 = 3x + 10 subtract 3x: 2x + 2 = 10. Then − 2 and ÷ 2 gives x = 4.
+00:00:09.769 --> 00:00:16.871
+The x will be on both sides, there will be brackets, and at the end we will even translate word problems into equations.
 
 4
-00:00:22.870 --> 00:00:34.445
-Expand brackets first: 2(x + 3) = 14 becomes 2x + 6 = 14. That gives 2x = 8 and x = 4.
+00:00:16.871 --> 00:00:20.482
+Do not worry: we always use the same allowed steps as before.
 
 5
-00:00:35.745 --> 00:00:40.716
-In word problems you translate the text into an equation.
+00:00:20.482 --> 00:00:22.731
+Only one or two extra steps are added.
 
 6
-00:00:40.716 --> 00:00:46.035
-Example: A phone plan costs €10 a month plus €2 per gigabyte.
+00:00:24.031 --> 00:00:30.378
+If x is on both sides, first bring all x terms to one side.
 
 7
-00:00:46.035 --> 00:00:51.093
-Lisa pays €18. Equation: 10 + 2x = 18, so x = 4 gigabytes.
+00:00:30.378 --> 00:00:38.555
+For 5x + 2 = 3x + 10 subtract 3x: 2x + 2 = 10. Then − 2 and ÷ 2 gives x = 4.
 
 8
-00:00:52.393 --> 00:00:53.614
-The key points:
+00:00:39.855 --> 00:00:43.439
+Let us go through the example once more step by step.
 
 9
-00:00:53.614 --> 00:00:55.486
-Bring all x to one side
+00:00:43.439 --> 00:00:47.361
+5x plus 2 equals 3x plus 10. We subtract 3x on both sides.
 
 10
-00:00:55.486 --> 00:00:57.195
-Expand brackets first
+00:00:47.361 --> 00:00:51.081
+On the left 2x plus 2 remains, on the right 10 remains.
 
 11
-00:00:57.195 --> 00:01:00.776
-Text → equation → solution → answer sentence
+00:00:51.081 --> 00:00:57.978
+Now it is an equation like in lesson 2. Minus 2 gives 2x equals 8, and dividing by 2 gives x equals 4.
 
 12
-00:01:02.076 --> 00:01:04.526
+00:00:59.278 --> 00:01:01.531
+To which side should you move the x?
+
+13
+00:01:01.531 --> 00:01:03.408
+In principle both are allowed.
+
+14
+00:01:03.408 --> 00:01:05.911
+A practical tip: subtract the smaller x.
+
+15
+00:01:05.911 --> 00:01:13.732
+Then a positive factor remains in front of the x on the other side, and later you do not have to divide by a negative number.
+
+16
+00:01:13.732 --> 00:01:15.671
+With 5x and 3x you subtract 3x.
+
+17
+00:01:16.971 --> 00:01:28.547
+Expand brackets first: 2(x + 3) = 14 becomes 2x + 6 = 14. That gives 2x = 8 and x = 4.
+
+18
+00:01:29.847 --> 00:01:36.730
+When you expand a bracket, the number in front of the bracket is multiplied by every part inside the bracket.
+
+19
+00:01:36.730 --> 00:01:47.529
+2 times, in brackets, x plus 3, is 2 times x plus 2 times 3, that is 2x plus 6. A common mistake is to multiply only the x by 2 and forget the 3. Then the result is wrong.
+
+20
+00:01:48.829 --> 00:01:53.799
+In word problems you translate the text into an equation.
+
+21
+00:01:53.799 --> 00:01:59.119
+Example: A phone plan costs €10 a month plus €2 per gigabyte.
+
+22
+00:01:59.119 --> 00:02:04.177
+Lisa pays €18. Equation: 10 + 2x = 18, so x = 4 gigabytes.
+
+23
+00:02:05.477 --> 00:02:08.140
+There is a fixed method for word problems.
+
+24
+00:02:08.140 --> 00:02:10.169
+First: what are you looking for?
+
+25
+00:02:10.169 --> 00:02:13.277
+Call it x. Second: write the text as an equation.
+
+26
+00:02:13.277 --> 00:02:15.496
+Third: solve the equation as usual.
+
+27
+00:02:15.496 --> 00:02:21.330
+Fourth: write an answer sentence that fits the question, for example: Lisa used 4 gigabytes.
+
+28
+00:02:21.330 --> 00:02:24.564
+At the end, check whether the answer fits the text.
+
+29
+00:02:25.864 --> 00:02:28.662
+Another example: I think of a number.
+
+30
+00:02:28.662 --> 00:02:34.410
+I multiply it by 3 and add 7. The result is 25. Which number did I think of?
+
+31
+00:02:34.410 --> 00:02:44.544
+The equation is 3x plus 7 equals 25. Minus 7 gives 3x equals 18, and divided by 3 gives x equals 6. Answer: I thought of the number 6.
+
+32
+00:02:45.844 --> 00:02:50.742
+You need to be especially careful with a minus in front of a bracket.
+
+33
+00:02:50.742 --> 00:02:54.149
+The minus acts on every part inside the bracket.
+
+34
+00:02:54.149 --> 00:03:07.636
+10 minus, in brackets, x plus 2, becomes 10 minus x minus 2. So the plus 2 turns into minus 2. Combining gives 8 minus x equals 5. Then x equals 3. Check: 3 plus 2 is 5, and 10 minus 5 is 5.
+
+35
+00:03:08.936 --> 00:03:13.001
+For long equations there is an order that almost always works.
+
+36
+00:03:13.001 --> 00:03:14.771
+First: expand the brackets.
+
+37
+00:03:14.771 --> 00:03:17.065
+Second: combine terms on each side.
+
+38
+00:03:17.065 --> 00:03:19.097
+Third: bring all x to one side.
+
+39
+00:03:19.097 --> 00:03:22.637
+Fourth: bring all numbers without x to the other side.
+
+40
+00:03:22.637 --> 00:03:25.653
+Fifth: divide by the number in front of the x.
+
+41
+00:03:25.653 --> 00:03:30.635
+With this plan even a long equation becomes a series of small, simple steps.
+
+42
+00:03:31.935 --> 00:03:57.872
+Let us try the plan: 3 times, in brackets, x minus 1, plus 4 equals x plus 9. Expanding gives 3x minus 3 plus 4. Combining gives 3x plus 1. Now we subtract x and get 2x plus 1 equals 9. Minus 1 gives 2x equals 8. Divided by 2 gives x equals 4. Check: on the left 3 times 3 plus 4 is 13, on the right 4 plus 9 is 13.
+
+43
+00:03:59.172 --> 00:04:01.750
+Equations also help with comparing.
+
+44
+00:04:01.750 --> 00:04:06.317
+Plan A costs a basic fee of 10 euros and 2 euros per gigabyte.
+
+45
+00:04:06.317 --> 00:04:10.884
+Plan B costs only 4 euros basic fee, but 5 euros per gigabyte.
+
+46
+00:04:10.884 --> 00:04:14.125
+At how many gigabytes do both cost the same?
+
+47
+00:04:14.125 --> 00:04:17.587
+We set them equal: 10 plus 2x equals 4 plus 5x.
+
+48
+00:04:17.587 --> 00:04:24.143
+Minus 2x and minus 4 gives 6 equals 3x, so x equals 2. At 2 gigabytes both cost 14 euros.
+
+49
+00:04:24.143 --> 00:04:27.164
+Anyone who needs more should take plan A.
+
+50
+00:04:28.464 --> 00:04:34.244
+A classic problem: a mother is three times as old as her son Tom.
+
+51
+00:04:34.244 --> 00:04:37.001
+Together they are 48 years old.
+
+52
+00:04:37.001 --> 00:04:41.892
+How old is Tom? Tom’s age is x, the mother’s age is 3x.
+
+53
+00:04:41.892 --> 00:04:54.609
+Together: x plus 3x equals 48, so 4x equals 48. Divided by 4 gives x equals 12. Tom is 12 years old, his mother is 36. Check: 12 plus 36 is 48.
+
+54
+00:04:55.909 --> 00:05:00.950
+Now it is your turn: 4x plus 1 equals 2x plus 9. Pause the video.
+
+55
+00:05:00.950 --> 00:05:03.431
+The solution: first subtract 2x.
+
+56
+00:05:03.431 --> 00:05:18.010
+Then we have 2x plus 1 equals 9. Minus 1 gives 2x equals 8, and divided by 2 gives x equals 4. Check: on the left 4 times 4 plus 1 is 17. On the right 2 times 4 plus 9 is also 17. Correct.
+
+57
+00:05:18.010 --> 00:05:21.733
+Now you know all the tools for linear equations.
+
+58
+00:05:21.733 --> 00:05:27.937
+Practise them with the tasks in the course, and then you are ready for the exam.
+
+59
+00:05:29.237 --> 00:05:30.457
+The key points:
+
+60
+00:05:30.457 --> 00:05:32.329
+Bring all x to one side
+
+61
+00:05:32.329 --> 00:05:34.038
+Expand brackets first
+
+62
+00:05:34.038 --> 00:05:37.619
+Text → equation → solution → answer sentence
+
+63
+00:05:38.919 --> 00:05:41.369
 Now it’s your turn: test yourself in the mini quiz.
 

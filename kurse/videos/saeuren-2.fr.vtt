@@ -5,58 +5,298 @@ WEBVTT
 Acides, bases et pH – Leçon 2: Acides, bases et indicateurs
 
 2
-00:00:07.696 --> 00:00:10.352
-Les acides libèrent des ions hydrogène (H⁺) dans l’eau.
+00:00:07.696 --> 00:00:10.755
+Dans la leçon précédente, tu as découvert l’échelle de pH.
 
 3
-00:00:10.352 --> 00:00:13.587
-Il se forme des ions oxonium (H₃O⁺), qui rendent la solution acide.
+00:00:10.755 --> 00:00:15.501
+Mais que se passe-t-il vraiment dans une solution pour qu’elle devienne acide ou basique ?
 
 4
-00:00:13.587 --> 00:00:18.319
-Exemples : acide chlorhydrique (HCl), acide sulfurique (H₂SO₄) et acide acétique dans le vinaigre.
+00:00:15.501 --> 00:00:18.876
+La réponse, ce sont de minuscules particules chargées, les ions.
 
 5
-00:00:19.619 --> 00:00:23.644
-Les bases contiennent des ions hydroxyde (OH⁻), qui rendent la solution basique.
+00:00:18.876 --> 00:00:25.784
+Dans cette leçon, tu apprends quels ions font un acide et lesquels font une base, et comment les rendre visibles avec des couleurs.
 
 6
-00:00:23.644 --> 00:00:27.568
-Un exemple est la soude, une solution d’hydroxyde de sodium (NaOH) dans l’eau.
+00:00:27.084 --> 00:00:30.934
+Un ion est un atome ou un groupe d’atomes portant une charge électrique.
 
 7
-00:00:27.568 --> 00:00:30.184
-Les bases sont savonneuses au toucher et corrosives.
+00:00:30.934 --> 00:00:35.317
+Si une particule cède un électron, elle devient positive ; on écrit un petit plus.
 
 8
-00:00:31.484 --> 00:00:34.137
-Les indicateurs montrent le pH par leur couleur.
+00:00:35.317 --> 00:00:39.060
+Si elle capte un électron, elle devient négative, avec un petit moins.
 
 9
-00:00:34.137 --> 00:00:40.271
-L’indicateur universel devient rouge en milieu acide, vert en milieu neutre et bleu à violet en milieu basique.
+00:00:39.060 --> 00:00:42.588
+Les ions sont dissous dans l’eau et peuvent se déplacer librement.
 
 10
-00:00:40.271 --> 00:00:42.758
-Le jus de chou rouge change aussi de couleur.
+00:00:42.588 --> 00:00:47.239
+C’est pourquoi les solutions acides et basiques conduisent aussi le courant électrique.
 
 11
-00:00:44.058 --> 00:00:45.163
-L’essentiel :
+00:00:48.539 --> 00:00:51.195
+Les acides libèrent des ions hydrogène (H⁺) dans l’eau.
 
 12
-00:00:45.163 --> 00:00:47.545
-Acide : ions H₃O⁺ dans l’eau
+00:00:51.195 --> 00:00:54.430
+Il se forme des ions oxonium (H₃O⁺), qui rendent la solution acide.
 
 13
-00:00:47.545 --> 00:00:48.821
-Base : ions OH⁻
+00:00:54.430 --> 00:00:59.162
+Exemples : acide chlorhydrique (HCl), acide sulfurique (H₂SO₄) et acide acétique dans le vinaigre.
 
 14
-00:00:48.821 --> 00:00:52.393
-Indicateur universel : rouge – vert – bleu
+00:01:00.462 --> 00:01:03.314
+Prenons l’exemple de l’acide chlorhydrique.
 
 15
-00:00:53.693 --> 00:00:56.143
+00:01:03.314 --> 00:01:07.028
+Le gaz chlorure d’hydrogène, HCl, se dissout dans l’eau.
+
+16
+00:01:07.028 --> 00:01:11.073
+Il cède alors un ion hydrogène, H plus, à une molécule d’eau.
+
+17
+00:01:11.073 --> 00:01:14.455
+La molécule d’eau devient un ion oxonium, H3O plus.
+
+18
+00:01:14.455 --> 00:01:17.771
+Ce qui reste de HCl est un ion chlorure, Cl moins.
+
+19
+00:01:17.771 --> 00:01:21.418
+Plus il y a d’ions oxonium, plus la solution est acide.
+
+20
+00:01:22.718 --> 00:01:24.674
+Tous les acides ne sont pas aussi forts.
+
+21
+00:01:24.674 --> 00:01:30.052
+Les acides forts, comme l’acide chlorhydrique ou l’acide sulfurique, cèdent presque tous leurs ions hydrogène.
+
+22
+00:01:30.052 --> 00:01:34.795
+Les acides faibles, comme l’acide acétique ou l’acide citrique, n’en cèdent qu’une petite partie.
+
+23
+00:01:34.795 --> 00:01:37.581
+C’est pourquoi on peut manger du vinaigre et des citrons.
+
+24
+00:01:37.581 --> 00:01:40.759
+L’eau gazeuse contient aussi un acide faible, l’acide carbonique.
+
+25
+00:01:40.759 --> 00:01:43.791
+Il se forme quand le dioxyde de carbone se dissout dans l’eau.
+
+26
+00:01:45.091 --> 00:01:49.115
+Les bases contiennent des ions hydroxyde (OH⁻), qui rendent la solution basique.
+
+27
+00:01:49.115 --> 00:01:53.039
+Un exemple est la soude, une solution d’hydroxyde de sodium (NaOH) dans l’eau.
+
+28
+00:01:53.039 --> 00:01:55.656
+Les bases sont savonneuses au toucher et corrosives.
+
+29
+00:01:56.956 --> 00:01:59.291
+L’hydroxyde de sodium est un solide blanc.
+
+30
+00:01:59.291 --> 00:02:04.906
+Quand il se dissout dans l’eau, il se sépare en ions sodium, Na plus, et en ions hydroxyde, OH moins.
+
+31
+00:02:04.906 --> 00:02:08.186
+Ce sont les ions hydroxyde qui rendent la solution basique.
+
+32
+00:02:08.186 --> 00:02:11.633
+Attention : en se dissolvant, la solution devient très chaude.
+
+33
+00:02:11.633 --> 00:02:16.693
+D’autres bases sont la potasse et l’eau de chaux, préparée à partir d’hydroxyde de calcium.
+
+34
+00:02:17.993 --> 00:02:20.810
+Tu rencontres les bases plus souvent que tu ne le penses.
+
+35
+00:02:20.810 --> 00:02:25.705
+Les savons et beaucoup de produits de nettoyage sont basiques, car les bases dissolvent la graisse.
+
+36
+00:02:25.705 --> 00:02:29.116
+Le déboucheur et le nettoyant pour four contiennent des bases fortes.
+
+37
+00:02:29.116 --> 00:02:33.862
+Et le bretzel allemand est trempé rapidement dans une solution diluée de soude avant la cuisson.
+
+38
+00:02:33.862 --> 00:02:37.372
+Pendant la cuisson, la base réagit et le bretzel prend sa croûte brune.
+
+39
+00:02:37.372 --> 00:02:39.250
+Ensuite, il est totalement inoffensif.
+
+40
+00:02:40.550 --> 00:02:43.203
+Les indicateurs montrent le pH par leur couleur.
+
+41
+00:02:43.203 --> 00:02:49.337
+L’indicateur universel devient rouge en milieu acide, vert en milieu neutre et bleu à violet en milieu basique.
+
+42
+00:02:49.337 --> 00:02:51.824
+Le jus de chou rouge change aussi de couleur.
+
+43
+00:02:53.124 --> 00:02:56.804
+L’indicateur universel est un mélange de plusieurs colorants.
+
+44
+00:02:56.804 --> 00:03:01.449
+C’est pourquoi il montre une couleur propre pour presque chaque valeur de pH.
+
+45
+00:03:01.449 --> 00:03:05.008
+Très acide, c’est rouge ; faiblement acide, orange à jaune.
+
+46
+00:03:05.008 --> 00:03:09.955
+Neutre, c’est vert. Faiblement basique, c’est bleu, et très basique, c’est violet.
+
+47
+00:03:09.955 --> 00:03:14.358
+Avec une seule goutte, on peut donc lire à peu près le pH d’une solution.
+
+48
+00:03:15.658 --> 00:03:18.470
+Tu peux aussi fabriquer un indicateur toi-même.
+
+49
+00:03:18.470 --> 00:03:23.017
+Coupe du chou rouge, verse de l’eau chaude dessus et récupère le jus violet.
+
+50
+00:03:23.017 --> 00:03:26.846
+Si tu ajoutes du vinaigre ou du jus de citron, il devient rouge.
+
+51
+00:03:26.846 --> 00:03:31.273
+Avec de l’eau savonneuse ou de la levure chimique, il devient bleu à vert.
+
+52
+00:03:31.273 --> 00:03:35.581
+C’est pourquoi, selon la cuisson, le chou rouge n’a pas la même couleur.
+
+53
+00:03:36.881 --> 00:03:38.959
+Il existe encore d’autres indicateurs.
+
+54
+00:03:38.959 --> 00:03:43.988
+Le tournesol, un colorant tiré de lichens, est rouge dans les acides et bleu dans les bases.
+
+55
+00:03:43.988 --> 00:03:49.072
+La phénolphtaléine est incolore en milieu acide et neutre et devient rose vif dans les bases.
+
+56
+00:03:49.072 --> 00:03:56.781
+Même les plantes montrent le pH : les hortensias fleurissent souvent en bleu sur un sol acide et plutôt en rose sur un sol calcaire, basique.
+
+57
+00:03:58.081 --> 00:04:01.050
+Une propriété typique des acides : ils dissolvent le calcaire.
+
+58
+00:04:01.050 --> 00:04:05.935
+Si on verse du vinaigre sur un morceau de calcaire, ça pétille, car il se forme du dioxyde de carbone.
+
+59
+00:04:05.935 --> 00:04:07.276
+On utilise cela à la maison.
+
+60
+00:04:07.276 --> 00:04:12.257
+Les bouilloires et les machines à café sont nettoyées avec un détartrant à l’acide citrique ou acétique.
+
+61
+00:04:12.257 --> 00:04:16.233
+Les taches de calcaire dans la salle de bains disparaissent aussi avec du vinaigre.
+
+62
+00:04:16.233 --> 00:04:19.489
+Le marbre est aussi du calcaire, il ne supporte donc pas les acides.
+
+63
+00:04:20.789 --> 00:04:23.224
+Beaucoup de métaux sont attaqués par les acides.
+
+64
+00:04:23.224 --> 00:04:28.043
+Si on met un morceau de zinc ou de magnésium dans de l’acide chlorhydrique, des bulles montent.
+
+65
+00:04:28.043 --> 00:04:33.927
+C’est du dihydrogène. On le met en évidence par le test de la détonation : si on approche une flamme, cela fait pop.
+
+66
+00:04:33.927 --> 00:04:39.406
+Les métaux nobles comme l’or ou le cuivre, en revanche, réagissent à peine avec l’acide chlorhydrique dilué.
+
+67
+00:04:39.406 --> 00:04:44.834
+C’est pourquoi on ne garde pas les acides dans des récipients en métal, mais dans du verre ou du plastique.
+
+68
+00:04:46.134 --> 00:04:53.114
+À toi. Tu ajoutes de l’indicateur universel à une solution inconnue, et elle devient bleue.
+
+69
+00:04:53.114 --> 00:04:57.947
+La solution est-elle acide ou basique, et quels ions dominent ?
+
+70
+00:04:57.947 --> 00:05:09.837
+Mets la vidéo en pause. La solution : le bleu signifie basique, environ pH 8 à 10. Ce sont donc les ions hydroxyde, OH moins, qui dominent. C’est une base.
+
+71
+00:05:11.137 --> 00:05:12.242
+L’essentiel :
+
+72
+00:05:12.242 --> 00:05:14.624
+Acide : ions H₃O⁺ dans l’eau
+
+73
+00:05:14.624 --> 00:05:15.900
+Base : ions OH⁻
+
+74
+00:05:15.900 --> 00:05:19.473
+Indicateur universel : rouge – vert – bleu
+
+75
+00:05:20.773 --> 00:05:23.222
 À toi de jouer : teste-toi avec le mini-quiz.
 

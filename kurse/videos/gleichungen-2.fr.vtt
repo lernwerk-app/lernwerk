@@ -5,38 +5,238 @@ WEBVTT
 Les équations du premier degré – Leçon 2: Transformer en deux étapes
 
 2
-00:00:06.245 --> 00:00:14.151
-Dans 3x − 4 = 11, il y a deux opérations autour de x : fois 3 et moins 4. On les annule dans l’ordre inverse.
+00:00:06.245 --> 00:00:11.290
+Dans la première leçon, chaque équation n’avait qu’une seule opération autour du x.
 
 3
-00:00:15.451 --> 00:00:23.915
-D’abord plus et moins, puis fois et divisé : + 4 des deux côtés donne 3x = 15. Puis : 3 donne x = 5.
+00:00:11.290 --> 00:00:23.265
+Maintenant, il y en a deux, par exemple 3x moins 4 égale 11. Ici, x est d’abord multiplié par 3, puis on enlève 4. Nous allons voir dans quel ordre résoudre ces équations pour ne pas s’embrouiller.
 
 4
-00:00:25.215 --> 00:00:31.360
-On note souvent l’opération à droite de l’équation, par exemple « | + 4 » ou « | : 3 ».
+00:00:24.565 --> 00:00:32.471
+Dans 3x − 4 = 11, il y a deux opérations autour de x : fois 3 et moins 4. On les annule dans l’ordre inverse.
 
 5
-00:00:31.360 --> 00:00:33.620
-Ainsi, chaque étape est visible.
+00:00:33.771 --> 00:00:38.406
+Une image aide. Le matin, tu mets d’abord tes chaussettes, puis tes chaussures.
 
 6
-00:00:34.920 --> 00:00:36.557
-L’essentiel :
+00:00:38.406 --> 00:00:42.747
+Le soir, tu fais l’inverse : d’abord les chaussures, puis les chaussettes.
 
 7
-00:00:36.557 --> 00:00:39.955
-D’abord + et −, puis · et :
+00:00:42.747 --> 00:00:50.490
+Avec x, c’est pareil. On a d’abord multiplié par 3, puis enlevé 4. Pour résoudre, on annule donc d’abord le moins 4, puis le fois 3.
 
 8
-00:00:39.955 --> 00:00:43.101
-Noter l’opération : | + 4
+00:00:51.790 --> 00:01:00.253
+D’abord plus et moins, puis fois et divisé : + 4 des deux côtés donne 3x = 15. Puis : 3 donne x = 5.
 
 9
-00:00:43.101 --> 00:00:46.751
-3x − 4 = 11 → 3x = 15 → x = 5
+00:01:01.553 --> 00:01:03.854
+Regardons encore une fois lentement.
 
 10
-00:00:48.051 --> 00:00:50.501
+00:01:03.854 --> 00:01:08.710
+On part de 3x moins 4 égale 11. Première étape : on ajoute 4 des deux côtés.
+
+11
+00:01:08.710 --> 00:01:15.483
+On obtient 3x égale 15. Deuxième étape : on divise les deux côtés par 3. On obtient x égale 5. C’est fini.
+
+12
+00:01:15.483 --> 00:01:18.550
+Deux petites étapes, et chacune est très simple.
+
+13
+00:01:19.850 --> 00:01:22.100
+Faisons maintenant la vérification.
+
+14
+00:01:22.100 --> 00:01:25.057
+On remplace x par 5 dans l’équation de départ.
+
+15
+00:01:25.057 --> 00:01:32.900
+3 fois 5 font 15, et 15 moins 4 font 11. Le côté droit vaut aussi 11. Les deux côtés sont égaux, donc x égale 5 est juste.
+
+16
+00:01:32.900 --> 00:01:38.171
+La vérification ne prend que quelques secondes et évite les erreurs d’inattention.
+
+17
+00:01:39.471 --> 00:01:45.616
+On note souvent l’opération à droite de l’équation, par exemple « | + 4 » ou « | : 3 ».
+
+18
+00:01:45.616 --> 00:01:47.877
+Ainsi, chaque étape est visible.
+
+19
+00:01:49.177 --> 00:01:52.180
+Parfois, il y a un nombre négatif devant le x.
+
+20
+00:01:52.180 --> 00:02:08.044
+Dans moins 2x plus 1 égale 9, on enlève d’abord 1. On obtient moins 2x égale 8. Maintenant, on divise par moins 2, et pas par 2. Le résultat est x égale moins 4. Vérification : moins 2 fois moins 4 font plus 8, et 8 plus 1 font 9. C’est juste.
+
+21
+00:02:08.044 --> 00:02:12.222
+Les solutions négatives sont des solutions tout à fait normales.
+
+22
+00:02:13.522 --> 00:02:16.711
+Toutes les solutions ne sont pas des nombres entiers.
+
+23
+00:02:16.711 --> 00:02:26.398
+Dans 2x plus 1 égale 6, on enlève 1 et on obtient 2x égale 5. En divisant par 2, on obtient cinq demis, c’est-à-dire 2,5. C’est une solution tout à fait normale.
+
+24
+00:02:26.398 --> 00:02:29.887
+Ne t’inquiète pas si le résultat n’est pas un nombre rond.
+
+25
+00:02:29.887 --> 00:02:32.354
+La vérification te montre si c’est juste.
+
+26
+00:02:33.654 --> 00:02:44.987
+Une erreur fréquente est de diviser d’abord par 3. Mais il faudrait alors diviser chaque partie du côté gauche par 3, y compris le 4. Cela mène vite à des fractions compliquées et à des erreurs.
+
+27
+00:02:44.987 --> 00:02:50.186
+Retiens donc l’ordre : d’abord annuler le plus et le moins, ensuite le fois et le divisé.
+
+28
+00:02:51.486 --> 00:02:56.720
+Avant de commencer à transformer, il vaut la peine de regarder l’équation.
+
+29
+00:02:56.720 --> 00:03:01.742
+Si un côté contient plusieurs nombres séparés, on les regroupe d’abord.
+
+30
+00:03:01.742 --> 00:03:13.058
+3x plus 2 plus 4 égale 21 devient 3x plus 6 égale 21. C’est de nouveau une équation en deux étapes : moins 6 donne 3x égale 15, et divisé par 3 donne x égale 5.
+
+31
+00:03:14.358 --> 00:03:17.232
+On peut aussi regrouper les termes en x.
+
+32
+00:03:17.232 --> 00:03:21.759
+2x plus 3x font 5x, comme 2 pommes plus 3 pommes font 5 pommes.
+
+33
+00:03:21.759 --> 00:03:23.700
+Et x plus x plus x font 3x.
+
+34
+00:03:23.700 --> 00:03:29.664
+Mais attention : on ne peut pas regrouper des nombres avec x et des nombres sans x.
+
+35
+00:03:29.664 --> 00:03:36.347
+2x plus 3 reste 2x plus 3, comme on ne peut pas transformer 2 pommes et 3 poires en 5 pommes.
+
+36
+00:03:37.647 --> 00:03:42.499
+Une division peut aussi apparaître dans une équation en deux étapes.
+
+37
+00:03:42.499 --> 00:03:59.265
+Pour x divisé par 2 plus 3 égale 7, on annule d’abord le plus 3 : moins 3 donne x divisé par 2 égale 4. Ensuite, on annule le divisé par 2 en multipliant par 2. On obtient x égale 8. Vérification : 8 divisé par 2 font 4, plus 3 font 7.
+
+38
+00:04:00.565 --> 00:04:03.417
+Prends l’habitude de vérifier après chaque équation.
+
+39
+00:04:03.417 --> 00:04:07.915
+Remplace x par ta solution dans l’équation de départ, pas dans une ligne suivante.
+
+40
+00:04:07.915 --> 00:04:10.712
+Calcule séparément le côté gauche et le côté droit.
+
+41
+00:04:10.712 --> 00:04:14.387
+Si on obtient le même nombre des deux côtés, ta solution est juste.
+
+42
+00:04:14.387 --> 00:04:16.581
+Sinon, cherche l’erreur ligne par ligne.
+
+43
+00:04:16.581 --> 00:04:19.872
+Dans un contrôle, cela rapporte souvent des points précieux.
+
+44
+00:04:21.172 --> 00:04:26.698
+Les équations en deux étapes se cachent souvent dans la vie de tous les jours.
+
+45
+00:04:26.698 --> 00:04:28.540
+Trois amis vont au cinéma.
+
+46
+00:04:28.540 --> 00:04:33.003
+Ils achètent trois billets et du pop-corn pour 4 euros en tout.
+
+47
+00:04:33.003 --> 00:04:35.057
+Ils paient 31 euros au total.
+
+48
+00:04:35.057 --> 00:04:36.829
+Combien coûte un billet ?
+
+49
+00:04:36.829 --> 00:04:38.670
+Le prix d’un billet est x.
+
+50
+00:04:38.670 --> 00:04:46.888
+L’équation est 3x plus 4 égale 31. Moins 4 donne 3x égale 27, divisé par 3 donne x égale 9. Un billet coûte 9 euros.
+
+51
+00:04:48.188 --> 00:04:53.139
+À toi : 5x plus 3 égale 28. Mets la vidéo en pause un instant.
+
+52
+00:04:53.139 --> 00:04:57.052
+La solution : on enlève d’abord 3 des deux côtés.
+
+53
+00:04:57.052 --> 00:05:06.874
+On obtient 5x égale 25. Puis on divise par 5. Donc x égale 5. Vérification : 5 fois 5 font 25, plus 3 font 28. C’est juste.
+
+54
+00:05:06.874 --> 00:05:12.863
+Si tu as réussi, tu sais maintenant résoudre toute équation en deux étapes.
+
+55
+00:05:12.863 --> 00:05:17.255
+Dans la prochaine leçon, le x sera même des deux côtés.
+
+56
+00:05:18.555 --> 00:05:20.191
+L’essentiel :
+
+57
+00:05:20.191 --> 00:05:23.589
+D’abord + et −, puis · et :
+
+58
+00:05:23.589 --> 00:05:26.736
+Noter l’opération : | + 4
+
+59
+00:05:26.736 --> 00:05:30.386
+3x − 4 = 11 → 3x = 15 → x = 5
+
+60
+00:05:31.686 --> 00:05:34.135
 À toi de jouer : teste-toi avec le mini-quiz.
 

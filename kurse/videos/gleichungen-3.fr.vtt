@@ -5,46 +5,246 @@ WEBVTT
 Les équations du premier degré – Leçon 3: x des deux côtés et problèmes
 
 2
-00:00:07.046 --> 00:00:13.214
-Si x est des deux côtés, on rassemble d’abord les x d’un côté.
+00:00:07.046 --> 00:00:10.442
+Dans cette leçon, les équations deviennent un peu plus longues.
 
 3
-00:00:13.214 --> 00:00:21.570
-Pour 5x + 2 = 3x + 10, on soustrait 3x : 2x + 2 = 10. Puis − 2 et : 2 donnent x = 4.
+00:00:10.442 --> 00:00:16.640
+Le x se trouve des deux côtés, il y a des parenthèses, et à la fin nous traduisons même des problèmes en équations.
 
 4
-00:00:22.870 --> 00:00:34.445
-On développe d’abord les parenthèses : 2(x + 3) = 14 devient 2x + 6 = 14. On obtient 2x = 8 et x = 4.
+00:00:16.640 --> 00:00:20.629
+Pas d’inquiétude : on utilise toujours les mêmes étapes permises qu’avant.
 
 5
-00:00:35.745 --> 00:00:40.081
-Dans un problème, on traduit le texte en équation.
+00:00:20.629 --> 00:00:22.731
+Il n’y a qu’une ou deux étapes en plus.
 
 6
-00:00:40.081 --> 00:00:45.630
-Exemple : un forfait coûte 10 € par mois plus 2 € par gigaoctet.
+00:00:24.031 --> 00:00:30.199
+Si x est des deux côtés, on rassemble d’abord les x d’un côté.
 
 7
-00:00:45.630 --> 00:00:51.093
-Lisa paie 18 €. Équation : 10 + 2x = 18, donc x = 4 gigaoctets.
+00:00:30.199 --> 00:00:38.555
+Pour 5x + 2 = 3x + 10, on soustrait 3x : 2x + 2 = 10. Puis − 2 et : 2 donnent x = 4.
 
 8
-00:00:52.393 --> 00:00:53.325
-L’essentiel :
+00:00:39.855 --> 00:00:42.404
+Reprenons l’exemple étape par étape.
 
 9
-00:00:53.325 --> 00:00:55.188
-Rassembler les x d’un côté
+00:00:42.404 --> 00:00:46.368
+5x plus 2 égale 3x plus 10. On enlève 3x des deux côtés.
 
 10
-00:00:55.188 --> 00:00:57.624
-Développer d’abord les parenthèses
+00:00:46.368 --> 00:00:57.978
+À gauche, il reste 2x plus 2, à droite il reste 10. C’est maintenant une équation comme dans la leçon 2. Moins 2 donne 2x égale 8, et diviser par 2 donne x égale 4.
 
 11
-00:00:57.624 --> 00:01:00.776
-Texte → équation → solution → phrase réponse
+00:00:59.278 --> 00:01:00.930
+De quel côté met-on les x ?
 
 12
-00:01:02.076 --> 00:01:04.526
+00:01:00.930 --> 00:01:03.009
+En principe, les deux sont permis.
+
+13
+00:01:03.009 --> 00:01:05.762
+Un conseil pratique : enlève le plus petit x.
+
+14
+00:01:05.762 --> 00:01:13.592
+Il reste alors un facteur positif devant le x de l’autre côté, et tu n’as pas besoin de diviser plus tard par un nombre négatif.
+
+15
+00:01:13.592 --> 00:01:15.671
+Avec 5x et 3x, tu enlèves donc 3x.
+
+16
+00:01:16.971 --> 00:01:28.547
+On développe d’abord les parenthèses : 2(x + 3) = 14 devient 2x + 6 = 14. On obtient 2x = 8 et x = 4.
+
+17
+00:01:29.847 --> 00:01:36.304
+Pour développer une parenthèse, on multiplie le nombre devant la parenthèse par chaque terme à l’intérieur.
+
+18
+00:01:36.304 --> 00:01:47.529
+2 fois, entre parenthèses, x plus 3, c’est 2 fois x plus 2 fois 3, donc 2x plus 6. Une erreur fréquente est de ne multiplier que le x par 2 et d’oublier le 3. Le résultat est alors faux.
+
+19
+00:01:48.829 --> 00:01:53.164
+Dans un problème, on traduit le texte en équation.
+
+20
+00:01:53.164 --> 00:01:58.714
+Exemple : un forfait coûte 10 € par mois plus 2 € par gigaoctet.
+
+21
+00:01:58.714 --> 00:02:04.177
+Lisa paie 18 €. Équation : 10 + 2x = 18, donc x = 4 gigaoctets.
+
+22
+00:02:05.477 --> 00:02:07.803
+Pour les problèmes, il y a une méthode fixe.
+
+23
+00:02:07.803 --> 00:02:09.548
+Premièrement : que cherche-t-on ?
+
+24
+00:02:09.548 --> 00:02:13.143
+On l’appelle x. Deuxièmement : écris le texte sous forme d’équation.
+
+25
+00:02:13.143 --> 00:02:15.840
+Troisièmement : résous l’équation comme d’habitude.
+
+26
+00:02:15.840 --> 00:02:21.973
+Quatrièmement : écris une phrase de réponse qui correspond à la question, par exemple : Lisa a utilisé 4 gigaoctets.
+
+27
+00:02:21.973 --> 00:02:24.564
+Vérifie à la fin si la réponse convient au texte.
+
+28
+00:02:25.864 --> 00:02:28.965
+Encore un exemple : je pense à un nombre.
+
+29
+00:02:28.965 --> 00:02:34.864
+Je le multiplie par 3 et j’ajoute 7. J’obtiens 25. À quel nombre ai-je pensé ?
+
+30
+00:02:34.864 --> 00:02:44.544
+L’équation est 3x plus 7 égale 25. Moins 7 donne 3x égale 18, et divisé par 3 donne x égale 6. Réponse : j’ai pensé au nombre 6.
+
+31
+00:02:45.844 --> 00:02:50.615
+Il faut faire particulièrement attention à un moins devant une parenthèse.
+
+32
+00:02:50.615 --> 00:02:53.839
+Le moins agit sur chaque terme dans la parenthèse.
+
+33
+00:02:53.839 --> 00:03:07.636
+10 moins, entre parenthèses, x plus 2, devient 10 moins x moins 2. Le plus 2 devient donc moins 2. En regroupant, on obtient 8 moins x égale 5. Alors x égale 3. Vérification : 3 plus 2 font 5, et 10 moins 5 font 5.
+
+34
+00:03:08.936 --> 00:03:13.520
+Pour les longues équations, il existe un ordre qui marche presque toujours.
+
+35
+00:03:13.520 --> 00:03:15.476
+Un : développer les parenthèses.
+
+36
+00:03:15.476 --> 00:03:17.432
+Deux : regrouper de chaque côté.
+
+37
+00:03:17.432 --> 00:03:19.633
+Trois : mettre tous les x d’un côté.
+
+38
+00:03:19.633 --> 00:03:23.056
+Quatre : mettre tous les nombres sans x de l’autre côté.
+
+39
+00:03:23.056 --> 00:03:25.562
+Cinq : diviser par le nombre devant le x.
+
+40
+00:03:25.562 --> 00:03:30.635
+Avec ce plan, même une longue équation devient une suite de petites étapes simples.
+
+41
+00:03:31.935 --> 00:03:57.872
+Essayons le plan : 3 fois, entre parenthèses, x moins 1, plus 4 égale x plus 9. Développer donne 3x moins 3 plus 4. Regrouper donne 3x plus 1. Maintenant, on enlève x et on obtient 2x plus 1 égale 9. Moins 1 donne 2x égale 8. Divisé par 2 donne x égale 4. Vérification : à gauche, 3 fois 3 plus 4 font 13, à droite, 4 plus 9 font 13.
+
+42
+00:03:59.172 --> 00:04:01.617
+Les équations aident aussi à comparer.
+
+43
+00:04:01.617 --> 00:04:05.864
+Le forfait A coûte 10 euros d’abonnement et 2 euros par gigaoctet.
+
+44
+00:04:05.864 --> 00:04:10.883
+Le forfait B coûte seulement 4 euros d’abonnement, mais 5 euros par gigaoctet.
+
+45
+00:04:10.883 --> 00:04:14.809
+À partir de combien de gigaoctets coûtent-ils la même chose ?
+
+46
+00:04:14.809 --> 00:04:17.640
+On les égalise : 10 plus 2x égale 4 plus 5x.
+
+47
+00:04:17.640 --> 00:04:24.010
+Moins 2x et moins 4 donne 6 égale 3x, donc x égale 2. Pour 2 gigaoctets, les deux coûtent 14 euros.
+
+48
+00:04:24.010 --> 00:04:27.164
+Si on en utilise plus, le forfait A est meilleur.
+
+49
+00:04:28.464 --> 00:04:34.511
+Un problème classique : une mère a trois fois l’âge de son fils Tom.
+
+50
+00:04:34.511 --> 00:04:36.734
+Ensemble, ils ont 48 ans.
+
+51
+00:04:36.734 --> 00:04:42.159
+Quel âge a Tom ? L’âge de Tom est x, celui de la mère est 3x.
+
+52
+00:04:42.159 --> 00:04:54.609
+Ensemble : x plus 3x égale 48, donc 4x égale 48. Divisé par 4 donne x égale 12. Tom a 12 ans, sa mère 36. Vérification : 12 plus 36 font 48.
+
+53
+00:04:55.909 --> 00:05:00.280
+À toi : 4x plus 1 égale 2x plus 9. Mets la vidéo en pause.
+
+54
+00:05:00.280 --> 00:05:02.918
+La solution : on enlève d’abord 2x.
+
+55
+00:05:02.918 --> 00:05:17.386
+On obtient 2x plus 1 égale 9. Moins 1 donne 2x égale 8, et divisé par 2 donne x égale 4. Vérification : à gauche, 4 fois 4 plus 1 font 17. À droite, 2 fois 4 plus 9 font aussi 17. C’est juste.
+
+56
+00:05:17.386 --> 00:05:22.435
+Tu connais maintenant tous les outils pour les équations linéaires.
+
+57
+00:05:22.435 --> 00:05:27.937
+Entraîne-toi avec les exercices du cours, et tu seras prêt pour l’examen.
+
+58
+00:05:29.237 --> 00:05:30.168
+L’essentiel :
+
+59
+00:05:30.168 --> 00:05:32.031
+Rassembler les x d’un côté
+
+60
+00:05:32.031 --> 00:05:34.467
+Développer d’abord les parenthèses
+
+61
+00:05:34.467 --> 00:05:37.619
+Texte → équation → solution → phrase réponse
+
+62
+00:05:38.919 --> 00:05:41.369
 À toi de jouer : teste-toi avec le mini-quiz.
 

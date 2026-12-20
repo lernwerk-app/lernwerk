@@ -5,42 +5,270 @@ WEBVTT
 Acides, bases et pH – Leçon 3: Neutralisation et sécurité
 
 2
-00:00:07.208 --> 00:00:14.407
-Quand on mélange un acide et une base, ils s’annulent : il se forme un sel et de l’eau. C’est la neutralisation.
+00:00:07.208 --> 00:00:10.608
+Que se passe-t-il si on verse un acide et une base ensemble ?
 
 3
-00:00:15.707 --> 00:00:21.957
-Exemple : acide chlorhydrique + soude → sel de cuisine + eau (HCl + NaOH → NaCl + H₂O).
+00:00:10.608 --> 00:00:12.447
+Est-ce deux fois plus dangereux ?
 
 4
-00:00:21.957 --> 00:00:26.411
-Au fond, ce sont les ions qui réagissent : H₃O⁺ + OH⁻ → 2 H₂O.
+00:00:12.447 --> 00:00:18.355
+Étonnamment non : si on choisit bien les quantités, ils s’annulent et forment des substances inoffensives.
 
 5
-00:00:27.711 --> 00:00:31.268
-On travaille toujours avec des lunettes de protection.
+00:00:18.355 --> 00:00:25.935
+Dans cette leçon, tu découvres cette réaction, où on la rencontre au quotidien et comment manipuler les acides et les bases en sécurité.
 
 6
-00:00:31.268 --> 00:00:37.394
-Pour diluer, on verse l’acide dans l’eau, jamais l’inverse – sinon ça peut gicler violemment.
+00:00:27.235 --> 00:00:34.433
+Quand on mélange un acide et une base, ils s’annulent : il se forme un sel et de l’eau. C’est la neutralisation.
 
 7
-00:00:38.694 --> 00:00:40.231
-L’essentiel :
+00:00:35.733 --> 00:00:38.288
+Voici à quoi cela ressemble lors d’une expérience.
 
 8
-00:00:40.231 --> 00:00:43.068
-Acide + base → sel + eau
+00:00:38.288 --> 00:00:41.659
+Un bécher contient de la soude avec un peu d’indicateur universel.
 
 9
-00:00:43.068 --> 00:00:45.196
-H₃O⁺ + OH⁻ → 2 H₂O
+00:00:41.659 --> 00:00:46.512
+La solution est bleue. On ajoute lentement de l’acide chlorhydrique goutte à goutte en remuant.
 
 10
-00:00:45.196 --> 00:00:48.388
-D’abord l’eau, puis l’acide
+00:00:46.512 --> 00:00:50.752
+La couleur s’éclaircit peu à peu, et à un certain moment la solution devient verte.
 
 11
-00:00:49.688 --> 00:00:52.138
+00:00:50.752 --> 00:00:55.401
+Elle est alors neutre, pH 7. Si on ajoute encore de l’acide, elle devient jaune puis rouge.
+
+12
+00:00:56.701 --> 00:01:02.951
+Exemple : acide chlorhydrique + soude → sel de cuisine + eau (HCl + NaOH → NaCl + H₂O).
+
+13
+00:01:02.951 --> 00:01:07.405
+Au fond, ce sont les ions qui réagissent : H₃O⁺ + OH⁻ → 2 H₂O.
+
+14
+00:01:08.705 --> 00:01:15.922
+Regardons les ions. Les ions oxonium de l’acide et les ions hydroxyde de la base se rencontrent et forment ensemble de l’eau.
+
+15
+00:01:15.922 --> 00:01:21.060
+Les ions sodium et chlorure ne participent pas ; ils restent simplement dans la solution.
+
+16
+00:01:21.060 --> 00:01:27.584
+Si on laisse l’eau s’évaporer, il reste des cristaux blancs : du sel de cuisine ordinaire, le chlorure de sodium.
+
+17
+00:01:27.584 --> 00:01:29.835
+La réaction dégage aussi de la chaleur.
+
+18
+00:01:31.135 --> 00:01:34.316
+Le sel de cuisine n’est qu’un sel parmi beaucoup d’autres.
+
+19
+00:01:34.316 --> 00:01:40.292
+En chimie, un sel est toute substance formée d’ions métalliques positifs et d’ions négatifs issus d’un acide.
+
+20
+00:01:40.292 --> 00:01:45.502
+D’autres sels sont par exemple le calcaire, c’est-à-dire le carbonate de calcium, ou le plâtre.
+
+21
+00:01:45.502 --> 00:01:48.956
+Selon l’acide et la base utilisés, on obtient un sel différent.
+
+22
+00:01:48.956 --> 00:01:51.369
+Important : tous les sels ne se mangent pas.
+
+23
+00:01:51.369 --> 00:01:52.904
+Certains sont même toxiques.
+
+24
+00:01:54.204 --> 00:01:56.405
+La neutralisation est fréquente au quotidien.
+
+25
+00:01:56.405 --> 00:01:59.877
+En cas de brûlures d’estomac, le suc gastrique remonte dans l’œsophage.
+
+26
+00:01:59.877 --> 00:02:04.132
+Les médicaments de la pharmacie contiennent des bases faibles qui neutralisent l’acide.
+
+27
+00:02:04.132 --> 00:02:10.588
+Les agriculteurs et les forestiers répandent de la chaux sur les sols et les forêts trop acides pour que les plantes poussent mieux.
+
+28
+00:02:10.588 --> 00:02:14.452
+Et des lacs devenus trop acides à cause des pluies acides sont parfois chaulés.
+
+29
+00:02:15.752 --> 00:02:19.309
+On travaille toujours avec des lunettes de protection.
+
+30
+00:02:19.309 --> 00:02:25.435
+Pour diluer, on verse l’acide dans l’eau, jamais l’inverse – sinon ça peut gicler violemment.
+
+31
+00:02:26.735 --> 00:02:28.803
+Pourquoi l’ordre est-il si important ?
+
+32
+00:02:28.803 --> 00:02:33.974
+Quand on dilue un acide concentré, surtout l’acide sulfurique, beaucoup de chaleur est libérée.
+
+33
+00:02:33.974 --> 00:02:39.036
+Si on verse l’eau dans l’acide, la première petite quantité d’eau se met aussitôt à bouillir.
+
+34
+00:02:39.036 --> 00:02:41.376
+L’acide peut alors être projeté violemment.
+
+35
+00:02:41.376 --> 00:02:47.853
+Si on verse au contraire l’acide lentement dans l’eau, la chaleur se répartit dans beaucoup d’eau, et tout reste calme.
+
+36
+00:02:49.153 --> 00:02:50.740
+Au labo, il y a des règles fixes.
+
+37
+00:02:50.740 --> 00:02:55.743
+Porte toujours des lunettes de protection, car même une petite projection peut gravement blesser un œil.
+
+38
+00:02:55.743 --> 00:02:57.331
+Une blouse protège les vêtements.
+
+39
+00:02:57.331 --> 00:03:00.361
+Ne goûte jamais une substance et ne la sens jamais directement.
+
+40
+00:03:00.361 --> 00:03:03.872
+Fais attention aux pictogrammes de danger, par exemple celui de corrosif.
+
+41
+00:03:03.872 --> 00:03:09.645
+Si quelque chose touche quand même la peau ou l’œil : rince immédiatement avec beaucoup d’eau et préviens le professeur.
+
+42
+00:03:10.945 --> 00:03:14.065
+Les chimistes utilisent aussi la neutralisation pour mesurer.
+
+43
+00:03:14.065 --> 00:03:18.413
+Lors d’un titrage, on a par exemple une base dont on ne connaît pas la concentration.
+
+44
+00:03:18.413 --> 00:03:25.778
+À l’aide d’un tube gradué, la burette, on ajoute goutte à goutte un acide de concentration connue jusqu’à ce que l’indicateur change de couleur.
+
+45
+00:03:25.778 --> 00:03:28.336
+Sur la burette, on lit combien d’acide il a fallu.
+
+46
+00:03:28.336 --> 00:03:30.740
+On peut en déduire la concentration de la base.
+
+47
+00:03:32.040 --> 00:03:35.169
+Le principe vaut pour tous les acides et toutes les bases.
+
+48
+00:03:35.169 --> 00:03:39.269
+L’acide sulfurique et la soude donnent de l’eau et le sel sulfate de sodium.
+
+49
+00:03:39.269 --> 00:03:44.502
+L’acide nitrique et la potasse donnent de l’eau et du nitrate de potassium, un engrais important.
+
+50
+00:03:44.502 --> 00:03:48.763
+Le nom du sel se compose ainsi : le reste de l’acide, puis le métal de la base.
+
+51
+00:03:48.763 --> 00:03:54.482
+L’acide chlorhydrique donne les chlorures, l’acide sulfurique les sulfates, l’acide nitrique les nitrates.
+
+52
+00:03:55.782 --> 00:04:00.408
+Sur les flacons d’acides et de bases, tu trouves des losanges rouges avec des pictogrammes.
+
+53
+00:04:00.408 --> 00:04:04.424
+Le pictogramme corrosif montre des gouttes qui rongent une main et une surface.
+
+54
+00:04:04.424 --> 00:04:08.135
+Il figure sur les acides concentrés, les bases fortes et les déboucheurs.
+
+55
+00:04:08.135 --> 00:04:10.677
+Un point d’exclamation signifie irritant ou nocif.
+
+56
+00:04:10.677 --> 00:04:15.862
+Lis toujours l’étiquette avant d’utiliser une substance, aussi à la maison avec les produits ménagers.
+
+57
+00:04:15.862 --> 00:04:20.081
+Et ne mélange jamais différents nettoyants, car des gaz toxiques peuvent se former.
+
+58
+00:04:21.381 --> 00:04:26.867
+À toi. De la potasse, KOH, est neutralisée par de l’acide chlorhydrique, HCl.
+
+59
+00:04:26.867 --> 00:04:29.075
+Quelles substances se forment ?
+
+60
+00:04:29.075 --> 00:04:31.711
+Indice : le potassium a le symbole K.
+
+61
+00:04:31.711 --> 00:04:38.550
+Mets la vidéo en pause. La solution : il se forme de l’eau et le sel chlorure de potassium, KCl.
+
+62
+00:04:38.550 --> 00:04:43.110
+L’ion potassium de la base et l’ion chlorure de l’acide restent.
+
+63
+00:04:43.110 --> 00:04:46.814
+D’ailleurs, le chlorure de potassium sert d’engrais.
+
+64
+00:04:48.114 --> 00:04:49.651
+L’essentiel :
+
+65
+00:04:49.651 --> 00:04:52.489
+Acide + base → sel + eau
+
+66
+00:04:52.489 --> 00:04:54.617
+H₃O⁺ + OH⁻ → 2 H₂O
+
+67
+00:04:54.617 --> 00:04:57.809
+D’abord l’eau, puis l’acide
+
+68
+00:04:59.109 --> 00:05:01.558
 À toi de jouer : teste-toi avec le mini-quiz.
 

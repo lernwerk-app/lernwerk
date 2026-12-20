@@ -5,38 +5,262 @@ WEBVTT
 Lineare Gleichungen – Lektion 2: Umformen in zwei Schritten
 
 2
-00:00:06.245 --> 00:00:14.151
-Bei 3x − 4 = 11 stehen zwei Rechnungen um das x herum: mal 3 und minus 4. Man macht sie rückwärts rückgängig.
+00:00:06.245 --> 00:00:10.675
+In der ersten Lektion hatte jede Gleichung nur eine Rechnung um das x herum.
 
 3
-00:00:15.451 --> 00:00:23.915
-Erst plus und minus, dann mal und geteilt: + 4 auf beiden Seiten ergibt 3x = 15. Dann : 3 ergibt x = 5.
+00:00:10.675 --> 00:00:17.494
+Jetzt werden es zwei, zum Beispiel 3 x minus 4 gleich 11. Hier wird x erst mal 3 genommen, und dann wird 4 abgezogen.
 
 4
-00:00:25.215 --> 00:00:31.729
-Man schreibt die Umformung oft rechts neben die Gleichung, zum Beispiel „| + 4“ oder „| : 3“.
+00:00:17.494 --> 00:00:23.265
+Wir lernen, in welcher Reihenfolge man solche Gleichungen löst, damit man nicht durcheinanderkommt.
 
 5
-00:00:31.729 --> 00:00:33.620
-So sieht man jeden Schritt.
+00:00:24.565 --> 00:00:32.471
+Bei 3x − 4 = 11 stehen zwei Rechnungen um das x herum: mal 3 und minus 4. Man macht sie rückwärts rückgängig.
 
 6
-00:00:34.920 --> 00:00:37.651
-Das Wichtigste in Kürze:
+00:00:33.771 --> 00:00:37.980
+Ein Bild hilft. Morgens ziehst du erst die Socken an und dann die Schuhe.
 
 7
-00:00:37.651 --> 00:00:40.608
-Erst + und −, dann · und :
+00:00:37.980 --> 00:00:41.900
+Abends machst du es rückwärts: erst die Schuhe aus, dann die Socken.
 
 8
-00:00:40.608 --> 00:00:43.452
-Umformung notieren: | + 4
+00:00:41.900 --> 00:00:43.341
+Mit dem x ist es genauso.
 
 9
-00:00:43.452 --> 00:00:46.751
-3x − 4 = 11 → 3x = 15 → x = 5
+00:00:43.341 --> 00:00:50.490
+Zuerst wurde mal 3 gerechnet, danach minus 4. Beim Lösen machen wir also zuerst das minus 4 rückgängig und danach das mal 3.
 
 10
-00:00:48.051 --> 00:00:50.501
+00:00:51.790 --> 00:01:00.253
+Erst plus und minus, dann mal und geteilt: + 4 auf beiden Seiten ergibt 3x = 15. Dann : 3 ergibt x = 5.
+
+11
+00:01:01.553 --> 00:01:03.911
+Schauen wir es noch einmal langsam an.
+
+12
+00:01:03.911 --> 00:01:13.526
+Wir starten mit 3 x minus 4 gleich 11. Erster Schritt: auf beiden Seiten plus 4. Dann steht da 3 x gleich 15. Zweiter Schritt: beide Seiten durch 3 teilen.
+
+13
+00:01:13.526 --> 00:01:15.573
+Dann steht da x gleich 5. Fertig.
+
+14
+00:01:15.573 --> 00:01:18.550
+Zwei kurze Schritte, und jeder ist ganz einfach.
+
+15
+00:01:19.850 --> 00:01:21.544
+Jetzt machen wir die Probe.
+
+16
+00:01:21.544 --> 00:01:24.932
+Wir setzen 5 für x in die ursprüngliche Gleichung ein.
+
+17
+00:01:24.932 --> 00:01:33.089
+3 mal 5 ist 15, und 15 minus 4 ist 11. Auf der rechten Seite steht auch 11. Beide Seiten sind gleich, also ist x gleich 5 richtig.
+
+18
+00:01:33.089 --> 00:01:38.171
+Die Probe dauert nur ein paar Sekunden und schützt dich vor Flüchtigkeitsfehlern.
+
+19
+00:01:39.471 --> 00:01:45.985
+Man schreibt die Umformung oft rechts neben die Gleichung, zum Beispiel „| + 4“ oder „| : 3“.
+
+20
+00:01:45.985 --> 00:01:47.877
+So sieht man jeden Schritt.
+
+21
+00:01:49.177 --> 00:01:52.259
+Manchmal steht vor dem x eine negative Zahl.
+
+22
+00:01:52.259 --> 00:01:55.971
+Bei minus 2 x plus 1 gleich 9 ziehen wir zuerst 1 ab.
+
+23
+00:01:55.971 --> 00:02:08.720
+Dann steht da minus 2 x gleich 8. Jetzt teilen wir durch minus 2, nicht durch 2. Das Ergebnis ist x gleich minus 4. Probe: minus 2 mal minus 4 ist plus 8, und 8 plus 1 ist 9. Stimmt.
+
+24
+00:02:08.720 --> 00:02:12.222
+Auch negative Lösungen sind ganz normale Lösungen.
+
+25
+00:02:13.522 --> 00:02:15.908
+Nicht jede Lösung ist eine ganze Zahl.
+
+26
+00:02:15.908 --> 00:02:26.139
+Bei 2 x plus 1 gleich 6 ziehen wir 1 ab und erhalten 2 x gleich 5. Wenn wir durch 2 teilen, kommt 5 Halbe heraus, also 2 Komma 5. Das ist eine ganz normale Lösung.
+
+27
+00:02:26.139 --> 00:02:30.220
+Lass dich nicht verunsichern, wenn keine glatte Zahl herauskommt.
+
+28
+00:02:30.220 --> 00:02:32.354
+Die Probe zeigt dir, ob es stimmt.
+
+29
+00:02:33.654 --> 00:02:36.514
+Ein häufiger Fehler ist, zuerst durch 3 zu teilen.
+
+30
+00:02:36.514 --> 00:02:44.523
+Dann müsste man aber jeden Teil der linken Seite durch 3 teilen, also auch die 4. Das führt schnell zu komplizierten Brüchen und zu Fehlern.
+
+31
+00:02:44.523 --> 00:02:50.186
+Merke dir deshalb die Reihenfolge: zuerst plus und minus rückgängig machen, danach mal und geteilt.
+
+32
+00:02:51.486 --> 00:02:56.316
+Bevor man mit dem Umformen beginnt, lohnt sich ein Blick auf die Gleichung.
+
+33
+00:02:56.316 --> 00:03:01.338
+Stehen auf einer Seite mehrere einzelne Zahlen, fasst man sie zuerst zusammen.
+
+34
+00:03:01.338 --> 00:03:13.058
+Aus 3 x plus 2 plus 4 gleich 21 wird 3 x plus 6 gleich 21. Jetzt ist es wieder eine Gleichung mit zwei Schritten: minus 6 ergibt 3 x gleich 15, und geteilt durch 3 ergibt x gleich 5.
+
+35
+00:03:14.358 --> 00:03:17.489
+Auch Glieder mit x kann man zusammenfassen.
+
+36
+00:03:17.489 --> 00:03:22.149
+2 x plus 3 x sind 5 x, so wie 2 Äpfel plus 3 Äpfel 5 Äpfel sind.
+
+37
+00:03:22.149 --> 00:03:24.187
+Und x plus x plus x ist 3 x.
+
+38
+00:03:24.187 --> 00:03:29.648
+Aber Achtung: Zahlen mit x und Zahlen ohne x darf man nicht zusammenfassen.
+
+39
+00:03:29.648 --> 00:03:36.347
+2 x plus 3 bleibt 2 x plus 3, so wie man 2 Äpfel und 3 Birnen nicht zu 5 Äpfeln machen kann.
+
+40
+00:03:37.647 --> 00:03:42.252
+Auch eine Division kann in einer Gleichung mit zwei Schritten vorkommen.
+
+41
+00:03:42.252 --> 00:03:54.916
+Bei x geteilt durch 2 plus 3 gleich 7 machen wir zuerst das plus 3 rückgängig: minus 3 ergibt x geteilt durch 2 gleich 4. Danach machen wir das geteilt durch 2 rückgängig, indem wir mit 2 malnehmen.
+
+42
+00:03:54.916 --> 00:03:59.265
+Das ergibt x gleich 8. Probe: 8 geteilt durch 2 ist 4, plus 3 ist 7.
+
+43
+00:04:00.565 --> 00:04:03.552
+Gewöhn dir an, nach jeder Gleichung die Probe zu machen.
+
+44
+00:04:03.552 --> 00:04:07.925
+Setz deine Lösung in die ursprüngliche Gleichung ein, nicht in eine spätere Zeile.
+
+45
+00:04:07.925 --> 00:04:10.645
+Rechne die linke und die rechte Seite getrennt aus.
+
+46
+00:04:10.645 --> 00:04:14.432
+Kommt auf beiden Seiten dieselbe Zahl heraus, ist deine Lösung richtig.
+
+47
+00:04:14.432 --> 00:04:17.045
+Wenn nicht, suchst du den Fehler Zeile für Zeile.
+
+48
+00:04:17.045 --> 00:04:19.872
+In einer Prüfung bringt dir das oft wertvolle Punkte.
+
+49
+00:04:21.172 --> 00:04:25.458
+Gleichungen mit zwei Schritten stecken oft in Alltagsfragen.
+
+50
+00:04:25.458 --> 00:04:27.458
+Drei Freunde gehen ins Kino.
+
+51
+00:04:27.458 --> 00:04:31.387
+Sie kaufen drei Karten und zusammen Popcorn für 4 Euro.
+
+52
+00:04:31.387 --> 00:04:33.602
+Insgesamt bezahlen sie 31 Euro.
+
+53
+00:04:33.602 --> 00:04:35.387
+Wie teuer ist eine Karte?
+
+54
+00:04:35.387 --> 00:04:37.388
+Der Preis einer Karte ist x.
+
+55
+00:04:37.388 --> 00:04:46.888
+Die Gleichung lautet 3 x plus 4 gleich 31. Minus 4 ergibt 3 x gleich 27, geteilt durch 3 ergibt x gleich 9. Eine Karte kostet 9 Euro.
+
+56
+00:04:48.188 --> 00:04:52.660
+Jetzt du: 5 x plus 3 gleich 28. Halte das Video kurz an.
+
+57
+00:04:52.660 --> 00:04:56.413
+… Die Lösung: Zuerst minus 3 auf beiden Seiten.
+
+58
+00:04:56.413 --> 00:05:00.326
+Dann steht da 5 x gleich 25. Dann durch 5 teilen.
+
+59
+00:05:00.326 --> 00:05:05.357
+Also x gleich 5. Probe: 5 mal 5 ist 25, plus 3 ist 28. Richtig.
+
+60
+00:05:05.357 --> 00:05:12.065
+Wenn du das geschafft hast, kannst du jetzt jede Gleichung mit zwei Schritten lösen.
+
+61
+00:05:12.065 --> 00:05:17.255
+In der nächsten Lektion steht das x dann sogar auf beiden Seiten.
+
+62
+00:05:18.555 --> 00:05:21.285
+Das Wichtigste in Kürze:
+
+63
+00:05:21.285 --> 00:05:24.243
+Erst + und −, dann · und :
+
+64
+00:05:24.243 --> 00:05:27.087
+Umformung notieren: | + 4
+
+65
+00:05:27.087 --> 00:05:30.386
+3x − 4 = 11 → 3x = 15 → x = 5
+
+66
+00:05:31.686 --> 00:05:34.135
 Jetzt bist du dran: Teste dich im Mini-Test.
 

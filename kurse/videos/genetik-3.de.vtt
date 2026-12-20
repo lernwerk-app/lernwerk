@@ -5,50 +5,266 @@ WEBVTT
 Genetik und Vererbung – Lektion 3: Die Regeln von Mendel
 
 2
-00:00:05.989 --> 00:00:11.073
-Der Mönch Gregor Mendel kreuzte im 19. Jahrhundert Erbsen und fand Regeln der Vererbung.
+00:00:05.989 --> 00:00:09.925
+Lange wusste niemand, nach welchen Regeln Eigenschaften vererbt werden.
 
 3
-00:00:11.073 --> 00:00:13.037
-Er gilt als Begründer der Genetik.
+00:00:09.925 --> 00:00:14.137
+Viele dachten, die Eigenschaften der Eltern mischen sich einfach wie Farben.
 
 4
-00:00:14.337 --> 00:00:18.760
-Von jedem Gen gibt es zwei Varianten (Allele), eine von jedem Elternteil.
+00:00:14.137 --> 00:00:17.740
+Ein Mönch in einem Klostergarten fand heraus, dass es anders ist.
 
 5
-00:00:18.760 --> 00:00:22.396
-Ein dominantes Allel (großer Buchstabe, A) setzt sich durch.
+00:00:17.740 --> 00:00:21.010
+Mit Tausenden von Erbsenpflanzen entdeckte er klare Regeln.
 
 6
-00:00:22.396 --> 00:00:28.152
-Ein rezessives Allel (kleiner Buchstabe, a) zeigt sich nur, wenn es doppelt vorhanden ist (aa).
+00:00:21.010 --> 00:00:25.610
+In dieser Lektion lernst du diese Regeln kennen und rechnest selbst Kreuzungen aus.
 
 7
-00:00:29.452 --> 00:00:39.751
-Kreuzt man reinerbig rot blühende (AA) mit reinerbig weiß blühenden Erbsen (aa), sind alle Kinder Aa und blühen rot (Uniformitätsregel).
+00:00:26.910 --> 00:00:31.993
+Der Mönch Gregor Mendel kreuzte im 19. Jahrhundert Erbsen und fand Regeln der Vererbung.
 
 8
-00:00:39.751 --> 00:00:48.307
-Kreuzt man diese untereinander, blühen drei Viertel rot und ein Viertel weiß – Verhältnis 3 : 1 (Spaltungsregel).
+00:00:31.993 --> 00:00:33.957
+Er gilt als Begründer der Genetik.
 
 9
-00:00:49.607 --> 00:00:52.352
-Das Wichtigste in Kürze:
+00:00:35.257 --> 00:00:37.405
+Mendel wählte Erbsen aus guten Gründen.
 
 10
-00:00:52.352 --> 00:00:55.670
-Dominant (A) setzt sich durch
+00:00:37.405 --> 00:00:40.377
+Sie wachsen schnell, und man bekommt viele Nachkommen.
 
 11
-00:00:55.670 --> 00:00:59.559
-Rezessiv (a) zeigt sich nur bei aa
+00:00:40.377 --> 00:00:47.369
+Sie haben klare Merkmale, die man leicht unterscheiden kann, zum Beispiel rote oder weiße Blüten und runde oder runzlige Samen.
 
 12
-00:00:59.559 --> 00:01:01.275
-Aa × Aa → 3 : 1
+00:00:47.369 --> 00:00:51.003
+Und Mendel konnte genau bestimmen, welche Pflanze welche bestäubt.
 
 13
-00:01:02.575 --> 00:01:05.025
+00:00:51.003 --> 00:00:55.517
+Er zählte sehr sorgfältig und rechnete mit seinen Ergebnissen. Das war damals neu.
+
+14
+00:00:56.817 --> 00:01:01.240
+Von jedem Gen gibt es zwei Varianten (Allele), eine von jedem Elternteil.
+
+15
+00:01:01.240 --> 00:01:04.876
+Ein dominantes Allel (großer Buchstabe, A) setzt sich durch.
+
+16
+00:01:04.876 --> 00:01:10.633
+Ein rezessives Allel (kleiner Buchstabe, a) zeigt sich nur, wenn es doppelt vorhanden ist (aa).
+
+17
+00:01:11.933 --> 00:01:18.084
+Zwei wichtige Begriffe: Der Genotyp ist die Kombination der Allele, also AA, groß A klein a, oder aa.
+
+18
+00:01:18.084 --> 00:01:22.530
+Der Phänotyp ist das, was man sieht, zum Beispiel rote oder weiße Blüten.
+
+19
+00:01:22.530 --> 00:01:30.996
+AA und Aa haben verschiedene Genotypen, aber denselben Phänotyp: Beide blühen rot, weil sich das dominante A durchsetzt. Nur aa blüht weiß.
+
+20
+00:01:32.296 --> 00:01:37.065
+Hat eine Pflanze zwei gleiche Allele, also AA oder aa, nennt man sie reinerbig.
+
+21
+00:01:37.065 --> 00:01:40.384
+Hat sie zwei verschiedene, also Aa, ist sie mischerbig.
+
+22
+00:01:40.384 --> 00:01:44.730
+Denk an die Meiose aus Lektion 2: In jede Keimzelle kommt nur ein Allel.
+
+23
+00:01:44.730 --> 00:01:47.386
+Eine AA-Pflanze bildet nur Keimzellen mit A.
+
+24
+00:01:47.386 --> 00:01:51.731
+Eine Aa-Pflanze bildet zur Hälfte Keimzellen mit A und zur Hälfte mit a.
+
+25
+00:01:53.031 --> 00:02:03.330
+Kreuzt man reinerbig rot blühende (AA) mit reinerbig weiß blühenden Erbsen (aa), sind alle Kinder Aa und blühen rot (Uniformitätsregel).
+
+26
+00:02:03.330 --> 00:02:11.886
+Kreuzt man diese untereinander, blühen drei Viertel rot und ein Viertel weiß – Verhältnis 3 : 1 (Spaltungsregel).
+
+27
+00:02:13.186 --> 00:02:16.701
+Mit einem Kreuzungsschema kann man das leicht ausrechnen.
+
+28
+00:02:16.701 --> 00:02:20.647
+Oben schreibt man die Keimzellen des einen Elternteils, A und a.
+
+29
+00:02:20.647 --> 00:02:23.854
+Links die Keimzellen des anderen, ebenfalls A und a.
+
+30
+00:02:23.854 --> 00:02:27.431
+In die Felder kommen die Kombinationen: AA, Aa, Aa und aa.
+
+31
+00:02:27.431 --> 00:02:31.686
+Drei Felder enthalten ein großes A und blühen rot, nur aa blüht weiß.
+
+32
+00:02:31.686 --> 00:02:33.782
+So entsteht das Verhältnis 3 zu 1.
+
+33
+00:02:35.082 --> 00:02:38.221
+Wichtig: Das Verhältnis 3 zu 1 ist eine Wahrscheinlichkeit.
+
+34
+00:02:38.221 --> 00:02:43.063
+Es stimmt gut, wenn es sehr viele Nachkommen gibt, so wie bei Mendels Tausenden von Erbsen.
+
+35
+00:02:43.063 --> 00:02:47.106
+Bei nur vier Nachkommen kann es auch anders ausgehen, zum Beispiel alle rot.
+
+36
+00:02:47.106 --> 00:02:53.438
+Das ist wie beim Würfeln: Eine Sechs kommt im Durchschnitt jedes sechste Mal, aber nicht genau bei jedem sechsten Wurf.
+
+37
+00:02:54.738 --> 00:02:56.978
+Auch beim Menschen gelten Mendels Regeln.
+
+38
+00:02:56.978 --> 00:02:59.382
+Ein bekanntes Beispiel sind die Ohrläppchen.
+
+39
+00:02:59.382 --> 00:03:03.808
+Freie Ohrläppchen werden oft als dominant beschrieben, angewachsene als rezessiv.
+
+40
+00:03:03.808 --> 00:03:06.813
+Auch die Blutgruppen werden nach festen Regeln vererbt.
+
+41
+00:03:06.813 --> 00:03:12.386
+Viele Merkmale wie Körpergröße oder Hautfarbe hängen aber von vielen Genen und auch von der Umwelt ab.
+
+42
+00:03:12.386 --> 00:03:15.009
+Deshalb sind sie nicht so einfach vorherzusagen.
+
+43
+00:03:16.309 --> 00:03:20.154
+Mendel hat nicht nur geschaut, sondern genau gezählt.
+
+44
+00:03:20.154 --> 00:03:26.393
+Bei einem seiner Versuche erhielt er 705 Pflanzen mit roten Blüten und 224 mit weißen.
+
+45
+00:03:26.393 --> 00:03:35.970
+Teilt man 705 durch 224, kommt etwa 3,15 heraus, also fast genau 3 zu 1. Ähnliche Zahlen fand er bei sieben verschiedenen Merkmalen.
+
+46
+00:03:35.970 --> 00:03:39.598
+Diese Regelmäßigkeit brachte ihn auf seine Regeln.
+
+47
+00:03:40.898 --> 00:03:43.541
+Mendel veröffentlichte seine Ergebnisse 1866.
+
+48
+00:03:43.541 --> 00:03:49.060
+Doch kaum jemand interessierte sich dafür, und viele verstanden die Mathematik dahinter nicht.
+
+49
+00:03:49.060 --> 00:03:54.404
+Erst um 1900, sechzehn Jahre nach seinem Tod, entdeckten mehrere Forscher seine Arbeit neu.
+
+50
+00:03:54.404 --> 00:03:59.336
+Heute heißen seine Regeln die Mendelschen Regeln, und er gilt als Vater der Genetik.
+
+51
+00:03:59.336 --> 00:04:02.272
+Von Chromosomen und DNA wusste er noch gar nichts.
+
+52
+00:04:03.572 --> 00:04:05.841
+Die Regeln helfen auch bei Erbkrankheiten.
+
+53
+00:04:05.841 --> 00:04:08.164
+Manche Krankheiten werden rezessiv vererbt.
+
+54
+00:04:08.164 --> 00:04:11.567
+Dann sind Menschen mit Aa gesund, tragen das Allel aber weiter.
+
+55
+00:04:11.567 --> 00:04:19.183
+Man nennt sie Träger. Haben zwei Träger ein Kind, ergibt das Kreuzungsschema ein Risiko von einem Viertel, dass das Kind aa hat und erkrankt.
+
+56
+00:04:19.183 --> 00:04:22.856
+Genetische Beratungen erklären Familien solche Wahrscheinlichkeiten.
+
+57
+00:04:24.156 --> 00:04:30.014
+Jetzt du. Eine mischerbige rote Erbse Aa wird mit einer weißen Erbse aa gekreuzt.
+
+58
+00:04:30.014 --> 00:04:33.703
+Welches Verhältnis erwartest du bei den Nachkommen?
+
+59
+00:04:33.703 --> 00:04:37.391
+Halte das Video an und zeichne ein Kreuzungsschema.
+
+60
+00:04:37.391 --> 00:04:43.683
+… Die Lösung: Die Keimzellen sind A und a auf der einen Seite, a und a auf der anderen.
+
+61
+00:04:43.683 --> 00:04:46.504
+Es entstehen zweimal Aa und zweimal aa.
+
+62
+00:04:46.504 --> 00:04:51.783
+Also blüht die Hälfte rot und die Hälfte weiß, das Verhältnis ist 1 zu 1.
+
+63
+00:04:53.083 --> 00:04:55.829
+Das Wichtigste in Kürze:
+
+64
+00:04:55.829 --> 00:04:59.146
+Dominant (A) setzt sich durch
+
+65
+00:04:59.146 --> 00:05:03.035
+Rezessiv (a) zeigt sich nur bei aa
+
+66
+00:05:03.035 --> 00:05:04.751
+Aa × Aa → 3 : 1
+
+67
+00:05:06.051 --> 00:05:08.501
 Jetzt bist du dran: Teste dich im Mini-Test.
 

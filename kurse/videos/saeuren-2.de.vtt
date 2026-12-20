@@ -5,66 +5,306 @@ WEBVTT
 Säuren, Laugen und pH-Wert – Lektion 2: Säuren, Laugen und Indikatoren
 
 2
-00:00:07.696 --> 00:00:10.450
-Säuren geben in Wasser Wasserstoff-Ionen (H⁺) ab.
+00:00:07.696 --> 00:00:10.895
+In der letzten Lektion hast du die pH-Skala kennengelernt.
 
 3
-00:00:10.450 --> 00:00:12.530
-Dabei entstehen Oxonium-Ionen (H₃O⁺).
+00:00:10.895 --> 00:00:15.748
+Aber was passiert eigentlich im Inneren einer Lösung, damit sie sauer oder basisch wird?
 
 4
-00:00:12.530 --> 00:00:14.160
-Sie machen eine Lösung sauer.
+00:00:15.748 --> 00:00:18.725
+Die Antwort sind winzige geladene Teilchen, die Ionen.
 
 5
-00:00:14.160 --> 00:00:18.319
-Beispiele: Salzsäure (HCl), Schwefelsäure (H₂SO₄) und Essigsäure im Essig.
+00:00:18.725 --> 00:00:25.784
+In dieser Lektion lernst du, welche Ionen eine Säure und welche eine Lauge ausmachen, und wie man sie mit Farben sichtbar macht.
 
 6
-00:00:19.619 --> 00:00:21.699
-Laugen enthalten Hydroxid-Ionen (OH⁻).
+00:00:27.084 --> 00:00:31.252
+Ein Ion ist ein Atom oder eine Gruppe von Atomen mit elektrischer Ladung.
 
 7
-00:00:21.699 --> 00:00:23.396
-Sie machen eine Lösung basisch.
+00:00:31.252 --> 00:00:36.391
+Gibt ein Teilchen ein Elektron ab, wird es positiv geladen, man schreibt ein kleines Plus.
 
 8
-00:00:23.396 --> 00:00:27.721
-Ein Beispiel ist Natronlauge, eine Lösung von Natriumhydroxid (NaOH) in Wasser.
+00:00:36.391 --> 00:00:40.730
+Nimmt es ein Elektron auf, wird es negativ geladen, mit einem kleinen Minus.
 
 9
-00:00:27.721 --> 00:00:30.184
-Laugen fühlen sich seifig an und sind ätzend.
+00:00:40.730 --> 00:00:43.414
+Ionen sind in Wasser gelöst und frei beweglich.
 
 10
-00:00:31.484 --> 00:00:34.425
-Indikatoren zeigen den pH-Wert durch ihre Farbe.
+00:00:43.414 --> 00:00:47.239
+Deshalb leiten saure und basische Lösungen auch elektrischen Strom.
 
 11
-00:00:34.425 --> 00:00:40.552
-Universalindikator wird in sauren Lösungen rot, in neutralen grün und in basischen blau bis violett.
+00:00:48.539 --> 00:00:51.293
+Säuren geben in Wasser Wasserstoff-Ionen (H⁺) ab.
 
 12
-00:00:40.552 --> 00:00:42.758
-Auch Rotkohlsaft ändert seine Farbe.
+00:00:51.293 --> 00:00:53.373
+Dabei entstehen Oxonium-Ionen (H₃O⁺).
 
 13
-00:00:44.058 --> 00:00:45.981
-Das Wichtigste in Kürze:
+00:00:53.373 --> 00:00:55.003
+Sie machen eine Lösung sauer.
 
 14
-00:00:45.981 --> 00:00:48.145
-Säure: H₃O⁺-Ionen in Wasser
+00:00:55.003 --> 00:00:59.162
+Beispiele: Salzsäure (HCl), Schwefelsäure (H₂SO₄) und Essigsäure im Essig.
 
 15
-00:00:48.145 --> 00:00:49.428
-Lauge: OH⁻-Ionen
+00:01:00.462 --> 00:01:02.564
+Schauen wir uns die Salzsäure an.
 
 16
-00:00:49.428 --> 00:00:52.393
-Universalindikator: rot – grün – blau
+00:01:02.564 --> 00:01:05.877
+Das Gas Chlorwasserstoff, H Cl, löst sich in Wasser.
 
 17
-00:00:53.693 --> 00:00:56.143
+00:01:05.877 --> 00:01:10.208
+Dabei gibt es ein Wasserstoff-Ion, H plus, an ein Wasser-Molekül ab.
+
+18
+00:01:10.208 --> 00:01:13.839
+Das Wasser-Molekül wird zu einem Oxonium-Ion, H 3 O plus.
+
+19
+00:01:13.839 --> 00:01:17.660
+Vom Chlorwasserstoff bleibt ein Chlorid-Ion übrig, Cl minus.
+
+20
+00:01:17.660 --> 00:01:21.418
+Je mehr Oxonium-Ionen es gibt, desto saurer ist die Lösung.
+
+21
+00:01:22.718 --> 00:01:24.758
+Nicht alle Säuren sind gleich stark.
+
+22
+00:01:24.758 --> 00:01:29.799
+Starke Säuren wie Salzsäure oder Schwefelsäure geben fast alle ihre Wasserstoff-Ionen ab.
+
+23
+00:01:29.799 --> 00:01:34.444
+Schwache Säuren wie Essigsäure oder Zitronensäure geben nur einen kleinen Teil ab.
+
+24
+00:01:34.444 --> 00:01:36.823
+Deshalb kann man Essig und Zitronen essen.
+
+25
+00:01:36.823 --> 00:01:40.562
+Auch im Sprudelwasser steckt eine schwache Säure, die Kohlensäure.
+
+26
+00:01:40.562 --> 00:01:43.791
+Sie entsteht, wenn sich Kohlenstoffdioxid in Wasser löst.
+
+27
+00:01:45.091 --> 00:01:47.171
+Laugen enthalten Hydroxid-Ionen (OH⁻).
+
+28
+00:01:47.171 --> 00:01:48.868
+Sie machen eine Lösung basisch.
+
+29
+00:01:48.868 --> 00:01:53.192
+Ein Beispiel ist Natronlauge, eine Lösung von Natriumhydroxid (NaOH) in Wasser.
+
+30
+00:01:53.192 --> 00:01:55.656
+Laugen fühlen sich seifig an und sind ätzend.
+
+31
+00:01:56.956 --> 00:01:59.508
+Natriumhydroxid ist ein weißer Feststoff.
+
+32
+00:01:59.508 --> 00:02:05.610
+Wenn er sich in Wasser löst, zerfällt er in Natrium-Ionen, Na plus, und Hydroxid-Ionen, O H minus.
+
+33
+00:02:05.610 --> 00:02:08.412
+Die Hydroxid-Ionen machen die Lösung basisch.
+
+34
+00:02:08.412 --> 00:02:11.338
+Vorsicht: Beim Lösen wird die Lösung sehr warm.
+
+35
+00:02:11.338 --> 00:02:16.693
+Andere Laugen sind Kalilauge und Kalkwasser, das aus Calciumhydroxid hergestellt wird.
+
+36
+00:02:17.993 --> 00:02:20.268
+Laugen begegnen dir öfter, als du denkst.
+
+37
+00:02:20.268 --> 00:02:24.209
+Seifen und viele Reinigungsmittel sind basisch, weil Laugen Fett lösen.
+
+38
+00:02:24.209 --> 00:02:27.428
+Rohrreiniger und Backofenreiniger enthalten starke Laugen.
+
+39
+00:02:27.428 --> 00:02:33.201
+Und die Laugenbrezel heißt so, weil der Teig vor dem Backen kurz in verdünnte Natronlauge getaucht wird.
+
+40
+00:02:33.201 --> 00:02:37.308
+Beim Backen reagiert die Lauge, und die Brezel bekommt ihre braune Kruste.
+
+41
+00:02:37.308 --> 00:02:39.250
+Danach ist sie völlig ungefährlich.
+
+42
+00:02:40.550 --> 00:02:43.491
+Indikatoren zeigen den pH-Wert durch ihre Farbe.
+
+43
+00:02:43.491 --> 00:02:49.618
+Universalindikator wird in sauren Lösungen rot, in neutralen grün und in basischen blau bis violett.
+
+44
+00:02:49.618 --> 00:02:51.824
+Auch Rotkohlsaft ändert seine Farbe.
+
+45
+00:02:53.124 --> 00:02:57.270
+Der Universalindikator ist eine Mischung aus mehreren Farbstoffen.
+
+46
+00:02:57.270 --> 00:03:00.914
+Deshalb zeigt er für fast jeden pH-Wert eine eigene Farbe.
+
+47
+00:03:00.914 --> 00:03:04.118
+Stark sauer ist rot, schwach sauer orange bis gelb.
+
+48
+00:03:04.118 --> 00:03:08.767
+Neutral ist grün. Schwach basisch ist blau, und stark basisch ist violett.
+
+49
+00:03:08.767 --> 00:03:14.358
+So kann man mit einem einzigen Tropfen ungefähr ablesen, welchen pH-Wert eine Lösung hat.
+
+50
+00:03:15.658 --> 00:03:18.440
+Einen Indikator kannst du auch selbst herstellen.
+
+51
+00:03:18.440 --> 00:03:23.378
+Schneide Rotkohl klein, übergieße ihn mit heißem Wasser und gieß den violetten Saft ab.
+
+52
+00:03:23.378 --> 00:03:26.272
+Gibst du Essig oder Zitronensaft dazu, wird er rot.
+
+53
+00:03:26.272 --> 00:03:29.394
+Mit Seifenwasser oder Backpulver wird er blau bis grün.
+
+54
+00:03:29.394 --> 00:03:35.581
+Deshalb heißt Rotkohl in manchen Gegenden auch Blaukraut: Je nachdem, wie man ihn kocht, sieht er anders aus.
+
+55
+00:03:36.881 --> 00:03:38.877
+Es gibt noch weitere Indikatoren.
+
+56
+00:03:38.877 --> 00:03:43.353
+Lackmus, ein Farbstoff aus Flechten, ist in Säuren rot und in Laugen blau.
+
+57
+00:03:43.353 --> 00:03:49.099
+Phenolphthalein ist in sauren und neutralen Lösungen farblos und wird in Laugen leuchtend pink.
+
+58
+00:03:49.099 --> 00:03:56.781
+Sogar Pflanzen zeigen den pH-Wert: Hortensien blühen auf saurem Boden oft blau und auf kalkhaltigem, basischem Boden eher rosa.
+
+59
+00:03:58.081 --> 00:04:01.258
+Eine typische Eigenschaft von Säuren: Sie lösen Kalk auf.
+
+60
+00:04:01.258 --> 00:04:06.611
+Gibt man Essig auf ein Stück Kalkstein, sprudelt es, denn es entsteht das Gas Kohlenstoffdioxid.
+
+61
+00:04:06.611 --> 00:04:08.060
+Das nutzt man im Haushalt.
+
+62
+00:04:08.060 --> 00:04:13.524
+Wasserkocher und Kaffeemaschinen werden mit Entkalker aus Zitronensäure oder Essigsäure gereinigt.
+
+63
+00:04:13.524 --> 00:04:16.144
+Auch Kalkflecken im Bad verschwinden mit Essig.
+
+64
+00:04:16.144 --> 00:04:19.489
+Marmor ist ebenfalls Kalk, deshalb verträgt er keine Säuren.
+
+65
+00:04:20.789 --> 00:04:23.421
+Viele Metalle werden von Säuren angegriffen.
+
+66
+00:04:23.421 --> 00:04:27.847
+Gibt man ein Stück Zink oder Magnesium in Salzsäure, steigen Bläschen auf.
+
+67
+00:04:27.847 --> 00:04:34.606
+Das ist Wasserstoffgas. Mit der Knallgasprobe kann man es nachweisen: Hält man eine Flamme daran, macht es plopp.
+
+68
+00:04:34.606 --> 00:04:39.510
+Edle Metalle wie Gold oder Kupfer reagieren mit verdünnter Salzsäure dagegen kaum.
+
+69
+00:04:39.510 --> 00:04:44.834
+Deshalb bewahrt man Säuren nicht in Metallbehältern auf, sondern in Glas oder Kunststoff.
+
+70
+00:04:46.134 --> 00:04:53.050
+Jetzt du. Du gibst Universalindikator in eine unbekannte Lösung, und sie färbt sich blau.
+
+71
+00:04:53.050 --> 00:04:57.946
+Ist die Lösung sauer oder basisch, und welche Ionen überwiegen?
+
+72
+00:04:57.946 --> 00:05:09.837
+Halte das Video an. … Die Lösung: Blau bedeutet basisch, etwa pH 8 bis 10. In der Lösung überwiegen also die Hydroxid-Ionen, OH minus. Es ist eine Lauge.
+
+73
+00:05:11.137 --> 00:05:13.060
+Das Wichtigste in Kürze:
+
+74
+00:05:13.060 --> 00:05:15.224
+Säure: H₃O⁺-Ionen in Wasser
+
+75
+00:05:15.224 --> 00:05:16.507
+Lauge: OH⁻-Ionen
+
+76
+00:05:16.507 --> 00:05:19.473
+Universalindikator: rot – grün – blau
+
+77
+00:05:20.773 --> 00:05:23.222
 Jetzt bist du dran: Teste dich im Mini-Test.
 

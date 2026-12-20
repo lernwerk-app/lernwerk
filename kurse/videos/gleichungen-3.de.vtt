@@ -5,46 +5,250 @@ WEBVTT
 Lineare Gleichungen – Lektion 3: x auf beiden Seiten und Textaufgaben
 
 2
-00:00:07.046 --> 00:00:13.621
-Steht x auf beiden Seiten, bringt man zuerst alle x auf eine Seite.
+00:00:07.046 --> 00:00:10.194
+In dieser Lektion werden die Gleichungen noch etwas länger.
 
 3
-00:00:13.621 --> 00:00:21.570
-Bei 5x + 2 = 3x + 10 zieht man 3x ab: 2x + 2 = 10. Dann − 2 und : 2 ergibt x = 4.
+00:00:10.194 --> 00:00:16.649
+Das x steht dann auf beiden Seiten, es kommen Klammern vor, und am Ende übersetzen wir sogar Textaufgaben in Gleichungen.
 
 4
-00:00:22.870 --> 00:00:34.445
-Klammern löst man zuerst auf: 2(x + 3) = 14 wird zu 2x + 6 = 14. Daraus folgt 2x = 8 und x = 4.
+00:00:16.649 --> 00:00:20.490
+Keine Sorge: Wir benutzen immer dieselben erlaubten Schritte wie bisher.
 
 5
-00:00:35.745 --> 00:00:40.480
-Bei Textaufgaben übersetzt man den Text in eine Gleichung.
+00:00:20.490 --> 00:00:22.731
+Es kommen nur ein oder zwei Schritte dazu.
 
 6
-00:00:40.480 --> 00:00:46.032
-Beispiel: Ein Handytarif kostet 10 € im Monat plus 2 € pro Gigabyte.
+00:00:24.031 --> 00:00:30.606
+Steht x auf beiden Seiten, bringt man zuerst alle x auf eine Seite.
 
 7
-00:00:46.032 --> 00:00:51.093
-Lisa zahlt 18 €. Gleichung: 10 + 2x = 18, also x = 4 Gigabyte.
+00:00:30.606 --> 00:00:38.555
+Bei 5x + 2 = 3x + 10 zieht man 3x ab: 2x + 2 = 10. Dann − 2 und : 2 ergibt x = 4.
 
 8
-00:00:52.393 --> 00:00:54.128
-Das Wichtigste in Kürze:
+00:00:39.855 --> 00:00:43.734
+Gehen wir das Beispiel noch einmal Schritt für Schritt durch.
 
 9
-00:00:54.128 --> 00:00:56.223
-Alle x auf eine Seite bringen
+00:00:43.734 --> 00:00:47.995
+5 x plus 2 gleich 3 x plus 10. Wir ziehen auf beiden Seiten 3 x ab.
 
 10
-00:00:56.223 --> 00:00:57.958
-Klammern zuerst auflösen
+00:00:47.995 --> 00:00:57.978
+Links bleiben 2 x plus 2, rechts bleibt 10. Jetzt ist es eine Gleichung wie in Lektion 2. Minus 2 ergibt 2 x gleich 8, und geteilt durch 2 ergibt x gleich 4.
 
 11
-00:00:57.958 --> 00:01:00.776
-Text → Gleichung → Lösung → Antwortsatz
+00:00:59.278 --> 00:01:01.269
+Auf welche Seite bringt man die x?
 
 12
-00:01:02.076 --> 00:01:04.526
+00:01:01.269 --> 00:01:03.201
+Grundsätzlich ist beides erlaubt.
+
+13
+00:01:03.201 --> 00:01:05.836
+Ein praktischer Tipp: Zieh das kleinere x ab.
+
+14
+00:01:05.836 --> 00:01:13.447
+Dann bleibt auf der anderen Seite ein positiver Faktor vor dem x übrig, und du musst später nicht durch eine negative Zahl teilen.
+
+15
+00:01:13.447 --> 00:01:15.671
+Bei 5 x und 3 x ziehst du also 3 x ab.
+
+16
+00:01:16.971 --> 00:01:28.547
+Klammern löst man zuerst auf: 2(x + 3) = 14 wird zu 2x + 6 = 14. Daraus folgt 2x = 8 und x = 4.
+
+17
+00:01:29.847 --> 00:01:36.184
+Beim Auflösen einer Klammer wird die Zahl vor der Klammer mit jedem Teil in der Klammer malgenommen.
+
+18
+00:01:36.184 --> 00:01:45.627
+2 mal, in Klammern, x plus 3, ist 2 mal x plus 2 mal 3, also 2 x plus 6. Ein häufiger Fehler ist, nur das x mit 2 malzunehmen und die 3 zu vergessen.
+
+19
+00:01:45.627 --> 00:01:47.529
+Dann wird das Ergebnis falsch.
+
+20
+00:01:48.829 --> 00:01:53.564
+Bei Textaufgaben übersetzt man den Text in eine Gleichung.
+
+21
+00:01:53.564 --> 00:01:59.115
+Beispiel: Ein Handytarif kostet 10 € im Monat plus 2 € pro Gigabyte.
+
+22
+00:01:59.115 --> 00:02:04.177
+Lisa zahlt 18 €. Gleichung: 10 + 2x = 18, also x = 4 Gigabyte.
+
+23
+00:02:05.477 --> 00:02:08.195
+Für Textaufgaben gibt es ein festes Vorgehen.
+
+24
+00:02:08.195 --> 00:02:09.705
+Erstens: Was ist gesucht?
+
+25
+00:02:09.705 --> 00:02:13.208
+Das nennst du x. Zweitens: Schreib den Text als Gleichung.
+
+26
+00:02:13.208 --> 00:02:15.685
+Drittens: Löse die Gleichung wie gewohnt.
+
+27
+00:02:15.685 --> 00:02:21.906
+Viertens: Schreib einen Antwortsatz, der zur Frage passt, zum Beispiel: Lisa hat 4 Gigabyte verbraucht.
+
+28
+00:02:21.906 --> 00:02:24.564
+Prüf am Ende, ob die Antwort zum Text passt.
+
+29
+00:02:25.864 --> 00:02:28.722
+Noch ein Beispiel: Ich denke mir eine Zahl.
+
+30
+00:02:28.722 --> 00:02:34.373
+Ich nehme sie mal 3 und addiere 7. Heraus kommt 25. Welche Zahl habe ich mir gedacht?
+
+31
+00:02:34.373 --> 00:02:44.544
+Die Gleichung lautet 3 x plus 7 gleich 25. Minus 7 ergibt 3 x gleich 18, und geteilt durch 3 ergibt x gleich 6. Antwort: Ich habe mir die Zahl 6 gedacht.
+
+32
+00:02:45.844 --> 00:02:50.051
+Besonders aufpassen muss man bei einem Minus vor der Klammer.
+
+33
+00:02:50.051 --> 00:02:53.223
+Das Minus wirkt auf jeden Teil in der Klammer.
+
+34
+00:02:53.223 --> 00:03:07.636
+Aus 10 minus, in Klammern, x plus 2, wird 10 minus x minus 2. Das plus 2 wird also zu minus 2. Fasst man zusammen, steht da 8 minus x gleich 5. Dann ist x gleich 3. Probe: 3 plus 2 ist 5, und 10 minus 5 ist 5.
+
+35
+00:03:08.936 --> 00:03:13.346
+Für lange Gleichungen gibt es eine Reihenfolge, die fast immer funktioniert.
+
+36
+00:03:13.346 --> 00:03:14.912
+Erstens: Klammern auflösen.
+
+37
+00:03:14.912 --> 00:03:17.291
+Zweitens: auf jeder Seite zusammenfassen.
+
+38
+00:03:17.291 --> 00:03:19.612
+Drittens: alle x auf eine Seite bringen.
+
+39
+00:03:19.612 --> 00:03:22.977
+Viertens: alle Zahlen ohne x auf die andere Seite bringen.
+
+40
+00:03:22.977 --> 00:03:25.414
+Fünftens: durch die Zahl vor dem x teilen.
+
+41
+00:03:25.414 --> 00:03:30.635
+Mit diesem Plan wird auch eine lange Gleichung zu einer Reihe kleiner, einfacher Schritte.
+
+42
+00:03:31.935 --> 00:03:57.872
+Probieren wir den Plan aus: 3 mal, in Klammern, x minus 1, plus 4 gleich x plus 9. Klammer auflösen ergibt 3 x minus 3 plus 4. Zusammenfassen ergibt 3 x plus 1. Jetzt ziehen wir x ab und erhalten 2 x plus 1 gleich 9. Minus 1 ergibt 2 x gleich 8. Geteilt durch 2 ergibt x gleich 4. Probe: Links 3 mal 3 plus 4 ist 13, rechts 4 plus 9 ist 13.
+
+43
+00:03:59.172 --> 00:04:02.063
+Gleichungen helfen auch beim Vergleichen.
+
+44
+00:04:02.063 --> 00:04:06.223
+Tarif A kostet 10 Euro Grundgebühr und 2 Euro pro Gigabyte.
+
+45
+00:04:06.223 --> 00:04:10.735
+Tarif B kostet nur 4 Euro Grundgebühr, aber 5 Euro pro Gigabyte.
+
+46
+00:04:10.735 --> 00:04:14.190
+Bei wie vielen Gigabyte kosten beide gleich viel?
+
+47
+00:04:14.190 --> 00:04:17.645
+Wir setzen gleich: 10 plus 2 x gleich 4 plus 5 x.
+
+48
+00:04:17.645 --> 00:04:24.414
+Minus 2 x und minus 4 ergibt 6 gleich 3 x, also x gleich 2. Bei 2 Gigabyte kosten beide 14 Euro.
+
+49
+00:04:24.414 --> 00:04:27.164
+Wer mehr braucht, nimmt besser Tarif A.
+
+50
+00:04:28.464 --> 00:04:34.428
+Eine klassische Aufgabe: Eine Mutter ist dreimal so alt wie ihr Sohn Tom.
+
+51
+00:04:34.428 --> 00:04:36.961
+Zusammen sind sie 48 Jahre alt.
+
+52
+00:04:36.961 --> 00:04:42.190
+Wie alt ist Tom? Toms Alter ist x, das Alter der Mutter ist 3 x.
+
+53
+00:04:42.190 --> 00:04:54.609
+Zusammen: x plus 3 x gleich 48, also 4 x gleich 48. Geteilt durch 4 ergibt x gleich 12. Tom ist 12 Jahre alt, seine Mutter 36. Probe: 12 plus 36 ist 48.
+
+54
+00:04:55.909 --> 00:05:00.586
+Jetzt du: 4 x plus 1 gleich 2 x plus 9. Halte das Video an.
+
+55
+00:05:00.586 --> 00:05:03.282
+… Die Lösung: Zuerst 2 x abziehen.
+
+56
+00:05:03.282 --> 00:05:17.710
+Dann steht da 2 x plus 1 gleich 9. Minus 1 ergibt 2 x gleich 8, und geteilt durch 2 ergibt x gleich 4. Probe: Links 4 mal 4 plus 1 ist 17. Rechts 2 mal 4 plus 9 ist auch 17. Richtig.
+
+57
+00:05:17.710 --> 00:05:22.070
+Damit kennst du alle Werkzeuge für lineare Gleichungen.
+
+58
+00:05:22.070 --> 00:05:27.937
+Übe sie mit den Aufgaben im Kurs, und dann bist du bereit für die Prüfung.
+
+59
+00:05:29.237 --> 00:05:30.971
+Das Wichtigste in Kürze:
+
+60
+00:05:30.971 --> 00:05:33.066
+Alle x auf eine Seite bringen
+
+61
+00:05:33.066 --> 00:05:34.801
+Klammern zuerst auflösen
+
+62
+00:05:34.801 --> 00:05:37.619
+Text → Gleichung → Lösung → Antwortsatz
+
+63
+00:05:38.919 --> 00:05:41.369
 Jetzt bist du dran: Teste dich im Mini-Test.
 

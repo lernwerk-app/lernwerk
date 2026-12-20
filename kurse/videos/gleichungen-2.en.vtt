@@ -5,38 +5,242 @@ WEBVTT
 Linear equations – Lesson 2: Rearranging in two steps
 
 2
-00:00:06.245 --> 00:00:14.151
-In 3x − 4 = 11 there are two operations around x: times 3 and minus 4. You undo them in reverse order.
+00:00:06.245 --> 00:00:10.771
+In the first lesson every equation had only one operation around the x.
 
 3
-00:00:15.451 --> 00:00:23.915
-First plus and minus, then times and divide: + 4 on both sides gives 3x = 15. Then ÷ 3 gives x = 5.
+00:00:10.771 --> 00:00:17.847
+Now there are two, for example 3x minus 4 equals 11. Here x is first multiplied by 3, and then 4 is subtracted.
 
 4
-00:00:25.215 --> 00:00:31.449
-People often write the step to the right of the equation, for example “| + 4” or “| ÷ 3”.
+00:00:17.847 --> 00:00:23.265
+We will learn in which order to solve such equations so that you do not get mixed up.
 
 5
-00:00:31.449 --> 00:00:33.620
-That way every step is visible.
+00:00:24.565 --> 00:00:32.471
+In 3x − 4 = 11 there are two operations around x: times 3 and minus 4. You undo them in reverse order.
 
 6
-00:00:34.920 --> 00:00:36.750
-The key points:
+00:00:33.771 --> 00:00:38.548
+A picture helps. In the morning you put on your socks first and then your shoes.
 
 7
-00:00:36.750 --> 00:00:40.043
-First + and −, then × and ÷
+00:00:38.548 --> 00:00:42.369
+In the evening you do it backwards: shoes off first, then socks.
 
 8
-00:00:40.043 --> 00:00:43.214
-Write down the step: | + 4
+00:00:42.369 --> 00:00:46.848
+It is the same with x. First it was multiplied by 3, then 4 was subtracted.
 
 9
-00:00:43.214 --> 00:00:46.751
-3x − 4 = 11 → 3x = 15 → x = 5
+00:00:46.848 --> 00:00:50.490
+When solving, we first undo the minus 4 and then the times 3.
 
 10
-00:00:48.051 --> 00:00:50.501
+00:00:51.790 --> 00:01:00.253
+First plus and minus, then times and divide: + 4 on both sides gives 3x = 15. Then ÷ 3 gives x = 5.
+
+11
+00:01:01.553 --> 00:01:04.012
+Let us look at it slowly once more.
+
+12
+00:01:04.012 --> 00:01:08.788
+We start with 3x minus 4 equals 11. First step: add 4 on both sides.
+
+13
+00:01:08.788 --> 00:01:15.390
+Then we have 3x equals 15. Second step: divide both sides by 3. Then we have x equals 5. Done.
+
+14
+00:01:15.390 --> 00:01:18.550
+Two short steps, and each one is very simple.
+
+15
+00:01:19.850 --> 00:01:24.503
+Now we do the check. We put 5 in for x in the original equation.
+
+16
+00:01:24.503 --> 00:01:32.718
+3 times 5 is 15, and 15 minus 4 is 11. The right side is also 11. Both sides are equal, so x equals 5 is correct.
+
+17
+00:01:32.718 --> 00:01:38.171
+The check only takes a few seconds and protects you from careless mistakes.
+
+18
+00:01:39.471 --> 00:01:45.705
+People often write the step to the right of the equation, for example “| + 4” or “| ÷ 3”.
+
+19
+00:01:45.705 --> 00:01:47.877
+That way every step is visible.
+
+20
+00:01:49.177 --> 00:01:53.065
+Sometimes there is a negative number in front of the x.
+
+21
+00:01:53.065 --> 00:02:08.405
+In minus 2x plus 1 equals 9, we first subtract 1. Then we have minus 2x equals 8. Now we divide by minus 2, not by 2. The result is x equals minus 4. Check: minus 2 times minus 4 is plus 8, and 8 plus 1 is 9. Correct.
+
+22
+00:02:08.405 --> 00:02:12.222
+Negative solutions are perfectly normal solutions too.
+
+23
+00:02:13.522 --> 00:02:16.075
+Not every solution is a whole number.
+
+24
+00:02:16.075 --> 00:02:26.215
+In 2x plus 1 equals 6 we subtract 1 and get 2x equals 5. When we divide by 2, we get five halves, that is 2.5. That is a perfectly normal solution.
+
+25
+00:02:26.215 --> 00:02:29.595
+Do not worry if the result is not a whole number.
+
+26
+00:02:29.595 --> 00:02:32.354
+The check shows you whether it is right.
+
+27
+00:02:33.654 --> 00:02:36.271
+A common mistake is to divide by 3 first.
+
+28
+00:02:36.271 --> 00:02:45.335
+But then you would have to divide every part of the left side by 3, including the 4. That quickly leads to complicated fractions and mistakes.
+
+29
+00:02:45.335 --> 00:02:50.186
+So remember the order: first undo plus and minus, then times and divided by.
+
+30
+00:02:51.486 --> 00:02:56.345
+Before you start rearranging, it is worth looking at the equation.
+
+31
+00:02:56.345 --> 00:03:01.131
+If one side has several separate numbers, you combine them first.
+
+32
+00:03:01.131 --> 00:03:13.058
+3x plus 2 plus 4 equals 21 becomes 3x plus 6 equals 21. Now it is again an equation with two steps: minus 6 gives 3x equals 15, and divided by 3 gives x equals 5.
+
+33
+00:03:14.358 --> 00:03:17.037
+You can also combine terms with x.
+
+34
+00:03:17.037 --> 00:03:22.082
+2x plus 3x is 5x, just like 2 apples plus 3 apples are 5 apples.
+
+35
+00:03:22.082 --> 00:03:24.131
+And x plus x plus x is 3x.
+
+36
+00:03:24.131 --> 00:03:29.569
+But careful: numbers with x and numbers without x cannot be combined.
+
+37
+00:03:29.569 --> 00:03:36.347
+2x plus 3 stays 2x plus 3, just as you cannot turn 2 apples and 3 pears into 5 apples.
+
+38
+00:03:37.647 --> 00:03:41.741
+A division can also appear in a two-step equation.
+
+39
+00:03:41.741 --> 00:03:59.265
+For x divided by 2 plus 3 equals 7 we first undo the plus 3: minus 3 gives x divided by 2 equals 4. Then we undo the divided by 2 by multiplying by 2. That gives x equals 8. Check: 8 divided by 2 is 4, plus 3 is 7.
+
+40
+00:04:00.565 --> 00:04:03.521
+Get used to doing the check after every equation.
+
+41
+00:04:03.521 --> 00:04:07.624
+Put your solution into the original equation, not into a later line.
+
+42
+00:04:07.624 --> 00:04:10.822
+Work out the left side and the right side separately.
+
+43
+00:04:10.822 --> 00:04:14.502
+If both sides give the same number, your solution is correct.
+
+44
+00:04:14.502 --> 00:04:17.036
+If not, look for the mistake line by line.
+
+45
+00:04:17.036 --> 00:04:19.872
+In a test this often earns you valuable points.
+
+46
+00:04:21.172 --> 00:04:25.483
+Two-step equations are often hidden in everyday questions.
+
+47
+00:04:25.483 --> 00:04:27.787
+Three friends go to the cinema.
+
+48
+00:04:27.787 --> 00:04:31.949
+They buy three tickets and popcorn for 4 euros together.
+
+49
+00:04:31.949 --> 00:04:33.956
+In total they pay 31 euros.
+
+50
+00:04:33.956 --> 00:04:37.895
+How much is one ticket? The price of one ticket is x.
+
+51
+00:04:37.895 --> 00:04:46.888
+The equation is 3x plus 4 equals 31. Minus 4 gives 3x equals 27, divided by 3 gives x equals 9. One ticket costs 9 euros.
+
+52
+00:04:48.188 --> 00:04:54.349
+Now it is your turn: 5x plus 3 equals 28. Pause the video for a moment.
+
+53
+00:04:54.349 --> 00:04:58.253
+The solution: first subtract 3 on both sides.
+
+54
+00:04:58.253 --> 00:05:07.450
+Then we have 5x equals 25. Then divide by 5. So x equals 5. Check: 5 times 5 is 25, plus 3 is 28. Correct.
+
+55
+00:05:07.450 --> 00:05:12.743
+If you managed that, you can now solve any two-step equation.
+
+56
+00:05:12.743 --> 00:05:17.255
+In the next lesson the x will even be on both sides.
+
+57
+00:05:18.555 --> 00:05:20.384
+The key points:
+
+58
+00:05:20.384 --> 00:05:23.678
+First + and −, then × and ÷
+
+59
+00:05:23.678 --> 00:05:26.849
+Write down the step: | + 4
+
+60
+00:05:26.849 --> 00:05:30.386
+3x − 4 = 11 → 3x = 15 → x = 5
+
+61
+00:05:31.686 --> 00:05:34.135
 Now it’s your turn: test yourself in the mini quiz.
 

@@ -5,42 +5,274 @@ WEBVTT
 Lineare Gleichungen – Lektion 1: Das Waage-Prinzip
 
 2
-00:00:05.862 --> 00:00:11.244
-Eine Gleichung besteht aus zwei Seiten, die gleich viel wert sind – wie eine Waage im Gleichgewicht.
+00:00:05.862 --> 00:00:10.418
+Stell dir vor, du kaufst ein Heft und einen Stift und bezahlst zusammen 5 Euro.
 
 3
-00:00:11.244 --> 00:00:12.967
-Die gesuchte Zahl heißt meist x.
+00:00:10.418 --> 00:00:13.187
+Das Heft kostet 3 Euro. Wie teuer ist der Stift?
 
 4
-00:00:14.267 --> 00:00:23.161
-Man darf auf beiden Seiten dasselbe tun: dieselbe Zahl addieren oder subtrahieren, mit derselben Zahl multiplizieren oder durch dieselbe Zahl (nicht 0) teilen.
+00:00:13.187 --> 00:00:15.378
+Du rechnest es vermutlich im Kopf aus.
 
 5
-00:00:23.161 --> 00:00:25.343
-Dann bleibt die Waage im Gleichgewicht.
+00:00:15.378 --> 00:00:20.281
+Genau so etwas nennt man eine Gleichung: Eine Zahl ist unbekannt, und wir suchen sie.
 
 6
-00:00:26.643 --> 00:00:35.594
-Beispiel: x + 5 = 12. Auf beiden Seiten 5 abziehen: x = 7. Probe: 7 + 5 = 12 – stimmt.
+00:00:20.281 --> 00:00:27.375
+In diesem Kurs lernst du, wie man solche Gleichungen sicher und Schritt für Schritt löst, auch wenn sie schwieriger werden.
 
 7
-00:00:36.894 --> 00:00:38.514
-Das Wichtigste in Kürze:
+00:00:28.675 --> 00:00:34.058
+Eine Gleichung besteht aus zwei Seiten, die gleich viel wert sind – wie eine Waage im Gleichgewicht.
 
 8
-00:00:38.514 --> 00:00:40.944
-Auf beiden Seiten immer dasselbe tun
+00:00:34.058 --> 00:00:35.780
+Die gesuchte Zahl heißt meist x.
 
 9
-00:00:40.944 --> 00:00:42.969
-Ziel: x allein auf einer Seite
+00:00:37.080 --> 00:00:39.414
+Eine gute Vorstellung ist eine Balkenwaage.
 
 10
-00:00:42.969 --> 00:00:44.522
-Probe: Lösung einsetzen
+00:00:39.414 --> 00:00:44.462
+Auf der linken Schale liegen ein Päckchen mit unbekanntem Gewicht x und fünf kleine Gewichte.
 
 11
-00:00:45.822 --> 00:00:48.272
+00:00:44.462 --> 00:00:47.285
+Auf der rechten Schale liegen zwölf kleine Gewichte.
+
+12
+00:00:47.285 --> 00:00:48.967
+Die Waage ist im Gleichgewicht.
+
+13
+00:00:48.967 --> 00:00:51.953
+Also wiegt die linke Seite genauso viel wie die rechte.
+
+14
+00:00:51.953 --> 00:00:54.124
+Das schreibt man als x plus 5 gleich 12.
+
+15
+00:00:55.424 --> 00:00:57.032
+Das x nennt man eine Variable.
+
+16
+00:00:57.032 --> 00:01:00.463
+Es ist ein Platzhalter für eine Zahl, die wir noch nicht kennen.
+
+17
+00:01:00.463 --> 00:01:05.127
+Man könnte auch einen anderen Buchstaben nehmen, zum Beispiel a, n oder t für die Zeit.
+
+18
+00:01:05.127 --> 00:01:11.132
+Die Lösung der Gleichung ist genau die Zahl, die man für x einsetzen kann, sodass beide Seiten gleich groß sind.
+
+19
+00:01:12.432 --> 00:01:21.326
+Man darf auf beiden Seiten dasselbe tun: dieselbe Zahl addieren oder subtrahieren, mit derselben Zahl multiplizieren oder durch dieselbe Zahl (nicht 0) teilen.
+
+20
+00:01:21.326 --> 00:01:23.508
+Dann bleibt die Waage im Gleichgewicht.
+
+21
+00:01:24.808 --> 00:01:29.348
+Was darf man also tun? Man darf auf beiden Seiten dieselbe Zahl addieren oder abziehen.
+
+22
+00:01:29.348 --> 00:01:32.009
+Man darf beide Seiten mit derselben Zahl malnehmen.
+
+23
+00:01:32.009 --> 00:01:36.079
+Und man darf beide Seiten durch dieselbe Zahl teilen, aber niemals durch null.
+
+24
+00:01:36.079 --> 00:01:43.593
+Wichtig ist das Wort beide: Wer nur auf einer Seite etwas verändert, bringt die Waage aus dem Gleichgewicht, und die Rechnung stimmt nicht mehr.
+
+25
+00:01:44.893 --> 00:01:51.239
+Das Ziel ist immer dasselbe: Am Ende soll x ganz allein auf einer Seite stehen, und auf der anderen Seite nur eine Zahl.
+
+26
+00:01:51.239 --> 00:01:53.354
+Dann kann man die Lösung direkt ablesen.
+
+27
+00:01:53.354 --> 00:01:56.157
+Jeder Schritt bringt uns diesem Ziel ein Stück näher.
+
+28
+00:01:56.157 --> 00:02:00.810
+Man fragt sich also bei jeder Gleichung: Was stört das x noch, und wie werde ich es los?
+
+29
+00:02:02.110 --> 00:02:11.061
+Beispiel: x + 5 = 12. Auf beiden Seiten 5 abziehen: x = 7. Probe: 7 + 5 = 12 – stimmt.
+
+30
+00:02:12.361 --> 00:02:30.694
+Noch ein Beispiel: x minus 3 gleich 9. Hier stört das minus 3. Das Gegenteil von minus 3 ist plus 3. Also rechnen wir auf beiden Seiten plus 3. Links bleibt x übrig, rechts steht 9 plus 3, also 12. Die Lösung ist x gleich 12. Probe: 12 minus 3 ist 9. Stimmt.
+
+31
+00:02:31.994 --> 00:02:34.929
+Auch Malnehmen lässt sich rückgängig machen.
+
+32
+00:02:34.929 --> 00:02:39.132
+Bei 4 x gleich 20 steht vor dem x eine 4. Das bedeutet 4 mal x.
+
+33
+00:02:39.132 --> 00:02:54.877
+Das Gegenteil von mal 4 ist geteilt durch 4. Wir teilen beide Seiten durch 4 und erhalten x gleich 5. Probe: 4 mal 5 ist 20. Genauso macht man aus x geteilt durch 2 gleich 6 die Lösung x gleich 12, indem man beide Seiten mit 2 malnimmt.
+
+34
+00:02:56.177 --> 00:03:02.224
+Ein typischer Fehler: Man sieht plus 5 und rechnet auch plus 5. Dann kommt x gleich 17 heraus.
+
+35
+00:03:02.224 --> 00:03:08.142
+Das ist falsch, denn 17 plus 5 ist 22 und nicht 12. Man muss immer die Gegenrechnung nehmen.
+
+36
+00:03:08.142 --> 00:03:10.844
+Aus plus wird minus, aus mal wird geteilt.
+
+37
+00:03:10.844 --> 00:03:14.254
+Die Probe zeigt sofort, ob man richtig gerechnet hat.
+
+38
+00:03:15.554 --> 00:03:19.332
+Wichtig ist der Unterschied zwischen einem Term und einer Gleichung.
+
+39
+00:03:19.332 --> 00:03:22.611
+Ein Term ist nur ein Rechenausdruck, zum Beispiel 3 plus x.
+
+40
+00:03:22.611 --> 00:03:25.056
+Er sagt noch nichts darüber, wie groß x ist.
+
+41
+00:03:25.056 --> 00:03:34.559
+Erst mit einem Gleichheitszeichen wird daraus eine Gleichung, zum Beispiel 3 plus x gleich 10. Jetzt gibt es eine Bedingung, und wir können die passende Zahl für x suchen.
+
+42
+00:03:35.859 --> 00:03:40.299
+Bei einfachen Gleichungen kann man die Lösung auch durch Ausprobieren finden.
+
+43
+00:03:40.299 --> 00:03:42.375
+Wir setzen für x einfach Zahlen ein.
+
+44
+00:03:42.375 --> 00:03:45.950
+Ist x gleich 5, dann ist 5 plus 5 gleich 10, das ist zu wenig.
+
+45
+00:03:45.950 --> 00:03:49.122
+Ist x gleich 7, dann ist 7 plus 5 gleich 12, das passt.
+
+46
+00:03:49.122 --> 00:03:51.140
+Ausprobieren ist gut zum Verstehen.
+
+47
+00:03:51.140 --> 00:03:54.542
+Bei schwierigeren Gleichungen dauert es aber viel zu lange.
+
+48
+00:03:54.542 --> 00:03:56.676
+Deshalb lernen wir die Waage-Methode.
+
+49
+00:03:57.976 --> 00:04:01.067
+Das Wichtigste beim Umformen sind die Gegenrechnungen.
+
+50
+00:04:01.067 --> 00:04:03.472
+Plus und minus heben sich gegenseitig auf.
+
+51
+00:04:03.472 --> 00:04:07.709
+Wer erst 5 dazurechnet und dann 5 abzieht, ist wieder bei der Anfangszahl.
+
+52
+00:04:07.709 --> 00:04:09.942
+Genauso heben sich mal und geteilt auf.
+
+53
+00:04:09.942 --> 00:04:14.636
+Wer eine Zahl mit 4 malnimmt und dann durch 4 teilt, bekommt wieder dieselbe Zahl.
+
+54
+00:04:14.636 --> 00:04:18.816
+Mit diesen Paaren kann man jede Rechnung rund um das x rückgängig machen.
+
+55
+00:04:20.116 --> 00:04:22.215
+Beim Aufschreiben hilft eine feste Form.
+
+56
+00:04:22.215 --> 00:04:27.881
+Schreib jede neue Zeile unter die alte, und zwar so, dass die Gleichheitszeichen genau untereinander stehen.
+
+57
+00:04:27.881 --> 00:04:39.005
+Rechts daneben notierst du hinter einem senkrechten Strich, was du auf beiden Seiten tust, zum Beispiel minus 5. So kann jeder deine Rechnung nachvollziehen, auch deine Lehrkraft, und du findest Fehler schneller.
+
+58
+00:04:40.305 --> 00:04:45.980
+Manchmal steht das x auf der rechten Seite, zum Beispiel 12 gleich x plus 5. Das ist kein Problem.
+
+59
+00:04:45.980 --> 00:04:49.281
+Eine Gleichung darf man auch von rechts nach links lesen.
+
+60
+00:04:49.281 --> 00:04:52.234
+Wir rechnen wieder minus 5 und erhalten 7 gleich x.
+
+61
+00:04:52.234 --> 00:04:58.951
+Das bedeutet genau dasselbe wie x gleich 7. Wenn es dir lieber ist, darfst du die beiden Seiten einfach vertauschen.
+
+62
+00:05:00.251 --> 00:05:09.748
+Jetzt du. Löse die Gleichung x plus 8 gleich 15. Halte das Video kurz an, wenn du mehr Zeit brauchst.
+
+63
+00:05:09.748 --> 00:05:13.792
+… Die Lösung: Auf beiden Seiten 8 abziehen.
+
+64
+00:05:13.792 --> 00:05:18.776
+Dann ist x gleich 7. Probe: 7 plus 8 ist 15. Richtig.
+
+65
+00:05:20.076 --> 00:05:21.696
+Das Wichtigste in Kürze:
+
+66
+00:05:21.696 --> 00:05:24.126
+Auf beiden Seiten immer dasselbe tun
+
+67
+00:05:24.126 --> 00:05:26.151
+Ziel: x allein auf einer Seite
+
+68
+00:05:26.151 --> 00:05:27.703
+Probe: Lösung einsetzen
+
+69
+00:05:29.003 --> 00:05:31.453
 Jetzt bist du dran: Teste dich im Mini-Test.
 
