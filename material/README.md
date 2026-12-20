@@ -20,6 +20,15 @@
 | `urkunden.pdf` | Zertifikate „Offizielle Testperson“ Nr. 01–10 (+ 2 leere), A5 quer, 2 pro Seite (`urkunden-ohne-schule.pdf`: dasselbe ohne Schulnamen) | A4, 6 Seiten, festes Papier |
 | `dankeskarten.pdf` | 4 Postkarten „Danke!“ A6: Seite 1 vorne, Seite 2 hinten zum Selberschreiben | A4, beidseitig, „an langer Kante spiegeln“ |
 | `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |
+| `siegel.pdf` | Runde Siegel-Aufkleber „geprüft“: 20 × 30 mm für Zertifikate (Kurs-Zertifikat mit Aufsicht: in den Kreis „Siegel“; Urkunde „Offizielle Testperson“: auf das gedruckte Siegel), 14 × 22 mm für Dankeskarten und Mappe | A4-Etikettenpapier, Größe 100 % |
+| `badge.pdf` | Namensschild für die Präsentation, 2 × A6 | A4, Größe 100 % |
+| `briefpapier.pdf`, `briefpapier.docx` | Briefpapier mit Kopf und Fuß (PDF und Word) | A4 |
+| `lesezeichen.pdf` | Lesezeichen mit dem Wiederholungs-Plan, zum Falten | A4 |
+| `tuerhaenger.pdf`, `postkarten.pdf`, `umschlag.pdf` | Türhänger „Bitte nicht stören“, 4 Postkarten A6, Briefumschlag zum Falten | A4 |
+| `tasse.pdf`, `shopper.pdf`, `mauspad.pdf` | Druckvorlagen für Tasse, Stoffbeutel, Mauspad (Copyshop/Fotoservice) | – |
+| `visitenkarte-druck.pdf` | Visitenkarte für die Druckerei (85 × 55 mm + 3 mm Beschnitt) | Druckerei |
+| `fragebogen-anleitung.pdf` | Anleitung zum Feedback-Bogen | A4, 1 Seite |
+| `lernie-bastelbogen.pdf` | Lernie aus Papier zum Basteln | A4, festes Papier |
 
 Papier-Bögen lassen sich in `tester/auswertung.html` unter „Papier-Bogen eintragen“ eingeben und
 werden zusammen mit den Mails ausgewertet.
@@ -47,6 +56,8 @@ Einzeln:
 ```bash
 node material/pruefen.mjs        # prüft die App → material/build/pruefung.json
 node material/make_material.mjs  # Präsentation (PDF + PPTX), Plakat, Qualitätsbericht, Fragebogen
+node material/make_extras.mjs     # Siegel, Namensschild, Briefpapier, Lesezeichen (danach: python3 material/make_brief_docx.py)
+node material/make_extras2.mjs    # Türhänger, Postkarten, Umschlag, Tasse, Stoffbeutel, Mauspad
 node material/make_zubehoer.mjs  # Karteikasten, Visitenkarten, Aufkleber, Aufsteller, Startanleitung, Schablone, Urkunden, Dankeskarten, T-Shirt
 node material/make_briefe.mjs    # Elternbrief, Datenschutz-Merkblatt, Klassenplakat (start/)
 node material/make_bilder.mjs    # Bildschirmfotos (start/, docs/)

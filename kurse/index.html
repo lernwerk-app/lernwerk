@@ -223,6 +223,8 @@ main { padding-top: 20px; }
   .cert-brand { font: 700 13pt 'Syne', system-ui, sans-serif; display: flex; align-items: center; gap: 3mm; }
   .cert-logo { display: inline-flex; width: 9mm; height: 9mm; border-radius: 2.2mm; background: #E2001A; color: #fff; align-items: center; justify-content: center; font-size: 13pt; }
   .cert-title { font: 700 40pt 'Syne', system-ui, sans-serif; color: #E2001A; letter-spacing: .04em; text-transform: uppercase; margin: 14mm 0 8mm; }
+  /* mit Aufsicht: etwas enger, damit Platz für Unterschrift und Siegel bleibt */
+  .cert-auf .cert-in { padding-top: 11mm; } .cert-auf .cert-title { margin: 8mm 0 5mm; } .cert-auf .cert-body { margin: 4mm 0; }
   .cert-intro { font-size: 13pt; margin: 0; color: #333; }
   .cert-name { font-size: 30pt; font-style: italic; margin: 6mm 0 3mm; padding: 0 10mm 2mm; border-bottom: .3mm solid #999; min-width: 110mm; overflow-wrap: anywhere; }
   .cert-body { font-size: 13pt; line-height: 1.5; max-width: 140mm; margin: 6mm 0; }
@@ -240,7 +242,10 @@ main { padding-top: 20px; }
   .cert-foot { font: 7.5pt/1.4 system-ui, sans-serif; color: #777; margin: 8mm 0 0; max-width: 160mm; }
   .cert-mode { font: 700 9pt system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #E2001A; border: .3mm solid #E2001A; padding: 1.5mm 4mm; margin: 0 0 4mm; }
   .cert-mode span { font-weight: 400; color: #333; letter-spacing: .02em; text-transform: none; }
-  .cert-sig { width: 100%; display: flex; justify-content: flex-end; margin: 0 0 6mm; }
+  .cert-sig { width: 100%; display: flex; justify-content: flex-end; align-items: flex-end; margin: 0 0 6mm; }
+  /* Platz für den Siegel-Aufkleber (30 mm) oder den Stempel der Schule */
+  .cert-stamp { width: 32mm; height: 32mm; margin-right: auto; border: .3mm dashed #bbb; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font: 8pt system-ui, sans-serif; font-style: normal; color: #aaa; text-transform: uppercase; letter-spacing: .08em; }
   .cert-sig div { width: 70mm; border-top: .3mm solid #999; padding-top: 2mm; font-size: 10pt; text-align: center; }
   .cert-sig span { display: block; font: 8pt system-ui, sans-serif; color: #777; text-transform: uppercase; letter-spacing: .08em; }
   /* Niederschrift: zweite Seite nach dem Zertifikat */
@@ -339,7 +344,7 @@ const T = {
     xQrT: 'Ergebnis für deine Lehrkraft', xQrX: 'Wenn deine Lehrkraft das möchte: Zeig ihr diesen QR-Code. Sie scannt ihn und hat dein Ergebnis (Name, Klasse, Kurs, Prozent, Prüfcode) in ihrer Klassenliste. Es wird nichts gesendet – die Daten stehen nur im Code.',
     xCertAuto: 'Dein Zertifikat ist fertig.', xKeepAuf: 'Du hast schon ein Zertifikat unter Aufsicht. Es bleibt gespeichert.',
     nTitle: 'Niederschrift', nNr: 'Prüfungsnummer', nKurs: 'Kurs', nPerson: 'Prüfling', nKlasse: 'Klasse', nAuf: 'Aufsicht', nTime: 'Zeit',
-    nResult: 'Ergebnis', nLog: 'Protokoll', nSigP: 'Unterschrift Prüfling', nSigA: 'Unterschrift Aufsicht', nPrint: 'Zertifikat und Niederschrift drucken',
+    nResult: 'Ergebnis', nLog: 'Protokoll', nSigP: 'Unterschrift Prüfling', nSigA: 'Unterschrift Aufsicht', cSeal: 'Siegel', nPrint: 'Zertifikat und Niederschrift drucken',
     logStart: 'Prüfung begonnen', logStartAuf: 'Prüfung begonnen, Startcode bestätigt (Aufsicht: {a})', logWarn: 'Test verlassen – Verwarnung', logTimeout: 'Frage {i}: Zeit abgelaufen',
     logEnd: 'Abgegeben ({n} Fragen)', logSigned: 'Gegengezeichnet mit dem Abgabecode', logBadCode: 'Falscher Abgabecode', logInvalid: 'Beendet: {r}',
     cModeSelf: 'Selbstständig abgelegt', cModeAuf: 'Unter Aufsicht abgelegt',
@@ -402,7 +407,7 @@ const T = {
     xQrT: 'Result for your teacher', xQrX: 'If your teacher wants it: show them this QR code. They scan it and have your result (name, class, course, percentage, check code) in their class list. Nothing is sent – the data is only in the code.',
     xCertAuto: 'Your certificate is ready.', xKeepAuf: 'You already have a supervised certificate. It stays saved.',
     nTitle: 'Written record', nNr: 'Exam number', nKurs: 'Course', nPerson: 'Candidate', nKlasse: 'Class', nAuf: 'Supervisor', nTime: 'Time',
-    nResult: 'Result', nLog: 'Log', nSigP: 'Candidate’s signature', nSigA: 'Supervisor’s signature', nPrint: 'Print certificate and record',
+    nResult: 'Result', nLog: 'Log', nSigP: 'Candidate’s signature', nSigA: 'Supervisor’s signature', cSeal: 'Seal', nPrint: 'Print certificate and record',
     logStart: 'Exam started', logStartAuf: 'Exam started, start code confirmed (supervisor: {a})', logWarn: 'Test left – warning', logTimeout: 'Question {i}: time ran out',
     logEnd: 'Handed in ({n} questions)', logSigned: 'Countersigned with the hand-in code', logBadCode: 'Wrong hand-in code', logInvalid: 'Ended: {r}',
     cModeSelf: 'Taken independently', cModeAuf: 'Taken under supervision',
@@ -465,7 +470,7 @@ const T = {
     xQrT: 'Résultat pour ton enseignant·e', xQrX: 'Si ton enseignant·e le souhaite : montre-lui ce QR code. Il ou elle le scanne et a ton résultat (nom, classe, cours, pourcentage, code de contrôle) dans sa liste de classe. Rien n’est envoyé – les données sont seulement dans le code.',
     xCertAuto: 'Ton certificat est prêt.', xKeepAuf: 'Tu as déjà un certificat sous surveillance. Il reste enregistré.',
     nTitle: 'Procès-verbal', nNr: 'Numéro d’examen', nKurs: 'Cours', nPerson: 'Candidat·e', nKlasse: 'Classe', nAuf: 'Surveillance', nTime: 'Heure',
-    nResult: 'Résultat', nLog: 'Journal', nSigP: 'Signature du candidat', nSigA: 'Signature du surveillant', nPrint: 'Imprimer le certificat et le procès-verbal',
+    nResult: 'Résultat', nLog: 'Journal', nSigP: 'Signature du candidat', nSigA: 'Signature du surveillant', cSeal: 'Sceau', nPrint: 'Imprimer le certificat et le procès-verbal',
     logStart: 'Examen commencé', logStartAuf: 'Examen commencé, code de début confirmé (surveillance : {a})', logWarn: 'Test quitté – avertissement', logTimeout: 'Question {i} : temps écoulé',
     logEnd: 'Remis ({n} questions)', logSigned: 'Contresigné avec le code de remise', logBadCode: 'Code de remise faux', logInvalid: 'Arrêté : {r}',
     cModeSelf: 'Passé en autonomie', cModeAuf: 'Passé sous surveillance',
@@ -900,7 +905,7 @@ function certHtml(k, cert) {
   const auf = !!cert.auf;
   const body = auf ? t('cBodyAuf', { k: kt(k.title, st.lang), f: kt(k.fach, st.lang), p: cert.pct, a: cert.aufsicht })
     : t('cBody', { k: kt(k.title, st.lang), f: kt(k.fach, st.lang), p: cert.pct });
-  return `<div class="cert"><div class="cert-in">
+  return `<div class="cert${auf ? ' cert-auf' : ''}"><div class="cert-in">
     <div class="cert-brand"><span class="cert-logo">L</span> LernWerk</div>
     <div class="cert-title">${t('cTitle')}</div>
     <p class="cert-intro">${t('cIntro')}</p>
@@ -913,7 +918,7 @@ function certHtml(k, cert) {
       <div class="cert-seal" aria-hidden="true">${cert.pct}<small>%</small></div>
       <div><span>${t('kCode')}</span><b>${esc(cert.code)}</b></div>
     </div>
-    ${auf ? `<div class="cert-sig" style="margin:8mm 0 0"><div><span>${t('nSigA')}</span>${esc(cert.aufsicht)}</div></div>` : ''}
+    ${auf ? `<div class="cert-sig" style="margin:4mm 0 0"><i class="cert-stamp">${t('cSeal')}</i><div><span>${t('nSigA')}</span>${esc(cert.aufsicht)}</div></div>` : ''}
     <p class="cert-foot">${t('cFoot')}</p>
   </div></div>`;
 }
