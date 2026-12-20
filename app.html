@@ -618,7 +618,7 @@ svg.map.linking .node { cursor: crosshair; }
   .boss-pic.heal svg { animation: bossGlow .6s ease-in-out; }
 }
 /* Lernies Welt */
-.coin-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 2px 8px; font-weight: 700; margin-inline-start: 4px; }
+.coin-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(0, 0, 0, .28); border-radius: 999px; padding: 2px 8px; font-weight: 700; margin-inline-start: 4px; }
 .coin-big { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 1.1rem; background: #FFF6CC; color: #6B5300; border-radius: 999px; padding: 6px 14px; }
 [data-theme="dark"] .coin-big { background: #3A3210; color: #FFE680; }
 .coin { width: 18px; height: 18px; flex: none; }
@@ -1174,6 +1174,81 @@ table.atoms tr.eq td { color: var(--green-ink); } table.atoms tr.ne td { color: 
   .ab-print .ab-opts { grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px 8mm; }
   .ab-print .ab-test li { margin-bottom: 5mm; }
 }
+
+/* ===== Heute: Kachel-Raster („Bento“) – Kopf mit Suche, große Karten-Kachel, Lernie, Serie, Tagesziel, Kurs, Schnellstart, Woche ===== */
+.h-head { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.h-head h1 { font-size: 2rem; margin: 0; }
+.h-head .eyebrow { color: var(--muted); font-size: .9rem; }
+.h-search { margin-left: auto; display: flex; align-items: center; gap: 10px; min-height: 44px; width: min(320px, 100%); padding: 0 16px;
+  border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); font-weight: 400; justify-content: flex-start; }
+.h-search:hover { background: var(--soft); color: var(--text); }
+.h-search span { flex: 1; text-align: start; }
+.h-search kbd { font: .75rem var(--sans); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.b { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; position: relative; overflow: hidden; min-width: 0; margin: 0; }
+.b-wide { grid-column: span 2; }
+.b h2 { margin: 0; }
+.h-k { font: 600 .75rem var(--sans) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.h-v { display: flex; align-items: center; gap: 6px; font: 700 2.2rem/1.1 var(--display); margin-top: 8px; }
+.h-v svg { width: 30px; height: 30px; color: var(--red-text); }
+.b p { margin: 2px 0 0; }
+.b-hero { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; gap: 6px; min-height: 300px;
+  background: radial-gradient(90% 90% at 0% 0%, rgba(226, 0, 26, .16), transparent 60%), var(--card); }
+.b-hero h2 { font: 700 1.6rem var(--display); margin-top: 8px; }
+.h-big { font: 700 5.5rem/1 var(--display); margin-top: auto; letter-spacing: -.02em; }
+.h-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: .82rem;
+  border: 1px solid rgba(226, 0, 26, .35); background: var(--red-soft); color: var(--red-text); }
+.h-chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.h-chip.ok { border-color: rgba(107, 174, 124, .45); background: var(--green-soft); color: var(--green-ink); }
+.h-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.h-go { border-radius: 999px; min-height: 48px; padding: 0 22px; box-shadow: 0 10px 26px rgba(226, 0, 26, .35); }
+.h-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); font-weight: 600; }
+button.h-pill:hover { background: var(--soft); }
+.bento > .pet-card { grid-column: span 2; grid-row: span 2; border-radius: 20px; margin: 0; align-content: center; }
+.h-goal { padding-right: 112px; }
+.h-ring { --p: 0; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 84px; height: 84px; border-radius: 50%;
+  background: conic-gradient(var(--red) calc(var(--p) * 1%), var(--soft) 0); display: grid; place-items: center; }
+.h-ring i { width: 64px; height: 64px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font: 700 1rem var(--display); font-style: normal; }
+.h-course { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.h-course b { display: block; overflow-wrap: anywhere; }
+.h-course .bar { margin-top: 8px; }
+.h-ib { width: 52px; height: 52px; flex: none; border-radius: 14px; display: grid; place-items: center; color: #08210F; background: linear-gradient(135deg, #8FD7A3, #4E9C64); }
+.h-ib svg { width: 26px; height: 26px; }
+.h-arrow { width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 999px; flex: none; display: grid; place-items: center; }
+.h-qa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.h-qa > a, .h-qa > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 66px; padding: 6px 4px;
+  border-radius: 14px; background: var(--soft); border: 1px solid transparent; color: var(--text); font-size: .82rem; font-weight: 600; text-decoration: none; text-align: center; }
+.h-qa > a:hover, .h-qa > button:hover { border-color: var(--line); background: var(--soft); }
+.h-qa svg { color: var(--red-text); }
+.h-qa span { overflow-wrap: anywhere; }
+.h-week { list-style: none; display: flex; gap: 6px; margin: 14px 0 0; padding: 0; }
+.h-week li { flex: 1; height: 44px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); }
+.h-week li.on { background: var(--red); border-color: var(--red); }
+.h-week li.fut { opacity: .45; }
+.h-week li.now { outline: 2px solid var(--text); outline-offset: 2px; }
+.h-urgent { margin: 0 0 12px; }
+:root[data-theme="dark"] .b-hero { background: radial-gradient(90% 90% at 0% 0%, rgba(226, 0, 26, .5), transparent 62%), var(--card); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .b-hero { background: radial-gradient(90% 90% at 0% 0%, rgba(226, 0, 26, .5), transparent 62%), var(--card); } }
+@media (max-width: 1100px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .bento { gap: 10px; }
+  .b { padding: 14px; border-radius: 16px; }
+  .b-hero { min-height: 250px; }
+  .h-big { font-size: 4.2rem; }
+  .h-v { font-size: 1.7rem; }
+  .h-goal { padding-right: 14px; }
+  .h-ring { width: 52px; height: 52px; top: 14px; right: 14px; transform: none; }
+  .h-ring i { width: 40px; height: 40px; font-size: .72rem; }
+  .h-head h1 { font-size: 1.6rem; }
+  .h-search { width: 100%; }
+}
+@media (max-width: 560px) { .bento > .pet-card { grid-template-columns: 1fr; text-align: center; justify-items: center; } .bento > .pet-card .pet-actions { justify-content: center; } }
+@media (max-width: 480px) {
+  .h-qa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-qa > a, .h-qa > button { flex-direction: row; justify-content: flex-start; min-height: 50px; padding: 6px 12px; gap: 8px; text-align: start; }
+}
+@media (max-width: 380px) { .bento > .b:not(.b-wide):not(.b-hero) { grid-column: span 2; } }
 </style>
 </head>
 <body>
@@ -1254,7 +1329,7 @@ const T = {
     tab_exam: 'Prüfung', tab_plan: 'Planer', tab_prog: 'Fortschritt', tab_focus: 'Fokus',
     morning: 'Guten Morgen', day: 'Guten Tag', evening: 'Guten Abend',
     dueCards: 'Karten fällig', openTasks: 'Aufgaben heute & überfällig', nextExam: 'Nächste Prüfung',
-    noExam: 'Keine Prüfung geplant', inDays: 'in {n} Tagen', todayWord: 'heute', learnNow: 'Jetzt lernen',
+    noExam: 'Keine Prüfung geplant', inDays: 'in {n} Tagen', todayWord: 'heute', learnNow: 'Jetzt lernen', hStreak: 'Serie', hCardsT: 'Karten für heute', hDue: 'Zeit zum Wiederholen', hFree: 'Alles wiederholt', hMin: '≈ {n} Min.', hStreakX: 'Tage am Stück', hGoal: 'Tagesziel', hGoalX: 'Karten heute', hCourse: 'Kurs fortsetzen', hCourseX: 'Lektion {a} von {b}', hCourseFinal: 'Bereit für den Abschlusstest', hCourseNone: 'Starte einen der {n} Kurse', hCourseGo: 'Kurs öffnen', hQuick: 'Schnellstart', hQTest: 'Test', hQCard: 'Karte', hQNote: 'Notiz', hWeek: 'Diese Woche', hWeekX: '{n} von 7 Tagen · {m} Min.', hPages: 'Lernseiten', hSearch: 'Alles durchsuchen …', hDayOn: '{d}: gelernt', hDayOff: '{d}: nicht gelernt',
     deck: 'Stapel', question: 'Frage', answer: 'Antwort', add: 'Hinzufügen', defDeck: 'Allgemein',
     newCard: 'Neue Karte', study: 'Lernen', dueN: '{n} Karten fällig', allDone: 'Alles gelernt für heute!',
     show: 'Antwort zeigen', again: 'Nochmal', good: 'Gut', easy: 'Leicht', stop: 'Beenden', leftN: 'noch {n}',
@@ -1435,7 +1510,7 @@ const T = {
     tab_exam: 'Exam', tab_plan: 'Planner', tab_prog: 'Progress', tab_focus: 'Focus',
     morning: 'Good morning', day: 'Good afternoon', evening: 'Good evening',
     dueCards: 'Cards due', openTasks: 'Tasks today & overdue', nextExam: 'Next exam',
-    noExam: 'No exam planned', inDays: 'in {n} days', todayWord: 'today', learnNow: 'Study now',
+    noExam: 'No exam planned', inDays: 'in {n} days', todayWord: 'today', learnNow: 'Study now', hStreak: 'Streak', hCardsT: 'Cards for today', hDue: 'Time to review', hFree: 'All reviewed', hMin: '≈ {n} min', hStreakX: 'days in a row', hGoal: 'Daily goal', hGoalX: 'cards today', hCourse: 'Continue course', hCourseX: 'Lesson {a} of {b}', hCourseFinal: 'Ready for the final test', hCourseNone: 'Start one of the {n} courses', hCourseGo: 'Open course', hQuick: 'Quick start', hQTest: 'Quiz', hQCard: 'Card', hQNote: 'Note', hWeek: 'This week', hWeekX: '{n} of 7 days · {m} min', hPages: 'Study pages', hSearch: 'Search everything …', hDayOn: '{d}: studied', hDayOff: '{d}: not studied',
     deck: 'Deck', question: 'Question', answer: 'Answer', add: 'Add', defDeck: 'General',
     newCard: 'New card', study: 'Study', dueN: '{n} cards due', allDone: 'All done for today!',
     show: 'Show answer', again: 'Again', good: 'Good', easy: 'Easy', stop: 'Stop', leftN: '{n} left',
@@ -1615,7 +1690,7 @@ const T = {
     tab_exam: 'Examen', tab_plan: 'Agenda', tab_prog: 'Progrès', tab_focus: 'Focus',
     morning: 'Bonjour', day: 'Bonjour', evening: 'Bonsoir',
     dueCards: 'Cartes à revoir', openTasks: 'Tâches du jour & en retard', nextExam: 'Prochain examen',
-    noExam: 'Aucun examen prévu', inDays: 'dans {n} jours', todayWord: 'aujourd’hui', learnNow: 'Apprendre',
+    noExam: 'Aucun examen prévu', inDays: 'dans {n} jours', todayWord: 'aujourd’hui', learnNow: 'Apprendre', hStreak: 'Série', hCardsT: 'Cartes du jour', hDue: 'C’est l’heure de réviser', hFree: 'Tout est révisé', hMin: '≈ {n} min', hStreakX: 'jours d’affilée', hGoal: 'Objectif du jour', hGoalX: 'cartes aujourd’hui', hCourse: 'Continuer le cours', hCourseX: 'Leçon {a} sur {b}', hCourseFinal: 'Prêt pour le test final', hCourseNone: 'Commence l’un des {n} cours', hCourseGo: 'Ouvrir le cours', hQuick: 'Accès rapide', hQTest: 'Quiz', hQCard: 'Carte', hQNote: 'Note', hWeek: 'Cette semaine', hWeekX: '{n} jours sur 7 · {m} min', hPages: 'Pages d’étude', hSearch: 'Tout rechercher …', hDayOn: '{d} : révisé', hDayOff: '{d} : pas révisé',
     deck: 'Paquet', question: 'Question', answer: 'Réponse', add: 'Ajouter', defDeck: 'Général',
     newCard: 'Nouvelle carte', study: 'Apprendre', dueN: '{n} cartes à revoir', allDone: 'Tout est révisé pour aujourd’hui !',
     show: 'Voir la réponse', again: 'Encore', good: 'Bien', easy: 'Facile', stop: 'Terminer', leftN: 'encore {n}',
@@ -1811,7 +1886,7 @@ function esc(s) {
 
 /* ---------- 2. Daten ---------- */
 const KEY = 'lernapp'; // Name im localStorage (wie in der alten Version)
-const APP_VERSION = '42'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
+const APP_VERSION = '43'; // gleiche Nummer wie CACHE in sw.js – wird unten in der App angezeigt
 let S = load();
 
 function load() {
@@ -1923,6 +1998,7 @@ const ICONS = {
   trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  play: '<path d="M7 4l13 8-13 8z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
@@ -1996,6 +2072,38 @@ function niceDate(iso, opts) {
   return parseIso(iso).toLocaleDateString(LOC(), opts);
 }
 
+/* ----- Heute: Kurs fortsetzen und Wochenstreifen ----- */
+// Kurs mit dem meisten Fortschritt, der noch kein Zertifikat hat (Fortschritt kommt auch von der Kurs-Seite)
+function hCourseHtml() {
+  const all = allKurse();
+  const offen = KURSE.map(k => ({ k, p: all[k.id] })).filter(x => x.p && x.p.l.length && !x.p.cert)
+    .sort((a, b) => b.p.l.length / b.k.lessons.length - a.p.l.length / a.k.lessons.length)[0];
+  const k = offen && offen.k, L = S.lang === 'fr' || S.lang === 'en' ? S.lang : 'de';
+  if (!k) return `<section class="b b-wide"><h2 class="h-k">${t('hCourse')}</h2><div class="h-course">
+      <span class="h-ib">${icon('kurse')}</span><div class="grow"><b>${t('tab_kurse')}</b><div class="small muted">${t('hCourseNone', { n: KURSE.length })}</div></div>
+      <a class="btn ghost h-arrow" href="kurse/" aria-label="${t('hCourseGo')}">${icon('arrow')}</a></div></section>`;
+  const n = offen.p.l.length, of = k.lessons.length, pct = Math.round(n / of * 100);
+  return `<section class="b b-wide"><h2 class="h-k">${t('hCourse')}</h2><div class="h-course">
+      <span class="h-ib">${icon('kurse')}</span><div class="grow"><b>${esc(kt(k.fach, L))}: ${esc(kt(k.title, L))}</b>
+      <div class="small muted">${n >= of ? t('hCourseFinal') : t('hCourseX', { a: n + 1, b: of })}</div>
+      ${bar(pct, kt(k.title, L), 'green')}</div>
+      <a class="btn ghost h-arrow" href="kurse/#${esc(k.id)}" aria-label="${t('hCourseGo')}: ${esc(kt(k.title, L))}">${icon('arrow')}</a></div></section>`;
+}
+// Diese Woche (Montag bis Sonntag): an welchen Tagen wurde gelernt?
+function hWeekHtml(d) {
+  const now = parseIso(d), wd = (now.getDay() + 6) % 7;
+  const days = Array.from({ length: 7 }, (_, i) => addDays(d, i - wd));
+  let on = 0, min = 0;
+  const cells = days.map(iso => {
+    const l = S.log[iso] || { c: 0, m: 0 }, did = l.c > 0 || l.m > 0, fut = iso > d;
+    if (did) { on++; min += l.m || 0; }
+    const name = niceDate(iso, { weekday: 'short' });
+    return `<li class="${did ? 'on' : ''}${fut ? ' fut' : ''}${iso === d ? ' now' : ''}" title="${esc(name)}"><span class="sr">${esc(t(did ? 'hDayOn' : 'hDayOff', { d: name }))}</span></li>`;
+  }).join('');
+  return `<section class="b b-wide"><h2 class="h-k">${t('hWeek')}</h2><ul class="h-week">${cells}</ul>
+    <p class="small muted" style="margin:8px 0 0">${t('hWeekX', { n: on, m: min })}</p></section>`;
+}
+
 const VIEWS = {
   today() {
     if (world) return worldView(); // Lernies Welt
@@ -2021,22 +2129,39 @@ const VIEWS = {
       : empty('check', t('noTasks'));
 
     return `
-      <section class="hero">
-        <div>
-          <div class="eyebrow">${niceDate(d, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-          <h1>${hello}${S.name ? ', ' + esc(S.name) : ''}</h1>
-          <p>${due ? t('dueN', { n: due }) : t('allDone')}</p>
-        </div>
-        <button class="white" data-a="startStudy">${t('learnNow')} ${icon('arrow')}</button>
-      </section>
-      ${petCardHtml()}
-      ${epochNowHtml(d)}
-      <div class="grid cols-4">
-        ${stat('cards', 'peach', due, t('dueCards'))}
-        ${stat('plan', 'blue', urgent, t('openTasks'))}
-        ${stat('flame', 'yellow', streak(S.log, d), t('streak'))}
-        ${stat('clock', 'green', log.m, t('minutes'))}
+      <div class="h-head">
+        <div><div class="eyebrow">${niceDate(d, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+          <h1>${hello}${S.name ? ', ' + esc(S.name) : ''}</h1></div>
+        <button class="h-search" data-a="openSearch" id="hSearch" aria-haspopup="dialog">${icon('search')}<span>${t('hSearch')}</span><kbd>Ctrl K</kbd></button>
       </div>
+      <div class="bento">
+        <section class="b b-hero" aria-labelledby="hCardsT">
+          <span class="h-chip ${due ? '' : 'ok'}">${due ? t('hDue') : t('hFree')}</span>
+          <h2 id="hCardsT">${t('hCardsT')}</h2>
+          <div class="h-big" aria-hidden="true">${due}</div>
+          <p class="sr">${due ? t('dueN', { n: due }) : t('allDone')}</p>
+          <div class="h-row">${due
+            ? `<button class="h-go" data-a="startStudy" id="hStudy">${icon('play')} ${t('learnNow')}</button><span class="h-pill">${t('hMin', { n: Math.max(1, Math.round(due / 2)) })}</span>`
+            : `<button class="h-go" data-t="quiz" id="hQuiz">${icon('quiz')} ${t('tab_quiz')}</button><button class="h-pill" data-a="hGo" data-go="card" id="hNewCard2">${icon('plus')} ${t('hQCard')}</button>`}</div>
+        </section>
+        ${S.pet.on ? petCardHtml() : ''}
+        <section class="b"><h2 class="h-k">${t('hStreak')}</h2><div class="h-v">${icon('flame')} ${streak(S.log, d)}</div><p class="small muted">${t('hStreakX')}</p></section>
+        <section class="b h-goal"><h2 class="h-k">${t('hGoal')}</h2><div class="h-v">${log.c}/${S.goal}</div><p class="small muted">${t('hGoalX')}</p>
+          <div class="h-ring" style="--p:${pct}" role="img" aria-label="${pct} %"><i>${pct}%</i></div></section>
+        ${hCourseHtml()}
+        <section class="b b-wide"><h2 class="h-k">${t('hQuick')}</h2><div class="h-qa">
+          <button data-t="quiz" id="hqTest">${icon('quiz')}<span>${t('hQTest')}</span></button>
+          <button data-t="focus" id="hqFocus">${icon('focus')}<span>${t('tab_focus')}</span></button>
+          <button data-a="hGo" data-go="card" id="hqCard">${icon('plus')}<span>${t('hQCard')}</span></button>
+          <button data-a="hGo" data-go="note" id="hqNote">${icon('notes')}<span>${t('hQNote')}</span></button></div></section>
+        ${hWeekHtml(d)}
+        <section class="b b-wide"><h2 class="h-k">${t('hPages')}</h2><div class="h-qa">
+          ${PAGES.filter(p => p.id !== 'lehrer').map(p => `<a href="${p.href}" id="hp-${p.id}">${icon('p' + p.id)}<span>${t('pg_' + p.id)}</span></a>`).join('')}
+          <button data-t="cal" id="hpCal">${icon('cal')}<span>${t('tab_cal')}</span></button></div></section>
+      </div>
+      ${S.pet.on ? '' : petCardHtml()}
+      ${epochNowHtml(d)}
+      ${urgent ? `<p class="h-urgent"><button class="ghost" data-t="plan" id="hUrgent">${icon('plan')} ${t('openTasks')}: <b>${urgent}</b></button></p>` : ''}
       ${planHtml(d)}
       ${fbCardHtml()}
       <div class="grid cols-2">
@@ -4618,6 +4743,11 @@ const A = {
   sprintCancel() { sprintStop(); sprint = null; focusAfter('sprintBtn'); },
   sprintBack() { sprintStop(); sprint = null; focusAfter('sprintBtn'); },
   sprintAgain() { focusAfter(sprintBegin(sprint.deck) ? 'sprintCancel' : 'sprintBtn'); },
+  // Schnellstart auf „Heute“: neue Karte (Formular im Tab Karten) oder neue Notiz
+  hGo(el) {
+    if (el.dataset.go === 'note') { setTab('notes'); A.addNote(el); return; }
+    setTab('cards'); focusAfter('cardQ');
+  },
   addNote(el) {
     // data-v="cornell" → Cornell-Notiz, sonst freie Notiz
     S.notes.unshift({ id: uid(), type: el.dataset.v === 'cornell' ? 'cornell' : 'free', t: '', x: '', cue: '', body: '', sum: '',

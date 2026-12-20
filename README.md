@@ -173,10 +173,11 @@ Karten „Zum Falten“ für Drucker ohne Duplex (Frage und Antwort nebeneinande
   - **/formeln/** – die Formelsammlung aus `wissen.js` mit Suche, Fach-Filter und Spickzettel zum Drucken.
   - **/labor/** – vier Versuche mit Reglern; die Rechnungen stehen in `labor.js` (getestet in `tests/labor.test.js`). Vereinfachte Schulmodelle: ohne Luftwiderstand, kleine Pendelausschläge, starke Säure und Lauge.
   - **/tipps/** – zehn Lerntipps (u. a. Abfragen, verteiltes Lernen, Mischen, Schlaf; Mythos „Lerntypen“) mit Lern-Check (wird nicht gespeichert) und Merkblatt zum Drucken.
-  - **/lehrer/** – Unterrichtsmaterial zu jedem Kurs, im Browser aus `kurse.js` erzeugt: Arbeitsblatt mit Lösung, Test in Version A und B (feste Reihenfolge, damit jeder Druck gleich ist), Stundenverlauf für 45 Minuten und QR-Aushang.
+  - **/lehrer/** – Unterrichtsmaterial zu jedem Kurs, im Browser aus `kurse.js` erzeugt: Arbeitsblatt mit Lösung, Test in Version A und B (feste Reihenfolge, damit jeder Druck gleich ist; in Mathe und Physik mit Rechenaufgaben) mit Antwortbogen zum Ankreuzen und Lösungsschlüssel mit Notenvorschlag, Stundenverlauf für 45 Minuten und QR-Aushang. Dazu die **Klassenübersicht**: Nach dem Abschlusstest zeigt der Kurs einen QR-Code mit dem Ergebnis (Link `/lehrer/#pruefung=…`, Daten nur nach „#“); die Lehrkraft scannt ihn und sammelt die Ergebnisse auf ihrem Gerät (localStorage `lernwerk-pruefungen`) – als Tabelle, zum Drucken oder als CSV. Der Prüfcode wird beim Scannen geprüft, ein von Hand geänderter Link wird abgelehnt.
 - **Notenrechner** (im Tab „Prüfung“): Noten 1–6 je Fach, auch „2+“, „2-“, „2,5“. Schriftliche Noten zählen doppelt.
   Zeigt den Schnitt je Fach, den Gesamtschnitt und „Was brauche ich?“ für einen Wunsch-Schnitt.
   Gespeichert in `S.grades` (Datenformat Version 9, alte Daten werden automatisch übernommen).
+- **Startseite „Heute“** als Kachel-Raster: Karten für heute (mit „Jetzt lernen“ und geschätzter Zeit), Lernie, Serie, Tagesziel als Ring, „Kurs fortsetzen“ (liest den Fortschritt der Kurs-Seite), Schnellstart (Test, Fokus, neue Karte, neue Notiz), „Diese Woche“ (Lerntage Montag bis Sonntag) und Lernseiten. Darunter wie bisher Plan, Countdown und Aufgaben. Im dunklen Design mit rotem Leuchten.
 - **Suche über alles:** Lupe in der Seitenleiste oder `Strg + K`. Findet Karten, Notizen, Mindmaps, Hefte, Prüfungen,
   Aufgaben, Epochen und Noten (auch ohne Akzente) und springt direkt dorthin.
 - **Einführung:** 4 kurze Schritte beim allerersten Start (nur ohne eigene Daten). Später wieder über

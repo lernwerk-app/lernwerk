@@ -9,7 +9,7 @@
      dann kommt die gespeicherte Datei. Die neue Datei wird im Hintergrund trotzdem gespeichert.
 
    Bei jeder neuen Version die Nummer in CACHE erhöhen (dann werden alte Caches gelöscht). */
-const CACHE = 'lernwerk-v42';
+const CACHE = 'lernwerk-v43';
 const FILES = [
   './',
   'index.html',
