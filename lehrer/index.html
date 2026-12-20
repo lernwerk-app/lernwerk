@@ -48,6 +48,11 @@
   .ptable { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
   .ptable th, .ptable td { border: .25mm solid #999; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
   .ptable th { background: #f1f1f1; }
+  .popts.p4 { grid-template-columns: repeat(4, 1fr); }
+  .prech { break-inside: avoid; }
+  .bogen td, .bogen th { text-align: center; }
+  .bogen .box { font-size: 13pt; }
+  .bogen-v span { margin-left: 8mm; font-size: 12pt; }
   .poster { text-align: center; padding-top: 10mm; }
   .poster h1 { font: 700 30pt 'Syne', system-ui, sans-serif; margin: 0 0 4mm; color: #E2001A; }
   .poster p { font-size: 14pt; margin: 0 0 8mm; }
@@ -80,7 +85,8 @@ function head(title, sub) {
 }
 const foot = () => `<p class="pfoot">${t('pFoot')} · ${esc(SITE.replace('https://', ''))}/kurse/#${esc(kid)}</p>`;
 function mcHtml(q, ord) {
-  return `<li><b>${kx(q.q)}</b><div class="popts">${ord.map((o, j) => `<span>${ABC[j]}) ${kx(q.o[o])}</span>`).join('')}</div></li>`;
+  const kurz = ord.every(o => kt(q.o[o], LANG).length <= 16); // kurze Antworten: 4 nebeneinander, spart Platz
+  return `<li><b>${kx(q.q)}</b><div class="popts${kurz ? ' p4' : ''}">${ord.map((o, j) => `<span>${ABC[j]}) ${kx(q.o[o])}</span>`).join('')}</div></li>`;
 }
 const right = ord => ABC[ord.indexOf(0)]; // Antwort 0 ist immer die richtige
 function qrBlock(url, size = '') {
@@ -107,19 +113,53 @@ function arbeitsblatt() {
     ${foot()}</div>`;
   return page1 + page2;
 }
-/* ----- Test in Version A und B ----- */
+/* ----- Test in Version A und B -----
+   Ankreuzfragen (wie der Abschlusstest im Kurs) und, wo der Kurs welche hat, bis zu 2 Rechenaufgaben mit eigener Antwort.
+   Dazu ein Antwortbogen zum Ankreuzen und ein Lösungsschlüssel mit Notenvorschlag. */
+const TEST_RECHNEN = 2;
 function testVersion(seed) {
   const k = K(), rnd = seeded(seed);
   return kursFinalQs(k, KURS_FINAL_N, rnd);
 }
+function testRechnen(k) {
+  const r = k.rechnen || [];
+  return kursOrder(r.length, seeded(k.nr * 4241)).slice(0, TEST_RECHNEN).map(i => r[i]);
+}
+// Antwort einer Rechenaufgabe in der Schreibweise der Sprache (0.375 → 0,375)
+const antwort = a => /^-?\d+(\.\d+)?$/.test(a) ? num(Number(a), 6) : a;
+// Notenvorschlag (verbreiteter Schlüssel: ab 92 / 81 / 67 / 50 / 30 %)
+const NOTEN = [[1, 92], [2, 81], [3, 67], [4, 50], [5, 30], [6, 0]];
+function notenRows(max) {
+  return NOTEN.map(([g, p], i) => {
+    const von = Math.ceil(max * p / 100), bis = i ? Math.ceil(max * NOTEN[i - 1][1] / 100) - 1 : max;
+    return von > bis ? '' : `<tr><td>${g}</td><td>${von === bis ? von : von + '–' + bis}</td><td>${p ? '≥ ' + p + ' %' : ''}</td></tr>`;
+  }).join('');
+}
 function test() {
   const k = K(), A = testVersion(k.nr * 7919), B = testVersion(k.nr * 7919 + 1);
-  const sheet = (qs, v) => `<div class="page">${head(t('mTest') + ' ' + v + ': ' + kt(k.title, LANG), kt(k.fach, LANG))}
-    <p>${t('testIntro', { n: qs.length })} <b style="float:right">${t('points')}: ____ / ${qs.length}</b></p>
-    <ol>${qs.map(q => mcHtml(q, q.ord)).join('')}</ol>${foot()}</div>`;
-  const key = (qs, v) => `<h2>${t('mTest')} ${v}</h2><div class="key"><ol>${qs.map(q => `<li><b>${right(q.ord)}</b> – ${kx(q.o[0])}</li>`).join('')}</ol></div>`;
-  return sheet(A, 'A') + sheet(B, 'B') + `<div class="page"><div class="ph"><b>${t('key')}: ${kx(k.title)}</b><span>${t('mTest')} A / B</span></div>${key(A, 'A')}${key(B, 'B')}
-    <p class="small">${t('passNote', { p: KURS_PASS })}</p>${foot()}</div>`;
+  const RA = testRechnen(k), RB = RA.slice().reverse(), max = A.length + RA.length;
+  const rechHtml = (R, start) => R.length ? `<div class="prech"><h2>${t('tRech')}</h2><ol start="${start}">${R.map(r => `<li><b>${kx(r.q)}</b>
+      <div class="lines" style="margin-top:1mm;height:9mm"></div><p style="margin:0">${t('tErg')}: ______________________</p></li>`).join('')}</ol></div>` : '';
+  const sheet = (qs, R, v) => `<div class="page">${head(t('mTest') + ' ' + v + ': ' + kt(k.title, LANG), kt(k.fach, LANG))}
+    <p>${t('testIntro2', { n: max })} <b style="float:right">${t('points')}: ____ / ${max}</b></p>
+    ${R.length ? `<h2>${t('tMc')}</h2>` : ''}<ol>${qs.map(q => mcHtml(q, q.ord)).join('')}</ol>
+    ${rechHtml(R, qs.length + 1)}${foot()}</div>`;
+  // Antwortbogen: eine Seite für beide Versionen – die Version wird angekreuzt
+  const bogen = `<div class="page">${head(t('tBogen') + ': ' + kt(k.title, LANG), kt(k.fach, LANG))}
+    <p>${t('tBogenX')}</p>
+    <p class="bogen-v"><b>${t('tVersion')}:</b> <span>☐ A</span> <span>☐ B</span></p>
+    <table class="ptable bogen"><tr><th>${t('tNr')}</th>${[...ABC].map(c => `<th>${c}</th>`).join('')}<th>${t('tPkt')}</th></tr>
+      ${A.map((q, i) => `<tr><td>${i + 1}</td>${[...ABC].map(() => '<td class="box">◯</td>').join('')}<td></td></tr>`).join('')}</table>
+    ${RA.length ? `<table class="ptable bogen" style="margin-top:4mm"><tr><th>${t('tNr')}</th><th>${t('tErg')}</th><th>${t('tPkt')}</th></tr>
+      ${RA.map((r, i) => `<tr><td>${A.length + i + 1}</td><td style="height:9mm"></td><td style="width:16mm"></td></tr>`).join('')}</table>` : ''}
+    <table class="ptable" style="margin-top:6mm;width:auto"><tr><th>${t('points')}</th><td style="width:30mm">____ / ${max}</td><th>${t('tNote')}</th><td style="width:20mm"></td></tr></table>
+    ${foot()}</div>`;
+  const key = (qs, R, v) => `<h2>${t('mTest')} ${v}</h2><div class="key"><ol>${qs.map(q => `<li><b>${right(q.ord)}</b> – ${kx(q.o[0])}</li>`).join('')}</ol></div>
+    ${R.length ? `<ol start="${qs.length + 1}">${R.map(r => `<li><b>${esc(antwort(r.a[0]))}</b> – <i>${kx(r.w)}</i></li>`).join('')}</ol>` : ''}`;
+  return sheet(A, RA, 'A') + sheet(B, RB, 'B') + bogen + `<div class="page"><div class="ph"><b>${t('key')}: ${kx(k.title)}</b><span>${t('mTest')} A / B</span></div>
+    ${key(A, RA, 'A')}${key(B, RB, 'B')}
+    <h2>${t('tNoten')}</h2><table class="ptable" style="width:auto"><tr><th>${t('tNote')}</th><th>${t('points')} (${t('tVon', { n: max })})</th><th></th></tr>${notenRows(max)}</table>
+    <p class="small">${t('tNotenX')} ${t('passNote', { p: KURS_PASS })}</p>${foot()}</div>`;
 }
 /* ----- Stundenverlauf (45 Minuten je Lektion) ----- */
 function stunde() {
@@ -300,8 +340,9 @@ seite({
       pBad: 'Dieser Link enthält kein gültiges Prüfungsergebnis (unvollständig oder verändert).', pFull: 'Speichern nicht möglich – der Speicher des Browsers ist voll.',
       pWait: 'Ein gescanntes Prüfungsergebnis wartet. Nach dem Freischalten wird es gespeichert.', pRight: 'Richtig', pQs: 'Fragen', nrH: 'Prüfungsnummer',
       pCheckNote: 'Kurs, Datum, Prozent und Art sind im Prüfcode enthalten und wurden beim Scannen geprüft. Der Prüfcode lässt sich auch unter lernwerk-fwspf.de/kurse/#check kontrollieren.',
+      tRech: 'Rechenaufgaben', tMc: 'Ankreuzaufgaben', tErg: 'Ergebnis', testIntro2: 'Kreuze bei den Ankreuzaufgaben jeweils eine Antwort an; bei Rechenaufgaben schreibe den Rechenweg und das Ergebnis auf. Jede richtige Antwort gibt 1 Punkt ({n} Punkte).', tBogen: 'Antwortbogen', tBogenX: 'Kreuze die Version deines Testblatts an. Male für jede Aufgabe genau einen Kreis aus. Rechenergebnisse trägst du unten ein.', tVersion: 'Version', tNr: 'Nr.', tPkt: 'Pkt.', tNote: 'Note', tNoten: 'Notenvorschlag', tVon: 'von {n}', tNotenX: 'Vorschlag nach einem verbreiteten Schlüssel (ab 92 / 81 / 67 / 50 / 30 %).',
       course: 'Kurs', mWs: 'Arbeitsblatt', mTest: 'Test', mPlan: 'Stundenverlauf', mQr: 'QR-Aushang',
-      dWs: 'Merksätze und Fragen zu jeder Lektion, dazu eine offene Aufgabe. Mit Lösungsblatt.', dTest: '{n} Fragen, Version A und B (andere Reihenfolge, gleiche Fragen), mit Lösungsschlüssel.',
+      dWs: 'Merksätze und Fragen zu jeder Lektion, dazu eine offene Aufgabe. Mit Lösungsblatt.', dTest: '{n} Fragen (in Mathe und Physik auch Rechenaufgaben), Version A und B, Antwortbogen zum Ankreuzen, Lösungsschlüssel mit Notenvorschlag.',
       dPlan: 'Ein Vorschlag für 45 Minuten pro Lektion: Einstieg mit Video, Erarbeitung, Mini-Test, Sicherung.', dQr: 'Ein A4-Blatt mit großem QR-Code zum Kurs – zum Aufhängen oder für den Beamer.',
       printOne: 'Drucken / PDF', allQs: 'Alle {n} Fragen mit Lösung ansehen', more: 'Mehr für Lehrkräfte',
       lRes: 'Ergebnisse der Klasse per QR-Code sammeln', lInfo: 'Wie LernWerk im Unterricht hilft', lParents: 'Elternbrief (PDF)', lData: 'Datenschutz-Merkblatt (PDF)', lKurs: 'Kurs selbst ansehen',
@@ -333,8 +374,9 @@ seite({
       pBad: 'This link does not contain a valid exam result (incomplete or changed).', pFull: 'Could not save – the browser storage is full.',
       pWait: 'A scanned exam result is waiting. It will be saved after unlocking.', pRight: 'Correct', pQs: 'Questions', nrH: 'Exam number',
       pCheckNote: 'Course, date, percentage and type are contained in the check code and were checked when scanning. The check code can also be verified at lernwerk-fwspf.de/kurse/#check.',
+      tRech: 'Calculation tasks', tMc: 'Multiple choice', tErg: 'Result', testIntro2: 'For multiple-choice tasks, tick one answer each; for calculation tasks, write down your working and the result. Every correct answer scores 1 point ({n} points).', tBogen: 'Answer sheet', tBogenX: 'Tick the version of your test sheet. Fill in exactly one circle for each task. Write calculation results below.', tVersion: 'Version', tNr: 'No.', tPkt: 'Pts', tNote: 'Grade', tNoten: 'Suggested grades', tVon: 'of {n}', tNotenX: 'Suggestion based on a common German scale (from 92 / 81 / 67 / 50 / 30 %).',
       course: 'Course', mWs: 'Worksheet', mTest: 'Test', mPlan: 'Lesson plan', mQr: 'QR poster',
-      dWs: 'Key points and questions for every lesson plus an open task. With an answer sheet.', dTest: '{n} questions, version A and B (different order, same questions), with answer key.',
+      dWs: 'Key points and questions for every lesson plus an open task. With an answer sheet.', dTest: '{n} questions (calculation tasks in maths and physics), version A and B, an answer sheet to tick, answer key with suggested grades.',
       dPlan: 'A suggestion for 45 minutes per lesson: warm-up with video, working phase, mini test, wrap-up.', dQr: 'An A4 sheet with a large QR code to the course – for the wall or the projector.',
       printOne: 'Print / PDF', allQs: 'See all {n} questions with answers', more: 'More for teachers',
       lRes: 'Collect class results via QR code', lInfo: 'How LernWerk helps in class (German)', lParents: 'Letter to parents (PDF, German)', lData: 'Data protection sheet (PDF, German)', lKurs: 'View the course',
@@ -366,8 +408,9 @@ seite({
       pBad: 'Ce lien ne contient pas de résultat d’examen valable (incomplet ou modifié).', pFull: 'Enregistrement impossible – la mémoire du navigateur est pleine.',
       pWait: 'Un résultat d’examen scanné attend. Il sera enregistré après le déblocage.', pRight: 'Justes', pQs: 'Questions', nrH: 'Numéro d’examen',
       pCheckNote: 'Le cours, la date, le pourcentage et le type sont contenus dans le code de contrôle et ont été vérifiés au scan. Le code peut aussi être vérifié sur lernwerk-fwspf.de/kurse/#check.',
+      tRech: 'Exercices de calcul', tMc: 'Questions à cocher', tErg: 'Résultat', testIntro2: 'Pour les questions à cocher, coche une réponse à chaque fois ; pour les calculs, écris la démarche et le résultat. Chaque bonne réponse vaut 1 point ({n} points).', tBogen: 'Feuille de réponses', tBogenX: 'Coche la version de ta feuille de test. Noircis exactement un cercle par question. Écris les résultats des calculs en bas.', tVersion: 'Version', tNr: 'N°', tPkt: 'Pts', tNote: 'Note', tNoten: 'Barème proposé', tVon: 'sur {n}', tNotenX: 'Proposition selon un barème allemand courant (à partir de 92 / 81 / 67 / 50 / 30 %, 1 = très bien, 6 = insuffisant).',
       course: 'Cours', mWs: 'Fiche d’exercices', mTest: 'Test', mPlan: 'Déroulé de séance', mQr: 'Affiche QR',
-      dWs: 'Points clés et questions pour chaque leçon, plus une question ouverte. Avec corrigé.', dTest: '{n} questions, version A et B (ordre différent, mêmes questions), avec corrigé.',
+      dWs: 'Points clés et questions pour chaque leçon, plus une question ouverte. Avec corrigé.', dTest: '{n} questions (avec calculs en maths et physique), version A et B, feuille de réponses à cocher, corrigé avec barème proposé.',
       dPlan: 'Une proposition de 45 minutes par leçon : accroche avec vidéo, travail, mini-test, bilan.', dQr: 'Une feuille A4 avec un grand QR code vers le cours – à afficher ou à projeter.',
       printOne: 'Imprimer / PDF', allQs: 'Voir les {n} questions avec réponses', more: 'Plus pour les enseignants',
       lRes: 'Recueillir les résultats de la classe par QR code', lInfo: 'LernWerk en classe (en allemand)', lParents: 'Lettre aux parents (PDF, en allemand)', lData: 'Fiche protection des données (PDF, en allemand)', lKurs: 'Voir le cours',
