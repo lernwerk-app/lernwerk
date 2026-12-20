@@ -102,7 +102,7 @@ const CM_CSS = `.cm { position: absolute; border-left: .2mm solid #999; border-t
    ===================================================================== */
 {
   // ohne Versionsnummer: die Siegel bleiben nach jedem Update gültig
-  const ring = `LERNWERK · HALBJAHRESARBEIT 2026/27 · FWS PFORZHEIM · `;
+  const ring = `LERNWERK · HALBJAHRESARBEIT · 2026/27 · `;
   const seal = (i, size) => `<div class="sl" style="width:${size}mm;height:${size}mm"><svg viewBox="0 0 100 100">
     <defs><path id="c${i}" d="M50,50 m-36.5,0 a36.5,36.5 0 1,1 73,0 a36.5,36.5 0 1,1 -73,0"/></defs>
     <circle cx="50" cy="50" r="49" fill="#E2001A"/>
