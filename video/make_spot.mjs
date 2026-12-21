@@ -1,14 +1,16 @@
-// Kurzer Werbe-Spot (8 s) mit Slogan und App-Name, Schnitte genau auf den Schlag der Musik (120 BPM):
+// Kurze Werbe-Spots mit Slogan und App-Name (8 s ohne Stimme, 10 s mit Stimme, 2 s mit Stimme), Schnitte genau auf den Schlag der Musik (120 BPM):
 //   video/lernwerk-spot.mp4           – quer 1920 × 1080 (Beamer, YouTube, vor Videos)
 //   video/lernwerk-spot-vertical.mp4  – hoch 1080 × 1920 (Handy, Status, Story, Reels)
 //   video/lernwerk-spot-square.mp4    – quadratisch 1080 × 1080 (Beiträge)
+//   dieselben mit „-stimme“ (10 s, Sprecher) und „-2s“ (2 s, Logo + „LernWerk. Besser lernen.“ gesprochen)
+//   Stimme: Piper „Thorsten“ (CC0), läuft lokal (video/tts.py)
 // Ablauf (1 Schlag = 0,5 s):  0–2 s „Besser lernen.“ · 2–4 s „Ohne Konto. Ohne Werbung.“ ·
 //   4–6 s vier App-Bilder, ein Schnitt pro Schlag · 6–8 s Logo „LernWerk“, Slogan, Adresse.
 // Die Musik macht video/spot_musik.py (selbst erzeugt, keine fremden Aufnahmen).
 // Bilder kommen aus der echten App mit Demo-Daten; nichts wird aus dem Netz geladen.
 // Aufruf: node video/make_spot.mjs
 import { createRequire } from 'module';
-import { readFileSync, mkdirSync, rmSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath, pathToFileURL } from 'url';
 import path from 'path';
@@ -20,13 +22,30 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(DIR, '..');
 const BUILD = path.join(DIR, 'build/spot');
 mkdirSync(BUILD, { recursive: true });
-const FPS = 30, BEAT = 0.5, LEN = 8;
+const FPS = 30, BEAT = 0.5;
 const b64 = f => readFileSync(path.join(ROOT, f)).toString('base64');
 const SYNE = b64('fonts/syne-700.woff2'), INTER = b64('fonts/inter-bold.woff2'), INTER_M = b64('fonts/inter-medium.woff2');
 
 // 1. Musik
-const WAV = path.join(BUILD, 'musik.wav');
-execFileSync('python3', [path.join(DIR, 'spot_musik.py'), WAV], { stdio: 'inherit' });
+// Drei Fassungen: ohne Stimme (8 s), mit Stimme (10 s), ganz kurz mit Stimme (2 s).
+// beat = Schlag, auf dem der Satz beginnt (1 Schlag = 0,5 s) – passend zu den Bildern.
+const VARIANTS = [
+  { mode: 'spot', suffix: '', len: 8, voice: [] },
+  { mode: 'stimme', suffix: '-stimme', len: 10, voice: [[0, 'Besser lernen.'], [4, 'Ohne Konto.'], [6, 'Ohne Werbung.'],
+    [8, 'Karten, Kurse, Quiz.'], [12.2, 'LernWerk.'], [14, 'Jetzt kostenlos ausprobieren!']] },
+  { mode: 'kurz', suffix: '-2s', len: 2, voice: [[0.1, 'LernWerk.'], [2, 'Besser lernen.']] },
+];
+const VDIR = path.join(BUILD, 'stimme'); mkdirSync(VDIR, { recursive: true });
+const MODEL = path.join(DIR, 'voice/de_DE-thorsten-high.onnx');
+for (const v of VARIANTS) {
+  const job = v.voice.map(([beat, text], i) => ({ beat, text, file: path.join(VDIR, `${v.mode}-${i}.wav`) }));
+  if (job.length) {
+    writeFileSync(path.join(VDIR, `${v.mode}.json`), JSON.stringify(job));
+    execFileSync('python3', [path.join(DIR, 'tts.py'), MODEL, path.join(VDIR, `${v.mode}.json`)], { stdio: 'inherit' });
+  }
+  v.wav = path.join(BUILD, `ton-${v.mode}.wav`);
+  execFileSync('python3', [path.join(DIR, 'spot_musik.py'), v.mode, v.wav, ...(job.length ? [path.join(VDIR, `${v.mode}.json`)] : [])], { stdio: 'inherit' });
+}
 
 // 2. App-Bilder (Computer und Handy), Versionsnummer ausgeblendet
 const browser = await chromium.launch();
@@ -68,7 +87,7 @@ const DESK = await shots('computer', 1280, 800, 1.5);
 const MOB = await shots('handy', 390, 844, 2.5);
 
 // 3. Bilder pro Format: eine Seite, die zu jeder Zeit t den passenden Zustand zeigt
-function page(w, h) {
+function page(w, h, mode) {
   const u = Math.min(w, h) / 100, tall = h > w * 1.2;
   const imgs = tall ? MOB : DESK;
   const dev = tall ? `width:${h * .62 * 390 / 844}px;height:${h * .62}px;border-radius:${5 * u}px`
@@ -106,7 +125,7 @@ function page(w, h) {
     <div class="url" id="c5">lernwerk-fwspf.de</div></div>
   <div class="flash" id="fl"></div>
   <script>
-  const B = ${BEAT};
+  const B = ${BEAT}, KURZ = ${mode === 'kurz'};
   const $ = id => document.getElementById(id);
   const clamp = x => Math.max(0, Math.min(1, x));
   const outBack = x => { const c = 1.7; x = clamp(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -116,6 +135,7 @@ function page(w, h) {
   // kleiner „Puls“ auf jedem Schlag
   const pulse = t => 1 + .025 * Math.exp(-((t % B) / .09));
   window.frame = t => {
+    if (KURZ) t += 12 * B; // die 2-s-Fassung zeigt nur das Logo-Bild
     const scene = t < 4 * B ? 1 : t < 8 * B ? 2 : t < 12 * B ? 3 : 4;
     for (let i = 1; i <= 4; i++) $('s' + i).style.visibility = i === scene ? 'visible' : 'hidden';
     if (scene === 1) {
@@ -140,24 +160,26 @@ function page(w, h) {
       const k = (t - 12 * B);
       $('c0').style.transform = 'scale(' + outBack(k / .3) + ') rotate(' + ((1 - outCubic(k / .35)) * -25) + 'deg)';
       $('c2').style.opacity = clamp((k - .08) / .15); $('c2').style.transform = 'translateX(' + ((1 - outCubic((k - .08) / .3)) * ${-6 * u}) + 'px)';
-      pop($('c3'), t, 13 * B, .22, 1.2); pop($('c4'), t, 14 * B, .22, 1.15); pop($('c5'), t, 14.5 * B, .22, 1.15);
+      if (KURZ) { pop($('c3'), t, 14 * B, .22, 1.2); $('c4').style.display = 'none'; pop($('c5'), t, 15 * B, .22, 1.15); }
+      else { pop($('c3'), t, 13 * B, .22, 1.2); pop($('c4'), t, 14 * B, .22, 1.15); pop($('c5'), t, 14.5 * B, .22, 1.15); }
       $('c1').style.transform = 'scale(' + (1 + .02 * Math.exp(-(k / .12))) + ')';
     }
     // weißer Blitz auf den Szenenwechseln
-    const cuts = [4 * B, 8 * B, 12 * B]; let fl = 0;
+    const cuts = KURZ ? [] : [4 * B, 8 * B, 12 * B]; let fl = 0;
     for (const c of cuts) if (t >= c && t < c + .15) fl = Math.max(fl, .55 * (1 - (t - c) / .15));
     $('fl').style.opacity = fl;
   };
   </script></body></html>`;
 }
 
-const FORMATS = [['lernwerk-spot.mp4', 1920, 1080], ['lernwerk-spot-vertical.mp4', 1080, 1920], ['lernwerk-spot-square.mp4', 1080, 1080]];
-for (const [name, w, h] of FORMATS) {
-  const fdir = path.join(BUILD, `frames-${w}x${h}`);
+const FORMATS = [['', 1920, 1080], ['-vertical', 1080, 1920], ['-square', 1080, 1080]];
+for (const v of VARIANTS) for (const [fmt, w, h] of FORMATS) {
+  const name = `lernwerk-spot${v.suffix}${fmt}.mp4`, LEN = v.len, WAV = v.wav;
+  const fdir = path.join(BUILD, `frames-${v.mode}-${w}x${h}`);
   rmSync(fdir, { recursive: true, force: true }); mkdirSync(fdir, { recursive: true });
   const p = await browser.newPage({ viewport: { width: w, height: h } });
   await p.route(/^(?!file:|data:|about:)/, r => r.abort());
-  await p.setContent(page(w, h));
+  await p.setContent(page(w, h, v.mode));
   await p.evaluate(() => document.fonts.ready);
   for (let i = 0; i < LEN * FPS; i++) {
     await p.evaluate(t => window.frame(t), i / FPS);

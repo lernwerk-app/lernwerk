@@ -1,19 +1,20 @@
-# Musik für den Werbe-Spot (8 s, 120 BPM = 4 Takte) – komplett selbst erzeugt, keine fremden Aufnahmen.
-# Aufbau (1 Schlag = 0,5 s):
-#   Takt 1  Am   Bass, Kick, Arpeggio        → „Besser lernen.“
-#   Takt 2  F    + Klatschen                 → „Ohne Konto. Ohne Werbung.“
-#   Takt 3  G    + Rauschen steigt an        → App-Bilder, ein Schnitt pro Schlag
-#   Schlag 11,5  kurze Pause (alles still)
-#   Takt 4  C    Akkord-Schlag + Becken, klingt aus → Logo „LernWerk“
-# Aufruf: python3 video/spot_musik.py <ziel.wav>
-import sys, wave
+# Ton für die Werbe-Spots – Musik komplett selbst erzeugt, Stimme lokal mit Piper (Thorsten, CC0).
+# Tempo 120 BPM: 1 Schlag = 0,5 s.
+#   spot   (8 s, ohne Stimme)  Am | F | G | Pause | C-Schlag, klingt aus
+#   stimme (10 s, mit Stimme)  wie „spot“, danach 2 Takte C – Am leise weiter, unter der Stimme
+#   kurz   (2 s, mit Stimme)   C-Schlag, Kick auf jedem Schlag, „LernWerk. Besser lernen.“
+# Unter der Stimme wird die Musik automatisch leiser.
+# Aufruf: python3 video/spot_musik.py <spot|stimme|kurz> <ziel.wav> [<stimmen.json>]
+#   stimmen.json = [{"beat": 0, "file": "x.wav"}, ...]  (wann welcher Satz beginnt)
+import json, sys, wave
 import numpy as np
 
+MODE, OUT = sys.argv[1], sys.argv[2]
+VOICE = json.load(open(sys.argv[3], encoding='utf-8')) if len(sys.argv) > 3 else []
 SR = 48000
-BPM = 120
-B = 60 / BPM            # ein Schlag in Sekunden
-LEN = 16 * B            # 8 s
-N = int(LEN * SR)
+B = 0.5
+BEATS = {'spot': 16, 'stimme': 20, 'kurz': 4}[MODE]
+N = int(BEATS * B * SR)
 rng = np.random.default_rng(7)  # fester Startwert: jedes Mal dieselbe Musik
 
 def f(m): return 440 * 2 ** ((m - 69) / 12)
@@ -29,73 +30,94 @@ def add(buf, start, sig):
 
 drums = np.zeros(N); music = np.zeros(N)
 
-# --- Schlagzeug ---
+# --- Klänge ---
 def kick(gain=1.0):
     n = int(.35 * SR); t = np.arange(n) / SR
     fr = 45 + 110 * np.exp(-t / .045)
     ph = 2 * np.pi * np.cumsum(fr) / SR
     return gain * (np.sin(ph) * env(n, .16) + .3 * rng.standard_normal(n) * env(n, .004))
-def clap():
+def clap(g=1.0):
     n = int(.25 * SR); x = np.diff(rng.standard_normal(n + 1)) * .5
     e = np.zeros(n)
     for d in (0, .011, .022): e[int(d * SR):] += env(n - int(d * SR), .012 if d < .02 else .09)
-    return .5 * x * e
-def hat(open_=False):
+    return g * .5 * x * e
+def hat(open_=False, g=1.0):
     n = int((.18 if open_ else .05) * SR); x = np.diff(np.diff(rng.standard_normal(n + 2)))
-    return .12 * x * env(n, .05 if open_ else .012)
-
-for b in range(12):                       # Kick auf jedem Schlag bis zur Pause
-    add(drums, at(b), kick())
-    add(drums, at(b + .5), hat(b % 2 == 1))
-    if b >= 4 and b % 2 == 1: add(drums, at(b), clap())
-for b in (10.75, 11.0, 11.25):            # kleiner Wirbel vor der Pause
-    add(drums, at(b), .6 * clap())
-
-# --- Bass und Arpeggio (Am | F | G) ---
-CH = [(45, [69, 72, 76, 81]), (41, [65, 69, 72, 77]), (43, [67, 71, 74, 79])]
+    return g * .12 * x * env(n, .05 if open_ else .012)
 def saw(freq, n, harm=8):
     t = np.arange(n) / SR
     return sum(np.sin(2 * np.pi * freq * k * t) / k for k in range(1, harm + 1))
-for bar, (root, arp) in enumerate(CH):
-    for e in range(8):                    # Bass in Achteln
-        st = at(bar * 4 + e * .5); n = int(.24 * SR)
-        add(music, st, .32 * lowpass(saw(f(root), n), .08) * env(n, .12))
-    for s in range(16):                   # Arpeggio in Sechzehnteln
-        m = arp[[0, 1, 2, 3, 2, 1, 2, 3][s % 8]]; n = int(.2 * SR)
-        tone = (np.sin(2 * np.pi * f(m) * np.arange(n) / SR) + .3 * np.sin(4 * np.pi * f(m) * np.arange(n) / SR)) * env(n, .07)
-        g = .1 + .05 * (bar == 2)
-        add(music, at(bar * 4 + s * .25), g * tone)
-        add(music, at(bar * 4 + s * .25 + .75), .35 * g * tone)   # Echo (punktierte Achtel)
+def bass(root, beat0, count, g=.32):
+    for e in range(count):
+        n = int(.24 * SR); add(music, at(beat0 + e * .5), g * lowpass(saw(f(root), n), .08) * env(n, .12))
+def arp(notes, beat0, count, g=.1):
+    for s in range(count):
+        m = notes[[0, 1, 2, 3, 2, 1, 2, 3][s % 8]]; n = int(.2 * SR); t = np.arange(n) / SR
+        tone = (np.sin(2 * np.pi * f(m) * t) + .3 * np.sin(4 * np.pi * f(m) * t)) * env(n, .07)
+        add(music, at(beat0 + s * .25), g * tone); add(music, at(beat0 + s * .25 + .75), .35 * g * tone)  # Echo
+def stab(beat, notes=(60, 64, 67, 72), dec=.9, g=.09, root=36):
+    n = N - at(beat); t = np.arange(n) / SR
+    add(music, at(beat), sum(saw(f(m), n, 6) for m in notes) * g * env(n, dec) + .35 * np.sin(2 * np.pi * f(root) * t) * env(n, dec * 1.3))
+    add(drums, at(beat), .18 * np.diff(rng.standard_normal(n + 1)) * env(n, dec)); add(drums, at(beat), 1.3 * kick())
+kicks = []
 
-# Rauschen steigt in Takt 3 an
-st, en = at(8), at(11.5); n = en - st
-nz = lowpass(rng.standard_normal(n), .02) * 3
-music[st:en] += .25 * nz * np.linspace(0, 1, n) ** 2
+if MODE in ('spot', 'stimme'):
+    for b in range(12):
+        add(drums, at(b), kick()); kicks.append(b)
+        add(drums, at(b + .5), hat(b % 2 == 1))
+        if b >= 4 and b % 2 == 1: add(drums, at(b), clap())
+    for b in (10.75, 11.0, 11.25): add(drums, at(b), clap(.6))
+    for bar, (root, notes) in enumerate([(45, [69, 72, 76, 81]), (41, [65, 69, 72, 77]), (43, [67, 71, 74, 79])]):
+        bass(root, bar * 4, 8); arp(notes, bar * 4, 16, .1 + .05 * (bar == 2))
+    st, en = at(8), at(11.5)
+    music[st:en] += .25 * lowpass(rng.standard_normal(en - st), .02) * 3 * np.linspace(0, 1, en - st) ** 2
+    music[at(11.5):at(12)] = 0; drums[at(11.5):at(12)] = 0       # Pause vor dem Logo
+    stab(12)
+    if MODE == 'spot':
+        for b in (13, 14):
+            n = int(.4 * SR); add(music, at(b), .25 * sum(saw(f(m), n, 6) for m in (72, 76, 79)) * .09 * env(n, .15))
+    else:  # zwei Takte leise weiter (C | Am), damit die Stimme Platz hat
+        for b in range(13, 20):
+            add(drums, at(b), kick(.55)); kicks.append(b); add(drums, at(b + .5), hat(b % 2 == 1, .7))
+        bass(36, 13, 6, .22); bass(45, 16, 6, .22)
+        arp([60, 64, 67, 72], 13, 12, .06); arp([57, 60, 64, 69], 16, 12, .06)
+        stab(18, (64, 67, 72, 76), .5, .05, 36)
+else:  # kurz: 2 s
+    stab(0, dec=.6)
+    for b in range(1, 4): add(drums, at(b), kick(.7)); kicks.append(b)
+    for b in range(4): add(drums, at(b + .5), hat(True, .8))
+    add(drums, at(1), clap(.7)); add(drums, at(3), clap(.7))
+    arp([72, 76, 79, 84], 0, 8, .07)
+    stab(2, (67, 72, 76, 79), .4, .05, 43)
 
 # „Pumpen“: Musik wird bei jedem Kick kurz leiser
 duck = np.ones(N)
-for b in range(12):
-    s = at(b); n = min(int(.3 * SR), N - s)
-    duck[s:s + n] = 1 - .55 * env(n, .07)
+for b in kicks:
+    s = at(b); n = min(int(.3 * SR), N - s); duck[s:s + n] = 1 - .55 * env(n, .07)
 music *= duck
-
-# Pause von Schlag 11,5 bis 12: alles still
-music[at(11.5):at(12)] = 0; drums[at(11.5):at(12)] = 0
-
-# --- Schluss: C-Dur-Schlag, Becken, tiefer Bumm ---
-n = N - at(12); t = np.arange(n) / SR
-stab = sum(saw(f(m), n, 6) for m in (60, 64, 67, 72)) * .09 * env(n, .9)
-stab += .35 * np.sin(2 * np.pi * f(36) * t) * env(n, 1.2)
-crash = .18 * np.diff(rng.standard_normal(n + 1)) * env(n, .9)
-add(music, at(12), stab); add(drums, at(12), crash); add(drums, at(12), 1.3 * kick())
-for b in (13, 14):                         # zwei leise Nachschläge
-    add(music, at(b), .25 * sum(saw(f(m), int(.4 * SR), 6) for m in (72, 76, 79)) * .09 * env(int(.4 * SR), .15))
-
 mix = drums + music
-fade = int(.35 * SR); mix[-fade:] *= np.linspace(1, 0, fade) ** 2   # sauberes Ende genau bei 8,0 s
+
+# Stimme einsetzen; Musik darunter leiser (mit kurzem Vor- und Nachlauf)
+if VOICE:
+    voice = np.zeros(N)
+    for v in VOICE:
+        with wave.open(v['file']) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32768
+            if w.getnchannels() == 2: x = x[::2]
+            sr = w.getframerate()
+        x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)  # auf 48 kHz
+        add(voice, at(v['beat']), x)
+    lev = np.convolve(np.abs(voice), np.ones(int(.05 * SR)) / int(.05 * SR), 'same')
+    on = (lev > .01).astype(float)
+    on = np.convolve(on, np.ones(int(.12 * SR)) / int(.12 * SR), 'same')  # weich ein- und ausblenden
+    mix = mix * (1 - .55 * np.clip(on, 0, 1))
+    voice *= .55 / max(1e-9, np.max(np.abs(voice)))
+    mix = mix * .55 / max(1e-9, np.max(np.abs(mix))) + voice
+
+fade = int(.3 * SR); mix[-fade:] *= np.linspace(1, 0, fade) ** 2   # sauberes Ende
 mix = np.tanh(1.4 * mix) / np.tanh(1.4)
 mix *= .89 / np.max(np.abs(mix))
 pcm = (np.stack([mix, mix], 1) * 32767).astype('<i2')
-with wave.open(sys.argv[1], 'wb') as w:
+with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-print('fertig:', sys.argv[1], f'{LEN:.1f} s')
+print('fertig:', OUT, f'{BEATS * B:.1f} s')
