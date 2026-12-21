@@ -11,6 +11,8 @@ ohne KI-Videogenerator, ohne Stock-Material, ohne Online-Dienste.
 | `lernwerk-promo.srt`, `lernwerk-promo-vertical.srt` | deutsche Untertitel = genau der gesprochene Text |
 | `poster.png` | Vorschaubild 1920×1080 |
 | `lernwerk-trailer.mp4`, `lernwerk-trailer-vertical.mp4` | Trailer, ca. 33 s: sechs ganze Sätze aus dem Erklärvideo und ein Schlussbild mit QR-Code (`node video/make_trailer.mjs`) |
+| `lernwerk-spot.mp4`, `lernwerk-spot-vertical.mp4`, `lernwerk-spot-square.mp4` | Werbe-Spot, genau 8 s (quer, hoch, quadratisch): „Besser lernen. Ohne Konto. Ohne Werbung.“, vier App-Bilder, Logo und Adresse; jeder Schnitt liegt auf dem Schlag der Musik (120 BPM). Lautstärke −14 LUFS wie bei Online-Plattformen üblich (`node video/make_spot.mjs`) |
+| `spot_musik.py` | erzeugt die Musik für den Spot selbst (Python + numpy, keine fremden Aufnahmen, keine Lizenzfragen) |
 | `make_video.mjs` | das Skript: Sprechertext, Drehbuch, Aufnahme, Zusammensetzen, ffmpeg |
 | `make_kursvideos.mjs` | Erklärvideos für die Kurse: ein Video pro Lektion nach `../kurse/videos/` (Folien aus `kurse.js`, Stimme, Untertitel DE/EN/FR). `NARR_ONLY=1` gibt nur die Sprechtexte zum Prüfen aus. Braucht zusätzlich die englische Stimme `en_GB-alba-medium` (CC BY 4.0) in `voice/`. |
 | `tts.py` | wandelt den Sprechertext lokal mit Piper in WAV-Dateien um |
