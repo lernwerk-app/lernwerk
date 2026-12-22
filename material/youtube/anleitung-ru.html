@@ -115,7 +115,37 @@
   <tr><td>Предупреждение об авторских правах</td><td>Его быть не должно: музыка, голос и картинки свои. Если появится, нажми <span class="k">Einspruch</span> и объясни.</td></tr>
   <tr><td>Видео не видно по ссылке</td><td>Оно ещё <span class="k">Privat</span> или <span class="k">Geplant</span> и появится в назначенное время.</td></tr></table></section>
 
-  <section class="st"><h2><b>12</b>Расписание: один курс в неделю</h2><p>Все уроки курса в один день, например в воскресенье в 16:00 (после обеда школьники чаще смотрят YouTube). Математика первой, потом предметы по очереди.</p>
+  <section class="st"><h2><b>12</b>Автоматически: программа заполняет всё сама</h2><p>Программа <code>hochladen/lernwerk-youtube.mjs</code> берёт видео, которые ты просто перетащил в YouTube Studio,
+  и сама ставит <b>название, описание, теги, обложку, плейлист, дату публикации</b> и, если хочешь, <b>субтитры</b>. Шаги 5, 7, 8 и 9 тогда не нужны.
+  Работает через официальный интерфейс YouTube, только на твоём компьютере. Пароль программа не видит: вход идёт через окно Google.</p>
+  <div class="warn">Видео загружай сам в Studio (шаг 6). Программа умеет и загружать (<code>--hochladen</code>), но такие видео YouTube
+  навсегда блокирует как «privat», пока приложение не пройдёт проверку Google.</div>
+  <p><b>А. Один раз: ключ Google (≈ 15 минут, лучше вместе с родителями)</b></p><ol>
+    <li><code>console.cloud.google.com</code> → войди тем же аккаунтом, что и канал. Вверху <span class="k">Projekt auswählen</span> → <span class="k">Neues Projekt</span> → имя <code>LernWerk Upload</code> → <span class="k">Erstellen</span>.</li>
+    <li>Меню ☰ → <span class="k">APIs &amp; Dienste</span> → <span class="k">Bibliothek</span> → найди <b>YouTube Data API v3</b> → <span class="k">Aktivieren</span>.</li>
+    <li>☰ → <span class="k">Google Auth Platform</span> (или <span class="k">OAuth-Zustimmungsbildschirm</span>) → <span class="k">Jetzt starten</span>: имя приложения <code>LernWerk Upload</code>,
+      своя почта, <span class="k">Zielgruppe</span>: <span class="k">Extern</span> → согласиться → <span class="k">Erstellen</span>.</li>
+    <li><span class="k">Zielgruppe</span> → <span class="k">Testnutzer</span> → <span class="k">Add users</span> → свой адрес Gmail → <span class="k">Speichern</span>.</li>
+    <li><span class="k">Clients</span> → <span class="k">Client erstellen</span> → тип <span class="k">Desktop-App</span> → <span class="k">Erstellen</span> → <span class="k">JSON herunterladen</span>.
+      Положи этот файл (<code>client_secret_….json</code>) в папку <code>youtube/hochladen</code>. <b>Никому его не отправляй.</b></li>
+    <li>Установи <b>Node.js</b> (кнопка «LTS») с <code>nodejs.org</code>.</li>
+  </ol>
+  <p><b>Б. Каждый раз</b></p><ol>
+    <li>В Studio перетащи видео (до 15 за раз), ничего не заполняя, и закрой окно. Названия останутся как файлы (<code>prozent-1</code>), по ним программа их узнаёт.</li>
+    <li>Двойной щелчок <code>hochladen/probelauf.bat</code>: покажет, какое видео когда выйдет. Ничего не отправляет.</li>
+    <li>Двойной щелчок <code>hochladen/start.bat</code>. В первый раз спросит дату первого воскресенья (Enter — ближайшее) и откроет вход Google.
+      Если Google пишет <span class="k">Google hat diese App nicht überprüft</span> → <span class="k">Weiter</span> (это твоё собственное приложение) → разреши доступ.</li>
+    <li>Программа пишет ✓ у каждого готового видео. Можно запускать сколько угодно раз: сделанное она пропускает.</li>
+    <li>Субтитры: <code>untertitel.bat</code>. Они «дорогие» для лимита, поэтому лучше в отдельные дни.</li>
+  </ol>
+  <table><tr><th>Сообщение</th><th>Что делать</th></tr>
+  <tr><td>⏸ Дневной лимит исчерпан</td><td>Нормально. У YouTube лимит на день. Запусти завтра после 9:00, продолжит с того же места.</td></tr>
+  <tr><td>Ещё не загружены: …</td><td>Эти видео ещё не перетащены в Studio. Загрузи и запусти снова.</td></tr>
+  <tr><td>Нет файла client_secret</td><td>Файл из пункта А5 должен лежать в папке <code>hochladen</code>.</td></tr>
+  <tr><td>Через неделю снова просит вход</td><td>Так бывает у приложений в режиме проверки: просто войди ещё раз.</td></tr></table>
+  <p>Файлы <code>token.json</code> (вход) и <code>stand.json</code> (что готово) программа создаёт сама. <code>token.json</code> никому не отправляй.</p></section>
+
+  <section class="st"><h2><b>13</b>Расписание: один курс в неделю</h2><p>Все уроки курса в один день, например в воскресенье в 16:00 (после обеда школьники чаще смотрят YouTube). Математика первой, потом предметы по очереди.</p>
   <table class="check"><tr><th>✓</th><th>Неделя</th><th>Курс</th><th>Предмет</th><th>Файлы</th></tr>
   <tr><td></td><td>1</td><td>Prozentrechnung</td><td>Mathematik</td><td><code>prozent-1, prozent-2, prozent-3, prozent-4</code></td></tr><tr><td></td><td>2</td><td>Photosynthese</td><td>Biologie</td><td><code>photosynthese-1, photosynthese-2, photosynthese-3, photosynthese-4</code></td></tr><tr><td></td><td>3</td><td>Atombau und Periodensystem</td><td>Chemie</td><td><code>atom-1, atom-2, atom-3</code></td></tr><tr><td></td><td>4</td><td>Stromkreis und ohmsches Gesetz</td><td>Physik</td><td><code>strom-1, strom-2, strom-3</code></td></tr><tr><td></td><td>5</td><td>Die Französische Revolution</td><td>Geschichte</td><td><code>revolution-1, revolution-2, revolution-3</code></td></tr><tr><td></td><td>6</td><td>Plattentektonik</td><td>Erdkunde</td><td><code>tektonik-1, tektonik-2, tektonik-3</code></td></tr><tr><td></td><td>7</td><td>Simple Past und Present Perfect</td><td>Englisch</td><td><code>tenses-1, tenses-2, tenses-3</code></td></tr><tr><td></td><td>8</td><td>Kommasetzung</td><td>Deutsch</td><td><code>komma-1, komma-2, komma-3</code></td></tr><tr><td></td><td>9</td><td>Das Binärsystem</td><td>Informatik</td><td><code>binaer-1, binaer-2, binaer-3</code></td></tr><tr><td></td><td>10</td><td>Satz des Pythagoras</td><td>Mathematik</td><td><code>pythagoras-1, pythagoras-2, pythagoras-3</code></td></tr><tr><td></td><td>11</td><td>Die Zelle</td><td>Biologie</td><td><code>zelle-1, zelle-2, zelle-3</code></td></tr><tr><td></td><td>12</td><td>Säuren, Laugen und pH-Wert</td><td>Chemie</td><td><code>saeuren-1, saeuren-2, saeuren-3</code></td></tr><tr><td></td><td>13</td><td>Licht und Linsen</td><td>Physik</td><td><code>optik-1, optik-2, optik-3</code></td></tr><tr><td></td><td>14</td><td>Die Industrialisierung</td><td>Geschichte</td><td><code>industrie-1, industrie-2, industrie-3</code></td></tr><tr><td></td><td>15</td><td>If-Sätze (Conditional Clauses)</td><td>Englisch</td><td><code>ifclauses-1, ifclauses-2, ifclauses-3</code></td></tr><tr><td></td><td>16</td><td>Lineare Funktionen</td><td>Mathematik</td><td><code>funktionen-1, funktionen-2, funktionen-3</code></td></tr><tr><td></td><td>17</td><td>Genetik und Vererbung</td><td>Biologie</td><td><code>genetik-1, genetik-2, genetik-3</code></td></tr><tr><td></td><td>18</td><td>Leben im Mittelalter</td><td>Geschichte</td><td><code>mittelalter-1, mittelalter-2, mittelalter-3</code></td></tr><tr><td></td><td>19</td><td>Lineare Gleichungen</td><td>Mathematik</td><td><code>gleichungen-1, gleichungen-2, gleichungen-3</code></td></tr><tr><td></td><td>20</td><td>Ökosysteme</td><td>Biologie</td><td><code>oekosysteme-1, oekosysteme-2, oekosysteme-3</code></td></tr><tr><td></td><td>21</td><td>Bruchrechnung</td><td>Mathematik</td><td><code>brueche-1, brueche-2, brueche-3</code></td></tr></table></section>
   </body></html>

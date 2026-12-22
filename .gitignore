@@ -8,3 +8,8 @@ material/build/
 # Geheimer Schlüssel für Lehrkraft-Codes – niemals hochladen
 *GEHEIM*
 privat.json
+
+# YouTube-Upload-Programm: Anmeldedaten und Stand bleiben nur auf dem eigenen Computer
+client_secret*.json
+token.json
+material/youtube/hochladen/stand.json

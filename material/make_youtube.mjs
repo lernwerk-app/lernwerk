@@ -45,12 +45,23 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.route(/^(?!data:|about:)/, r => r.abort());
 const csv = [['Datei', 'Titel', 'Beschreibung', 'Tags', 'Playlist', 'Vorschaubild', 'Untertitel']];
 const playlists = [];
+// Wochenplan: ein Kurs pro Woche, Mathe zuerst, dann die Fächer abwechselnd (für Anleitung und Upload-Programm)
+const PLAN = (() => {
+  const nachFach = {};
+  for (const k of KURSE) (nachFach[k.fach.de] ||= []).push(k);
+  const reihe = ['Mathematik', ...Object.keys(nachFach).filter(f => f !== 'Mathematik')];
+  const plan = [];
+  while (plan.length < KURSE.length) for (const f of reihe) if (nachFach[f]?.length) plan.push(nachFach[f].shift());
+  return plan;
+})();
+const PL_INFO = {}; // Playlist-Titel → Beschreibung
 const HELFER = []; // Daten für helfer.html
 let ohneKapitel = [];
 
 for (const k of KURSE) {
   const fach = k.fach.de, N = k.lessons.length, farbe = FARBE[fach] || '#E2001A';
   const pl = `${k.title.de} einfach erklärt – ${fach}`;
+  PL_INFO[pl] = `${k.desc.de} Alle ${N} Lektionen als Erklärvideo – mit Untertiteln auf Deutsch, Englisch und Französisch.\nDer ganze Kurs mit Mini-Tests und Zertifikat, kostenlos und ohne Konto: ${SITE}/kurse/#${k.id}`;
   playlists.push(`${pl}\n${k.desc.de} Alle ${N} Lektionen als Erklärvideo – mit Untertiteln auf Deutsch, Englisch und Französisch.\nDer ganze Kurs mit Mini-Tests und Zertifikat, kostenlos und ohne Konto: ${SITE}/kurse/#${k.id}`);
   const buchFile = path.join(ROOT, 'video/kursvideos', `${k.id}.mjs`);
   const buch = existsSync(buchFile) ? (await import(pathToFileURL(buchFile).href)).default : {};
@@ -114,7 +125,7 @@ Französisch: ${SITE}/kurse/videos/${name}.fr.vtt
 EINSTELLUNGEN
 Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung · Sprache des Videos: Deutsch
 `);
-    HELFER.push({ name, kurs: k.title.de, fach, titel, desc, tags: tags.join(', '), pl });
+    HELFER.push({ name, kurs: k.title.de, fach, titel, desc, tags: tags.join(', '), pl, tagListe: tags, woche: PLAN.indexOf(k) + 1, teil: n });
     csv.push([name + '.mp4', titel, desc, tags.join(', '), pl, `thumbnails/${name}.jpg`, `${name}.de.vtt; ${name}.en.vtt; ${name}.fr.vtt`]);
 
     // Vorschaubild: große Schrift, Fach-Farbe, Lernie
@@ -247,11 +258,7 @@ console.log(`fertig: material/youtube – ${csv.length - 1} Videos, ${playlists.
   const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const K = s => `<span class="k">${e(s)}</span>`; // Knopf/Menüpunkt
   // Zeitplan: ein Kurs pro Woche, Mathe zuerst, dann abwechselnd die Fächer
-  const nachFach = {};
-  for (const k of KURSE) (nachFach[k.fach.de] ||= []).push(k);
-  const faecherReihe = ['Mathematik', ...Object.keys(nachFach).filter(f => f !== 'Mathematik')];
-  const plan = [];
-  while (plan.length < KURSE.length) for (const f of faecherReihe) if (nachFach[f]?.length) plan.push(nachFach[f].shift());
+  const plan = PLAN;
   const step = (n, title, body) => `<section class="st"><h2><b>${n}</b>${title}</h2>${body}</section>`;
   const html = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Инструкция: видео LernWerk на YouTube</title><style>
   @font-face { font-family: 'Syne'; src: url(data:font/woff2;base64,${SYNE}) format('woff2'); font-weight: 700; }
@@ -370,7 +377,37 @@ console.log(`fertig: material/youtube – ${csv.length - 1} Videos, ${playlists.
   <tr><td>Предупреждение об авторских правах</td><td>Его быть не должно: музыка, голос и картинки свои. Если появится, нажми ${K('Einspruch')} и объясни.</td></tr>
   <tr><td>Видео не видно по ссылке</td><td>Оно ещё ${K('Privat')} или ${K('Geplant')} и появится в назначенное время.</td></tr></table>`)}
 
-  ${step(12, 'Расписание: один курс в неделю', `<p>Все уроки курса в один день, например в воскресенье в 16:00 (после обеда школьники чаще смотрят YouTube). Математика первой, потом предметы по очереди.</p>
+  ${step(12, 'Автоматически: программа заполняет всё сама', `<p>Программа <code>hochladen/lernwerk-youtube.mjs</code> берёт видео, которые ты просто перетащил в YouTube Studio,
+  и сама ставит <b>название, описание, теги, обложку, плейлист, дату публикации</b> и, если хочешь, <b>субтитры</b>. Шаги 5, 7, 8 и 9 тогда не нужны.
+  Работает через официальный интерфейс YouTube, только на твоём компьютере. Пароль программа не видит: вход идёт через окно Google.</p>
+  <div class="warn">Видео загружай сам в Studio (шаг 6). Программа умеет и загружать (<code>--hochladen</code>), но такие видео YouTube
+  навсегда блокирует как «privat», пока приложение не пройдёт проверку Google.</div>
+  <p><b>А. Один раз: ключ Google (≈ 15 минут, лучше вместе с родителями)</b></p><ol>
+    <li><code>console.cloud.google.com</code> → войди тем же аккаунтом, что и канал. Вверху ${K('Projekt auswählen')} → ${K('Neues Projekt')} → имя <code>LernWerk Upload</code> → ${K('Erstellen')}.</li>
+    <li>Меню ☰ → ${K('APIs & Dienste')} → ${K('Bibliothek')} → найди <b>YouTube Data API v3</b> → ${K('Aktivieren')}.</li>
+    <li>☰ → ${K('Google Auth Platform')} (или ${K('OAuth-Zustimmungsbildschirm')}) → ${K('Jetzt starten')}: имя приложения <code>LernWerk Upload</code>,
+      своя почта, ${K('Zielgruppe')}: ${K('Extern')} → согласиться → ${K('Erstellen')}.</li>
+    <li>${K('Zielgruppe')} → ${K('Testnutzer')} → ${K('Add users')} → свой адрес Gmail → ${K('Speichern')}.</li>
+    <li>${K('Clients')} → ${K('Client erstellen')} → тип ${K('Desktop-App')} → ${K('Erstellen')} → ${K('JSON herunterladen')}.
+      Положи этот файл (<code>client_secret_….json</code>) в папку <code>youtube/hochladen</code>. <b>Никому его не отправляй.</b></li>
+    <li>Установи <b>Node.js</b> (кнопка «LTS») с <code>nodejs.org</code>.</li>
+  </ol>
+  <p><b>Б. Каждый раз</b></p><ol>
+    <li>В Studio перетащи видео (до 15 за раз), ничего не заполняя, и закрой окно. Названия останутся как файлы (<code>prozent-1</code>), по ним программа их узнаёт.</li>
+    <li>Двойной щелчок <code>hochladen/probelauf.bat</code>: покажет, какое видео когда выйдет. Ничего не отправляет.</li>
+    <li>Двойной щелчок <code>hochladen/start.bat</code>. В первый раз спросит дату первого воскресенья (Enter — ближайшее) и откроет вход Google.
+      Если Google пишет ${K('Google hat diese App nicht überprüft')} → ${K('Weiter')} (это твоё собственное приложение) → разреши доступ.</li>
+    <li>Программа пишет ✓ у каждого готового видео. Можно запускать сколько угодно раз: сделанное она пропускает.</li>
+    <li>Субтитры: <code>untertitel.bat</code>. Они «дорогие» для лимита, поэтому лучше в отдельные дни.</li>
+  </ol>
+  <table><tr><th>Сообщение</th><th>Что делать</th></tr>
+  <tr><td>⏸ Дневной лимит исчерпан</td><td>Нормально. У YouTube лимит на день. Запусти завтра после 9:00, продолжит с того же места.</td></tr>
+  <tr><td>Ещё не загружены: …</td><td>Эти видео ещё не перетащены в Studio. Загрузи и запусти снова.</td></tr>
+  <tr><td>Нет файла client_secret</td><td>Файл из пункта А5 должен лежать в папке <code>hochladen</code>.</td></tr>
+  <tr><td>Через неделю снова просит вход</td><td>Так бывает у приложений в режиме проверки: просто войди ещё раз.</td></tr></table>
+  <p>Файлы <code>token.json</code> (вход) и <code>stand.json</code> (что готово) программа создаёт сама. <code>token.json</code> никому не отправляй.</p>`)}
+
+  ${step(13, 'Расписание: один курс в неделю', `<p>Все уроки курса в один день, например в воскресенье в 16:00 (после обеда школьники чаще смотрят YouTube). Математика первой, потом предметы по очереди.</p>
   <table class="check"><tr><th>✓</th><th>Неделя</th><th>Курс</th><th>Предмет</th><th>Файлы</th></tr>
   ${plan.map((k, i) => `<tr><td></td><td>${i + 1}</td><td>${e(k.title.de)}</td><td>${e(k.fach.de)}</td><td><code>${k.lessons.map((_, j) => `${k.id}-${j + 1}`).join(', ')}</code></td></tr>`).join('')}</table>`)}
   </body></html>`;
@@ -383,4 +420,21 @@ console.log(`fertig: material/youtube – ${csv.length - 1} Videos, ${playlists.
   await pg.pdf({ path: path.join(OUT, 'anleitung-ru.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
   await br.close();
   console.log('fertig: material/youtube/anleitung-ru.html + .pdf');
+}
+
+// ===== Upload-Programm: Daten + Programm in material/youtube/hochladen/ =====
+{
+  const H = path.join(OUT, 'hochladen');
+  mkdirSync(H, { recursive: true });
+  const daten = { site: SITE, videos: HELFER.map(v => ({ name: v.name, titel: v.titel, beschreibung: v.desc, tags: v.tagListe, playlist: v.pl, woche: v.woche, teil: v.teil })),
+    playlists: Object.entries(PL_INFO).map(([titel, beschreibung]) => ({ titel, beschreibung })) };
+  writeFileSync(path.join(H, 'daten.json'), JSON.stringify(daten, null, 1));
+  writeFileSync(path.join(H, 'lernwerk-youtube.mjs'), readFileSync(path.join(ROOT, 'material/youtube-upload.mjs')));
+  // Doppelklick-Dateien für Windows (chcp 65001: Umlaute und kyrillische Ausgabe richtig anzeigen)
+  const bat = (extra, frage) => ['@echo off', 'chcp 65001 >nul', 'cd /d "%~dp0"', 'where node >nul 2>nul || (echo Node.js fehlt: https://nodejs.org installieren & pause & exit /b)',
+    ...(frage ? ['set START=', 'if not exist stand.json set /p START=Erster Sonntag JJJJ-MM-TT, Enter = naechster Sonntag: ', 'if defined START (node lernwerk-youtube.mjs --start %START% ' + extra + ') else (node lernwerk-youtube.mjs ' + extra + ')']
+      : ['node lernwerk-youtube.mjs ' + extra]), 'pause', ''].join('\r\n');
+  writeFileSync(path.join(H, 'start.bat'), bat('', true));
+  writeFileSync(path.join(H, 'probelauf.bat'), bat('--probe', false));
+  writeFileSync(path.join(H, 'untertitel.bat'), bat('--untertitel', true));
 }
