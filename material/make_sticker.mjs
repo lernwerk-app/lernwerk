@@ -2,7 +2,7 @@
 //   Seite 1: Lernie mit Gefühlen („Super!“, „Weiter so!“ …) – zum Loben und Verschenken
 //   Seite 2: QR-Code zur App („Lernen? Scan mich!“) – für Federmäppchen, Laptop, Pinnwand
 //   Seite 3: Sprüche fürs Lernen („Prüfungsmodus: AN“, „Lernen > Scrollen“ …)
-// Jeder Kreis wird 40 mm groß gedruckt: die Hintergrundfarbe läuft 2,5 mm über den Schnitt hinaus,
+// Im Stil der App (weiß, Syne, rote Knöpfe, Pillen). Jeder Kreis wird 40 mm groß gedruckt: Weiß läuft über den Schnitt hinaus,
 // Bild und Schrift bleiben mind. 3 mm innerhalb – ein leicht verrutschter Stanzer fällt nicht auf.
 // 28 Stück pro Seite in versetzten Reihen, mind. 12 mm Blattrand, 10-cm-Kontroll-Linie.
 // Aufruf: node material/make_sticker.mjs
@@ -43,36 +43,69 @@ function lernie({ augen = 'auf', mund = 'lachen', extra = '' } = {}) {
     <circle cx="36" cy="78.5" r="4" fill="#FF8FA0" opacity=".8"/><circle cx="84" cy="78.5" r="4" fill="#FF8FA0" opacity=".8"/>
     ${auge(44, l)}${auge(76, r)}${muender[mund]}${extra}`;
 }
-// Ein Aufkleber: Hintergrund über den Schnitt hinaus (r 50 = 20 mm), Inhalt im Kreis r 38 (15 mm)
-const kreis = (bg, inhalt) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${bg}"/>${inhalt}</svg>`;
-const unterText = (txt, farbe, groesse = 10) => `<text x="50" y="77" text-anchor="middle" ${F} font-size="${groesse}" fill="${farbe}">${txt}</text>`;
+// Stil wie in der App: weiße Fläche (Weiß läuft über den Schnitt – Versatz unsichtbar), Syne-Überschriften,
+// rote Knöpfe mit ▷, Hinweis-Pillen in den hellen Schulfarben (wie „● Zeit zum Wiederholen“), Linien-Icons in Rot.
+const T = { // Farben aus app.html (:root)
+  red: ['rgba(226,0,26,.08)', '#D10018', 'rgba(226,0,26,.35)'],
+  green: ['#E2EFE5', '#2E6A3E', '#B5D6BE'], blue: ['#E5EEF8', '#33689E', '#BCD3EC'],
+  yellow: ['#FFF7A3', '#7A6C00', '#E8D800'], peach: ['#FDE6DA', '#9C4520', '#F3B897']
+};
+const LINE = '#E7E4E0', MUTED = '#6B6966';
+const I = `font-family="Inter" font-weight="600"`;
+const kreis = inhalt => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/>${inhalt}</svg>`;
+const breiteText = (t, g, f = .6) => t.length * g * f; // grobe Textbreite (Inter ≈ 0,6 em pro Zeichen)
+// Hinweis-Pille mit Punkt, Mitte bei (50, y)
+function pille(y, text, farbe, g = 6) {
+  const [bg, ink, rand] = T[farbe], w = breiteText(text, g) + 15, x = 50 - w / 2;
+  return `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${g * 1.9}" rx="${g * .95}" fill="${bg}" stroke="${rand}" stroke-width=".6"/>
+    <circle cx="${(x + 5.5).toFixed(1)}" cy="${y + g * .95}" r="1.4" fill="${ink}"/>
+    <text x="${(x + 9).toFixed(1)}" y="${(y + g * 1.3).toFixed(1)}" ${I} font-size="${g}" fill="${ink}">${text}</text>`;
+}
+// roter Knopf mit Play-Dreieck wie „▷ Jetzt lernen“
+function knopf(y, text, g = 5.6) {
+  const w = breiteText(text, g) + 17, x = 50 - w / 2, h = g * 2.1;
+  return `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${RED}"/>
+    <path d="M${(x + 6).toFixed(1)} ${y + h / 2 - 2.4}l4.2 2.4l-4.2 2.4z" fill="none" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>
+    <text x="${(x + 13).toFixed(1)}" y="${(y + h * .68).toFixed(1)}" ${I} font-size="${g}" fill="#fff">${text}</text>`;
+}
+const titel = (zeilen, y0, g, farbe = INK) => zeilen.map((t, i) => `<text x="50" y="${y0 + i * g * 1.05}" text-anchor="middle" ${F} font-size="${g}" fill="${farbe}">${t}</text>`).join('');
+
 const LERNIE = [
-  ['#FFE45C', { augen: 'stern', mund: 'gross' }, 'Super!'],
-  ['#BFE3FF', { augen: ['auf', 'zwinker'], mund: 'lachen' }, 'Weiter so!'],
-  ['#C8F2D4', { augen: 'auf', mund: 'lachen', extra: `<path d="M100 40 q5 8 0 11 q-5 -3 0 -11z" fill="#5BB8F5"/>` }, 'Fast da!'],
-  ['#FFD3DA', { augen: 'zu', mund: 'gross', extra: `<g transform="translate(84 16)"><circle cx="0" cy="0" r="7" fill="#FFEC00" stroke="${INK}" stroke-width="1.6"/><rect x="-3" y="6" width="6" height="4" rx="1" fill="${INK}"/><path d="M-12 -4h-4M12 -4h4M0 -12v-4M-9 -11l-3-3M9 -11l3-3" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></g>` }, 'Kapiert!'],
-  ['#E3D7FF', { augen: 'hoch', mund: 'o', extra: `<text x="96" y="30" ${F} font-size="24" fill="${INK}">?</text>` }, 'Hmm …?'],
-  ['#FFE0C2', { augen: 'zu', mund: 'schief', extra: `<text x="92" y="30" ${F} font-size="13" fill="${INK}">z</text><text x="102" y="19" ${F} font-size="9" fill="${INK}">z</text>` }, 'Pause!']
-].map(([bg, opt, txt]) => kreis(bg, `<g transform="translate(28.4 15) scale(.36)">${lernie(opt)}</g>${unterText(txt, INK, 8.6)}`));
+  [{ augen: 'stern', mund: 'gross' }, 'Super!', 'yellow'],
+  [{ augen: ['auf', 'zwinker'], mund: 'lachen' }, 'Weiter so!', 'green'],
+  [{ augen: 'auf', mund: 'lachen', extra: `<path d="M100 40 q5 8 0 11 q-5 -3 0 -11z" fill="#5BB8F5"/>` }, 'Fast da!', 'blue'],
+  [{ augen: 'zu', mund: 'gross', extra: `<g transform="translate(82 22)"><circle cx="0" cy="0" r="6.5" fill="#FFEC00" stroke="${INK}" stroke-width="1.6"/><rect x="-3" y="6" width="6" height="4" rx="1" fill="${INK}"/><path d="M-12 -4h-4M12 -4h4M0 -12v-4M-9 -11l-3-3M9 -11l3-3" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></g>` }, 'Kapiert!', 'red'],
+  [{ augen: 'hoch', mund: 'o', extra: `<text x="93" y="36" ${F} font-size="22" fill="${INK}">?</text>` }, 'Hmm …?', 'peach'],
+  [{ augen: 'zu', mund: 'schief', extra: `<text x="92" y="30" ${F} font-size="13" fill="${INK}">z</text><text x="102" y="19" ${F} font-size="9" fill="${INK}">z</text>` }, 'Pause!', 'blue']
+].map(([opt, txt, farbe]) => kreis(`<g transform="translate(26.2 12) scale(.395)">${lernie(opt)}</g>${pille(62, txt, farbe, 6.4)}`));
 
 // ---------- QR-Code zur App ----------
-const QR = qrSvg(qrMatrix('https://lernwerk-fwspf.de/', 'M'), 2).replace('<svg ', '<svg x="33" y="31" width="34" height="34" ');
-const qrSticker = (bg, vorne, oben, unten) => kreis(bg, `<rect x="31" y="29" width="38" height="38" rx="4.5" fill="#fff"/>${QR}
-  <text x="50" y="25.5" text-anchor="middle" ${F} font-size="7.6" fill="${vorne}">${oben}</text>
-  <text x="50" y="76.5" text-anchor="middle" ${F} font-size="7.6" fill="${vorne}">${unten}</text>`);
-const QRS = [qrSticker(RED, '#fff', 'Lernen?', 'Scan mich!'), qrSticker(INK, '#fff', 'LernWerk', 'Gratis!'), qrSticker('#FFE45C', INK, 'Test?', 'Scan mich!')];
+const QR = qrSvg(qrMatrix('https://lernwerk-fwspf.de/', 'M'), 2).replace('<svg ', '<svg x="35" y="29" width="30" height="30" ');
+const qrSticker = (oben, knopfText) => kreis(`${titel([oben], 24.5, 8)}
+  <rect x="33" y="27" width="34" height="34" rx="4" fill="#fff" stroke="${LINE}" stroke-width=".8"/>${QR}${knopf(64.5, knopfText)}`);
+const QRS = [qrSticker('Lernen?', 'Scan mich'), qrSticker('Test?', 'Jetzt lernen'), qrSticker('LernWerk', 'Gratis')];
 
-// ---------- Sprüche ----------
-const logo = (x, y, s, bg, fg) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .24}" fill="${bg}"/><text x="${x + s / 2}" y="${y + s * .78}" text-anchor="middle" ${F} font-size="${s * .8}" fill="${fg}">L</text>`;
-const zeilen = (z, farbe, groesse, y0) => z.map((t, i) => `<text x="50" y="${y0 + i * groesse * 1.08}" text-anchor="middle" ${F} font-size="${groesse}" fill="${farbe}">${t}</text>`).join('');
+// ---------- Sprüche (wie Bausteine der App) ----------
+const logo = (x, y, s) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .24}" fill="${RED}"/><text x="${x + s / 2}" y="${y + s * .78}" text-anchor="middle" ${F} font-size="${s * .8}" fill="#fff">L</text>`;
 const SPRUECHE = [
-  kreis(INK, `${zeilen(['PRÜFUNGS-'], '#fff', 9.6, 41)}${zeilen(['MODUS:'], '#fff', 9.6, 51.5)}<rect x="35" y="56" width="30" height="13" rx="6.5" fill="${RED}"/>${zeilen(['AN'], '#fff', 10, 66)}${logo(45, 73, 10, '#fff', RED)}`),
-  kreis('#FFE45C', `${zeilen(['Heute', 'schon', 'gelernt?'], INK, 11, 38)}${logo(45, 72, 10, RED, '#fff')}`),
-  kreis('#2EBD6B', `<path d="M33 41 l11 11 l22 -22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${zeilen(['Kapiert!'], '#fff', 13, 70)}`),
-  kreis(RED, `${zeilen(['Klick –', 'und', 'kapiert!'], '#fff', 11.5, 38)}${logo(45, 72, 10, '#fff', RED)}`),
-  kreis('#1D4ED8', `${zeilen(['Lernen'], '#fff', 12, 38)}<text x="50" y="57" text-anchor="middle" ${F} font-size="16" fill="#FFEC00">&gt;</text>${zeilen(['Scrollen'], '#fff', 12, 70)}`),
-  kreis('#7E22CE', `${zeilen(['Noch 5', 'Minuten …', 'lernen!'], '#fff', 10.5, 39)}${logo(45, 72, 10, '#fff', '#7E22CE')}`)
+  // Schalter wie in den Einstellungen
+  kreis(`${titel(['Prüfungs-', 'modus'], 38, 9.4)}
+    <rect x="37" y="54" width="26" height="14" rx="7" fill="${RED}"/><circle cx="56" cy="61" r="5.2" fill="#fff"/>
+    <text x="43.5" y="63.2" text-anchor="middle" ${I} font-size="5.4" fill="#fff">AN</text>`),
+  kreis(`${pille(22.5, 'Zeit zum Lernen', 'red', 4.6)}${titel(['Heute schon', 'gelernt?'], 44.5, 8.4)}${knopf(60, 'Jetzt lernen')}`),
+  // grüner Haken und voller Fortschrittsbalken
+  kreis(`<circle cx="50" cy="31" r="11" fill="${T.green[0]}"/><path d="M44.5 31.5l4 4l7.5 -8" stroke="${T.green[1]}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${titel(['Kapiert!'], 56, 11)}<rect x="27" y="63" width="46" height="4" rx="2" fill="#6BAE7C"/>
+    <text x="50" y="74" text-anchor="middle" ${I} font-size="4.6" fill="${MUTED}">100 % · Level up</text>`),
+  kreis(`${logo(42, 18, 16)}${titel(['Klick –', 'und kapiert!'], 48, 8.6)}${pille(60, 'LernWerk', 'red', 5.2)}`),
+  kreis(`${titel(['Lernen'], 37, 11)}<text x="50" y="52" text-anchor="middle" ${F} font-size="12" fill="${RED}">&gt;</text>
+    ${titel(['Scrollen'], 67, 10, '#A8A49F')}<line x1="28" y1="63.5" x2="72" y2="63.5" stroke="${RED}" stroke-width="1.4" stroke-linecap="round"/>`),
+  // Stoppuhr-Icon wie bei „Fokus“
+  kreis(`<g fill="none" stroke="${RED}" stroke-width="1.8" stroke-linecap="round"><circle cx="50" cy="30" r="8.5"/><path d="M50 30v-4.5M50 30l3 2M47 18.5h6M50 18.5v3"/></g>
+    ${titel(['Noch 5', 'Minuten!'], 50, 9)}<rect x="35" y="61" width="30" height="11" rx="5.5" fill="#fff" stroke="${LINE}" stroke-width=".8"/>
+    <text x="50" y="68.6" text-anchor="middle" ${I} font-size="5.4" fill="${INK}">≈ 5 Min.</text>`)
 ];
+
 
 // ---------- Blatt ----------
 const DRUCK = 40, DX = 41.5, DY = 36, SP = 4, ZE = 7;
@@ -88,6 +121,7 @@ function blatt(titel, hinweis, designs) {
 const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Syne'; src: url(data:font/woff2;base64,${b64('syne-700.woff2')}) format('woff2'); font-weight: 700; }
 @font-face { font-family: 'Inter'; src: url(data:font/woff2;base64,${b64('inter-medium.woff2')}) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Inter'; src: url(data:font/woff2;base64,${b64('inter-semibold.woff2')}) format('woff2'); font-weight: 600; }
 * { box-sizing: border-box; margin: 0; padding: 0; } @page { size: A4; margin: 0; }
 body { font-family: 'Inter', system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; }
@@ -128,6 +162,7 @@ if (zuNah.length) { console.error('Zu nah am Rand (sicher bis 39,5):', zuNah); p
 await page.pdf({ path: path.join(OUT, 'sticker-stanzer.pdf'), printBackground: true, preferCSSPageSize: true });
 // Vorschau: je ein Aufkleber jeder Sorte, ausgestanzt (34,9 mm), groß
 await page.setContent(`<!DOCTYPE html><html><head><style>@font-face { font-family: 'Syne'; src: url(data:font/woff2;base64,${b64('syne-700.woff2')}) format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Inter'; src: url(data:font/woff2;base64,${b64('inter-semibold.woff2')}) format('woff2'); font-weight: 600; }
   body { margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(5, 230px); gap: 18px; background: #F5F3F0; width: max-content; }
   .c { width: 230px; height: 230px; border-radius: 50%; overflow: hidden; position: relative; box-shadow: 0 3px 10px rgba(0,0,0,.18); }
   .c > svg { position: absolute; width: ${230 * 40 / 34.925}px; height: ${230 * 40 / 34.925}px; left: 50%; top: 50%; transform: translate(-50%, -50%); }</style></head>
