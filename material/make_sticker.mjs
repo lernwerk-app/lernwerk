@@ -52,7 +52,9 @@ const T = { // Farben aus app.html (:root)
 };
 const LINE = '#E7E4E0', MUTED = '#6B6966';
 const I = `font-family="Inter" font-weight="600"`;
-const kreis = inhalt => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/>${inhalt}</svg>`;
+// Schnittlinie: dünner grauer Kreis genau in Stanzer-Größe (34,9 mm von 40 mm → r 43,66) – auch zum Ausschneiden mit der Schere
+const SCHNITT_R = (34.925 / 2 / 40 * 100).toFixed(2);
+const kreis = inhalt => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/>${inhalt}<circle class="schnitt" cx="50" cy="50" r="${SCHNITT_R}" fill="none" stroke="#9A958F" stroke-width=".45"/></svg>`;
 const breiteText = (t, g, f = .6) => t.length * g * f; // grobe Textbreite (Inter ≈ 0,6 em pro Zeichen)
 // Hinweis-Pille mit Punkt, Mitte bei (50, y)
 function pille(y, text, farbe, g = 6) {
@@ -116,7 +118,7 @@ function blatt(titel, hinweis, designs) {
     kreise += `<div class="sp" style="left:${(links + c * DX + (r % 2 ? DX / 2 : 0)).toFixed(2)}mm;top:${(oben + r * DY).toFixed(2)}mm">${designs[i % designs.length]}</div>`;
   return `<div class="page"><div class="kopf"><b>${titel}</b>${hinweis}</div>${kreise}
     <div class="lineal">${Array.from({ length: 11 }, (_, j) => `<i class="${j % 5 ? '' : 'l'}" style="left:${j * 10}mm"></i>`).join('')}
-    <span>= 10 cm? Sonst „Tatsächliche Größe / 100 %“ drucken. Kreis = ${DRUCK} mm, Stanzer 1 3/8" = 34,9 mm.</span></div></div>`;
+    <span>= 10 cm? Graue Kreise = Schnittlinie. Sonst „Tatsächliche Größe / 100 %“ drucken. Kreis = ${DRUCK} mm, Stanzer 1 3/8" = 34,9 mm.</span></div></div>`;
 }
 const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Syne'; src: url(data:font/woff2;base64,${b64('syne-700.woff2')}) format('woff2'); font-weight: 700; }
@@ -132,7 +134,7 @@ body { font-family: 'Inter', system-ui, sans-serif; -webkit-print-color-adjust: 
 .lineal i { position: absolute; bottom: 0; width: 0; height: 1.5mm; border-left: .3mm solid #555; } .lineal i.l { height: 3mm; }
 .lineal span { position: absolute; left: 104mm; top: .3mm; white-space: nowrap; font-size: 2.5mm; color: #45413C; }
 </style></head><body>
-${blatt('Lernie-Aufkleber', 'Zum Loben, Belohnen und Verschenken. Stanzer umdrehen, Kreis mittig ins Fenster, drücken.', LERNIE)}
+${blatt('Lernie-Aufkleber', 'Zum Loben, Belohnen und Verschenken. Graue Linie = Schnitt: mit dem Stanzer (Kreis mittig ins Fenster) oder mit der Schere.', LERNIE)}
 ${blatt('QR-Aufkleber', 'Für Federmäppchen, Laptop und Pinnwand – der Code öffnet lernwerk-fwspf.de.', QRS)}
 ${blatt('Lern-Sprüche', 'Für Hefte, Ordner und den Schreibtisch.', SPRUECHE)}
 </body></html>`;
@@ -165,6 +167,7 @@ await page.setContent(`<!DOCTYPE html><html><head><style>@font-face { font-famil
   @font-face { font-family: 'Inter'; src: url(data:font/woff2;base64,${b64('inter-semibold.woff2')}) format('woff2'); font-weight: 600; }
   body { margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(5, 230px); gap: 18px; background: #F5F3F0; width: max-content; }
   .c { width: 230px; height: 230px; border-radius: 50%; overflow: hidden; position: relative; box-shadow: 0 3px 10px rgba(0,0,0,.18); }
+  .c .schnitt { display: none; }
   .c > svg { position: absolute; width: ${230 * 40 / 34.925}px; height: ${230 * 40 / 34.925}px; left: 50%; top: 50%; transform: translate(-50%, -50%); }</style></head>
   <body>${[...LERNIE, ...QRS, ...SPRUECHE].map(s => `<div class="c">${s}</div>`).join('')}</body></html>`);
 await page.evaluate(() => document.fonts.ready);

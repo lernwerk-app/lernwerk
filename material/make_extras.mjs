@@ -153,6 +153,7 @@ const CM_CSS = `.cm { position: absolute; border-left: .2mm solid #999; border-t
   const seal = (x, y) => `<div class="sp" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm"><svg viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="50" fill="#E2001A"/>
     <g transform="translate(50 50) scale(${k}) translate(-50 -50)">${wellen}
+      <circle cx="50" cy="50" r="${(SCHNITT / 2 / DRUCK * 100 / k).toFixed(2)}" fill="none" stroke="#fff" stroke-width="${(.45 / k).toFixed(2)}" opacity=".85"/>
       <circle cx="50" cy="50" r="29" fill="#E2001A" stroke="#fff" stroke-width="1"/><circle cx="50" cy="50" r="26.8" fill="none" stroke="#fff" stroke-width=".4"/>
       <rect x="40" y="29" width="20" height="20" rx="4.5" fill="#fff"/>
       <text x="50" y="45" text-anchor="middle" font-family="Syne" font-weight="700" font-size="16" fill="#E2001A">L</text>
@@ -170,7 +171,7 @@ const CM_CSS = `.cm { position: absolute; border-left: .2mm solid #999; border-t
   .lineal i { position: absolute; bottom: 0; width: 0; height: 1.5mm; border-left: .3mm solid #555; } .lineal i.l { height: 3mm; }
   .lineal span { position: absolute; left: 104mm; top: .3mm; white-space: nowrap; font-size: 2.6mm; color: var(--ink2); }
   </style></head><body><div class="page">
-    <div class="kopf"><b>Siegel für Kreisstanzer 1 3/8" (${SCHNITT.toFixed(1).replace('.', ',')} mm)</b>Stanzer umdrehen, Kreis mittig ins Fenster, drücken.</div>
+    <div class="kopf"><b>Siegel für Kreisstanzer 1 3/8" (${SCHNITT.toFixed(1).replace('.', ',')} mm)</b>Weiße Linie = Schnitt: mit dem Stanzer (Kreis mittig ins Fenster) oder mit der Schere.</div>
     ${kreise.join('')}
     <div class="lineal">${Array.from({ length: 11 }, (_, i) => `<i class="${i % 5 ? '' : 'l'}" style="left:${i * 10}mm"></i>`).join('')}
       <span>= 10 cm? Sonst „Tatsächliche Größe / 100 %“ drucken. Kreis = ${DRUCK} mm.</span></div>
