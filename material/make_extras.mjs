@@ -1,6 +1,7 @@
 // Weiteres Zubehör zum Ausdrucken (alles lokal, ohne Online-Dienste):
 //   material/badge.pdf        – Namensschild für die Präsentation, 2 × A6 hoch auf A4 (Schnittmarken)
 //   material/siegel.pdf       – runde Siegel-Aufkleber „geprüft“ für Urkunden und Zertifikate (A4-Etikettenpapier)
+//   material/siegel-stanzer.pdf – dieselben Siegel für einen Kreisstanzer 1 3/8" (34,9 mm), mit Überdruck
 //   material/briefpapier.pdf  – Briefpapier mit Kopf und Fuß (A4) + Bilder für briefpapier.docx
 //   material/lesezeichen.pdf  – Lesezeichen mit dem Wiederholungs-Plan, zum Falten (2 Stück auf A4)
 // Aufruf: node material/make_extras.mjs   (danach: python3 material/make_brief_docx.py)
@@ -129,6 +130,45 @@ const CM_CSS = `.cm { position: absolute; border-left: .2mm solid #999; border-t
   </div>
   <div class="hint">Auf ganzseitiges A4-Etikettenpapier in Farbe drucken (Größe 100 %, nicht „An Seite anpassen“), rund ausschneiden.</div></div></body></html>`;
   await render(html, 'siegel.pdf');
+}
+
+/* =====================================================================
+   2b. Siegel für den Kreisstanzer 1 3/8" (= 34,9 mm Durchmesser)
+   Rot läuft über den Schnitt hinaus (Druck 40 mm), damit ein leicht verrutschter Stanzer
+   keinen weißen Rand lässt; Schrift und Ringe liegen mind. 2,9 mm innerhalb der Schnittlinie.
+   ===================================================================== */
+{
+  const ring = `LERNWERK · HALBJAHRESARBEIT · 2026/27 · `;
+  const SCHNITT = 34.925, DRUCK = 40, INHALT = 32; // mm
+  const k = INHALT / DRUCK;
+  const seal = (i, mitLinie) => `<div class="sp"><svg viewBox="0 0 100 100">
+    <defs><path id="p${i}" d="M50,50 m-36.5,0 a36.5,36.5 0 1,1 73,0 a36.5,36.5 0 1,1 -73,0"/></defs>
+    <circle cx="50" cy="50" r="50" fill="#E2001A"/>
+    ${mitLinie ? `<circle cx="50" cy="50" r="${(SCHNITT / 2 / DRUCK * 100).toFixed(2)}" fill="none" stroke="#fff" stroke-width=".35" stroke-dasharray="1.6 1.6" opacity=".9"/>` : ''}
+    <g transform="translate(50 50) scale(${k}) translate(-50 -50)">
+      <circle cx="50" cy="50" r="45.5" fill="none" stroke="#fff" stroke-width=".8"/>
+      <circle cx="50" cy="50" r="29.5" fill="none" stroke="#fff" stroke-width=".8"/>
+      <text font-family="Syne" font-weight="700" font-size="6.6" fill="#fff" letter-spacing=".4"><textPath href="#p${i}" textLength="227">${ring}</textPath></text>
+      <rect x="37" y="28" width="26" height="26" rx="6" fill="#fff"/>
+      <text x="50" y="49" text-anchor="middle" font-family="Syne" font-weight="700" font-size="20" fill="#E2001A">L</text>
+      <text x="50" y="66" text-anchor="middle" font-family="Syne" font-weight="700" font-size="6.4" fill="#fff" letter-spacing=".3">GEPRÜFT</text>
+    </g></svg></div>`;
+  let n = 0;
+  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
+  .wrap { position: absolute; left: 17mm; top: 14mm; right: 17mm; }
+  h2 { font: 700 4mm 'Syne'; color: var(--ink3); margin: 0 0 1.5mm; }
+  .use { font-size: 3mm; line-height: 1.45; color: var(--ink2); margin: 0 0 4mm; }
+  .grid { display: grid; grid-template-columns: repeat(4, ${DRUCK}mm); gap: 4mm; }
+  .sp { width: ${DRUCK}mm; height: ${DRUCK}mm; } .sp svg { width: 100%; height: 100%; display: block; }
+  </style></head><body><div class="page"><div class="wrap">
+    <h2>Siegel für Kreisstanzer 1 3/8" (34,9 mm)</h2>
+    <p class="use">Stanzer umdrehen und von unten durch die Öffnung schauen: den roten Kreis mittig ausrichten, dann drücken.
+      Der rote Rand ist absichtlich größer – ein kleiner Versatz fällt nicht auf. In der ersten Reihe zeigt eine gestrichelte Linie zum Üben, wo der Stanzer schneidet.<br>
+      Passt auf das Kurs-Zertifikat (Kreis „Siegel“, 32 mm) und auf die Urkunde „Offizielle Testperson“.</p>
+    <div class="grid">${Array.from({ length: 24 }, (_, i) => seal(n++, i < 4)).join('')}</div>
+  </div>
+  <div class="hint">Auf ganzseitiges A4-Etikettenpapier in Farbe drucken: Größe 100 % / „Tatsächliche Größe“, nicht „An Seite anpassen“. Kontrolle: ein Kreis misst 40 mm.</div></div></body></html>`;
+  await render(html, 'siegel-stanzer.pdf');
 }
 
 /* =====================================================================
