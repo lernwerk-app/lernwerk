@@ -20,7 +20,7 @@
 | `urkunden.pdf` | Zertifikate „Offizielle Testperson“ Nr. 01–10 (+ 2 leere), A5 quer, 2 pro Seite (`urkunden-ohne-schule.pdf`: dasselbe ohne Schulnamen) | A4, 6 Seiten, festes Papier |
 | `dankeskarten.pdf` | 4 Postkarten „Danke!“ A6: Seite 1 vorne, Seite 2 hinten zum Selberschreiben | A4, beidseitig, „an langer Kante spiegeln“ |
 | `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |
-| `siegel-stanzer.pdf` | Dieselben Siegel für einen Kreisstanzer 1 3/8" (34,9 mm): 12 Stück, 44 mm gedruckt (viel Rot über den Schnitt hinaus, kein Ring am Rand), breiter Blattrand gegen verschobenen Druck, 10-cm-Kontroll-Linie | A4-Etikettenpapier, Größe 100 % |
+| `siegel-stanzer.pdf` | Siegel für einen Kreisstanzer 1 3/8" (34,9 mm): 28 Stück, 40 mm gedruckt (Rot über den Schnitt hinaus), versetzte Reihen, 10-cm-Kontroll-Linie | A4-Etikettenpapier, Größe 100 % |
 | `siegel.pdf` | Runde Siegel-Aufkleber „geprüft“: 20 × 30 mm für Zertifikate (Kurs-Zertifikat mit Aufsicht: in den Kreis „Siegel“; Urkunde „Offizielle Testperson“: auf das gedruckte Siegel), 14 × 22 mm für Dankeskarten und Mappe | A4-Etikettenpapier, Größe 100 % |
 | `badge.pdf` | Namensschild für die Präsentation, 2 × A6 | A4, Größe 100 % |
 | `briefpapier.pdf`, `briefpapier.docx` | Briefpapier mit Kopf und Fuß (PDF und Word) | A4 |

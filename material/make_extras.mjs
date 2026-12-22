@@ -134,46 +134,42 @@ const CM_CSS = `.cm { position: absolute; border-left: .2mm solid #999; border-t
 
 /* =====================================================================
    2b. Siegel für den Kreisstanzer 1 3/8" (= 34,9 mm Durchmesser)
-   Rot läuft weit über den Schnitt hinaus (Druck 44 mm), damit ein leicht verrutschter Stanzer
-   keinen weißen Rand lässt; Schrift und Ringe liegen mind. 2,9 mm innerhalb der Schnittlinie.
+   28 Stück pro Blatt: Kreise 40 mm (Rot läuft 2,5 mm über den Schnitt hinaus), versetzte Reihen
+   wie bei Bienenwaben, mind. 12 mm Blattrand gegen verschobenen Druck. Altes Design mit äußerem Ring.
    ===================================================================== */
 {
   const ring = `LERNWERK · HALBJAHRESARBEIT · 2026/27 · `;
-  const SCHNITT = 34.925, DRUCK = 44, INHALT = 30; // mm – viel Rot rundherum: Versatz bis ±4 mm bleibt unsichtbar
+  const DRUCK = 40, INHALT = 32;            // mm – Design wie beim ersten Stanzer-Siegel
+  const DX = 41.5, DY = 36, SP = 4, ZE = 7; // Abstand waagerecht/senkrecht, Spalten, Reihen
   const k = INHALT / DRUCK;
-  // kein äußerer Ring: ein Ring dicht am Schnitt macht jeden Versatz sichtbar
-  const seal = (i, mitLinie) => `<div class="sp"><svg viewBox="0 0 100 100">
+  const breite = (SP - 1) * DX + DX / 2 + DRUCK, links = (210 - breite) / 2, oben = 19;
+  const seal = (i, x, y) => `<div class="sp" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm"><svg viewBox="0 0 100 100">
     <defs><path id="p${i}" d="M50,50 m-36.5,0 a36.5,36.5 0 1,1 73,0 a36.5,36.5 0 1,1 -73,0"/></defs>
     <circle cx="50" cy="50" r="50" fill="#E2001A"/>
-    ${mitLinie ? `<circle cx="50" cy="50" r="${(SCHNITT / 2 / DRUCK * 100).toFixed(2)}" fill="none" stroke="#fff" stroke-width=".35" stroke-dasharray="1.6 1.6" opacity=".9"/>` : ''}
     <g transform="translate(50 50) scale(${k}) translate(-50 -50)">
+      <circle cx="50" cy="50" r="45.5" fill="none" stroke="#fff" stroke-width=".8"/>
       <circle cx="50" cy="50" r="29.5" fill="none" stroke="#fff" stroke-width=".8"/>
       <text font-family="Syne" font-weight="700" font-size="6.6" fill="#fff" letter-spacing=".4"><textPath href="#p${i}" textLength="227">${ring}</textPath></text>
       <rect x="37" y="28" width="26" height="26" rx="6" fill="#fff"/>
       <text x="50" y="49" text-anchor="middle" font-family="Syne" font-weight="700" font-size="20" fill="#E2001A">L</text>
       <text x="50" y="66" text-anchor="middle" font-family="Syne" font-weight="700" font-size="6.4" fill="#fff" letter-spacing=".3">GEPRÜFT</text>
     </g></svg></div>`;
-  let n = 0;
+  const kreise = [];
+  for (let r = 0; r < ZE; r++) for (let c = 0; c < SP; c++) kreise.push(seal(kreise.length, links + c * DX + (r % 2 ? DX / 2 : 0), oben + r * DY));
+  const unten = oben + (ZE - 1) * DY + DRUCK;
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
-  /* großer Abstand zum Blattrand: auch wenn der Drucker das Bild verschiebt, bleibt jeder Kreis ganz */
-  .wrap { position: absolute; left: 25mm; top: 20mm; right: 25mm; }
-  h2 { font: 700 4mm 'Syne'; color: var(--ink3); margin: 0 0 1.5mm; }
-  .use { font-size: 3mm; line-height: 1.45; color: var(--ink2); margin: 0 0 6mm; }
-  .grid { display: grid; grid-template-columns: repeat(3, ${DRUCK}mm); gap: 8mm 13mm; justify-content: center; }
-  .lineal { margin: 9mm auto 0; width: 100mm; position: relative; height: 7mm; border-bottom: .3mm solid #555; }
-  .lineal i { position: absolute; bottom: 0; width: 0; height: 2mm; border-left: .3mm solid #555; } .lineal i.l { height: 4mm; }
-  .lineal span { position: absolute; left: 0; right: 0; top: 8.5mm; text-align: center; font-size: 2.8mm; color: var(--ink2); }
-  .sp { width: ${DRUCK}mm; height: ${DRUCK}mm; } .sp svg { width: 100%; height: 100%; display: block; }
-  </style></head><body><div class="page"><div class="wrap">
-    <h2>Siegel für Kreisstanzer 1 3/8" (34,9 mm)</h2>
-    <p class="use">Stanzer umdrehen und von unten durch die Öffnung schauen: den roten Kreis mittig ausrichten, dann drücken.
-      Der rote Kreis ist absichtlich viel größer als der Stanzer – auch wenn er etwas daneben sitzt, sieht das Siegel gleichmäßig aus.<br>
-      Passt auf das Kurs-Zertifikat (Kreis „Siegel“, 32 mm) und auf die Urkunde „Offizielle Testperson“.</p>
-    <div class="grid">${Array.from({ length: 12 }, (_, i) => seal(n++, false)).join('')}</div>
+  .kopf { position: absolute; left: ${links}mm; right: ${links}mm; top: 11mm; font-size: 2.9mm; color: var(--ink2); }
+  .kopf b { font: 700 3.4mm 'Syne'; color: var(--ink); margin-right: 2mm; }
+  .sp { position: absolute; width: ${DRUCK}mm; height: ${DRUCK}mm; } .sp svg { width: 100%; height: 100%; display: block; }
+  .lineal { position: absolute; left: ${links}mm; top: ${unten + 3}mm; width: 100mm; height: 3mm; border-bottom: .3mm solid #555; }
+  .lineal i { position: absolute; bottom: 0; width: 0; height: 1.5mm; border-left: .3mm solid #555; } .lineal i.l { height: 3mm; }
+  .lineal span { position: absolute; left: 104mm; top: .3mm; white-space: nowrap; font-size: 2.6mm; color: var(--ink2); }
+  </style></head><body><div class="page">
+    <div class="kopf"><b>Siegel für Kreisstanzer 1 3/8" (34,9 mm)</b>Stanzer umdrehen, Kreis mittig ins Fenster, drücken.</div>
+    ${kreise.join('')}
     <div class="lineal">${Array.from({ length: 11 }, (_, i) => `<i class="${i % 5 ? '' : 'l'}" style="left:${i * 10}mm"></i>`).join('')}
-      <span>Kontrolle: diese Linie misst genau 10 cm, jeder Kreis 44 mm. Sonst falsch skaliert gedruckt.</span></div>
-  </div>
-  <div class="hint">Auf ganzseitiges A4-Etikettenpapier in Farbe drucken: Größe 100 % / „Tatsächliche Größe“, nicht „An Seite anpassen“. Jeden Kreis einzeln stanzen – wo genau er auf dem Blatt liegt, ist egal.</div></div></body></html>`;
+      <span>= 10 cm? Sonst „Tatsächliche Größe / 100 %“ drucken. Kreis = ${DRUCK} mm.</span></div>
+  </div></body></html>`;
   await render(html, 'siegel-stanzer.pdf');
 }
 
