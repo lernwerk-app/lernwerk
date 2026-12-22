@@ -21,6 +21,7 @@
 | `dankeskarten.pdf` | 4 Postkarten „Danke!“ A6: Seite 1 vorne, Seite 2 hinten zum Selberschreiben | A4, beidseitig, „an langer Kante spiegeln“ |
 | `aufkleber.pdf` | 9 runde QR-Aufkleber und 6 Heft-Etiketten „Lernheft – Fach: ___“ | A4, ganzseitiges Etikettenpapier, Größe 100 % |
 | `siegel-stanzer.pdf` | Siegel „Rosette“ (weiße Wellenlinien auf Rot) für einen Kreisstanzer 1 3/8" (34,9 mm): 28 Stück, 40 mm gedruckt (Rot über den Schnitt hinaus), versetzte Reihen, 10-cm-Kontroll-Linie | A4-Etikettenpapier, Größe 100 % |
+| `sticker-stanzer.pdf` | Aufkleber für den Kreisstanzer 1 3/8" (34,9 mm), 3 Seiten à 28: Lernie mit Gefühlen („Super!“, „Weiter so!“, „Kapiert!“ …), QR-Code zur App („Lernen? Scan mich!“), Lern-Sprüche („Prüfungsmodus: AN“, „Lernen > Scrollen“ …). Erzeugt von `make_sticker.mjs` | A4-Etikettenpapier, Größe 100 % |
 | `siegel.pdf` | Runde Siegel-Aufkleber „geprüft“: 20 × 30 mm für Zertifikate (Kurs-Zertifikat mit Aufsicht: in den Kreis „Siegel“; Urkunde „Offizielle Testperson“: auf das gedruckte Siegel), 14 × 22 mm für Dankeskarten und Mappe | A4-Etikettenpapier, Größe 100 % |
 | `badge.pdf` | Namensschild für die Präsentation, 2 × A6 | A4, Größe 100 % |
 | `briefpapier.pdf`, `briefpapier.docx` | Briefpapier mit Kopf und Fuß (PDF und Word) | A4 |
