@@ -1,0 +1,55 @@
+VIDEO-DATEI
+https://lernwerk-fwspf.de/kurse/videos/binaer-1.mp4   (Rechtsklick → „Link speichern unter …“)
+
+VORSCHAUBILD
+thumbnails/binaer-1.jpg
+
+TITEL
+Zahlen mit zwei Ziffern – Das Binärsystem einfach erklärt (Teil 1/3)
+
+BESCHREIBUNG
+Das Binärsystem – Lektion 1 von 3: Zahlen mit zwei Ziffern
+
+Bits und Bytes – und wie man zwischen Binär- und Dezimalzahlen umrechnet.
+
+✏️ Das merkst du dir:
+• Bit = eine 0 oder 1
+• 8 Bit = 1 Byte
+• 1 Byte: 256 Werte (0 bis 255)
+
+📚 Der ganze Kurs mit Mini-Tests und Zertifikat – kostenlos, ohne Konto, ohne Werbung:
+https://lernwerk-fwspf.de/kurse/#binaer
+
+Kapitel:
+0:00 Worum es geht
+0:30 Warum nur zwei Zustände?
+0:55 Eine alte Idee
+1:21 Woher kommt das Wort Bit?
+1:43 Zählen im Binärsystem
+2:03 Jedes Bit verdoppelt
+2:37 Warum nur bis 255?
+3:01 Größere Einheiten
+3:29 Bit oder Byte?
+3:52 Typischer Fehler
+4:15 Probier es selbst
+4:39 Zusammenfassung
+5:02 Das merkst du dir
+
+🎬 Alle Videos zum Kurs in der Playlist „Das Binärsystem einfach erklärt – Informatik“
+💬 Untertitel: Deutsch, Englisch, Französisch
+
+#informatik #dasbinarsystem #einfacherklärt #lernen #schule
+
+TAGS (unter „Mehr anzeigen“ → Tags)
+Das Binärsystem, Das Binärsystem einfach erklärt, Zahlen mit zwei Ziffern, Informatik, Informatik erklärt, einfach erklärt, Erklärvideo, lernen, Schule, Nachhilfe, LernWerk
+
+PLAYLIST
+Das Binärsystem einfach erklärt – Informatik
+
+UNTERTITEL (Untertitel → Datei hochladen → „Mit Zeitangaben“)
+Deutsch:     https://lernwerk-fwspf.de/kurse/videos/binaer-1.de.vtt
+Englisch:    https://lernwerk-fwspf.de/kurse/videos/binaer-1.en.vtt
+Französisch: https://lernwerk-fwspf.de/kurse/videos/binaer-1.fr.vtt
+
+EINSTELLUNGEN
+Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung · Sprache des Videos: Deutsch

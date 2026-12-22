@@ -1,0 +1,55 @@
+VIDEO-DATEI
+https://lernwerk-fwspf.de/kurse/videos/strom-3.mp4   (Rechtsklick → „Link speichern unter …“)
+
+VORSCHAUBILD
+thumbnails/strom-3.jpg
+
+TITEL
+Das ohmsche Gesetz – Stromkreis und ohmsches Gesetz einfach erklärt (Teil 3/3)
+
+BESCHREIBUNG
+Stromkreis und ohmsches Gesetz – Lektion 3 von 3: Das ohmsche Gesetz
+
+Spannung, Stromstärke und Widerstand – und wie sie zusammenhängen.
+
+✏️ Das merkst du dir:
+• U = R · I
+• I = U : R und R = U : I
+• Doppelte Spannung → doppelte Stromstärke
+
+📚 Der ganze Kurs mit Mini-Tests und Zertifikat – kostenlos, ohne Konto, ohne Werbung:
+https://lernwerk-fwspf.de/kurse/#strom
+
+Kapitel:
+0:00 Worum es geht
+0:33 Der Versuch
+0:53 Messwerte
+1:26 Das URI-Dreieck
+1:49 Beispiel: Spannung berechnen
+2:19 Milliampere umrechnen
+2:45 Gilt das immer?
+3:06 Vorwiderstand für eine LED
+3:30 Typischer Fehler
+3:51 Die Kennlinie
+4:12 Probier es selbst
+4:41 Zusammenfassung
+5:02 Das merkst du dir
+
+🎬 Alle Videos zum Kurs in der Playlist „Stromkreis und ohmsches Gesetz einfach erklärt – Physik“
+💬 Untertitel: Deutsch, Englisch, Französisch
+
+#physik #stromkreisundohmschesgesetz #einfacherklärt #lernen #schule
+
+TAGS (unter „Mehr anzeigen“ → Tags)
+Stromkreis und ohmsches Gesetz, Stromkreis und ohmsches Gesetz einfach erklärt, Das ohmsche Gesetz, Physik, Physik erklärt, einfach erklärt, Erklärvideo, lernen, Schule, Nachhilfe, LernWerk
+
+PLAYLIST
+Stromkreis und ohmsches Gesetz einfach erklärt – Physik
+
+UNTERTITEL (Untertitel → Datei hochladen → „Mit Zeitangaben“)
+Deutsch:     https://lernwerk-fwspf.de/kurse/videos/strom-3.de.vtt
+Englisch:    https://lernwerk-fwspf.de/kurse/videos/strom-3.en.vtt
+Französisch: https://lernwerk-fwspf.de/kurse/videos/strom-3.fr.vtt
+
+EINSTELLUNGEN
+Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung · Sprache des Videos: Deutsch

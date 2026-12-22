@@ -1,0 +1,54 @@
+VIDEO-DATEI
+https://lernwerk-fwspf.de/kurse/videos/pythagoras-3.mp4   (Rechtsklick → „Link speichern unter …“)
+
+VORSCHAUBILD
+thumbnails/pythagoras-3.jpg
+
+TITEL
+Rechnen mit dem Satz – Satz des Pythagoras einfach erklärt (Teil 3/3)
+
+BESCHREIBUNG
+Satz des Pythagoras – Lektion 3 von 3: Rechnen mit dem Satz
+
+Rechtwinklige Dreiecke verstehen und fehlende Seiten berechnen.
+
+✏️ Das merkst du dir:
+• c = √(a² + b²)
+• a = √(c² − b²)
+• Zum Schluss die Wurzel ziehen
+
+📚 Der ganze Kurs mit Mini-Tests und Zertifikat – kostenlos, ohne Konto, ohne Werbung:
+https://lernwerk-fwspf.de/kurse/#pythagoras
+
+Kapitel:
+0:00 Worum es geht
+0:33 Beispiel: Hypotenuse
+0:56 Wenn die Wurzel nicht aufgeht
+1:37 Warum minus?
+1:57 Typischer Fehler
+2:36 Die Leiter genauer
+3:01 Bildschirm-Diagonale
+3:28 Die Abkürzung
+3:52 Vorgehen bei Textaufgaben
+4:14 Probier es selbst
+4:44 Zusammenfassung
+5:07 Das merkst du dir
+
+🎬 Alle Videos zum Kurs in der Playlist „Satz des Pythagoras einfach erklärt – Mathematik“
+💬 Untertitel: Deutsch, Englisch, Französisch
+
+#mathematik #satzdespythagoras #einfacherklärt #lernen #schule
+
+TAGS (unter „Mehr anzeigen“ → Tags)
+Satz des Pythagoras, Satz des Pythagoras einfach erklärt, Rechnen mit dem Satz, Mathematik, Mathematik erklärt, einfach erklärt, Erklärvideo, lernen, Schule, Nachhilfe, LernWerk
+
+PLAYLIST
+Satz des Pythagoras einfach erklärt – Mathematik
+
+UNTERTITEL (Untertitel → Datei hochladen → „Mit Zeitangaben“)
+Deutsch:     https://lernwerk-fwspf.de/kurse/videos/pythagoras-3.de.vtt
+Englisch:    https://lernwerk-fwspf.de/kurse/videos/pythagoras-3.en.vtt
+Französisch: https://lernwerk-fwspf.de/kurse/videos/pythagoras-3.fr.vtt
+
+EINSTELLUNGEN
+Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung · Sprache des Videos: Deutsch

@@ -1,0 +1,55 @@
+VIDEO-DATEI
+https://lernwerk-fwspf.de/kurse/videos/binaer-2.mp4   (Rechtsklick → „Link speichern unter …“)
+
+VORSCHAUBILD
+thumbnails/binaer-2.jpg
+
+TITEL
+Von binär nach dezimal – Das Binärsystem einfach erklärt (Teil 2/3)
+
+BESCHREIBUNG
+Das Binärsystem – Lektion 2 von 3: Von binär nach dezimal
+
+Bits und Bytes – und wie man zwischen Binär- und Dezimalzahlen umrechnet.
+
+✏️ Das merkst du dir:
+• Stellenwerte: 1, 2, 4, 8, 16, 32, 64, 128
+• Werte mit einer 1 addieren
+• 1011₂ = 11
+
+📚 Der ganze Kurs mit Mini-Tests und Zertifikat – kostenlos, ohne Konto, ohne Werbung:
+https://lernwerk-fwspf.de/kurse/#binaer
+
+Kapitel:
+0:00 Worum es geht
+0:25 Das Dezimalsystem genauer
+1:08 Die Zweierpotenzen
+1:42 Die Tabellen-Methode
+2:11 Noch ein Beispiel
+2:32 Ein ganzes Byte
+2:55 Nullen vorne zählen nicht
+3:17 Binärzahlen sind lang
+3:39 Zwei nützliche Tricks
+4:03 Typischer Fehler
+4:25 Probier es selbst
+4:58 Zusammenfassung
+5:23 Das merkst du dir
+
+🎬 Alle Videos zum Kurs in der Playlist „Das Binärsystem einfach erklärt – Informatik“
+💬 Untertitel: Deutsch, Englisch, Französisch
+
+#informatik #dasbinarsystem #einfacherklärt #lernen #schule
+
+TAGS (unter „Mehr anzeigen“ → Tags)
+Das Binärsystem, Das Binärsystem einfach erklärt, Von binär nach dezimal, Informatik, Informatik erklärt, einfach erklärt, Erklärvideo, lernen, Schule, Nachhilfe, LernWerk
+
+PLAYLIST
+Das Binärsystem einfach erklärt – Informatik
+
+UNTERTITEL (Untertitel → Datei hochladen → „Mit Zeitangaben“)
+Deutsch:     https://lernwerk-fwspf.de/kurse/videos/binaer-2.de.vtt
+Englisch:    https://lernwerk-fwspf.de/kurse/videos/binaer-2.en.vtt
+Französisch: https://lernwerk-fwspf.de/kurse/videos/binaer-2.fr.vtt
+
+EINSTELLUNGEN
+Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung · Sprache des Videos: Deutsch

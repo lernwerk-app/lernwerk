@@ -1,0 +1,55 @@
+VIDEO-DATEI
+https://lernwerk-fwspf.de/kurse/videos/funktionen-2.mp4   (Rechtsklick → „Link speichern unter …“)
+
+VORSCHAUBILD
+thumbnails/funktionen-2.jpg
+
+TITEL
+Die Steigung – Lineare Funktionen einfach erklärt (Teil 2/3)
+
+BESCHREIBUNG
+Lineare Funktionen – Lektion 2 von 3: Die Steigung
+
+Steigung, y-Achsenabschnitt und Geraden im Alltag.
+
+✏️ Das merkst du dir:
+• m = (y₂ − y₁) : (x₂ − x₁)
+• m > 0: steigt, m < 0: fällt
+• m = 0: waagerecht
+
+📚 Der ganze Kurs mit Mini-Tests und Zertifikat – kostenlos, ohne Konto, ohne Werbung:
+https://lernwerk-fwspf.de/kurse/#funktionen
+
+Kapitel:
+0:00 Worum es geht
+0:35 Das Steigungsdreieck
+0:55 Größere Dreiecke
+1:23 Groß und klein
+1:59 Die Formel erklärt
+2:17 Beispiel mit negativer Steigung
+2:43 Typischer Fehler
+3:08 Steigung im Alltag
+3:29 Steigung null
+3:51 Probier es selbst
+4:15 Gleichung aufstellen
+4:41 Zusammenfassung
+5:03 Das merkst du dir
+
+🎬 Alle Videos zum Kurs in der Playlist „Lineare Funktionen einfach erklärt – Mathematik“
+💬 Untertitel: Deutsch, Englisch, Französisch
+
+#mathematik #linearefunktionen #einfacherklärt #lernen #schule
+
+TAGS (unter „Mehr anzeigen“ → Tags)
+Lineare Funktionen, Lineare Funktionen einfach erklärt, Die Steigung, Mathematik, Mathematik erklärt, einfach erklärt, Erklärvideo, lernen, Schule, Nachhilfe, LernWerk
+
+PLAYLIST
+Lineare Funktionen einfach erklärt – Mathematik
+
+UNTERTITEL (Untertitel → Datei hochladen → „Mit Zeitangaben“)
+Deutsch:     https://lernwerk-fwspf.de/kurse/videos/funktionen-2.de.vtt
+Englisch:    https://lernwerk-fwspf.de/kurse/videos/funktionen-2.en.vtt
+Französisch: https://lernwerk-fwspf.de/kurse/videos/funktionen-2.fr.vtt
+
+EINSTELLUNGEN
+Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung · Sprache des Videos: Deutsch

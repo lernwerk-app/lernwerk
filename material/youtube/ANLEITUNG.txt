@@ -1,0 +1,40 @@
+ERKLÄRVIDEOS AUF YOUTUBE HOCHLADEN
+
+Insgesamt 65 Videos in 21 Kursen. Für jedes Video gibt es eine Datei in „videos/“
+mit Titel, Beschreibung (mit Kapiteln), Tags, Playlist und den Links zu Video und Untertiteln.
+
+SO GEHT'S (YouTube Studio, am Computer: studio.youtube.com)
+1. Zuerst die Playlists anlegen: Inhalte → Playlists → Neue Playlist. Titel und Beschreibung aus playlists.txt.
+2. Videos herunterladen: Die Links stehen in den Dateien in „videos/“ (Rechtsklick → „Link speichern unter …“).
+3. Erstellen → Videos hochladen (bis zu 15 auf einmal).
+4. Pro Video: Titel, Beschreibung und Tags aus der passenden .txt kopieren, Vorschaubild aus „thumbnails/“ hochladen,
+   Playlist auswählen, Zielgruppe „Nein, es ist nicht speziell für Kinder“.
+5. Untertitel: Untertitel → Sprache hinzufügen → Datei hochladen → „Mit Zeitangaben“ → die .vtt-Datei.
+6. Sichtbarkeit: „Planen“ – so erscheinen die Videos von allein an den Tagen, die du einstellst.
+(Eigene Vorschaubilder gehen erst, wenn das Konto bestätigt ist: youtube.com/verify – einmalig per SMS.)
+
+VORSCHLAG FÜR DEN ZEITPLAN
+Jede Woche ein Kurs (alle Lektionen am selben Tag, z. B. Sonntag 16 Uhr). Mit Mathe anfangen – danach wird vor Tests am meisten gesucht.
+
+REIHENFOLGE DER KURSE
+Prozentrechnung (Mathematik): prozent-1, prozent-2, prozent-3, prozent-4
+Photosynthese (Biologie): photosynthese-1, photosynthese-2, photosynthese-3, photosynthese-4
+Satz des Pythagoras (Mathematik): pythagoras-1, pythagoras-2, pythagoras-3
+Lineare Funktionen (Mathematik): funktionen-1, funktionen-2, funktionen-3
+Die Zelle (Biologie): zelle-1, zelle-2, zelle-3
+Atombau und Periodensystem (Chemie): atom-1, atom-2, atom-3
+Stromkreis und ohmsches Gesetz (Physik): strom-1, strom-2, strom-3
+Die Französische Revolution (Geschichte): revolution-1, revolution-2, revolution-3
+Plattentektonik (Erdkunde): tektonik-1, tektonik-2, tektonik-3
+Simple Past und Present Perfect (Englisch): tenses-1, tenses-2, tenses-3
+Kommasetzung (Deutsch): komma-1, komma-2, komma-3
+Das Binärsystem (Informatik): binaer-1, binaer-2, binaer-3
+Lineare Gleichungen (Mathematik): gleichungen-1, gleichungen-2, gleichungen-3
+Genetik und Vererbung (Biologie): genetik-1, genetik-2, genetik-3
+Säuren, Laugen und pH-Wert (Chemie): saeuren-1, saeuren-2, saeuren-3
+Die Industrialisierung (Geschichte): industrie-1, industrie-2, industrie-3
+Bruchrechnung (Mathematik): brueche-1, brueche-2, brueche-3
+Leben im Mittelalter (Geschichte): mittelalter-1, mittelalter-2, mittelalter-3
+Ökosysteme (Biologie): oekosysteme-1, oekosysteme-2, oekosysteme-3
+Licht und Linsen (Physik): optik-1, optik-2, optik-3
+If-Sätze (Conditional Clauses) (Englisch): ifclauses-1, ifclauses-2, ifclauses-3
