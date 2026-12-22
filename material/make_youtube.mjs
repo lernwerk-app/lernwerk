@@ -240,3 +240,147 @@ REIHENFOLGE DER KURSE
 ${reihenfolge}
 `);
 console.log(`fertig: material/youtube – ${csv.length - 1} Videos, ${playlists.length} Playlists` + (ohneKapitel.length ? `; ohne Kapitel: ${ohneKapitel.join(', ')}` : ''));
+
+// ===== Ausführliche Anleitung auf Russisch (Knöpfe auf Deutsch, so wie sie in YouTube Studio heißen) =====
+// anleitung-ru.html (im Browser öffnen) und anleitung-ru.pdf (zum Ausdrucken)
+{
+  const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const K = s => `<span class="k">${e(s)}</span>`; // Knopf/Menüpunkt
+  // Zeitplan: ein Kurs pro Woche, Mathe zuerst, dann abwechselnd die Fächer
+  const nachFach = {};
+  for (const k of KURSE) (nachFach[k.fach.de] ||= []).push(k);
+  const faecherReihe = ['Mathematik', ...Object.keys(nachFach).filter(f => f !== 'Mathematik')];
+  const plan = [];
+  while (plan.length < KURSE.length) for (const f of faecherReihe) if (nachFach[f]?.length) plan.push(nachFach[f].shift());
+  const step = (n, title, body) => `<section class="st"><h2><b>${n}</b>${title}</h2>${body}</section>`;
+  const html = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Инструкция: видео LernWerk на YouTube</title><style>
+  @font-face { font-family: 'Syne'; src: url(data:font/woff2;base64,${SYNE}) format('woff2'); font-weight: 700; }
+  @page { size: A4; margin: 14mm 15mm; }
+  body { font: 11pt/1.5 system-ui, 'Segoe UI', Arial, sans-serif; color: #1c1b1a; max-width: 860px; margin: 0 auto; padding: 20px; }
+  h1 { font: 700 24pt 'Syne'; color: #E2001A; margin: 0 0 4px; } .lead { color: #555; margin: 0 0 14px; }
+  h2 { font: 700 14pt system-ui, sans-serif; margin: 22px 0 8px; display: flex; align-items: center; gap: 10px; break-after: avoid; }
+  h2 b { background: #E2001A; color: #fff; width: 30px; height: 30px; border-radius: 8px; display: inline-grid; place-items: center; flex: none; }
+  .st { break-inside: avoid-page; } ol, ul { padding-left: 22px; margin: 6px 0; } li { margin: 3px 0; }
+  .k { display: inline-block; border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-weight: 600; background: #f7f5f2; white-space: nowrap; }
+  .tip { border-left: 4px solid #15803D; background: #f0faf3; padding: 8px 12px; margin: 10px 0; border-radius: 0 8px 8px 0; }
+  .warn { border-left: 4px solid #E2001A; background: #fff3f4; padding: 8px 12px; margin: 10px 0; border-radius: 0 8px 8px 0; }
+  .box { border: 1px solid #ddd; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; } td, th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; } th { background: #f4f2ef; }
+  code { background: #f4f2ef; padding: 0 4px; border-radius: 4px; }
+  .check td:first-child { width: 22px; }
+  </style></head><body>
+  <h1>Видео курсов LernWerk на YouTube</h1>
+  <p class="lead">Пошаговая инструкция. Кнопки написаны так, как они называются в немецком YouTube Studio.
+  Если какая-то надпись немного отличается, ищи похожую: YouTube иногда меняет названия.</p>
+
+  <div class="box"><b>Что нужно:</b> компьютер или ноутбук (с телефона загружать много видео неудобно), браузер Chrome, Edge или Firefox,
+  аккаунт Google, телефон для SMS, около 1–1,5 часа (можно разбить на несколько дней).<br>
+  <b>Всего:</b> ${csv.length - 1} видео в ${KURSE.length} курсах. Все тексты и обложки уже готовы, их нужно только вставить.</div>
+  <div class="warn"><b>Сначала:</b> спроси разрешения у родителей (в Германии до 16 лет это нужно для соцсетей). Если в видео или на канале будет
+  название школы, спроси и школу. В наших видео названия школы нет.</div>
+
+  ${step(1, 'Подготовить файлы на компьютере', `<ol>
+    <li>Распакуй <b>YouTube-Paket.zip</b>: правая кнопка мыши → ${K('Alle extrahieren …')} → ${K('Extrahieren')}. Появится папка <code>youtube</code>.</li>
+    <li>Скачай сами видео: открой <code>github.com/lernwerk-app/lernwerk</code> → зелёная кнопка ${K('Code')} → ${K('Download ZIP')}.
+      Файл большой (несколько сотен МБ), подожди, пока скачается.</li>
+    <li>Распакуй и его тоже. Видео лежат в папке <code>kurse/videos</code>: файлы вроде <code>prozent-1.mp4</code>. Там же субтитры <code>.vtt</code>.</li>
+    <li>Открой <code>youtube/helfer.html</code> двойным щелчком: это страница-помощник с кнопками «копировать». Оставь её открытой в отдельной вкладке.</li>
+  </ol>`)}
+
+  ${step(2, 'Создать канал (если его ещё нет)', `<ol>
+    <li>Открой <code>youtube.com</code>, войди в аккаунт Google.</li>
+    <li>Справа вверху нажми на свой значок → ${K('Kanal erstellen')}.</li>
+    <li>Имя: <b>LernWerk – Lern-App</b>. Фото профиля: <code>profilbild-rot.png</code> (из материалов для соцсетей).</li>
+    <li>Потом: значок → ${K('Kanal ansehen')} → ${K('Kanal anpassen')}:
+      <ul><li>${K('Branding')}: баннер <code>youtube-banner.png</code>;</li>
+      <li>${K('Allgemeine Informationen')}: описание канала из <code>profiltexte.txt</code>, ссылка <code>https://lernwerk-fwspf.de</code>;</li>
+      <li>справа вверху ${K('Veröffentlichen')}.</li></ul></li>
+  </ol>`)}
+
+  ${step(3, 'Подтвердить канал по SMS (один раз)', `<ol>
+    <li>Открой <code>youtube.com/verify</code>.</li>
+    <li>Страна: ${K('Deutschland')}, способ: ${K('SMS')}, введи номер телефона → ${K('Code anfordern')}.</li>
+    <li>Введи код из SMS → ${K('Senden')}.</li>
+  </ol>
+  <div class="tip">Без этого шага нельзя загружать свои обложки и видео длиннее 15 минут. Наши видео короче, но обложки нужны.</div>`)}
+
+  ${step(4, 'Общие настройки для всех видео (один раз)', `<p>Открой <code>studio.youtube.com</code> (это YouTube Studio).</p><ol>
+    <li>Слева внизу ${K('Einstellungen')} → ${K('Standardeinstellungen für Uploads')}.</li>
+    <li>Вкладка ${K('Allgemeine Informationen')}:
+      <ul><li>${K('Sichtbarkeit')}: ${K('Privat')} (видео станут видны только по расписанию);</li>
+      <li>${K('Tags')}: <code>einfach erklärt, Erklärvideo, lernen, Schule, LernWerk</code>.</li></ul></li>
+    <li>Вкладка ${K('Erweiterte Einstellungen')}:
+      <ul><li>${K('Kategorie')}: ${K('Bildung')};</li><li>${K('Videosprache')}: ${K('Deutsch')};</li>
+      <li>${K('Kommentare')}: на твой выбор. Безопаснее ${K('Potenziell unangemessene Kommentare zur Überprüfung zurückhalten')}.</li></ul></li>
+    <li>${K('Speichern')}.</li>
+  </ol>
+  <div class="tip">Теперь это подставляется в каждое новое видео автоматически.</div>`)}
+
+  ${step(5, 'Создать плейлист курса', `<ol>
+    <li>В Studio слева ${K('Inhalte')} → вкладка ${K('Playlists')} → ${K('Neue Playlist')}
+      (или справа вверху ${K('Erstellen')} → ${K('Neue Playlist')}).</li>
+    <li>Название и описание скопируй из <code>youtube/playlists.txt</code> (первая строка — название, ниже описание).</li>
+    <li>${K('Sichtbarkeit')}: ${K('Öffentlich')} → ${K('Erstellen')}.</li>
+  </ol>
+  <div class="tip">Не обязательно создавать все ${KURSE.length} сразу: создавай плейлист того курса, который загружаешь сейчас.</div>`)}
+
+  ${step(6, 'Загрузить видео одного курса', `<ol>
+    <li>Справа вверху ${K('Erstellen')} (значок камеры с плюсом) → ${K('Videos hochladen')}.</li>
+    <li>Перетащи файлы курса в окно или нажми ${K('Dateien auswählen')}. Несколько файлов: удерживай <span class="k">Strg</span> и щёлкай по ним.
+      Например, все уроки «Prozentrechnung»: <code>prozent-1.mp4 … prozent-4.mp4</code>. Максимум 15 файлов за раз.</li>
+    <li>YouTube покажет список загрузок. Можно закрыть окно: видео загружаются дальше и сохраняются как ${K('Entwurf')} (черновик).</li>
+  </ol>`)}
+
+  ${step(7, 'Заполнить каждое видео (≈ 1 минута на видео)', `<p>${K('Inhalte')} → у видео ${K('Entwurf bearbeiten')} (или нажми на название). Видео пока называется как файл, например <code>prozent-1</code>.
+  Найди его в помощнике (поиск сверху: <code>prozent-1</code>).</p>
+  <table><tr><th>В YouTube</th><th>Что сделать</th></tr>
+  <tr><td>${K('Titel')}</td><td>В помощнике ${K('Titel kopieren')} → в поле: <span class="k">Strg</span>+<span class="k">A</span>, затем <span class="k">Strg</span>+<span class="k">V</span>.</td></tr>
+  <tr><td>${K('Beschreibung')}</td><td>${K('Beschreibung kopieren')} → вставить так же. Главы (0:00 …) YouTube распознает сам.</td></tr>
+  <tr><td>${K('Thumbnail')}</td><td>${K('Thumbnail hochladen')} → файл <code>youtube/thumbnails/prozent-1.jpg</code>.</td></tr>
+  <tr><td>${K('Playlists')}</td><td>Отметь плейлист курса → ${K('Fertig')}.</td></tr>
+  <tr><td>${K('Zielgruppe')}</td><td>${K('Nein, es ist nicht speziell für Kinder')}.</td></tr>
+  <tr><td>${K('Mehr anzeigen')} → ${K('Tags')}</td><td>По желанию: ${K('Tags kopieren')} → вставить (общие теги уже стоят).</td></tr>
+  <tr><td>${K('Weiter')} ×3</td><td>${K('Videoelemente')} и ${K('Überprüfungen')} можно пропустить.</td></tr>
+  <tr><td>${K('Sichtbarkeit')}</td><td>${K('Planen')} → дата и время (см. расписание ниже) → кнопка ${K('Planen')}.</td></tr></table>
+  <p>В помощнике поставь галочку ${K('hochgeladen')}: так ты не запутаешься, что уже сделано. Галочки сохраняются.</p>`)}
+
+  ${step(8, 'Изменить много видео сразу (экономит время)', `<ol>
+    <li>${K('Inhalte')} → поставь галочки у нескольких видео (или одну галочку сверху для всех на странице).</li>
+    <li>Над списком ${K('Bearbeiten')} → выбери, что поменять: ${K('Playlists')}, ${K('Zielgruppe')}, ${K('Tags')}, ${K('Sichtbarkeit')} …</li>
+    <li>${K('Videos aktualisieren')} → подтверди.</li>
+  </ol>`)}
+
+  ${step(9, 'Субтитры (можно сделать позже)', `<p>YouTube сам делает немецкие субтитры и автоматический перевод. Наши точнее, их можно добавить в любой момент:</p><ol>
+    <li>Открой видео в Studio → слева ${K('Untertitel')} → ${K('Sprache hinzufügen')} → ${K('Deutsch')}.</li>
+    <li>В строке «Deutsch», столбец ${K('Untertitel')} → ${K('Hinzufügen')} → ${K('Datei hochladen')} → ${K('Mit Zeitangaben')} → ${K('Weiter')}.</li>
+    <li>Выбери <code>kurse/videos/prozent-1.de.vtt</code> → ${K('Veröffentlichen')}.</li>
+    <li>Так же для английского (<code>.en.vtt</code>) и французского (<code>.fr.vtt</code>), если хочешь.</li>
+  </ol>`)}
+
+  ${step(10, 'После публикации', `<ul>
+    <li>${K('Kanal anpassen')} → ${K('Layout')} → ${K('Abschnitt hinzufügen')} → ${K('Einzelne Playlist')}: так на главной канала будут видны курсы.</li>
+    <li>Под первым видео курса оставь комментарий со ссылкой на курс и закрепи его (⋮ → ${K('Anpinnen')}).</li>
+    <li>Каждые несколько дней смотри ${K('Kommentare')} в Studio и отвечай на вопросы.</li>
+  </ul>`)}
+
+  ${step(11, 'Если что-то не получается', `<table><tr><th>Проблема</th><th>Решение</th></tr>
+  <tr><td>Нет кнопки ${K('Thumbnail hochladen')}</td><td>Канал не подтверждён → шаг 3. После подтверждения может пройти до 24 часов.</td></tr>
+  <tr><td>Загрузка остановилась</td><td>Не закрывай браузер, пока все видео не загрузятся до 100 %. Если интернет пропал, загрузи файл ещё раз.</td></tr>
+  <tr><td>Главы не появились</td><td>Проверь, что в описании первая строка глав — <code>0:00</code>. Иногда YouTube показывает главы только через несколько часов.</td></tr>
+  <tr><td>Предупреждение об авторских правах</td><td>Его быть не должно: музыка, голос и картинки свои. Если появится, нажми ${K('Einspruch')} и объясни.</td></tr>
+  <tr><td>Видео не видно по ссылке</td><td>Оно ещё ${K('Privat')} или ${K('Geplant')} и появится в назначенное время.</td></tr></table>`)}
+
+  ${step(12, 'Расписание: один курс в неделю', `<p>Все уроки курса в один день, например в воскресенье в 16:00 (после обеда школьники чаще смотрят YouTube). Математика первой, потом предметы по очереди.</p>
+  <table class="check"><tr><th>✓</th><th>Неделя</th><th>Курс</th><th>Предмет</th><th>Файлы</th></tr>
+  ${plan.map((k, i) => `<tr><td></td><td>${i + 1}</td><td>${e(k.title.de)}</td><td>${e(k.fach.de)}</td><td><code>${k.lessons.map((_, j) => `${k.id}-${j + 1}`).join(', ')}</code></td></tr>`).join('')}</table>`)}
+  </body></html>`;
+  writeFileSync(path.join(OUT, 'anleitung-ru.html'), html);
+  const br = await chromium.launch();
+  const pg = await br.newPage();
+  await pg.route(/^(?!data:|about:|file:)/, r => r.abort());
+  await pg.setContent(html);
+  await pg.evaluate(() => document.fonts.ready);
+  await pg.pdf({ path: path.join(OUT, 'anleitung-ru.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await br.close();
+  console.log('fertig: material/youtube/anleitung-ru.html + .pdf');
+}
