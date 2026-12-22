@@ -155,19 +155,25 @@ const CM_CSS = `.cm { position: absolute; border-left: .2mm solid #999; border-t
     </g></svg></div>`;
   let n = 0;
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
-  .wrap { position: absolute; left: 12.5mm; top: 12mm; right: 12.5mm; }
+  /* großer Abstand zum Blattrand: auch wenn der Drucker das Bild verschiebt, bleibt jeder Kreis ganz */
+  .wrap { position: absolute; left: 25mm; top: 20mm; right: 25mm; }
   h2 { font: 700 4mm 'Syne'; color: var(--ink3); margin: 0 0 1.5mm; }
-  .use { font-size: 3mm; line-height: 1.45; color: var(--ink2); margin: 0 0 4mm; }
-  .grid { display: grid; grid-template-columns: repeat(4, ${DRUCK}mm); gap: 3mm; }
+  .use { font-size: 3mm; line-height: 1.45; color: var(--ink2); margin: 0 0 6mm; }
+  .grid { display: grid; grid-template-columns: repeat(3, ${DRUCK}mm); gap: 8mm 13mm; justify-content: center; }
+  .lineal { margin: 9mm auto 0; width: 100mm; position: relative; height: 7mm; border-bottom: .3mm solid #555; }
+  .lineal i { position: absolute; bottom: 0; width: 0; height: 2mm; border-left: .3mm solid #555; } .lineal i.l { height: 4mm; }
+  .lineal span { position: absolute; left: 0; right: 0; top: 8.5mm; text-align: center; font-size: 2.8mm; color: var(--ink2); }
   .sp { width: ${DRUCK}mm; height: ${DRUCK}mm; } .sp svg { width: 100%; height: 100%; display: block; }
   </style></head><body><div class="page"><div class="wrap">
     <h2>Siegel für Kreisstanzer 1 3/8" (34,9 mm)</h2>
     <p class="use">Stanzer umdrehen und von unten durch die Öffnung schauen: den roten Kreis mittig ausrichten, dann drücken.
       Der rote Kreis ist absichtlich viel größer als der Stanzer – auch wenn er etwas daneben sitzt, sieht das Siegel gleichmäßig aus.<br>
       Passt auf das Kurs-Zertifikat (Kreis „Siegel“, 32 mm) und auf die Urkunde „Offizielle Testperson“.</p>
-    <div class="grid">${Array.from({ length: 20 }, (_, i) => seal(n++, false)).join('')}</div>
+    <div class="grid">${Array.from({ length: 12 }, (_, i) => seal(n++, false)).join('')}</div>
+    <div class="lineal">${Array.from({ length: 11 }, (_, i) => `<i class="${i % 5 ? '' : 'l'}" style="left:${i * 10}mm"></i>`).join('')}
+      <span>Kontrolle: diese Linie misst genau 10 cm, jeder Kreis 44 mm. Sonst falsch skaliert gedruckt.</span></div>
   </div>
-  <div class="hint">Auf ganzseitiges A4-Etikettenpapier in Farbe drucken: Größe 100 % / „Tatsächliche Größe“, nicht „An Seite anpassen“. Kontrolle: ein Kreis misst ${DRUCK} mm.</div></div></body></html>`;
+  <div class="hint">Auf ganzseitiges A4-Etikettenpapier in Farbe drucken: Größe 100 % / „Tatsächliche Größe“, nicht „An Seite anpassen“. Jeden Kreis einzeln stanzen – wo genau er auf dem Blatt liegt, ist egal.</div></div></body></html>`;
   await render(html, 'siegel-stanzer.pdf');
 }
 
