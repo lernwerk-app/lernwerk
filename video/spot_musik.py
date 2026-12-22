@@ -3,8 +3,8 @@
 #   spot   (8 s, ohne Stimme)  Am | F | G | Pause | C-Schlag, klingt aus
 #   stimme (10 s, mit Stimme)  wie „spot“, danach 2 Takte C – Am leise weiter, unter der Stimme
 #   kurz   (2 s, mit Stimme)   C-Schlag, Kick auf jedem Schlag, „LernWerk. Besser lernen.“
-#   klick  (7 s, mit Stimme)   Uhr tickt (Morgen Test?) · Maus-Klick auf Schlag 3,5 · ab Schlag 4 volle Musik ·
-#                              Schlag 8 „Klick – und kapiert!“ · Schlag 10 Logo
+#   klick  (7 s, mit Stimme)   verspielter Hip-Hop: Uhr tickt (Morgen Test?) · Maus-Klick auf Schlag 3,5 ·
+#                              ab Schlag 4 Marimba-Melodie mit 808-Bass · Schlag 8 „Klick – und kapiert!“ · Schlag 10 Logo mit Glocken
 # Unter der Stimme wird die Musik automatisch leiser.
 # Aufruf: python3 video/spot_musik.py <spot|stimme|kurz|klick> <ziel.wav> [<stimmen.json>]
 #   stimmen.json = [{"beat": 0, "file": "x.wav"}, ...]  (wann welcher Satz beginnt)
@@ -85,32 +85,54 @@ if MODE in ('spot', 'stimme'):
         arp([60, 64, 67, 72], 13, 12, .06); arp([57, 60, 64, 69], 16, 12, .06)
         stab(18, (64, 67, 72, 76), .5, .05, 36)
 elif MODE == 'klick':
-    # Schläge 0–3,5: nur Uhr-Ticken und ein tiefer Ton (Spannung)
+    # Stil: verspielter Hip-Hop – Marimba-Melodie, 808-Bass, Fingerschnipsen, schnelle Hi-Hats
+    def marimba(m, g=.16, dec=.22):
+        n = int(.5 * SR); t = np.arange(n) / SR; fr = f(m)
+        return g * (np.sin(2 * np.pi * fr * t) * env(n, dec) + .35 * np.sin(2 * np.pi * 4 * fr * t) * env(n, dec / 4)
+                    + .15 * np.sin(2 * np.pi * 10 * fr * t) * env(n, .01))
+    def bass808(m, length=.45, g=.55):
+        n = int(length * SR); t = np.arange(n) / SR
+        fr = f(m) * (1 + .6 * np.exp(-t / .02))          # kurzer Tonhöhen-Sprung am Anfang
+        x = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, length * .6)
+        x[-int(.02 * SR):] *= np.linspace(1, 0, int(.02 * SR))
+        return g * np.tanh(2.2 * x)
+    def snap(g=1.0):
+        n = int(.06 * SR); t = np.arange(n) / SR
+        return g * (.4 * np.diff(rng.standard_normal(n + 1)) * env(n, .012) + .25 * np.sin(2 * np.pi * 1900 * t) * env(n, .008))
+    def bell(m, g=.12, dec=1.4):
+        t = np.arange(int(2.5 * SR)) / SR; fr = f(m)
+        return g * (np.sin(2 * np.pi * fr * t) + .4 * np.sin(2 * np.pi * 2.76 * fr * t) * env(len(t), dec / 3)
+                    + .2 * np.sin(2 * np.pi * 5.4 * fr * t) * env(len(t), dec / 6)) * env(len(t), dec)
+    # Schläge 0–3,5: Uhr tickt, dazu ein leiser Herzschlag (Spannung)
     for b in range(8):
         n = int(.03 * SR); t = np.arange(n) / SR
         add(drums, at(b * .5), (.35 if b % 2 == 0 else .2) * np.sin(2 * np.pi * (2400 if b % 2 == 0 else 1800) * t) * env(n, .006))
-    n = at(4); add(music, 0, .25 * lowpass(saw(f(40), n), .03) * np.minimum(1, np.arange(n) / (.4 * SR)))
+    for b in (0, 2):
+        add(drums, at(b), bass808(24, .3, .45)); add(drums, at(b + .35), bass808(24, .25, .3))
     # Maus-Klick genau auf Schlag 3,5
     n = int(.04 * SR); t = np.arange(n) / SR
     add(drums, at(3.5), .9 * (np.sin(2 * np.pi * 3200 * t) * env(n, .004) + .5 * np.diff(rng.standard_normal(n + 1)) * env(n, .003)))
     add(drums, at(3.5) + int(.045 * SR), .5 * np.sin(2 * np.pi * 2600 * t) * env(n, .003))
-    # Schlag 4–7,5: volle Musik (C | Am), ein Bild pro Schlag
-    stab(4, dec=.35)
-    for b in range(4, 8):
-        if b > 4: add(drums, at(b), kick()); kicks.append(b)
-        add(drums, at(b + .5), hat(b % 2 == 1))
-        if b % 2 == 1: add(drums, at(b), clap())
-    kicks.append(4)
-    bass(48, 4, 4); bass(45, 6, 4)
-    arp([72, 76, 79, 84], 4, 8, .1); arp([69, 72, 76, 81], 6, 8, .1)
-    for b in (7.5, 7.75): add(drums, at(b), clap(.6))
-    # Schlag 8–9,5: „Klick – und kapiert!“ – zwei harte Schläge
-    stab(8, (60, 64, 67, 72), .25, .08, 36)
-    add(drums, at(9), kick()); kicks.append(9); add(drums, at(9), clap())
-    bass(41, 8, 4, .25)
-    # Schlag 10: Logo – großer Schlag, klingt aus, leise Kicks darunter
-    stab(10, (60, 64, 67, 72, 76), .9, .08, 36)
-    for b in (11, 12, 13): add(drums, at(b), kick(.45)); kicks.append(b); add(drums, at(b + .5), hat(True, .6))
+    # Schläge 4–8: Melodie (C | Am – G), 808, Schnipsen auf 2 und 4, Hi-Hats in Sechzehnteln
+    HOOK = [(0, 72), (.5, 76), (.75, 79), (1.25, 81), (1.5, 79), (2, 76), (2.5, 74), (2.75, 76), (3.25, 79), (3.5, 84)]
+    for o, m in HOOK: add(music, at(4 + o), marimba(m)); add(music, at(4 + o), marimba(m - 12, .06))
+    for b, m in ((4, 36), (4.75, 36), (5.5, 36), (6, 33), (6.75, 33), (7.25, 31), (7.5, 31)):
+        add(drums, at(b), bass808(m, .4 if b % 1 == 0 else .28))
+    for b in (5, 7): add(drums, at(b), snap())
+    for s16 in range(16):
+        b = 4 + s16 * .25
+        add(drums, at(b), hat(False, .9 if s16 % 2 == 0 else .5))
+    for k in range(6): add(drums, at(7.5 + k / 12), hat(False, .5 + k * .08))   # kleiner Hi-Hat-Wirbel
+    kicks.extend([4, 6])
+    # Schläge 8–10: „Klick – und kapiert!“ – zwei Akzente, sonst Platz für die Stimme
+    for b in (8, 9):
+        add(drums, at(b), bass808(36 if b == 8 else 31, .35)); add(drums, at(b), snap(.8))
+        for m in (72, 76, 79): add(music, at(b), marimba(m, .08))
+    # Schlag 10: Logo – Glocken-Akkord nach oben, 808 klingt lang aus, leise Hi-Hats
+    for k, m in enumerate((72, 76, 79, 84)): add(music, at(10 + k * .25), bell(m))
+    add(drums, at(10), bass808(36, 1.6, .5)); add(drums, at(10), snap(.7))
+    for k in range(8): add(drums, at(10.5 + k * .5), hat(k % 2 == 1, .45))
+    for o, m in ((2, 79), (2.5, 76), (3, 72)): add(music, at(10 + o), marimba(m, .07))
 else:  # kurz: 2 s
     stab(0, dec=.6)
     for b in range(1, 4): add(drums, at(b), kick(.7)); kicks.append(b)
