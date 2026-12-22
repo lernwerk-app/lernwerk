@@ -243,9 +243,11 @@ main { padding-top: 20px; }
   .cert-mode { font: 700 9pt system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #E2001A; border: .3mm solid #E2001A; padding: 1.5mm 4mm; margin: 0 0 4mm; }
   .cert-mode span { font-weight: 400; color: #333; letter-spacing: .02em; text-transform: none; }
   .cert-sig { width: 100%; display: flex; justify-content: flex-end; align-items: flex-end; margin: 0 0 6mm; }
-  /* Platz für den Siegel-Aufkleber (30 mm) oder den Stempel der Schule */
-  .cert-stamp { width: 32mm; height: 32mm; margin-right: auto; border: .3mm dashed #bbb; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  /* Platz für den Siegel-Aufkleber (Kreisstanzer 1 3/8" = 34,9 mm) oder den Stempel der Schule:
+     gestrichelter Kreis in Aufkleber-Größe, außen ein Kranz aus feinen Wellenlinien wie beim Siegel „Rosette“ */
+  .cert-stamp { position: relative; width: 40mm; height: 40mm; margin-right: auto; display: flex; align-items: center; justify-content: center;
     font: 8pt system-ui, sans-serif; font-style: normal; color: #aaa; text-transform: uppercase; letter-spacing: .08em; }
+  .cert-stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cert-sig div { width: 70mm; border-top: .3mm solid #999; padding-top: 2mm; font-size: 10pt; text-align: center; }
   .cert-sig span { display: block; font: 8pt system-ui, sans-serif; color: #777; text-transform: uppercase; letter-spacing: .08em; }
   /* Niederschrift: zweite Seite nach dem Zertifikat */
@@ -901,6 +903,17 @@ function examViolation(reasonKey) {
   examInvalid(reasonKey);
   after('pageTitle');
 }
+// Kranz aus Wellenlinien um den Siegel-Platz (40 mm; Aufkleber 34,9 mm = Radius 43,66 im viewBox 0–100)
+const STAMP_SVG = (() => {
+  let w = '';
+  for (let n = 0; n < 5; n++) {
+    let d = '';
+    for (let j = 0; j <= 240; j++) { const a = j * Math.PI / 120, r = 47 + 2.2 * Math.sin(a * 28 + n * .63); d += (j ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(2) + ',' + (50 + r * Math.sin(a)).toFixed(2); }
+    w += `<path d="${d}Z" fill="none" stroke="#E2001A" stroke-width=".3" opacity=".7"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${w}<circle cx="50" cy="50" r="43.7" fill="none" stroke="#bbb" stroke-width=".6" stroke-dasharray="2 2"/></svg>`;
+})();
+
 function certHtml(k, cert) {
   const auf = !!cert.auf;
   const body = auf ? t('cBodyAuf', { k: kt(k.title, st.lang), f: kt(k.fach, st.lang), p: cert.pct, a: cert.aufsicht })
@@ -918,7 +931,7 @@ function certHtml(k, cert) {
       <div class="cert-seal" aria-hidden="true">${cert.pct}<small>%</small></div>
       <div><span>${t('kCode')}</span><b>${esc(cert.code)}</b></div>
     </div>
-    ${auf ? `<div class="cert-sig" style="margin:4mm 0 0"><i class="cert-stamp">${t('cSeal')}</i><div><span>${t('nSigA')}</span>${esc(cert.aufsicht)}</div></div>` : ''}
+    ${auf ? `<div class="cert-sig" style="margin:4mm 0 0"><i class="cert-stamp">${STAMP_SVG}${t('cSeal')}</i><div><span>${t('nSigA')}</span>${esc(cert.aufsicht)}</div></div>` : ''}
     <p class="cert-foot">${t('cFoot')}</p>
   </div></div>`;
 }

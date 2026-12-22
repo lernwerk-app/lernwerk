@@ -281,12 +281,18 @@ const A6_CSS = `
 {
   const NAME = 'Denys Hlahazin';
   const nums = [...Array(10)].map((_, i) => String(i + 1).padStart(2, '0')).concat(['', '']);
-  // Siegel: Kreis mit Schrift im Bogen und „L“ in der Mitte
-  const seal = `<svg class="seal" viewBox="0 0 100 100"><defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
-    <circle cx="50" cy="50" r="48" fill="#E2001A"/><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="1"/>
-    <circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="1"/>
-    <text font-family="Syne" font-weight="700" font-size="8.4" fill="#fff"><textPath href="#ring" textLength="224" lengthAdjust="spacing">LERNWERK · TESTPHASE · 2026 ·</textPath></text>
-    <rect x="37" y="37" width="26" height="26" rx="6" fill="#fff"/><text x="50" y="58.5" text-anchor="middle" font-family="Syne" font-weight="700" font-size="20" fill="#E2001A">L</text></svg>`;
+  // Siegel im Stil „Rosette“ (wie die Stanzer-Aufkleber): rote Fläche, feine weiße Wellenlinien, „L“ in der Mitte
+  let wellen = '';
+  for (let w = 0; w < 6; w++) {
+    let d = '';
+    for (let j = 0; j <= 240; j++) { const a = j * Math.PI / 120, r = 38 + 3.2 * Math.sin(a * 24 + w * .52); d += (j ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(2) + ',' + (50 + r * Math.sin(a)).toFixed(2); }
+    wellen += `<path d="${d}Z" fill="none" stroke="#fff" stroke-width=".35" opacity=".75"/>`;
+  }
+  const seal = `<svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#E2001A"/>${wellen}
+    <circle cx="50" cy="50" r="29" fill="#E2001A" stroke="#fff" stroke-width="1"/><circle cx="50" cy="50" r="26.8" fill="none" stroke="#fff" stroke-width=".4"/>
+    <rect x="40" y="29" width="20" height="20" rx="4.5" fill="#fff"/><text x="50" y="45" text-anchor="middle" font-family="Syne" font-weight="700" font-size="16" fill="#E2001A">L</text>
+    <text x="50" y="59" text-anchor="middle" font-family="Syne" font-weight="700" font-size="6.4" fill="#fff" letter-spacing=".4">TESTPHASE</text>
+    <text x="50" y="66" text-anchor="middle" font-family="Syne" font-weight="700" font-size="4.4" fill="#fff" letter-spacing=".3">2026</text></svg>`;
   const cell = (n, head) => `<div class="cert"><div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
     <div class="school">${head}</div>
     <h1>Zertifikat</h1>
