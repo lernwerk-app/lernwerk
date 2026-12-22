@@ -133,42 +133,53 @@ const CM_CSS = `.cm { position: absolute; border-left: .2mm solid #999; border-t
 }
 
 /* =====================================================================
-   2b. Siegel für den Kreisstanzer 1 3/8" (= 34,9 mm Durchmesser)
-   28 Stück pro Blatt: Kreise 40 mm (Rot läuft 2,5 mm über den Schnitt hinaus), versetzte Reihen
-   wie bei Bienenwaben, mind. 12 mm Blattrand gegen verschobenen Druck. Altes Design mit äußerem Ring.
+   2b. Siegel für den Kreisstanzer 1 3/8" (= 34,9 mm Durchmesser) – im Stil eines Stempels
+   Rote Stempel-Linien auf weißem Etikett: der Schnitt des Stanzers ist auf weißem Papier kaum zu sehen,
+   ein kleiner Versatz fällt deshalb nicht auf. Stempel 33 mm, Schnitt 34,9 mm.
    ===================================================================== */
 {
-  const ring = `LERNWERK · HALBJAHRESARBEIT · 2026/27 · `;
-  const DRUCK = 40, INHALT = 32;            // mm – Design wie beim ersten Stanzer-Siegel
-  const DX = 41.5, DY = 36, SP = 4, ZE = 7; // Abstand waagerecht/senkrecht, Spalten, Reihen
-  const k = INHALT / DRUCK;
-  const breite = (SP - 1) * DX + DX / 2 + DRUCK, links = (210 - breite) / 2, oben = 19;
-  const seal = (i, x, y) => `<div class="sp" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm"><svg viewBox="0 0 100 100">
-    <defs><path id="p${i}" d="M50,50 m-36.5,0 a36.5,36.5 0 1,1 73,0 a36.5,36.5 0 1,1 -73,0"/></defs>
-    <circle cx="50" cy="50" r="50" fill="#E2001A"/>
-    <g transform="translate(50 50) scale(${k}) translate(-50 -50)">
-      <circle cx="50" cy="50" r="45.5" fill="none" stroke="#fff" stroke-width=".8"/>
-      <circle cx="50" cy="50" r="29.5" fill="none" stroke="#fff" stroke-width=".8"/>
-      <text font-family="Syne" font-weight="700" font-size="6.6" fill="#fff" letter-spacing=".4"><textPath href="#p${i}" textLength="227">${ring}</textPath></text>
-      <rect x="37" y="28" width="26" height="26" rx="6" fill="#fff"/>
-      <text x="50" y="49" text-anchor="middle" font-family="Syne" font-weight="700" font-size="20" fill="#E2001A">L</text>
-      <text x="50" y="66" text-anchor="middle" font-family="Syne" font-weight="700" font-size="6.4" fill="#fff" letter-spacing=".3">GEPRÜFT</text>
+  const SCHNITT = 34.925, STEMPEL = 33, ROT = '#C8102E';
+  const SP = 5, ZE = 7, DX = 38, DY = 37.5;             // 35 Stück pro Blatt
+  const links = (210 - (SP - 1) * DX - SCHNITT) / 2, oben = 21;
+  // leicht gedreht wie von Hand gestempelt (fest, nicht zufällig – jedes Blatt gleich)
+  const drehung = i => [-7, 4, -2, 6, -5, 2, -4, 7, -1, 5][i % 10];
+  const stern = (x, y, r) => { const p = []; for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? r * .45 : r; p.push((x + rr * Math.cos(a)).toFixed(2) + ',' + (y + rr * Math.sin(a)).toFixed(2)); } return `<polygon points="${p.join(' ')}" fill="${ROT}"/>`; };
+  const stempel = (i, x, y) => `<div class="sp" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm"><svg viewBox="0 0 100 100">
+    <defs>
+      <path id="o${i}" d="M 16.5,50 A 33.5,33.5 0 0 1 83.5,50"/>
+      <path id="u${i}" d="M 11.5,50 A 38.5,38.5 0 0 0 88.5,50"/>
+    </defs>
+    <g transform="rotate(${drehung(i)} 50 50)" fill="none" stroke="${ROT}">
+      <circle cx="50" cy="50" r="${(STEMPEL / SCHNITT * 50 - 1.3).toFixed(2)}" stroke-width="2.6"/>
+      <circle cx="50" cy="50" r="42.3" stroke-width=".7"/>
+      <circle cx="50" cy="50" r="28.5" stroke-width=".7"/>
+      <circle cx="50" cy="50" r="26.3" stroke-width="1.6" stroke-dasharray=".1 2.6" stroke-linecap="round"/>
+      <g stroke="none" fill="${ROT}" font-family="Syne" font-weight="700" letter-spacing=".6">
+        <text font-size="8.2" text-anchor="middle"><textPath href="#o${i}" startOffset="50%">LERNWERK</textPath></text>
+        <text font-size="5" letter-spacing=".25" text-anchor="middle"><textPath href="#u${i}" startOffset="50%">HALBJAHRESARBEIT 2026/27</textPath></text>
+      </g>
+      ${stern(14.3, 50, 2.6)}${stern(85.7, 50, 2.6)}
+      <rect x="42" y="27.5" width="16" height="16" rx="3.6" fill="${ROT}" stroke="none"/>
+      <text x="50" y="40.6" text-anchor="middle" font-family="Syne" font-weight="700" font-size="12.5" fill="#fff" stroke="none">L</text>
+      <rect x="22" y="47" width="56" height="11.5" fill="${ROT}" stroke="none"/>
+      <text x="50" y="55.6" text-anchor="middle" font-family="Syne" font-weight="700" font-size="8.4" letter-spacing=".5" fill="#fff" stroke="none">GEPRÜFT</text>
+      ${stern(41, 66, 2.3)}${stern(50, 67.5, 2.9)}${stern(59, 66, 2.3)}
     </g></svg></div>`;
   const kreise = [];
-  for (let r = 0; r < ZE; r++) for (let c = 0; c < SP; c++) kreise.push(seal(kreise.length, links + c * DX + (r % 2 ? DX / 2 : 0), oben + r * DY));
-  const unten = oben + (ZE - 1) * DY + DRUCK;
+  for (let r = 0; r < ZE; r++) for (let c = 0; c < SP; c++) kreise.push(stempel(kreise.length, links + c * DX, oben + r * DY));
+  const unten = oben + (ZE - 1) * DY + SCHNITT;
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${BASE_CSS}
   .kopf { position: absolute; left: ${links}mm; right: ${links}mm; top: 11mm; font-size: 2.9mm; color: var(--ink2); }
   .kopf b { font: 700 3.4mm 'Syne'; color: var(--ink); margin-right: 2mm; }
-  .sp { position: absolute; width: ${DRUCK}mm; height: ${DRUCK}mm; } .sp svg { width: 100%; height: 100%; display: block; }
+  .sp { position: absolute; width: ${SCHNITT}mm; height: ${SCHNITT}mm; } .sp svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .lineal { position: absolute; left: ${links}mm; top: ${unten + 3}mm; width: 100mm; height: 3mm; border-bottom: .3mm solid #555; }
   .lineal i { position: absolute; bottom: 0; width: 0; height: 1.5mm; border-left: .3mm solid #555; } .lineal i.l { height: 3mm; }
   .lineal span { position: absolute; left: 104mm; top: .3mm; white-space: nowrap; font-size: 2.6mm; color: var(--ink2); }
   </style></head><body><div class="page">
-    <div class="kopf"><b>Siegel für Kreisstanzer 1 3/8" (34,9 mm)</b>Stanzer umdrehen, Kreis mittig ins Fenster, drücken.</div>
+    <div class="kopf"><b>Siegel für Kreisstanzer 1 3/8" (34,9 mm)</b>Stanzer umdrehen, Stempel mittig ins Fenster, drücken.</div>
     ${kreise.join('')}
     <div class="lineal">${Array.from({ length: 11 }, (_, i) => `<i class="${i % 5 ? '' : 'l'}" style="left:${i * 10}mm"></i>`).join('')}
-      <span>= 10 cm? Sonst „Tatsächliche Größe / 100 %“ drucken. Kreis = ${DRUCK} mm.</span></div>
+      <span>= 10 cm? Sonst „Tatsächliche Größe / 100 %“ drucken. Stempel = ${STEMPEL} mm.</span></div>
   </div></body></html>`;
   await render(html, 'siegel-stanzer.pdf');
 }
