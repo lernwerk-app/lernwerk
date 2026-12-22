@@ -3,8 +3,10 @@
 #   spot   (8 s, ohne Stimme)  Am | F | G | Pause | C-Schlag, klingt aus
 #   stimme (10 s, mit Stimme)  wie „spot“, danach 2 Takte C – Am leise weiter, unter der Stimme
 #   kurz   (2 s, mit Stimme)   C-Schlag, Kick auf jedem Schlag, „LernWerk. Besser lernen.“
+#   klick  (7 s, mit Stimme)   Uhr tickt (Morgen Test?) · Maus-Klick auf Schlag 3,5 · ab Schlag 4 volle Musik ·
+#                              Schlag 8 „Klick – und kapiert!“ · Schlag 10 Logo
 # Unter der Stimme wird die Musik automatisch leiser.
-# Aufruf: python3 video/spot_musik.py <spot|stimme|kurz> <ziel.wav> [<stimmen.json>]
+# Aufruf: python3 video/spot_musik.py <spot|stimme|kurz|klick> <ziel.wav> [<stimmen.json>]
 #   stimmen.json = [{"beat": 0, "file": "x.wav"}, ...]  (wann welcher Satz beginnt)
 import json, sys, wave
 import numpy as np
@@ -13,7 +15,7 @@ MODE, OUT = sys.argv[1], sys.argv[2]
 VOICE = json.load(open(sys.argv[3], encoding='utf-8')) if len(sys.argv) > 3 else []
 SR = 48000
 B = 0.5
-BEATS = {'spot': 16, 'stimme': 20, 'kurz': 4}[MODE]
+BEATS = {'spot': 16, 'stimme': 20, 'kurz': 4, 'klick': 14}[MODE]
 N = int(BEATS * B * SR)
 rng = np.random.default_rng(7)  # fester Startwert: jedes Mal dieselbe Musik
 
@@ -82,6 +84,33 @@ if MODE in ('spot', 'stimme'):
         bass(36, 13, 6, .22); bass(45, 16, 6, .22)
         arp([60, 64, 67, 72], 13, 12, .06); arp([57, 60, 64, 69], 16, 12, .06)
         stab(18, (64, 67, 72, 76), .5, .05, 36)
+elif MODE == 'klick':
+    # Schläge 0–3,5: nur Uhr-Ticken und ein tiefer Ton (Spannung)
+    for b in range(8):
+        n = int(.03 * SR); t = np.arange(n) / SR
+        add(drums, at(b * .5), (.35 if b % 2 == 0 else .2) * np.sin(2 * np.pi * (2400 if b % 2 == 0 else 1800) * t) * env(n, .006))
+    n = at(4); add(music, 0, .25 * lowpass(saw(f(40), n), .03) * np.minimum(1, np.arange(n) / (.4 * SR)))
+    # Maus-Klick genau auf Schlag 3,5
+    n = int(.04 * SR); t = np.arange(n) / SR
+    add(drums, at(3.5), .9 * (np.sin(2 * np.pi * 3200 * t) * env(n, .004) + .5 * np.diff(rng.standard_normal(n + 1)) * env(n, .003)))
+    add(drums, at(3.5) + int(.045 * SR), .5 * np.sin(2 * np.pi * 2600 * t) * env(n, .003))
+    # Schlag 4–7,5: volle Musik (C | Am), ein Bild pro Schlag
+    stab(4, dec=.35)
+    for b in range(4, 8):
+        if b > 4: add(drums, at(b), kick()); kicks.append(b)
+        add(drums, at(b + .5), hat(b % 2 == 1))
+        if b % 2 == 1: add(drums, at(b), clap())
+    kicks.append(4)
+    bass(48, 4, 4); bass(45, 6, 4)
+    arp([72, 76, 79, 84], 4, 8, .1); arp([69, 72, 76, 81], 6, 8, .1)
+    for b in (7.5, 7.75): add(drums, at(b), clap(.6))
+    # Schlag 8–9,5: „Klick – und kapiert!“ – zwei harte Schläge
+    stab(8, (60, 64, 67, 72), .25, .08, 36)
+    add(drums, at(9), kick()); kicks.append(9); add(drums, at(9), clap())
+    bass(41, 8, 4, .25)
+    # Schlag 10: Logo – großer Schlag, klingt aus, leise Kicks darunter
+    stab(10, (60, 64, 67, 72, 76), .9, .08, 36)
+    for b in (11, 12, 13): add(drums, at(b), kick(.45)); kicks.append(b); add(drums, at(b + .5), hat(True, .6))
 else:  # kurz: 2 s
     stab(0, dec=.6)
     for b in range(1, 4): add(drums, at(b), kick(.7)); kicks.append(b)
