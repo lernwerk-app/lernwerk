@@ -4,6 +4,7 @@
 //   material/youtube/playlists.txt              – eine Playlist pro Kurs (Titel + Beschreibung)
 //   material/youtube/youtube.csv                – alles in einer Tabelle (für Excel / LibreOffice)
 //   material/youtube/ANLEITUNG.txt              – Schritt für Schritt hochladen, Reihenfolge, Zeitplan
+//   material/youtube/helfer.html                – Upload-Helfer: pro Video Knöpfe „Titel / Beschreibung / Tags kopieren“, Häkchen „erledigt“
 // Titel, Texte und Merksätze kommen aus kurse.js, die Kapitel aus den Drehbüchern (video/kursvideos/*.mjs)
 // und den Zeiten der Untertitel (kurse/videos/*.de.vtt). Nichts wird von Hand abgetippt.
 // Aufruf: node material/make_youtube.mjs
@@ -44,6 +45,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.route(/^(?!data:|about:)/, r => r.abort());
 const csv = [['Datei', 'Titel', 'Beschreibung', 'Tags', 'Playlist', 'Vorschaubild', 'Untertitel']];
 const playlists = [];
+const HELFER = []; // Daten für helfer.html
 let ohneKapitel = [];
 
 for (const k of KURSE) {
@@ -112,6 +114,7 @@ Französisch: ${SITE}/kurse/videos/${name}.fr.vtt
 EINSTELLUNGEN
 Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung · Sprache des Videos: Deutsch
 `);
+    HELFER.push({ name, kurs: k.title.de, fach, titel, desc, tags: tags.join(', '), pl });
     csv.push([name + '.mp4', titel, desc, tags.join(', '), pl, `thumbnails/${name}.jpg`, `${name}.de.vtt; ${name}.en.vtt; ${name}.fr.vtt`]);
 
     // Vorschaubild: große Schrift, Fach-Farbe, Lernie
@@ -154,6 +157,56 @@ Zielgruppe: „Nein, es ist nicht speziell für Kinder“ · Kategorie: Bildung 
 }
 await browser.close();
 
+// Upload-Helfer: eine Seite ohne Internet, alle Texte sind als JSON eingebettet und werden nur als Text eingesetzt
+const json = JSON.stringify(HELFER).replace(/</g, '\\u003c');
+writeFileSync(path.join(OUT, 'helfer.html'), `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube-Upload-Helfer – LernWerk</title><style>
+body { font: 15px/1.45 system-ui, sans-serif; margin: 0; background: #f4f2ef; color: #1c1b1a; }
+header { position: sticky; top: 0; background: #E2001A; color: #fff; padding: 14px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; z-index: 2; }
+header b { font-size: 18px; } header input { font: inherit; padding: 8px 12px; border-radius: 8px; border: 0; min-width: 240px; } header span { margin-left: auto; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; } h2 { margin: 26px 0 8px; }
+.v { display: grid; grid-template-columns: 240px 1fr; gap: 16px; background: #fff; border-radius: 12px; padding: 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.v.ok { opacity: .45; } .v img { width: 240px; border-radius: 8px; display: block; }
+.n { font: 600 13px ui-monospace, monospace; color: #6b6660; } .t { font-weight: 700; margin: 2px 0 10px; }
+button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; margin: 0 8px 8px 0; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+button:hover { border-color: #E2001A; } button.done { background: #15803D; color: #fff; border-color: #15803D; }
+label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 600; }
+@media (max-width: 640px) { .v { grid-template-columns: 1fr; } }
+</style></head><body>
+<header><b>YouTube-Upload-Helfer</b><input id="q" type="search" placeholder="Suchen, z. B. prozent-1" aria-label="Suchen"><span id="st"></span></header>
+<main id="m"></main>
+<script>
+const D = ${json};
+const KEY = 'lernwerk-youtube-erledigt';
+const ok = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+function copy(text, btn) {
+  const fertig = () => { const alt = btn.textContent; btn.textContent = 'Kopiert ✓'; btn.classList.add('done'); setTimeout(() => { btn.textContent = alt; btn.classList.remove('done'); }, 1200); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(fertig, () => alt(text, fertig)); else alt(text, fertig);
+}
+function alt(text, fertig) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); fertig(); }
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); Object.assign(e, props); kids.forEach(k => e.append(k)); return e; };
+function draw() {
+  const q = document.getElementById('q').value.trim().toLowerCase(), m = document.getElementById('m');
+  m.replaceChildren(); let kurs = '';
+  for (const v of D) {
+    if (q && !(v.name + ' ' + v.titel).toLowerCase().includes(q)) continue;
+    if (v.kurs !== kurs) { kurs = v.kurs; m.append(el('h2', { textContent: v.kurs + ' (' + v.fach + ')' })); }
+    const box = el('div', { className: 'v' + (ok.has(v.name) ? ' ok' : '') });
+    const cb = el('input', { type: 'checkbox', checked: ok.has(v.name) });
+    cb.onchange = () => { cb.checked ? ok.add(v.name) : ok.delete(v.name); localStorage.setItem(KEY, JSON.stringify([...ok])); box.classList.toggle('ok', cb.checked); stand(); };
+    const btn = (txt, val) => { const b = el('button', { type: 'button', textContent: txt }); b.onclick = () => copy(val, b); return b; };
+    box.append(el('a', { href: 'thumbnails/' + v.name + '.jpg', download: v.name + '.jpg', title: 'Vorschaubild speichern' }, [el('img', { src: 'thumbnails/' + v.name + '.jpg', alt: '' })]),
+      el('div', {}, [el('div', { className: 'n', textContent: v.name + '.mp4 · Playlist: ' + v.pl }), el('div', { className: 't', textContent: v.titel }),
+        btn('Titel kopieren', v.titel), btn('Beschreibung kopieren', v.desc), btn('Tags kopieren', v.tags), el('br'),
+        el('label', {}, [cb, 'hochgeladen'])]));
+    m.append(box);
+  }
+  stand();
+}
+function stand() { document.getElementById('st').textContent = ok.size + ' von ' + D.length + ' hochgeladen'; }
+document.getElementById('q').oninput = draw; draw();
+</script></body></html>`);
+
 const q = s => '"' + String(s).replace(/"/g, '""') + '"';
 writeFileSync(path.join(OUT, 'youtube.csv'), '\ufeff' + csv.map(r => r.map(q).join(';')).join('\r\n'));
 writeFileSync(path.join(OUT, 'playlists.txt'), 'PLAYLISTS – eine pro Kurs (Titel in der ersten Zeile, darunter die Beschreibung)\n\n' + playlists.join('\n\n') + '\n');
@@ -163,15 +216,22 @@ writeFileSync(path.join(OUT, 'ANLEITUNG.txt'), `ERKLÄRVIDEOS AUF YOUTUBE HOCHLA
 Insgesamt ${csv.length - 1} Videos in ${KURSE.length} Kursen. Für jedes Video gibt es eine Datei in „videos/“
 mit Titel, Beschreibung (mit Kapiteln), Tags, Playlist und den Links zu Video und Untertiteln.
 
-SO GEHT'S (YouTube Studio, am Computer: studio.youtube.com)
-1. Zuerst die Playlists anlegen: Inhalte → Playlists → Neue Playlist. Titel und Beschreibung aus playlists.txt.
-2. Videos herunterladen: Die Links stehen in den Dateien in „videos/“ (Rechtsklick → „Link speichern unter …“).
-3. Erstellen → Videos hochladen (bis zu 15 auf einmal).
-4. Pro Video: Titel, Beschreibung und Tags aus der passenden .txt kopieren, Vorschaubild aus „thumbnails/“ hochladen,
-   Playlist auswählen, Zielgruppe „Nein, es ist nicht speziell für Kinder“.
-5. Untertitel: Untertitel → Sprache hinzufügen → Datei hochladen → „Mit Zeitangaben“ → die .vtt-Datei.
-6. Sichtbarkeit: „Planen“ – so erscheinen die Videos von allein an den Tagen, die du einstellst.
-(Eigene Vorschaubilder gehen erst, wenn das Konto bestätigt ist: youtube.com/verify – einmalig per SMS.)
+SCHNELLER WEG (YouTube Studio am Computer: studio.youtube.com)
+0. Einmalig: Konto bestätigen (youtube.com/verify, per SMS) – sonst keine eigenen Vorschaubilder.
+1. Alle Videos auf einmal holen: github.com/lernwerk-app/lernwerk → „Code“ → „Download ZIP“, entpacken.
+   Die Videos liegen im Ordner kurse/videos (Dateinamen wie prozent-1.mp4).
+2. Einmalig Standardwerte setzen: Einstellungen → „Standardeinstellungen für Uploads“:
+   Sichtbarkeit „Privat“, Kategorie „Bildung“, Sprache „Deutsch“, Tags: einfach erklärt, Erklärvideo, lernen, Schule, LernWerk.
+   Das gilt dann für jedes Video automatisch.
+3. Playlists anlegen (Titel und Beschreibung aus playlists.txt).
+4. „Erstellen“ → „Videos hochladen“ → bis zu 15 Dateien auf einmal hineinziehen (z. B. alle Mathe-Videos).
+5. helfer.html im Browser öffnen (Doppelklick). Pro Video: „Titel kopieren“ / „Beschreibung kopieren“ → in YouTube einfügen,
+   Vorschaubild aus thumbnails/ hochladen, Häkchen „hochgeladen“ setzen. Etwa 1 Minute pro Video.
+6. Gemeinsame Einstellungen für viele Videos auf einmal: Inhalte → Videos ankreuzen → „Bearbeiten“:
+   Playlist, Zielgruppe („Nein, nicht speziell für Kinder“), Tags.
+7. Untertitel: YouTube erstellt deutsche Untertitel von selbst (und übersetzt sie automatisch).
+   Bessere Untertitel: Untertitel → Datei hochladen → „Mit Zeitangaben“ → <name>.de.vtt (auch .en.vtt, .fr.vtt) – kann später kommen.
+8. Sichtbarkeit: „Planen“ – die Videos erscheinen von allein an den eingestellten Tagen.
 
 VORSCHLAG FÜR DEN ZEITPLAN
 Jede Woche ein Kurs (alle Lektionen am selben Tag, z. B. Sonntag 16 Uhr). Mit Mathe anfangen – danach wird vor Tests am meisten gesucht.

@@ -3,15 +3,22 @@ ERKLÄRVIDEOS AUF YOUTUBE HOCHLADEN
 Insgesamt 65 Videos in 21 Kursen. Für jedes Video gibt es eine Datei in „videos/“
 mit Titel, Beschreibung (mit Kapiteln), Tags, Playlist und den Links zu Video und Untertiteln.
 
-SO GEHT'S (YouTube Studio, am Computer: studio.youtube.com)
-1. Zuerst die Playlists anlegen: Inhalte → Playlists → Neue Playlist. Titel und Beschreibung aus playlists.txt.
-2. Videos herunterladen: Die Links stehen in den Dateien in „videos/“ (Rechtsklick → „Link speichern unter …“).
-3. Erstellen → Videos hochladen (bis zu 15 auf einmal).
-4. Pro Video: Titel, Beschreibung und Tags aus der passenden .txt kopieren, Vorschaubild aus „thumbnails/“ hochladen,
-   Playlist auswählen, Zielgruppe „Nein, es ist nicht speziell für Kinder“.
-5. Untertitel: Untertitel → Sprache hinzufügen → Datei hochladen → „Mit Zeitangaben“ → die .vtt-Datei.
-6. Sichtbarkeit: „Planen“ – so erscheinen die Videos von allein an den Tagen, die du einstellst.
-(Eigene Vorschaubilder gehen erst, wenn das Konto bestätigt ist: youtube.com/verify – einmalig per SMS.)
+SCHNELLER WEG (YouTube Studio am Computer: studio.youtube.com)
+0. Einmalig: Konto bestätigen (youtube.com/verify, per SMS) – sonst keine eigenen Vorschaubilder.
+1. Alle Videos auf einmal holen: github.com/lernwerk-app/lernwerk → „Code“ → „Download ZIP“, entpacken.
+   Die Videos liegen im Ordner kurse/videos (Dateinamen wie prozent-1.mp4).
+2. Einmalig Standardwerte setzen: Einstellungen → „Standardeinstellungen für Uploads“:
+   Sichtbarkeit „Privat“, Kategorie „Bildung“, Sprache „Deutsch“, Tags: einfach erklärt, Erklärvideo, lernen, Schule, LernWerk.
+   Das gilt dann für jedes Video automatisch.
+3. Playlists anlegen (Titel und Beschreibung aus playlists.txt).
+4. „Erstellen“ → „Videos hochladen“ → bis zu 15 Dateien auf einmal hineinziehen (z. B. alle Mathe-Videos).
+5. helfer.html im Browser öffnen (Doppelklick). Pro Video: „Titel kopieren“ / „Beschreibung kopieren“ → in YouTube einfügen,
+   Vorschaubild aus thumbnails/ hochladen, Häkchen „hochgeladen“ setzen. Etwa 1 Minute pro Video.
+6. Gemeinsame Einstellungen für viele Videos auf einmal: Inhalte → Videos ankreuzen → „Bearbeiten“:
+   Playlist, Zielgruppe („Nein, nicht speziell für Kinder“), Tags.
+7. Untertitel: YouTube erstellt deutsche Untertitel von selbst (und übersetzt sie automatisch).
+   Bessere Untertitel: Untertitel → Datei hochladen → „Mit Zeitangaben“ → <name>.de.vtt (auch .en.vtt, .fr.vtt) – kann später kommen.
+8. Sichtbarkeit: „Planen“ – die Videos erscheinen von allein an den eingestellten Tagen.
 
 VORSCHLAG FÜR DEN ZEITPLAN
 Jede Woche ein Kurs (alle Lektionen am selben Tag, z. B. Sonntag 16 Uhr). Mit Mathe anfangen – danach wird vor Tests am meisten gesucht.
