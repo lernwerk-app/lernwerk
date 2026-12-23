@@ -137,7 +137,10 @@
 
 ☐ **CSS**: не трогать.
 ☐ **Shop in Website einbinden**: не трогать (на сайт LernWerk магазин не встраиваем).
-☐ **Social Media Icons**: вставь ссылки на свои профили в Instagram, TikTok и YouTube.
+☐ **Social Media Icons**:
+   - Instagram: `https://www.instagram.com/lernwerk.app`
+   - TikTok: `https://www.tiktok.com/@lernwerk.app`
+   - YouTube: `https://www.youtube.com/@LernWerkLern-App`
 ☐ **Sprache & Währung**: Deutsch, Euro.
 
 ---
