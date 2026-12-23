@@ -8,7 +8,7 @@ import { writeFileSync, readFileSync, existsSync, unlinkSync } from 'fs';
 import path from 'path';
 import { ROOT, fingerabdruck } from './fakten.mjs';
 
-const SCHRITTE = ['pruefen.mjs', 'make_material.mjs', 'make_zubehoer.mjs', 'make_extras.mjs', 'make_sticker.mjs', 'make_merch.mjs', 'make_extras2.mjs', 'make_visitenkarte.mjs',
+const SCHRITTE = ['pruefen.mjs', 'make_material.mjs', 'make_zubehoer.mjs', 'make_extras.mjs', 'make_sticker.mjs', 'make_merch.mjs', 'make_shopbilder.mjs', 'make_extras2.mjs', 'make_visitenkarte.mjs',
   'make_anleitung.mjs', 'make_lernie_bastel.mjs', 'make_briefe.mjs', 'make_bilder.mjs'];
 const STAND = path.join(ROOT, 'material/stand.json');
 const alt = existsSync(STAND) ? readFileSync(STAND, 'utf8') : null;

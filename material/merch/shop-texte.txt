@@ -5,7 +5,7 @@ LERNWERK MERCH – ALLES ZUM EINTRAGEN IM SPREADSHOP
 1. SHOP
 ==================================================================
 Shopname:        LernWerk Merch
-Shop-Adresse:    lernwerk  →  lernwerk.myspreadshop.de
+Shop-Adresse:    lernwerk-merch  →  lernwerk-merch.myspreadshop.de
                  [если занято: lernwerk-merch, dann klick-und-kapiert]
 Sprache/Land:    Deutsch / Deutschland, Währung Euro
 Farben:          Hauptfarbe #E2001A (Rot), Text #1C1B1A, Hintergrund #F5F4F2
@@ -108,4 +108,4 @@ Es gibt jetzt LernWerk Merch! 🔴 Lernie auf Shirt, Hoodie und Tasse – „Kap
 #lernwerk #merch #lernen #schule #studytok
 
 Bio-Zeile ergänzen:
-🛍️ Merch: lernwerk.myspreadshop.de
+🛍️ Merch: lernwerk-merch.myspreadshop.de

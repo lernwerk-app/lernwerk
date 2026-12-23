@@ -114,7 +114,7 @@ writeFileSync(path.join(OUT, 'anleitung-ru.txt'), `МЕРЧ LERNWERK – КАК 
 
 ШАГИ
   1. Открой spreadshop.com (или spreadshirt.de → «Shop eröffnen»). Регистрация бесплатная.
-  2. Название магазина: LernWerk → адрес будет примерно lernwerk.myspreadshop.de
+  2. Название магазина: LernWerk → адрес будет примерно lernwerk-merch.myspreadshop.de
   3. В кабинете партнёра: «Designs hochladen» → выбери файлы из папки motive.
      При загрузке подтверди, что права на рисунок твои (Lernie и логотип – твои собственные).
   4. Для каждого дизайна выбери товары:
