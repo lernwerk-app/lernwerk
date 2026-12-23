@@ -38,8 +38,8 @@ async function bild(name, w, h, body, opt = {}) {
   if (kb > 400) throw new Error(name + ' ist größer als 400 KB');
   console.log(`fertig: material/merch/shop-bilder/${name} (${w}×${h}, ${kb.toFixed(0)} KB)`);
 }
-await bild('header-logo.png', 380, 68, `<div style="height:68px;display:flex;align-items:center;justify-content:center">${wort(36)}</div>`, { transparent: true });
-await bild('rechnungslogo.png', 760, 136, `<div style="height:136px;display:flex;align-items:center;justify-content:center">${wort(72)}</div>`, { transparent: true });
+await bild('header-logo.png', 380, 68, `<div style="height:68px;display:flex;align-items:center;justify-content:center">${wort(29)}</div>`, { transparent: true });
+await bild('rechnungslogo.png', 760, 136, `<div style="height:136px;display:flex;align-items:center;justify-content:center">${wort(58)}</div>`, { transparent: true });
 await bild('favicon.png', 192, 192, LOGO(192));
 await bild('teaser.jpg', 1920, 700, `<div style="width:1920px;height:700px;background:${BG};position:relative;overflow:hidden">
   <div style="position:absolute;left:-60px;top:-60px;width:420px;height:420px;border-radius:50%;background:#FCE3E6"></div>
