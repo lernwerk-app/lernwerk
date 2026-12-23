@@ -1,0 +1,111 @@
+LERNWERK MERCH – ALLES ZUM EINTRAGEN IM SPREADSHOP
+(Texte auf Deutsch, weil die Käufer deutsch sind. Erklärungen auf Russisch in [ ].)
+
+==================================================================
+1. SHOP
+==================================================================
+Shopname:        LernWerk Merch
+Shop-Adresse:    lernwerk  →  lernwerk.myspreadshop.de
+                 [если занято: lernwerk-merch, dann klick-und-kapiert]
+Sprache/Land:    Deutsch / Deutschland, Währung Euro
+Farben:          Hauptfarbe #E2001A (Rot), Text #1C1B1A, Hintergrund #F5F4F2
+Logo:            social/profilbild-rot.png  (oder profilbild-weiss.png)
+Banner/Titelbild: social/youtube-banner.png  [подходит как широкий баннер]
+
+Slogan (kurz):   Klick – und kapiert!
+
+Shop-Beschreibung (kurz, ~150 Zeichen):
+Merch von LernWerk – der kostenlosen Lern-App ohne Konto und ohne Werbung. Mit Lernie, unserem roten Lern-Roboter.
+
+Über uns / Shop-Text (lang):
+LernWerk ist eine kostenlose Lern-App für die Schule: Karteikarten, Quiz, Kurse mit Erklärvideos und Prüfungsmodus – ohne Konto, ohne Werbung, alles bleibt auf deinem Gerät.
+Entstanden ist LernWerk als Schulprojekt in der 9. Klasse.
+Hier gibt es Shirts, Hoodies, Tassen und Beutel mit Lernie und unseren Lern-Sprüchen.
+Gedruckt wird erst, wenn du bestellst – so wird nichts weggeworfen.
+Die App: lernwerk-fwspf.de
+
+Social Links:    Instagram, TikTok, YouTube [вставь ссылки на свои профили]
+Webseite:        https://lernwerk-fwspf.de
+
+==================================================================
+2. DESIGNS (beim Hochladen eintragen)
+==================================================================
+[Spreadshirt просит: название, описание, теги. Теги – через запятую.]
+
+logo-hell / logo-dunkel
+  Name:   LernWerk Logo
+  Text:   Das LernWerk-Logo – schlicht, rot, klein auf der Brust.
+  Tags:   lernwerk, logo, lernen, schule, lernapp, minimalistisch, rot
+
+lernie
+  Name:   Lernie – der Lern-Roboter
+  Text:   Lernie, das rote Maskottchen von LernWerk. Gute Laune beim Lernen.
+  Tags:   lernie, roboter, maskottchen, süß, lernen, schule, kawaii, rot
+
+kapiert-hell / kapiert-dunkel
+  Name:   Kapiert!
+  Text:   Lernie hat's kapiert – und du auch. Für alle, bei denen der Groschen gefallen ist.
+  Tags:   kapiert, lernen, schule, roboter, idee, glühbirne, lustig, schüler
+
+klick-und-kapiert-hell / klick-und-kapiert-dunkel
+  Name:   Klick – und kapiert!
+  Text:   Der LernWerk-Spruch: Ein Klick, und der Stoff sitzt.
+  Tags:   spruch, lernen, schule, prüfung, schüler, typografie, lernwerk
+
+lernen-statt-scrollen-hell / lernen-statt-scrollen-dunkel
+  Name:   Lernen > Scrollen
+  Text:   Weniger Handy, mehr Hirn. Für alle, die lieber lernen als endlos scrollen.
+  Tags:   lernen, scrollen, handy, social media, spruch, lustig, schule, motivation
+
+pruefungsmodus-an-hell / pruefungsmodus-an-dunkel
+  Name:   Prüfungsmodus: AN
+  Text:   Schalter umgelegt – jetzt wird gelernt. Perfekt für die Prüfungszeit.
+  Tags:   prüfung, prüfungsmodus, klausur, abitur, lernen, schule, tasse, motivation
+
+lernie-gefuehle
+  Name:   Lernie – alle Gefühle
+  Text:   Super!, Weiter so!, Kapiert!, Hmm …?, Fast da!, Pause! – Lernie zeigt, wie Lernen sich anfühlt.
+  Tags:   lernie, roboter, gefühle, emojis, süß, lernen, schule, tasse
+
+==================================================================
+3. PRODUKTE UND PREISE
+==================================================================
+[Наценка = твой заработок с одной вещи. Начни низко.]
+  T-Shirt                 + 3 €
+  Hoodie                  + 4 €
+  Tasse                   + 2 €
+  Stoffbeutel             + 2 €
+  Sticker                 + 1 €
+Produktname-Muster:  „<Design-Name> – T-Shirt“, z. B. „Kapiert! – Hoodie“
+Hell/dunkel: helles Produkt → Datei -hell, dunkles/rotes Produkt → Datei -dunkel.
+Position: Spruch-Designs vorne mittig, Logo klein links auf der Brust.
+
+==================================================================
+4. RECHTLICHES  [заполнять вместе с родителями!]
+==================================================================
+[Тебе нет 18 → аккаунт и выплаты на родителя или с его согласия.
+ Spreadshirt – продавец: оплату, доставку, возвраты, AGB и Datenschutz для заказов делает он.
+ Impressum магазина может всё равно понадобиться – Spreadshop при настройке подскажет, что обязательно.
+ Ниже шаблон, данные НЕ вписывай в чат и не публикуй без родителей.]
+
+Impressum (Vorlage)
+  Angaben gemäß § 5 DDG
+  [Vor- und Nachname]
+  [Straße Hausnummer]
+  [PLZ Ort]
+  E-Mail: [eigene Shop-Adresse, z. B. eine neue E-Mail nur für den Shop]
+  Verantwortlich für den Inhalt: [Name]
+  Die Produkte werden von Spreadshirt hergestellt und verkauft (sprd.net AG, Leipzig).
+
+Auszahlung: PayPal oder Bankkonto [родителя]
+Steuern/Gewerbe: bei regelmäßigem Verkauf ggf. Gewerbeanmeldung – mit den Eltern klären.
+
+==================================================================
+5. ERSTER POST ZUM SHOP-START
+==================================================================
+Instagram/TikTok:
+Es gibt jetzt LernWerk Merch! 🔴 Lernie auf Shirt, Hoodie und Tasse – „Kapiert!“, „Lernen > Scrollen“ und „Prüfungsmodus: AN“. Gedruckt erst, wenn du bestellst. Link in der Bio 👆
+#lernwerk #merch #lernen #schule #studytok
+
+Bio-Zeile ergänzen:
+🛍️ Merch: lernwerk.myspreadshop.de
