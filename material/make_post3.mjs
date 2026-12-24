@@ -1,7 +1,7 @@
 // Dritter Social-Media-Beitrag: „Neujahrsvorsatz: Lernen > Scrollen“ – Start des Merch-Shops (zum Jahreswechsel)
 //   material/social/post-3/instagram-1..6.png – Karussell 4:5 im Stil der App, Motive aus material/merch/motive
 //   material/social/post-3/story.png           – Instagram-Story 9:16 mit Platz für den Link-Sticker
-//   material/social/post-3/video-9x16.mp4      – 14 s Bilderfolge (TikTok, Reels, Shorts), ohne Musik: Musik in der App wählen
+//   material/social/post-3/video-9x16.mp4      – ca. 20 s mit Sprecher (Piper „Thorsten“), Untertiteln und selbst erzeugter Musik
 //   material/social/post-3/titelbild.png       – Titelbild für das Video
 //   material/social/post-3/texte.txt           – Beschreibungen
 // Produkte sind gezeichnete Umrisse (nur Vorschau). Echte Produktfotos aus dem Shop können die Bilder 2–5 ersetzen.
@@ -12,6 +12,7 @@ import { execFileSync } from 'child_process';
 import path from 'path';
 import { ROOT } from './fakten.mjs';
 import { lernie } from './lernie-figur.mjs';
+import { machVideo } from './social-kit.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -104,45 +105,34 @@ await bild(path.join(OUT, 'story.png'), 1080, 1920, `<div style="width:1080px;he
   <div style="position:absolute;left:140px;right:140px;top:1540px;height:150px;border:4px dashed #C9C4BE;border-radius:40px;display:flex;align-items:center;justify-content:center;font-size:34px;color:${MUTED}">Link-Sticker hierhin ↓</div></div>`);
 console.log('fertig: material/social/post-3/story.png');
 
-// ----- Titelbild + Video-Bilder (9:16) -----
-const hoch = (inner, bg = BG) => `<div style="width:1080px;height:1920px;background:${bg};position:relative;overflow:hidden">${inner}</div>`;
-const V = [
-  hoch(`<div style="position:absolute;left:90px;right:90px;top:380px;color:#fff"><div class="syne" style="font-size:96px">Vorsatz 2027:</div>
-    <div class="syne" style="font-size:170px;line-height:1;margin-top:60px">Lernen &gt;</div>
-    <div class="syne" style="font-size:170px;line-height:1;margin-top:20px;position:relative;display:inline-block">Scrollen<i style="position:absolute;left:-14px;right:-14px;top:50%;height:24px;background:#fff;border-radius:12px"></i></div></div>
-    <div style="position:absolute;left:50%;bottom:260px;transform:translateX(-50%)">${fig({ augen: 'stern', mund: 'gross' }, 380)}</div>`, RED),
-  hoch(`<div class="syne" style="position:absolute;left:0;right:0;top:240px;text-align:center;font-size:110px">Jetzt auch<br>zum Anziehen.</div>
-    <div style="position:absolute;left:50%;top:680px;transform:translateX(-50%) scale(1.3)">${hoodie('#26303d', mot('lernen-statt-scrollen-dunkel'), 230, 250)}</div>`),
-  hoch(`<div class="syne" style="position:absolute;left:0;right:0;top:240px;text-align:center;font-size:130px">Kapiert!</div>
-    <div style="position:absolute;left:50%;top:620px;transform:translateX(-50%) scale(1.3)">${hoodie('#d9d6d0', mot('kapiert-hell'), 170, 215)}</div>`),
-  hoch(`<div class="syne" style="position:absolute;left:0;right:0;top:240px;text-align:center;font-size:100px">Prüfungsmodus:<br><span style="color:${RED}">AN</span></div>
-    <div style="position:absolute;left:50%;top:700px;transform:translateX(-50%) scale(1.3)">${tasse(mot('pruefungsmodus-an-hell'), 300)}</div>`),
-  hoch(`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 80px">
-    ${LOGO(220, '#fff', RED)}<div class="syne" style="font-size:120px;margin-top:50px">LernWerk Merch</div>
-    <div style="font-size:52px;margin-top:40px">Link in der Bio</div><div style="font-size:40px;margin-top:24px;opacity:.9">${SHOP}</div></div>`, RED),
-];
-for (const [i, s] of V.entries()) await bild(path.join(TMP, `v${i}.png`), 1080, 1920, s);
+// ----- Titelbild + Video (9:16) mit Sprecher, Untertiteln und Musik -----
+const hoch = (inner, bg = BG) => `<div style="width:1080px;height:1920px;background:${bg};position:relative;overflow:hidden;${bg === RED ? 'color:#fff' : ''}">${inner}</div>`;
 await bild(path.join(OUT, 'titelbild.png'), 1080, 1920, hoch(`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff">
   <span class="pill" style="font-size:40px;color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)">Neu</span>
   <div class="syne" style="font-size:150px;line-height:1;margin-top:50px">LernWerk<br>Merch</div>
   <div style="margin-top:60px">${fig({ augen: 'stern', mund: 'gross' }, 340)}</div></div>`, RED));
-await browser.close();
 console.log('fertig: material/social/post-3/titelbild.png');
-
-// Bilderfolge: je Bild 2,6 s (letztes 3,6 s), Überblendung 0,4 s, sanfter Zoom
-const DAUER = [2.6, 2.6, 2.6, 2.6, 3.6], X = 0.4;
-const inp = [], fl = [];
-DAUER.forEach((d, i) => {
-  inp.push('-loop', '1', '-framerate', '30', '-t', String(d + X), '-i', path.join(TMP, `v${i}.png`));
-  fl.push(`[${i}:v]scale=1188:2112,zoompan=z='min(1+on/900,1.1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,format=yuv420p[s${i}]`);
-});
-let last = 's0', t = DAUER[0];
-for (let i = 1; i < DAUER.length; i++) { fl.push(`[${last}][s${i}]xfade=transition=slideleft:duration=${X}:offset=${(t - X / 2).toFixed(2)}[x${i}]`); last = `x${i}`; t += DAUER[i]; }
-execFileSync('ffmpeg', ['-y', '-v', 'error', ...inp, '-f', 'lavfi', '-t', t.toFixed(2), '-i', 'anullsrc=r=48000:cl=stereo',
-  '-filter_complex', fl.join(';'), '-map', `[${last}]`, '-map', `${DAUER.length}:a`, '-t', t.toFixed(2),
-  '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', path.join(OUT, 'video-9x16.mp4')]);
-rmSync(TMP, { recursive: true, force: true });
-console.log(`fertig: material/social/post-3/video-9x16.mp4 (${t.toFixed(1)} s, ohne Musik)`);
+const prod = (p, top, sc = 1.15) => `<div style="position:absolute;left:50%;top:${top}px;transform:translateX(-50%) scale(${sc});transform-origin:top center">${p}</div>`;
+const SZ = [
+  { html: hoch(`<div style="position:absolute;left:90px;right:90px;top:260px"><div class="syne" style="font-size:96px">Vorsatz 2027:</div>
+    <div class="syne" style="font-size:170px;line-height:1;margin-top:60px">Lernen &gt;</div>
+    <div class="syne" style="font-size:170px;line-height:1;margin-top:20px;position:relative;display:inline-block">Scrollen<i style="position:absolute;left:-14px;right:-14px;top:50%;height:24px;background:#fff;border-radius:12px"></i></div></div>
+    <div style="position:absolute;right:90px;top:1040px">${fig({ augen: 'stern', mund: 'gross' }, 340)}</div>`, RED),
+    text: 'Dein Vorsatz für 2027? Lernen statt Scrollen.', say: 'Dein Vorsatz für zweitausendsiebenundzwanzig? Lernen statt Scrollen.' },
+  { html: hoch(`<div class="syne" style="position:absolute;left:0;right:0;top:170px;text-align:center;font-size:100px">Jetzt auch<br>zum Anziehen.</div>${prod(hoodie('#26303d', mot('lernen-statt-scrollen-dunkel'), 230, 250), 520, 1.4)}`),
+    text: 'Und jetzt gibt es das auch zum Anziehen: LernWerk Merch.', say: 'Und jetzt gibt es das auch zum Anziehen: LernWerk Mörtsch.' },
+  { html: hoch(`<div class="syne" style="position:absolute;left:0;right:0;top:200px;text-align:center;font-size:130px">Kapiert!</div>${prod(hoodie('#d9d6d0', mot('kapiert-hell'), 170, 215), 480, 1.4)}`),
+    text: 'Kapiert! – für alle, bei denen der Groschen gefallen ist.' },
+  { html: hoch(`<div class="syne" style="position:absolute;left:0;right:0;top:170px;text-align:center;font-size:100px">Prüfungsmodus:<br><span style="color:${RED}">AN</span></div>${prod(tasse(mot('pruefungsmodus-an-hell'), 300), 560, 1.35)}`),
+    text: 'Prüfungsmodus: an. Die Tasse für lange Lernabende.' },
+  { html: hoch(`<div style="position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 80px">
+    ${LOGO(220, '#fff', RED)}<div class="syne" style="font-size:120px;margin-top:50px">LernWerk Merch</div>
+    <div style="font-size:44px;margin-top:40px;opacity:.92">Gedruckt erst, wenn du bestellst.</div><div style="font-size:40px;margin-top:24px;opacity:.9">${SHOP}</div></div>`, RED),
+    text: 'Gedruckt erst, wenn du bestellst. Der Link ist in der Bio!', min: 3.5 },
+];
+const LEN = await machVideo(browser, { szenen: SZ, out: path.join(OUT, 'video-9x16.mp4'), seed: 3, tmp: TMP });
+await browser.close();
+console.log(`fertig: material/social/post-3/video-9x16.mp4 (${LEN.toFixed(1)} s, mit Sprecher und Musik)`);
 
 // ----- Texte -----
 const TAGS = '#lernen #schule #merch #lernapp #neujahrsvorsatz #studytok #schüler #lernwerk';
@@ -151,7 +141,7 @@ Tipp: zwischen 27.12. und 2.1. posten. Vorher prüfen: Sind die gezeigten Produk
 Besser noch: Bilder 2–5 durch echte Produktfotos aus dem Shop ersetzen (Shop → Produkt → Bild speichern).
 
 TIKTOK  →  video-9x16.mp4  (Titelbild: titelbild.png)
-Musik: in TikTok einen Sound aus der Bibliothek auswählen (das Video ist absichtlich ohne Musik).
+Das Video hat schon Sprecher und eigene Musik (frei von Rechten) – beim Hochladen keinen weiteren Sound wählen oder ihn ganz leise stellen.
 Vorsatz für 2027: Lernen > Scrollen 📵📚 Und jetzt gibt's das auch zum Anziehen – LernWerk Merch ist da! Link im Profil 🛍️
 ${TAGS}
 
@@ -174,11 +164,11 @@ INSTAGRAM STORY  →  story.png
 Link-Sticker auf das gestrichelte Feld setzen: https://${SHOP}  (Text auf dem Sticker: „Zum Shop“)
 Zweite Story (optional): Umfrage-Sticker „Hoodie oder Tasse?“
 
-INSTAGRAM REEL (optional, 1–2 Tage später)  →  video-9x16.mp4, Titelbild: titelbild.png, Musik in Instagram auswählen
+INSTAGRAM REEL (optional, 1–2 Tage später)  →  video-9x16.mp4, Titelbild: titelbild.png
 Lernen > Scrollen – jetzt auch zum Anziehen 🛍️ Link in der Bio
 ${TAGS}
 
-YOUTUBE SHORTS  →  video-9x16.mp4 (Musik: im Shorts-Editor „Ton hinzufügen“)
+YOUTUBE SHORTS  →  video-9x16.mp4
 Titel: Lernen > Scrollen – LernWerk Merch ist da #shorts
 Beschreibung: Shirts, Hoodies, Tassen und Sticker mit Lernie und unseren Lern-Sprüchen. Gedruckt erst bei Bestellung.
 Shop: https://${SHOP}
